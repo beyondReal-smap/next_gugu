@@ -193,11 +193,18 @@ struct ResultView: View {
     }
 
     private var statGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            stat(icon: "checkmark", tint: .gg.success, label: String(localized: "정확도"), value: "\(accuracy)%")
-            stat(icon: "gauge.medium", tint: .gg.accent, label: String(localized: "평균 속도"), value: Seconds.text(Double(avgMs) / 1000))
-            stat(icon: "sparkles", tint: .gg.warning, label: String(localized: "획득 XP"), value: "+\(commit.xpEarned)")
-            stat(icon: "flame.fill", tint: .gg.danger, label: String(localized: "최고 콤보"), value: "\(result.maxCombo)")
+        // 2×2 — 줄마다 이름이 두 줄인 칸이 있어도 같은 줄 두 칸 높이를 맞춘다
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                stat(icon: "checkmark", tint: .gg.success, label: String(localized: "정확도"), value: "\(accuracy)%")
+                stat(icon: "gauge.medium", tint: .gg.accent, label: String(localized: "평균 속도"), value: Seconds.text(Double(avgMs) / 1000))
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                stat(icon: "sparkles", tint: .gg.warning, label: String(localized: "획득 XP"), value: "+\(commit.xpEarned)")
+                stat(icon: "flame.fill", tint: .gg.danger, label: String(localized: "최고 콤보"), value: "\(result.maxCombo)")
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -209,7 +216,7 @@ struct ResultView: View {
             }
             Text(value).font(.suite(.extrabold, 22)).foregroundStyle(Color.gg.text).monospacedDigit()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.horizontal, 16).padding(.vertical, 12)
         .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.gg.border, lineWidth: 1))

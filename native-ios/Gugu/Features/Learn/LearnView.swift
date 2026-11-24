@@ -83,13 +83,54 @@ struct LearnView: View {
                     .font(.suite(.medium, 11)).foregroundStyle(Color.gg.textMuted.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                ForEach(tables, id: \.self) { t in
-                    tableCard(t, recommended: t == recommendedTable)
-                }
-                mixedCard
+            // 3열 — 가장 긴 낱말이 칸에 안 들어가면(큰 글꼴 vi "Bảng"·hi) 2열 → 1열. 단 이름은 줄이거나 자르지 않고 낱말 사이에서 줄바꿈한다
+            ViewThatFits(in: .horizontal) {
+                tableGrid(columns: 3)
+                tableGrid(columns: 2)
+                tableGrid(columns: 1)
             }
         }
+    }
+
+    /// 줄마다 높이를 맞춘다(큰 글꼴에서 '섞어서' 칸만 키가 달라지지 않게). 마지막 줄 빈칸은 열 폭만 지킨다
+    private func tableGrid(columns: Int) -> some View {
+        let cells: [Int?] = tables.map { $0 } + [nil]   // nil = 섞어서
+        return VStack(spacing: 0) {
+            // ViewThatFits 가 열 수를 고르는 기준 — 칸마다 가장 긴 낱말 폭(보이지 않음)
+            HStack(spacing: 10) {
+                ForEach(0..<columns, id: \.self) { _ in longestWord }
+            }
+            .frame(height: 0)
+            .hidden()
+            VStack(spacing: 10) {
+                ForEach(Array(stride(from: 0, to: cells.count, by: columns)), id: \.self) { start in
+                    HStack(spacing: 10) {
+                        ForEach(start..<start + columns, id: \.self) { i in
+                            if i >= cells.count {
+                                Color.clear.frame(maxWidth: .infinity)
+                            } else if let t = cells[i] {
+                                tableCard(t, recommended: t == recommendedTable)
+                            } else {
+                                mixedCard
+                            }
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    private var longestWord: some View {
+        ZStack {
+            ForEach(Array(Set(tables.flatMap { String(localized: "\($0)단").split(separator: " ").map(String.init) })), id: \.self) {
+                Text($0).font(.suite(.extrabold, 24)).monospacedDigit().fixedSize()
+            }
+            ForEach(String(localized: "섞어서").split(separator: " ").map(String.init), id: \.self) {
+                Text($0).font(.suite(.extrabold, 15)).fixedSize()
+            }
+        }
+        .padding(.horizontal, 12)
     }
 
     private func tableCard(_ t: Int, recommended: Bool) -> some View {
@@ -101,10 +142,9 @@ struct LearnView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("\(t)단")
                     .font(.suite(.extrabold, 24)).foregroundStyle(Color.gg.text).monospacedDigit()
-                    .lineLimit(1).minimumScaleFactor(0.6)
                 StarsView(count: stars, size: 13)
             }
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .frame(idealWidth: 0, maxWidth: .infinity, minHeight: 64, maxHeight: .infinity, alignment: .leading)
             .padding(12)
             .background(recommended ? Color.gg.accent.opacity(0.08) : Color.gg.surface,
                         in: RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -136,9 +176,8 @@ struct LearnView: View {
                 Image(systemName: "shuffle").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.gg.accent)
                     .frame(height: 30)
                 Text("섞어서").font(.suite(.extrabold, 15)).foregroundStyle(Color.gg.text)
-                    .lineLimit(1).minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .frame(idealWidth: 0, maxWidth: .infinity, minHeight: 64, maxHeight: .infinity, alignment: .leading)
             .padding(12)
             .background(Color.gg.accent.opacity(0.05), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)

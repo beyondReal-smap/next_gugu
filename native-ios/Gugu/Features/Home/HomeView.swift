@@ -192,6 +192,8 @@ struct HomeView: View {
                     gameCard(g) { router.open(g) }
                 }
             }
+            // 이름이 자동으로 줄어든 카드도 옆 카드와 같은 키로
+            .fixedSize(horizontal: false, vertical: true)
             wardrobeCard
         }
     }
@@ -227,7 +229,7 @@ struct HomeView: View {
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 16)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
                 LinearGradient(colors: [g.tint.opacity(0.16), g.tint.opacity(0.05)], startPoint: .top, endPoint: .bottom),
                 in: RoundedRectangle(cornerRadius: 22, style: .continuous))

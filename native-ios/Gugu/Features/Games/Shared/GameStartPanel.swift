@@ -62,6 +62,7 @@ struct GameOrderPicker: View {
             option(.sequential, title: "순서대로", symbol: "list.number", hint: "곱하는 수가 1부터 차례로 나와요")
             option(.random, title: "무작위", symbol: "shuffle", hint: "단과 곱하는 수가 섞여서 나와요")
         }
+        .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("문제 순서"))
     }
@@ -86,7 +87,7 @@ struct GameOrderPicker: View {
             }
             .foregroundStyle(selected ? Color.gg.accentFg : Color.gg.accent)
             .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 52)
+            .frame(maxWidth: .infinity, minHeight: 52, maxHeight: .infinity)
             .background(selected ? Color.gg.accent : Color.gg.accent.opacity(0.06), in: shape)
             .overlay(shape.strokeBorder(Color.gg.accent, lineWidth: 2))
             .contentShape(shape)

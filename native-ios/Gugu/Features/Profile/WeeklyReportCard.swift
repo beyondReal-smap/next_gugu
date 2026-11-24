@@ -118,11 +118,13 @@ struct WeeklyReportCard: View {
                         Text("\(miss.count)번").font(.suite(.bold, 11)).foregroundStyle(Color.gg.danger.opacity(0.8))
                     }
                     .padding(.horizontal, 10).padding(.vertical, 6)
+                    .frame(maxHeight: .infinity)
                     .background(Color.gg.danger.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(String(localized: "\(Problems.parseKey(miss.key).map { SpokenMath.factLabel($0.a, $0.b) } ?? miss.key), \(miss.count)번 틀림"))
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

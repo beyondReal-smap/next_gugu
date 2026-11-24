@@ -24,8 +24,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import site.smap.gugudan.R
 import site.smap.gugudan.core.Achievements
@@ -90,15 +92,34 @@ fun LearnScreen() {
             Text(stringResource(R.string.tap_a_table_to_choose_how_to_practice), style = suite(FontWeight.Medium, 11),
                 color = gg.textMuted.copy(alpha = 0.85f))
         }
-        // 3×3 — 2~9단 + '섞어서'(9번째 칸)
+        // 2~19단 + '섞어서'(마지막 칸). 3열 — 가장 긴 낱말이 칸에 안 들어가면(큰 글꼴 vi "Bảng"·hi) 2열 → 1열.
+        // 단 이름은 줄이거나 자르지 않고 낱말 사이에서 줄바꿈한다
         val cells: List<SheetTarget> = tables.map { SheetTarget.Table(it) } + SheetTarget.Mix
-        cells.chunked(3).forEach { row ->
-            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { cell ->
-                    val cellModifier = Modifier.weight(1f).fillMaxHeight()
-                    when (cell) {
-                        is SheetTarget.Table -> TableTile(cell.table, cell.table == recommended, cellModifier) { sheet = cell }
-                        SheetTarget.Mix -> MixTile(cellModifier) { sheet = cell }
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val tableStyle = suite(FontWeight.ExtraBold, 24)
+        val mixStyle = suite(FontWeight.ExtraBold, 15)
+        val tableWords = tables.flatMap { stringResource(R.string.table, it).split(' ') }
+        val mixWords = stringResource(R.string.mix_tables).split(' ')
+        val cellMin = remember(tableWords, mixWords, tableStyle, mixStyle, density) {
+            val px = (tableWords.filter { it.isNotEmpty() }.map { measurer.measure(it, tableStyle, softWrap = false, maxLines = 1).size.width } +
+                mixWords.filter { it.isNotEmpty() }.map { measurer.measure(it, mixStyle, softWrap = false, maxLines = 1).size.width }).max()
+            with(density) { px.toDp() } + 24.dp   // 칸 안쪽 좌우 12dp
+        }
+        BoxWithConstraints {
+            val columns = listOf(3, 2, 1).firstOrNull { n -> cellMin * n + 10.dp * (n - 1) <= maxWidth } ?: 1
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                cells.chunked(columns).forEach { row ->
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        row.forEach { cell ->
+                            val cellModifier = Modifier.weight(1f).fillMaxHeight()
+                            when (cell) {
+                                is SheetTarget.Table -> TableTile(cell.table, cell.table == recommended, cellModifier) { sheet = cell }
+                                SheetTarget.Mix -> MixTile(cellModifier) { sheet = cell }
+                            }
+                        }
+                        // 마지막 줄 빈칸은 열 폭만 지킨다 — '섞어서' 혼자 가로로 넓어지지 않게
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
@@ -164,8 +185,14 @@ fun RecommendCard() {
                     Icon(Icons.Filled.AutoAwesome, null, tint = gg.accentFg, modifier = Modifier.size(11.dp))
                     Text(stringResource(R.string.todays_pick), style = suite(FontWeight.ExtraBold, 11), color = gg.accentFg)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, style = suite(FontWeight.ExtraBold, 26), color = gg.text, maxLines = 1)
+                // 단 이름 옆에 별이 안 들어가면(큰 글꼴) 별을 아래 줄로 — 이름은 줄이거나 자르지 않는다
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(title, style = suite(FontWeight.ExtraBold, 26), color = gg.text)
                     if (table != null) StarsView(stars, size = 15.dp)
                 }
                 Text(subtitle, style = suite(FontWeight.Bold, 13), color = gg.textMuted)
@@ -203,8 +230,8 @@ private fun TableTile(table: Int, recommended: Boolean, modifier: Modifier, onOp
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // 한 줄 + 자동 축소(24 → 약 14sp) — vi "Bảng nhân 13"·id "Perkalian 13"·hi 처럼 긴 이름이 잘려 몇 단인지 안 보였다
-                FitText(stringResource(R.string.table, table), suite(FontWeight.ExtraBold, 24), gg.text, minScale = 0.6f)
+                // 긴 이름(vi "Bảng nhân 13"·id "Perkalian 13"·hi)은 줄이지 않고 낱말 사이에서 줄바꿈 — 열 수는 위에서 낱말 폭으로 고른다
+                Text(stringResource(R.string.table, table), style = suite(FontWeight.ExtraBold, 24), color = gg.text)
                 StarsView(stars, size = 13.dp)
             }
             if (recommended) {
@@ -238,7 +265,7 @@ private fun MixTile(modifier: Modifier, onOpen: () -> Unit) {
             Box(Modifier.height(30.dp), contentAlignment = Alignment.CenterStart) {
                 Icon(Icons.Filled.Shuffle, null, tint = gg.accent, modifier = Modifier.size(22.dp))
             }
-            Text(stringResource(R.string.mix_tables), style = suite(FontWeight.ExtraBold, 15), color = gg.text, maxLines = 1)
+            Text(stringResource(R.string.mix_tables), style = suite(FontWeight.ExtraBold, 15), color = gg.text)
         }
     }
 }

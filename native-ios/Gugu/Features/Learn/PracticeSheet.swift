@@ -212,9 +212,10 @@ struct PracticeSheet: View {
                 Text(table.map { String(localized: "\($0)단으로 시작해요") } ?? String(localized: "섞어서 시작해요"))
                     .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
             }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+            HStack(spacing: 8) {
                 ForEach(Minigame.allCases) { minigameTile($0) }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -249,7 +250,7 @@ struct PracticeSheet: View {
                 Spacer(minLength: 0)
             }
             .padding(10)
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 64, maxHeight: .infinity, alignment: .leading)
             .background(enabled ? g.tint.opacity(0.06) : Color.gg.surface2, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(tint.opacity(0.25), lineWidth: 1))
         }

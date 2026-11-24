@@ -11,10 +11,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -106,7 +109,7 @@ fun GameStartPanel(
 private fun GameOrderPicker(order: ProblemOrder, onOrder: (ProblemOrder) -> Unit) {
     val label = stringResource(R.string.game_order)
     Row(
-        Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
+        Modifier.fillMaxWidth().height(IntrinsicSize.Min).semantics { contentDescription = label }.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         GameOrderOption(
@@ -138,7 +141,7 @@ private fun RowScope.GameOrderOption(
     val scale by animateFloatAsState(if (pressed) 0.97f else 1f, spring(dampingRatio = 0.6f), label = "press")
     val fg = if (selected) gg.accentFg else gg.accent
     Row(
-        Modifier.weight(1f).heightIn(min = 52.dp).scale(scale).clip(shape)
+        Modifier.weight(1f).heightIn(min = 52.dp).fillMaxHeight().scale(scale).clip(shape)
             .background(if (selected) gg.accent else gg.accent.copy(alpha = 0.06f))
             .border(2.dp, gg.accent, shape)
             .clickable(interactionSource = interaction, indication = null, onClickLabel = hint, role = Role.RadioButton) {

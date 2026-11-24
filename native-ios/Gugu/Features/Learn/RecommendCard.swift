@@ -27,11 +27,16 @@ struct RecommendCard: View {
                     .padding(.horizontal, 9).padding(.vertical, 3)
                     .background(Color.gg.accent, in: Capsule())
 
-                    HStack(alignment: .center, spacing: 8) {
-                        Text(title)
-                            .font(.suite(.extrabold, 26)).foregroundStyle(Color.gg.text).monospacedDigit()
-                            .lineLimit(1).minimumScaleFactor(0.7)
-                        if table != nil { StarsView(count: stars, size: 15) }
+                    // 단 이름 옆에 별이 안 들어가면(큰 글꼴) 별을 아래 줄로 — 이름은 줄이거나 자르지 않는다
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: 8) {
+                            titleText
+                            if table != nil { StarsView(count: stars, size: 15) }
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            titleText
+                            if table != nil { StarsView(count: stars, size: 15) }
+                        }
                     }
                     Text(subtitle)
                         .font(.suite(.bold, 13)).foregroundStyle(Color.gg.textMuted)
@@ -53,6 +58,11 @@ struct RecommendCard: View {
         .buttonStyle(PressScaleStyle())
         .accessibilityLabel(String(localized: "오늘 추천 \(title), \(subtitle)"))
         .accessibilityHint("눌러서 바로 시작")
+    }
+
+    private var titleText: some View {
+        Text(title)
+            .font(.suite(.extrabold, 26)).foregroundStyle(Color.gg.text).monospacedDigit()
     }
 
     private var title: String {

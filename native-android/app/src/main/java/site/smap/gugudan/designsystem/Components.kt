@@ -10,6 +10,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,6 +52,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -247,28 +252,48 @@ fun <T> ChoiceChips(
     onSelect: (T) -> Unit,
 ) {
     val gg = LocalGG.current
-    // 칩 높이를 줄 안에서 맞춘다 — 한 칩만 두 줄이 돼도 나란히 같은 높이로 보이게
-    Row(modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEach { option ->
-            val on = option == selected
-            PressableCard(
-                modifier = Modifier.weight(1f).fillMaxHeight().semantics { this.selected = on },
-                onClick = { Haptics.selection(); onSelect(option) },
-            ) {
-                // 높이는 최소 48dp(터치 영역) — 영어 "20 answers" 처럼 두 줄이 되면 칩이 늘어나 글자가 잘리지 않게 한다
-                Box(
-                    Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (on) gg.accent else gg.surface2)
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        label(option),
-                        style = suite(if (on) FontWeight.ExtraBold else FontWeight.Bold, 14),
-                        color = if (on) gg.accentFg else gg.text,
-                        textAlign = TextAlign.Center,
-                    )
+    // 가장 긴 낱말 폭 + 칩 안쪽 좌우 여백 — 열 수를 고르는 기준
+    val wordStyle = suite(FontWeight.ExtraBold, 14)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val labels = options.map(label)
+    val chipMin = remember(labels, wordStyle, density) {
+        val px = labels.flatMap { it.split(' ') }.filter { it.isNotEmpty() }
+            .maxOf { measurer.measure(it, wordStyle, softWrap = false, maxLines = 1).size.width }
+        with(density) { px.toDp() } + 8.dp
+    }
+    BoxWithConstraints(modifier) {
+        // 한 줄에 다 놓되, 가장 긴 낱말이 칩에 안 들어가면 2열 → 1열로 바꾼다 — 낱말 중간에서 줄이 끊기지 않게(큰 글꼴 영어 "answers")
+        val columns = listOf(options.size, 2, 1).firstOrNull { n -> chipMin * n + 8.dp * (n - 1) <= maxWidth } ?: 1
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            options.chunked(columns).forEach { row ->
+                // 칩 높이를 줄 안에서 맞춘다 — 한 칩만 두 줄이 돼도 나란히 같은 높이로 보이게
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { option ->
+                        val on = option == selected
+                        PressableCard(
+                            modifier = Modifier.weight(1f).fillMaxHeight().semantics { this.selected = on },
+                            onClick = { Haptics.selection(); onSelect(option) },
+                        ) {
+                            // 높이는 최소 48dp(터치 영역) — 영어 "20 answers" 처럼 두 줄이 되면 칩이 늘어나 글자가 잘리지 않게 한다
+                            Box(
+                                Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = 48.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(if (on) gg.accent else gg.surface2)
+                                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    label(option),
+                                    style = suite(if (on) FontWeight.ExtraBold else FontWeight.Bold, 14),
+                                    color = if (on) gg.accentFg else gg.text,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+                    }
+                    // 마지막 줄 빈칸은 열 폭만 지킨다
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

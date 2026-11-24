@@ -171,23 +171,67 @@ struct ChoiceChips<T: Hashable>: View {
     let label: (T) -> String
     var onSelect: (T) -> Void
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(options, id: \.self) { option in
-                let on = option == selected
-                Button {
-                    Haptics.selection()
-                    onSelect(option)
-                } label: {
-                    Text(label(option))
-                        .font(.suite(on ? .extrabold : .bold, 14))
-                        .foregroundStyle(on ? Color.gg.accentFg : Color.gg.text)
-                        .frame(maxWidth: .infinity).frame(height: 44)   // 최소 터치 영역 44pt
-                        .background(on ? Color.gg.accent : Color.gg.surface2,
-                                    in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        // 한 줄에 다 놓되, 가장 긴 낱말이 칩에 안 들어가면 2열 → 1열로 바꾼다 — 낱말 중간에서 줄이 끊기지 않게(큰 글꼴 영어 "answers")
+        ViewThatFits(in: .horizontal) {
+            rows(columns: options.count)
+            rows(columns: 2)
+            rows(columns: 1)
+        }
+    }
+
+    private func rows(columns: Int) -> some View {
+        VStack(spacing: 0) {
+            // ViewThatFits 가 열 수를 고르는 기준 — 칸마다 가장 긴 낱말 폭(보이지 않음)
+            HStack(spacing: 8) {
+                ForEach(0..<columns, id: \.self) { _ in longestWord }
+            }
+            .frame(height: 0)
+            .hidden()
+            VStack(spacing: 8) {
+                ForEach(Array(stride(from: 0, to: options.count, by: columns)), id: \.self) { start in
+                    HStack(spacing: 8) {
+                        ForEach(start..<start + columns, id: \.self) { i in
+                            if i < options.count {
+                                chip(options[i])
+                            } else {
+                                Color.clear.frame(maxWidth: .infinity)
+                            }
+                        }
+                    }
+                    // 한 칩만 두 줄이 돼도 나란히 같은 높이로
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                .buttonStyle(PressScaleStyle())
-                .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
+    }
+
+    private var longestWord: some View {
+        ZStack {
+            ForEach(Array(Set(options.flatMap { label($0).split(separator: " ").map(String.init) })), id: \.self) {
+                Text($0).font(.suite(.extrabold, 14)).fixedSize()
+            }
+        }
+        .padding(.horizontal, 4)
+    }
+
+    private func chip(_ option: T) -> some View {
+        let on = option == selected
+        return Button {
+            Haptics.selection()
+            onSelect(option)
+        } label: {
+            // 높이는 최소 44pt(터치 영역) — 영어 "20 answers" 처럼 두 줄이 되면 칩이 늘어나 글자가 잘리지 않는다.
+            // 열 수는 낱말 폭으로 고르므로 칩 자체의 이상적 폭은 0(전체 문구 한 줄 폭이 판단에 끼지 않게)
+            Text(label(option))
+                .font(.suite(on ? .extrabold : .bold, 14))
+                .foregroundStyle(on ? Color.gg.accentFg : Color.gg.text)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 4).padding(.vertical, 6)
+                .frame(idealWidth: 0, maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
+                .background(on ? Color.gg.accent : Color.gg.surface2,
+                            in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(PressScaleStyle())
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }

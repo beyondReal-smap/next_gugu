@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import site.smap.gugudan.R
@@ -136,8 +138,8 @@ fun ProfileScreen() {
             }
         }
 
-        // 통계 3열
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // 통계 3열 — 한 칸만 이름이 두 줄이 돼도 세 칸 높이를 같이 쓴다
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MiniStat(Modifier.weight(1f), stringResource(R.string.correct), "${state.totalCorrect}")
             MiniStat(Modifier.weight(1f), stringResource(R.string.accuracy), "$accuracy%")
             MiniStat(Modifier.weight(1f), stringResource(R.string.best_combo), "${state.maxCombo}")
@@ -148,29 +150,53 @@ fun ProfileScreen() {
 
         // 최고 기록
         Text(stringResource(R.string.best_scores), style = suite(FontWeight.Bold, 14), color = gg.textMuted)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SCORED_MODES.forEach { id ->
-                val best = state.bestScores[id] ?: 0
-                val tint = ModeStyle.tint(id)
-                val modeName = stringResource(Modes.def(id).nameRes)
-                // 낭독은 "모드 이름 + 최고 기록 n점" — 기록 문구는 iOS 키("최고 기록 %lld점")를 쓴다
-                val bestLabel = if (best > 0) pluralStringResource(R.plurals.best_points, best, best)
-                    else stringResource(R.string.no_best_score_yet)
-                Row(
-                    Modifier.weight(1f).ggCard(16.dp).padding(horizontal = 16.dp, vertical = 12.dp)
-                        .clearAndSetSemantics {
-                            contentDescription = "$modeName $bestLabel"
-                        },
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.15f)),
-                        contentAlignment = Alignment.Center) {
-                        Icon(modeIcon(id), null, tint = tint, modifier = Modifier.size(20.dp))
-                    }
-                    Column {
-                        Text(modeName, style = suite(FontWeight.Bold, 12), color = gg.textMuted)
-                        Text(if (best > 0) pluralStringResource(R.plurals.pts, best, best) else "—", style = suite(FontWeight.ExtraBold, 17), color = gg.text)
+        // 영어 "60-Second Challenge" 처럼 한 카드만 이름이 줄바꿈돼도 같은 줄 카드 높이를 같이 쓴다.
+        // 가장 긴 낱말이 칸에 안 들어가면(큰 글꼴 영어 "Challenge") 2열 → 1열 — 낱말 중간에서 끊기지 않게
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val nameStyle = suite(FontWeight.Bold, 12)
+        val pointsStyle = suite(FontWeight.ExtraBold, 17)
+        val records = SCORED_MODES.map { id ->
+            val best = state.bestScores[id] ?: 0
+            Triple(id, stringResource(Modes.def(id).nameRes),
+                if (best > 0) pluralStringResource(R.plurals.pts, best, best) else "—")
+        }
+        val recordMin = remember(records, nameStyle, pointsStyle, density) {
+            val px = records.flatMap { (_, name, points) ->
+                name.split(' ').filter { it.isNotEmpty() }.map { measurer.measure(it, nameStyle, softWrap = false, maxLines = 1).size.width } +
+                    points.split(' ').filter { it.isNotEmpty() }.map { measurer.measure(it, pointsStyle, softWrap = false, maxLines = 1).size.width }
+            }.max()
+            with(density) { px.toDp() } + 84.dp   // 좌우 여백 16dp×2 + 아이콘 40dp + 간격 12dp
+        }
+        BoxWithConstraints {
+            val columns = if (recordMin * 2 + 12.dp <= maxWidth) 2 else 1
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                records.chunked(columns).forEach { row ->
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { (id, modeName, points) ->
+                            val best = state.bestScores[id] ?: 0
+                            val tint = ModeStyle.tint(id)
+                            // 낭독은 "모드 이름 + 최고 기록 n점" — 기록 문구는 iOS 키("최고 기록 %lld점")를 쓴다
+                            val bestLabel = if (best > 0) pluralStringResource(R.plurals.best_points, best, best)
+                                else stringResource(R.string.no_best_score_yet)
+                            Row(
+                                Modifier.weight(1f).fillMaxHeight().ggCard(16.dp).padding(horizontal = 16.dp, vertical = 12.dp)
+                                    .clearAndSetSemantics {
+                                        contentDescription = "$modeName $bestLabel"
+                                    },
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.15f)),
+                                    contentAlignment = Alignment.Center) {
+                                    Icon(modeIcon(id), null, tint = tint, modifier = Modifier.size(20.dp))
+                                }
+                                Column {
+                                    Text(modeName, style = nameStyle, color = gg.textMuted)
+                                    Text(points, style = pointsStyle, color = gg.text)
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -192,14 +218,15 @@ fun ProfileScreen() {
                 }
                 val trendLabel = stringResource(R.string.recent_accuracy_2, state.recentAccuracy.joinToString(", ") { "$it%" })
                 Row(
-                    Modifier.clearAndSetSemantics {
+                    Modifier.height(IntrinsicSize.Min).clearAndSetSemantics {
                         contentDescription = trendLabel
                     },
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    // y축이 0~100 고정임을 눈으로 확인할 수 있게 눈금을 적는다
+                    // y축이 0~100 고정임을 눈으로 확인할 수 있게 눈금을 적는다.
+                    // 큰 글꼴에서 "100" 이 "10/0" 으로 끊기거나 눈금끼리 겹치지 않게 눈금 칸은 글만큼 넓어지고 높아진다(최소 24×64)
                     Column(
-                        Modifier.width(24.dp).height(64.dp),
+                        Modifier.widthIn(min = 24.dp).heightIn(min = 64.dp).fillMaxHeight(),
                         verticalArrangement = Arrangement.SpaceBetween,
                         horizontalAlignment = Alignment.End,
                     ) {
@@ -209,7 +236,7 @@ fun ProfileScreen() {
                     }
                     Sparkline(
                         state.recentAccuracy,
-                        Modifier.weight(1f).height(64.dp),
+                        Modifier.weight(1f).heightIn(min = 64.dp).fillMaxHeight(),
                         lowerBound = 0f, upperBound = 100f, baseline = 50f, markLast = true,
                     )
                 }
@@ -255,41 +282,55 @@ fun ProfileScreen() {
                 color = gg.textMuted, modifier = Modifier.weight(1f))
             Text(stringResource(R.string.tap_to_see_goals), style = suite(FontWeight.Medium, 11), color = gg.textMuted.copy(alpha = 0.8f))
         }
-        Achievements.all.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { a ->
-                    val on = a.id in unlocked
-                    val tint = (if (on) gg.accent else gg.textMuted).copy(alpha = if (on) 1f else 0.7f)
-                    val fraction = Achievements.progress(a, state).fraction.toFloat()
-                    val name = stringResource(a.nameRes)
-                    val cellLabel = stringResource(if (on) R.string.earned else R.string.in_progress, name)
-                    PressableCard(
-                        modifier = Modifier.weight(1f).clearAndSetSemantics {
-                            contentDescription = cellLabel
-                        },
-                        onClick = { selectedAchievement = a },
-                    ) {
-                        Column(
-                            Modifier.fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(if (on) gg.accent.copy(alpha = 0.1f) else gg.surface)
-                                .border(1.dp, if (on) gg.accent.copy(alpha = 0.3f) else gg.border, RoundedCornerShape(16.dp))
-                                .padding(horizontal = 8.dp, vertical = 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Icon(achievementIcon(a.icon), null, tint = tint, modifier = Modifier.size(22.dp))
-                            Text(name, style = suite(FontWeight.Bold, 11), color = tint,
-                                textAlign = TextAlign.Center, minLines = 2, maxLines = 2)
-                            // 잠긴 업적은 얼마나 왔는지 가는 막대로 보여 준다
-                            Box(Modifier.width(44.dp).height(3.dp).clip(CircleShape)
-                                .background(if (on) Color.Transparent else gg.surface2)) {
-                                if (!on) Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(gg.accent.copy(alpha = 0.7f)))
+        // 이름은 줄 수 제한 없이 감싸고, 같은 줄 칸은 가장 큰 칸 높이를 같이 쓴다.
+        // 가장 긴 낱말이 칸에 안 들어가면(큰 글꼴 영어 "Champion") 3열 → 2열 → 1열 — 낱말 중간에서 끊기지 않게
+        val achievementStyle = suite(FontWeight.Bold, 11)
+        val achievementWords = Achievements.all.flatMap { stringResource(it.nameRes).split(' ') }
+        val achievementMin = remember(achievementWords, achievementStyle, density) {
+            val px = achievementWords.filter { it.isNotEmpty() }
+                .maxOf { measurer.measure(it, achievementStyle, softWrap = false, maxLines = 1).size.width }
+            with(density) { px.toDp() } + 16.dp   // 칸 안쪽 좌우 8dp
+        }
+        BoxWithConstraints {
+            val columns = listOf(3, 2, 1).firstOrNull { n -> achievementMin * n + 10.dp * (n - 1) <= maxWidth } ?: 1
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Achievements.all.chunked(columns).forEach { row ->
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        row.forEach { a ->
+                            val on = a.id in unlocked
+                            val tint = (if (on) gg.accent else gg.textMuted).copy(alpha = if (on) 1f else 0.7f)
+                            val fraction = Achievements.progress(a, state).fraction.toFloat()
+                            val name = stringResource(a.nameRes)
+                            val cellLabel = stringResource(if (on) R.string.earned else R.string.in_progress, name)
+                            PressableCard(
+                                modifier = Modifier.weight(1f).fillMaxHeight().clearAndSetSemantics {
+                                    contentDescription = cellLabel
+                                },
+                                onClick = { selectedAchievement = a },
+                            ) {
+                                Column(
+                                    Modifier.fillMaxWidth().fillMaxHeight()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(if (on) gg.accent.copy(alpha = 0.1f) else gg.surface)
+                                        .border(1.dp, if (on) gg.accent.copy(alpha = 0.3f) else gg.border, RoundedCornerShape(16.dp))
+                                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    Icon(achievementIcon(a.icon), null, tint = tint, modifier = Modifier.size(22.dp))
+                                    Text(name, style = suite(FontWeight.Bold, 11), color = tint,
+                                        textAlign = TextAlign.Center)
+                                    // 잠긴 업적은 얼마나 왔는지 가는 막대로 보여 준다
+                                    Box(Modifier.width(44.dp).height(3.dp).clip(CircleShape)
+                                        .background(if (on) Color.Transparent else gg.surface2)) {
+                                        if (!on) Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(gg.accent.copy(alpha = 0.7f)))
+                                    }
+                                }
                             }
                         }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
 
@@ -402,7 +443,7 @@ private fun AchievementDetail(def: AchievementDef, unlocked: Boolean, progress: 
 private fun MiniStat(modifier: Modifier, label: String, value: String) {
     val gg = LocalGG.current
     Column(
-        modifier.ggCard(16.dp).padding(vertical = 12.dp).clearAndSetSemantics { contentDescription = "$label $value" },
+        modifier.fillMaxHeight().ggCard(16.dp).padding(vertical = 12.dp).clearAndSetSemantics { contentDescription = "$label $value" },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {

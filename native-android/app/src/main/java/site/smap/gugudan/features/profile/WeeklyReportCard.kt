@@ -125,13 +125,13 @@ fun WeeklyReportCard(report: WeeklyReport, onReview: (() -> Unit)?) {
                         }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     report.topMisses.forEach { miss ->
                         // 곱셈식은 앱 언어의 낭독 라벨 (iOS 와 같다 — 형식이 어긋난 키는 그대로 읽는다)
                         val fact = Problems.parseKey(miss.key)?.let { SpokenMath.factLabel(it.a, it.b) } ?: miss.key
                         val missLabel = stringResource(R.string.times_missed, fact, miss.count)
                         Row(
-                            Modifier.clip(RoundedCornerShape(10.dp)).background(gg.danger.copy(alpha = 0.1f))
+                            Modifier.fillMaxHeight().clip(RoundedCornerShape(10.dp)).background(gg.danger.copy(alpha = 0.1f))
                                 .padding(horizontal = 10.dp, vertical = 6.dp)
                                 .clearAndSetSemantics {
                                     contentDescription = missLabel

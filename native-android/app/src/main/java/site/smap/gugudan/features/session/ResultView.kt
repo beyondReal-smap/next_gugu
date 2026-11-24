@@ -156,13 +156,13 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
                 }
             }
 
-            // 핵심 수치 2×2
+            // 핵심 수치 2×2 — 줄마다 이름이 두 줄인 칸이 있어도 같은 줄 두 칸 높이를 맞춘다
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StatCard(Modifier.weight(1f), Icons.Filled.Check, gg.success, stringResource(R.string.accuracy), "$accuracy%")
                     StatCard(Modifier.weight(1f), Icons.Filled.Speed, gg.accent, stringResource(R.string.avg_speed), Seconds.text(strings, avgMs / 1000.0))
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StatCard(Modifier.weight(1f), Icons.Filled.AutoAwesome, gg.warning, stringResource(R.string.xp_earned), "+${commit.xpEarned}")
                     StatCard(Modifier.weight(1f), Icons.Filled.LocalFireDepartment, gg.danger, stringResource(R.string.best_combo), "${result.maxCombo}")
                 }
@@ -307,7 +307,7 @@ private fun StatCard(
 ) {
     val gg = LocalGG.current
     Column(
-        modifier.ggCard(16.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier.fillMaxHeight().ggCard(16.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
