@@ -12,7 +12,6 @@ enum PurchaseResult { case ok, cancelled, pending, error }
 @Observable
 final class PremiumStore {
     private(set) var isPremium: Bool
-    var paywallOpen = false
     private(set) var product: Product?
     /// 스토어에서 상품을 실제로 받아 왔는지 — 조회가 실패했거나 결과가 비었으면 준비된 것이 아니다.
     /// (예전에는 결과가 비어도 true 가 돼서 "준비 중" 안내도 재조회도 없이 구매가 실패로 끝났다)
@@ -219,19 +218,5 @@ final class PremiumStore {
         isPremium = devForcePremium || storeOwned || serverGranted
         premiumSource = storeOwned ? storeSource : (serverGranted ? "server" : "none")
         // 페이월은 여기서 닫지 않는다 — 결제 직후 로그인 권유를 띄워야 해서 PaywallView 가 닫기를 맡는다
-    }
-
-    // MARK: - 게이트
-
-    func openPaywall() { paywallOpen = true }
-    func closePaywall() { paywallOpen = false }
-
-    func isPremiumMode(_ mode: GameMode) -> Bool { PremiumConfig.isPremiumMode(mode) }
-
-    /// 프리미엄 모드 접근 게이트 — 미보유 시 페이월을 열고 false 반환
-    func gate(_ mode: GameMode) -> Bool {
-        if !PremiumConfig.isPremiumMode(mode) || isPremium { return true }
-        openPaywall()
-        return false
     }
 }

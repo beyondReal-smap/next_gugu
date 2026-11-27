@@ -2,7 +2,6 @@ package site.smap.gugudan
 
 import org.junit.Test
 import site.smap.gugudan.core.AppLanguage
-import site.smap.gugudan.core.PremiumConfig
 import site.smap.gugudan.core.Problems
 import site.smap.gugudan.core.PushRoute
 import site.smap.gugudan.features.games.Minigames
@@ -18,7 +17,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * 게임 진입점 — 라우터(게임·옷장), 단 시트에서 고를 수 있는 단(구구 몬스터 2~9단), 카드 배지, 알림 딥링크
+ * 게임 진입점 — 라우터(게임·옷장), 단 시트에서 고를 수 있는 단(구구 몬스터 2~9단), 알림 딥링크
  * (iOS GameEntryTests.swift 와 같은 의미).
  */
 class GameEntryTests {
@@ -89,15 +88,6 @@ class GameEntryTests {
         assertNull(router.minigame)
         router.openMinigame(Minigame.STAIRS, MinigameStart.Table(13))
         assertEquals(MinigameStart.Table(13), router.minigame?.start)
-    }
-
-    // MARK: 카드 배지
-
-    /** 무료는 "10문제 체험", 이용권은 "새 게임" — 두 게임이 같은 배지를 쓴다 */
-    @Test fun cardBadges() {
-        assertEquals(10, PremiumConfig.MINIGAME_TRIAL_QUESTIONS)
-        assertEquals("${PremiumConfig.MINIGAME_TRIAL_QUESTIONS}문제 체험", Minigames.badge(strings, isPremium = false))
-        assertEquals("새 게임", Minigames.badge(strings, isPremium = true))
     }
 
     // MARK: 알림 딥링크

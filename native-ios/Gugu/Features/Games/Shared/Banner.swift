@@ -48,7 +48,7 @@ struct BannerView: View {
 
     var body: some View {
         if let text = state.text {
-            OutlinedText(text: text, font: .suite(.extrabold, fontSize * unit), color: GamePalette.gold, width: 6 * unit)
+            OutlinedText(text: text, font: .board(.extrabold, fontSize * unit), color: GamePalette.gold, width: 6 * unit)
                 .allowsHitTesting(false)
         }
     }

@@ -82,8 +82,8 @@ class WardrobeModel(
     val actionTitle: String
         get() = when (val a = action) {
             Action.None -> strings.get(R.string.wardrobe_pick_item)
-            is Action.Buy -> strings.plural(R.plurals.wardrobe_buy_for_stars, a.price, a.price)   // iOS 카탈로그가 복수형으로 바꿨다(영어 "1 star")
-            is Action.NeedMore -> strings.plural(R.plurals.wardrobe_need_more_stars, a.lack, a.lack)
+            is Action.Buy -> strings.plural(R.plurals.buy_for_coins, a.price, a.price)
+            is Action.NeedMore -> strings.plural(R.plurals.collect_more_coins, a.lack, a.lack)
             Action.Wear -> strings.get(R.string.wardrobe_wear)
             Action.TakeOff -> strings.get(R.string.wardrobe_take_off)
         }

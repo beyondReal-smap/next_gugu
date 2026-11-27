@@ -4,19 +4,15 @@
     <string name="app_name">Gugu Adventure</string>
     <string name="app_language_code">en</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">A light buzz when you tap a button or get an answer right.</string>
-    <string name="a_round_of_times_tables_today">A round of times tables today!</string>
-    <!-- 주간 리포트 보호자 팁 -->
-    <string name="a_short_daily_habit_matters_most_turning">A short daily habit matters most. Turning on practice reminders can help.</string>
-    <string name="about">About</string>
     <string name="accessory_flower_crown">Flower Crown</string>
     <string name="accessory_party_hat">Party Hat</string>
     <string name="accessory_pirate_hat">Pirate Hat</string>
     <string name="accessory_ribbon">Red Ribbon</string>
     <string name="accessory_wizard_hat">Wizard Hat</string>
     <string name="account_linked">Account linked</string>
+    <!-- 보호자 설정 묶음 제목 — 평생 이용권·기록 지키기·버전 -->
+    <string name="account_pass">Account &amp; Pass</string>
     <string name="accuracy">Accuracy</string>
-    <string name="achievement_unlocked">Achievement unlocked</string>
-    <string name="achievements">Achievements (%1$d/%2$d)</string>
     <string name="active">Active</string>
     <!-- 암산 힌트 제목 — 2단 -->
     <string name="add_it_twice">Add it twice</string>
@@ -26,6 +22,8 @@
     <string name="add_times">Add %1$d, %2$d times</string>
     <!-- 모드 이름 -->
     <string name="adventure">Adventure</string>
+    <!-- 지도 탭 머리 제목 -->
+    <string name="adventure_map">Adventure Map</string>
     <!-- 알림 설정 문구 -->
     <string name="agree_and_turn_on">Agree and turn on</string>
     <!-- 광고 알림 동의 날짜 — %@ 는 날짜 -->
@@ -37,7 +35,6 @@
     <!-- 학습 알림 제목 -->
     <string name="almost_there">Almost there!</string>
     <string name="already_has_an_account_enter_the_6_digit">%s already has an account. Enter the 6-digit code from your email to sign in to it.</string>
-    <string name="an_even_mix_of_tables_2_9">An even mix of tables 2–19</string>
     <!-- 알림 설정 문구 -->
     <string name="announcements">Announcements</string>
     <!-- Android 시스템 설정의 알림 채널 이름 — 공지·계정 등 서비스 알림 (FCM 기본 채널) -->
@@ -52,16 +49,23 @@
     <string name="available_after_you_link_an_email_and">Available after you link an email and turn on record backup.</string>
     <string name="avg_speed">Avg. speed</string>
     <string name="back">Back</string>
+    <string name="back_to_kids">Back to kids</string>
+    <string name="back_to_the_kids_screen">Back to the kids\' screen</string>
+    <string name="badges">Badges</string>
+    <string name="badges_of">Badges, %2$d of %1$d</string>
     <!-- 모드 카드 한 줄 소개 — 짧게 -->
     <string name="battle_in_the_world">Battle in the world</string>
     <!-- 모드 선택 시 하단 설명 -->
     <string name="battle_the_residents_of_a_3d_world_with">Battle the residents of a 3D world with times tables. Adventure progress is kept separate from practice modes.</string>
     <!-- 모드 카드 한 줄 소개 — 짧게 -->
     <string name="beat_the_clock">Beat the clock</string>
-    <string name="beat_your_best">Beat Your Best</string>
-    <string name="beat_your_best_with_speed_and_focus">Beat your best with speed and focus</string>
     <string name="best">Best %d</string>
     <string name="best_combo">Best Combo</string>
+    <!-- 홈 게임 문 낭독 — 구구 몬스터 최고 기록 -->
+    <plurals name="best_monsters">
+        <item quantity="one">Best: %d monster</item>
+        <item quantity="other">Best: %d monsters</item>
+    </plurals>
     <plurals name="best_points">
         <item quantity="one">Best: %d point</item>
         <item quantity="other">Best: %d points</item>
@@ -70,21 +74,47 @@
         <item quantity="one">%1$s, best %2$d point</item>
         <item quantity="other">%1$s, best %2$d points</item>
     </plurals>
-    <plurals name="best_pts">
-        <item quantity="one">Best %1$d pt · %2$s</item>
-        <item quantity="other">Best %1$d pts · %2$s</item>
-    </plurals>
     <string name="best_scores">Best Scores</string>
+    <!-- 홈 게임 문 낭독 — 구구 계단 최고 기록 -->
+    <plurals name="best_steps">
+        <item quantity="one">Best: %d step</item>
+        <item quantity="other">Best: %d steps</item>
+    </plurals>
+    <plurals name="buy_for_coins">
+        <item quantity="one">Buy for %d coin</item>
+        <item quantity="other">Buy for %d coins</item>
+    </plurals>
+    <string name="call_a_grown_up">Call a grown-up</string>
+    <!-- 보호자 설정 묶음 제목 — 기록 초기화·계정 삭제(출생연도 확인 뒤 실행) -->
+    <string name="can_t_be_undone">Can\'t be undone</string>
     <string name="cancel">Cancel</string>
-    <string name="challenge_about_five_rounds_to_reach_it">Challenge — about five rounds to reach it</string>
-    <string name="change_goal">Change goal</string>
+    <string name="chase_the_clouds">Clear the clouds</string>
+    <string name="chase_the_clouds_review_tricky_questions">Clear the clouds, review %d tricky questions</string>
     <string name="checking">Checking…</string>
-    <string name="choose_a_table">Choose a table</string>
     <!-- 설정 — 곱하는 수 상한 설명 -->
     <string name="choose_how_far_each_table_goes">Choose how far each table goes. Pick 9 and even Table 19 stops at 19 × 9.</string>
-    <string name="choose_how_many_correct_answers_to_aim">Choose how many correct answers to aim for each day. Once you reach the goal, practice reminders take the rest of the day off.</string>
     <string name="choose_which_records_to_continue_with">Choose which records to continue with</string>
     <string name="close">Close</string>
+    <string name="closet">Closet</string>
+    <string name="closet_of_accessories_owned">Closet, %2$d of %1$d accessories owned</string>
+    <!-- 홈 코인 칩 낭독 — 옷장 화폐 잔고 -->
+    <plurals name="coins">
+        <item quantity="one">%d coin</item>
+        <item quantity="other">%d coins</item>
+    </plurals>
+    <plurals name="coins_collected">
+        <item quantity="one">%d coin collected</item>
+        <item quantity="other">%d coins collected</item>
+    </plurals>
+    <string name="coins_earned">Coins earned</string>
+    <plurals name="collect_coins_in_games">
+        <item quantity="one">Collect %d coin in games</item>
+        <item quantity="other">Collect %d coins in games</item>
+    </plurals>
+    <plurals name="collect_more_coins">
+        <item quantity="one">Collect %d more coin</item>
+        <item quantity="other">Collect %d more coins</item>
+    </plurals>
     <string name="collect_stars_on_each_table_to_master">Collect stars on each table to master them all</string>
     <!-- 업적 설명 -->
     <string name="collected_12_stars">Collected 12 stars</string>
@@ -93,7 +123,6 @@
     <string name="combo_10">Combo 10</string>
     <!-- 업적 이름 -->
     <string name="combo_20">Combo 20</string>
-    <string name="coming_in">Coming in %s</string>
     <string name="complete">%s complete</string>
     <string name="confirm_delete">Confirm delete</string>
     <string name="confirm_reset">Confirm reset</string>
@@ -110,6 +139,8 @@
         <item quantity="one">%d correct answer</item>
         <item quantity="other">%d correct answers</item>
     </plurals>
+    <!-- 보호자 리포트 이번 주 막대가 나타내는 값 -->
+    <string name="correct_answers_2">Correct answers</string>
     <string name="correct_answers_to_aim_for_each_day">Correct answers to aim for each day. Reminders take the rest of the day off once the goal is met.</string>
     <plurals name="correct_answers_vs_last_week">
         <item quantity="one">+%d correct answer vs. last week</item>
@@ -127,8 +158,16 @@
     <!-- 암산 힌트 풀이 — %lld 는 횟수 -->
     <string name="count_by_5s_times">Count by 5s, %d times</string>
     <string name="daily_goal">Daily Goal</string>
-    <string name="dark">Dark</string>
+    <!-- 보호자 리포트 이번 주 막대의 점선 — 하루 목표 정답 수 -->
+    <string name="daily_goal_2">Daily goal %d</string>
+    <!-- 테마 선택지 — 밝은 화면(낮 하늘) -->
+    <string name="day">Day</string>
     <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <!-- 홈 연속 칩 — 연속 학습 일수 -->
+    <plurals name="days_2">
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
@@ -138,8 +177,8 @@
     <string name="deleting">Deleting…</string>
     <!-- 알림 설정 문구 -->
     <string name="dismiss">Dismiss</string>
-    <string name="display">Display</string>
-    <string name="done">Done</string>
+    <!-- 보호자 설정 묶음 제목 — 테마·언어·효과음·진동·알림 -->
+    <string name="display_sound_notifications">Display, Sound &amp; Notifications</string>
     <!-- 암산 힌트 제목 — 4단 -->
     <string name="double_the_2s">Double the 2s</string>
     <!-- 암산 힌트 제목 — 8단 -->
@@ -148,7 +187,6 @@
     <string name="earn_levels_streaks_and_mastery_as_you">Earn levels, streaks and mastery as you learn your times tables naturally.</string>
     <string name="earn_xp_for_every_correct_answer_and">Earn XP for every correct answer and level up</string>
     <string name="earned">%s, earned</string>
-    <string name="easy_one_round_10_problems_almost_does">Easy — one round (10 problems) almost does it</string>
     <string name="enter_the_6_digit_code_sent_to_the">Enter the 6-digit code sent to the parent\'s email to sign in again.</string>
     <!-- 알림 설정 문구 -->
     <string name="enter_the_parent_s_4_digit_birth_year">Enter the parent\'s 4-digit birth year.</string>
@@ -165,7 +203,6 @@
     <string name="first_correct">First Correct</string>
     <!-- 업적 이름 -->
     <string name="first_mastery">First Mastery</string>
-    <string name="focus_problems">Focus Problems</string>
     <string name="for_a_single_500_yen_coin_build_your">For a single 500-yen coin,\nbuild your child\'s times-table skills</string>
     <string name="for_about_the_price_of_a_coffee_build">For about the price of a coffee,\nbuild your child\'s times-table skills</string>
     <plurals name="free_problems">
@@ -177,7 +214,6 @@
         <item quantity="one">Free trial · %d problem</item>
         <item quantity="other">Free trial · %d problems</item>
     </plurals>
-    <string name="from_learning_to_games_it_s_all_times">From learning to games, it\'s all times table practice.</string>
     <string name="game_back_to_menu">Back to menu</string>
     <string name="game_keep_going">Keep going</string>
     <string name="game_order">Question order</string>
@@ -187,10 +223,6 @@
     <string name="game_order_sequential_hint">Multipliers go in order from 1</string>
     <string name="game_pause_button">Pause</string>
     <string name="game_pause_lose_record">Leaving now loses this round\'s record</string>
-    <plurals name="game_pause_lose_stars">
-        <item quantity="one">Leaving now loses %d star\nand this round\'s record</item>
-        <item quantity="other">Leaving now loses %d stars\nand this round\'s record</item>
-    </plurals>
     <string name="game_pause_title">Taking a break</string>
     <string name="game_play_again">Play again</string>
     <string name="game_result_best">Best %d</string>
@@ -198,54 +230,46 @@
     <string name="game_result_no_miss">No mistakes</string>
     <string name="game_result_picked">You picked %d</string>
     <string name="game_result_review">Let\'s look again</string>
-    <string name="game_result_star_total">Total stars %d</string>
-    <string name="game_result_stars_earned">Stars earned</string>
     <string name="game_result_steps_climbed">Steps climbed</string>
     <string name="game_result_treasures">Treasures</string>
     <string name="game_start">Start</string>
     <string name="game_tile_up_to_nine_label">%s, only up to the 9 times table</string>
     <string name="game_time_up">Time\'s up!</string>
-    <string name="games_group_desc">Climb and battle to practice times tables</string>
-    <string name="games_group_title">Games</string>
     <string name="get_code">Get code</string>
     <string name="get_lifetime_pass">Get Lifetime Pass</string>
     <string name="get_started">Get started</string>
-    <string name="goal_reached_awesome">Goal reached! Awesome 🎉</string>
     <!-- 상점 모자 이름 -->
     <string name="golden_crown">Golden Crown</string>
     <!-- 업적 설명 -->
     <string name="got_your_first_answer_right">Got your first answer right</string>
-    <!-- 주간 리포트 보호자 팁 -->
-    <string name="great_accuracy_try_the_60_second">Great accuracy! Try the 60-Second Challenge to work on speed too.</string>
+    <!-- 보호자 리포트 한마디 — 약한 단 없고 모든 단 별 3개 -->
+    <string name="great_at_every_table_try_the_60_second">Great at every table! Try the 60-Second Challenge with mixed tables.</string>
     <string name="great_job">Great job!</string>
     <!-- 레벨 칭호 -->
     <string name="growing_learner">Growing Learner</string>
+    <string name="grown_ups">Grown-ups</string>
+    <string name="grown_ups_only">Grown-ups only</string>
     <!-- 앱 이름 — 알림·동의 문구의 보내는 곳 -->
     <string name="gugu_adventure">Gugu Adventure</string>
     <string name="gugu_adventure_notifications_are_turned">Gugu Adventure notifications are turned off in the Settings app.</string>
     <!-- 모드 선택 시 하단 설명 -->
     <string name="hang_on_with_3_lives_you_lose_a_heart">Hang on with 3 lives! You lose a heart every time you miss.</string>
-    <string name="hard_about_three_rounds_to_reach_it">Hard — about three rounds to reach it</string>
+    <!-- 지도 칸 낭독 뒤에 붙는 말 — 먹구름 -->
+    <string name="has_tricky_questions">has tricky questions</string>
     <!-- 구구단 표 한 줄의 TalkBack 동작 이름 — "두 번 탭하여 …" 뒤에 붙는다 (iOS 힌트 "눌러서 소리로 듣기"에 대응) -->
     <string name="hear_it_action">Hear it</string>
-    <plurals name="hearts">
-        <item quantity="one">%d heart</item>
-        <item quantity="other">%d hearts</item>
-    </plurals>
     <plurals name="hearts_left">
         <item quantity="one">%d heart left</item>
         <item quantity="other">%d hearts left</item>
     </plurals>
-    <string name="hi_there">Hi there 👋</string>
     <string name="hint">Hint, %1$s, %2$s</string>
+    <string name="holding">Holding…</string>
     <string name="home">Home</string>
     <!-- 학습 알림 본문 — %lld 는 하루 목표 정답 수 -->
     <plurals name="how_about_a_round_today_your_goal_is">
         <item quantity="one">How about a round today? Your goal is %d correct answer.</item>
         <item quantity="other">How about a round today? Your goal is %d correct answers.</item>
     </plurals>
-    <string name="how_do_you_want_to_play">How do you want to play?</string>
-    <string name="how_do_you_want_to_practice">How do you want to practice?</string>
     <!-- 모드 선택 시 하단 설명 -->
     <string name="how_many_can_you_solve_in_60_seconds_go">How many can you solve in 60 seconds? Go for your best score!</string>
     <plurals name="if_you_sign_in_to_a_different_account">
@@ -256,8 +280,13 @@
     <!-- 알림 설정 문구 -->
     <string name="important_news_such_as_updates_and">Important news such as updates and maintenance.</string>
     <string name="in_progress">%s, in progress</string>
+    <!-- 잠김 카드 — %@ 는 모드 이름(한국어는 은/는까지 붙어 들어옴) -->
+    <string name="is_locked">%s is locked.</string>
     <!-- 모드 선택 시 하단 설명 -->
     <string name="is_the_equation_right_decide_fast_and">Is the equation right? Decide fast and spot the tricky near-misses.</string>
+    <!-- 섬 시트 머리 — %lld 는 단 -->
+    <string name="island">Island %d</string>
+    <string name="island_stars">Island %1$d, stars: %2$d</string>
     <!-- 학습 알림 본문 — 죄책감을 주지 않는 말투 -->
     <string name="it_s_been_a_while_how_about_an_easy">It\'s been a while! How about an easy round of times tables?</string>
     <string name="it_was_true">It was true — %1$d × %2$d = %3$d</string>
@@ -273,6 +302,8 @@
     <!-- 학습 알림 제목 -->
     <string name="keep_your_streak_going">Keep your streak going</string>
     <string name="language">Language</string>
+    <!-- 보호자 리포트 단별 실력 카드 설명 — 기간과 칸의 뜻 -->
+    <string name="last_2_weeks_accuracy_average_time_per">Last 2 weeks · accuracy · average time per problem</string>
     <string name="last_practiced">Last practiced %s</string>
     <plurals name="last_rounds_dashed_line_50">
         <item quantity="one">Last %d round · dashed line = 50%%</item>
@@ -281,13 +312,19 @@
     <string name="learn">Learn</string>
     <!-- 설정 기록 보관 안내 -->
     <string name="learning_records_from_a_child_s_account">Learning records from a child\'s account aren\'t uploaded to the server.</string>
+    <plurals name="leaving_now_loses_coins_and_this_round_s">
+        <item quantity="one">Leaving now loses %d coin\nand this round\'s record</item>
+        <item quantity="other">Leaving now loses %d coins\nand this round\'s record</item>
+    </plurals>
+    <string name="let_s_open_it_with_a_grown_up">Let\'s open it with a grown-up</string>
     <!-- 학습 알림 제목 -->
     <string name="let_s_start_again">Let\'s start again</string>
+    <!-- 홈 구구 발밑 레벨 딱지 낭독 -->
+    <string name="level">Level %d</string>
     <!-- 업적 이름 -->
     <string name="level_15">Level 15</string>
     <!-- 업적 이름 -->
     <string name="level_5">Level 5</string>
-    <!-- 프로필 레벨 카드 TalkBack 낭독 — %1 레벨 숫자, %2 레벨 칭호, %3 다음 레벨까지 남은 XP (iOS 는 카드 글자를 합쳐 읽어 키가 없다) -->
     <string name="level_summary_a11y">Level %1$d, %2$s, %3$d XP to next level</string>
     <string name="level_up">Level up!</string>
     <string name="level_up_2">Level Up</string>
@@ -296,28 +333,30 @@
     <string name="lifetime_pass_just_one_500_yen_coin">Lifetime Pass · just one 500-yen coin</string>
     <string name="lifetime_pass_the_price_of_a_coffee">Lifetime Pass · the price of a coffee</string>
     <string name="lifetime_pass_unlocked">Lifetime Pass unlocked 🎉</string>
-    <string name="light">Light</string>
     <!-- 업적 이름 -->
     <string name="lightning_math">Lightning Math</string>
     <!-- 설정 기록 보관 안내 -->
     <string name="link_an_email_first_to_turn_on_record">Link an email first to turn on record backup.</string>
     <string name="listen_learn">Listen &amp; Learn</string>
-    <string name="locked_lifetime_pass_needed">%s, locked, Lifetime Pass needed</string>
+    <!-- 섬 시트 잠긴 타일 낭독 -->
+    <string name="locked">%s, locked</string>
+    <string name="lv">Lv.%d</string>
+    <!-- 아래 탭 이름 — 섬(단)을 고르는 모험 지도 탭 -->
+    <string name="map">Map</string>
     <!-- 업적 설명 -->
     <string name="mastered_a_times_table_earned_a_star">Mastered a times table (earned a star)</string>
     <!-- 업적 설명 -->
-    <string name="mastered_every_table_from_2_to_9">Mastered every table from 2 to 19</string>
+    <string name="mastered_every_table_from_2_to_19">Mastered every table from 2 to 19</string>
     <string name="mastery">Mastery</string>
+    <!-- 테마 선택지 — 기기의 밝은·어두운 모드를 따름 -->
+    <string name="match_device">Match device</string>
     <!-- 레벨 칭호 -->
     <string name="math_master">Math Master</string>
     <string name="maybe_later">Maybe later</string>
+    <string name="maybe_later_2">Maybe later</string>
     <plurals name="min">
         <item quantity="one">%d min</item>
         <item quantity="other">%d min</item>
-    </plurals>
-    <plurals name="misses">
-        <item quantity="one">%d miss</item>
-        <item quantity="other">%d misses</item>
     </plurals>
     <!-- 모드 이름 -->
     <string name="missing_number">Missing Number</string>
@@ -325,10 +364,6 @@
     <string name="mission_best_streak">Get %d right in a row in one game</string>
     <string name="mission_board_label">Today\'s missions, %2$d of %1$d done</string>
     <string name="mission_chest_hint">Finish all 3 missions to open the treasure chest</string>
-    <plurals name="mission_chest_received">
-        <item quantity="one">You got %d star!</item>
-        <item quantity="other">You got %d stars!</item>
-    </plurals>
     <string name="mission_come_back_tomorrow">New missions arrive tomorrow!</string>
     <string name="mission_completed">Mission complete! %s</string>
     <plurals name="mission_monsters_defeated">
@@ -340,18 +375,18 @@
         <item quantity="one">Climb %d step</item>
         <item quantity="other">Climb %d steps</item>
     </plurals>
-    <plurals name="mission_stars_earned">
-        <item quantity="one">Collect %d star in games</item>
-        <item quantity="other">Collect %d stars in games</item>
-    </plurals>
     <string name="mission_title">Today\'s Missions</string>
     <string name="mission_week_stamps">This Week\'s Stamps</string>
     <string name="mix_tables">Mixed</string>
-    <string name="mixed_tables_2_9_evenly">Mixed, tables 2–19 evenly</string>
+    <string name="mixed_all_tables_evenly">Mixed, all tables evenly</string>
+    <!-- 홈 말풍선 — 모든 단을 다 했을 때 섞어서 권유 -->
+    <string name="mixed_tables_let_s_go">Mixed tables, let’s go!</string>
     <!-- 업적 이름 -->
     <string name="mode_explorer">Mode Explorer</string>
     <!-- 모드 이름 — 단을 골라 천천히 푸는 연습 모드 (학습 탭 이름과 다름) -->
     <string name="mode_practice_name">Step by step</string>
+    <string name="monster_book_2">Monster Book</string>
+    <string name="monster_book_met_of_kinds">Monster Book, met %2$d of %1$d kinds</string>
     <string name="monster_card_desc">Pick 2 cards that multiply to the monster\'s number!</string>
     <string name="monster_dex_registered">Added to Monster Book!</string>
     <string name="monster_hint">Multiply 2 cards to make it!</string>
@@ -371,9 +406,10 @@
         <item quantity="other">"You defeated %d monsters! "</item>
     </plurals>
     <string name="monster_up_to_nine">Up to table 9</string>
-    <plurals name="more_correct_answers_to_go">
-        <item quantity="one">%d more correct answer to go!</item>
-        <item quantity="other">%d more correct answers to go!</item>
+    <!-- 보물 탭 최고 기록 — 구구 몬스터에서 물리친 몬스터 수 -->
+    <plurals name="monsters">
+        <item quantity="one">%d monster</item>
+        <item quantity="other">%d monsters</item>
     </plurals>
     <!-- 레벨 칭호 -->
     <string name="multiplication_champ">Multiplication Champ</string>
@@ -384,8 +420,9 @@
     <string name="my_answer">My answer: %d</string>
     <!-- OX 퀴즈에서 아이가 고른 기호 -->
     <string name="my_pick">My pick: %s</string>
+    <!-- 보호자 리포트 — 약한 단 딱지 줄 머리 -->
+    <string name="needs_work">Needs work</string>
     <string name="new_best">New best!</string>
-    <string name="new_game">New game</string>
     <string name="new_record">New record! 🏆</string>
     <string name="new_record_2">New record!</string>
     <string name="new_record_3">New record!</string>
@@ -393,42 +430,46 @@
     <string name="new_turn_on_announcements_to_hear_about">New: turn on Announcements to hear about updates and maintenance.</string>
     <!-- 알림 설정 문구 -->
     <string name="news_about_new_features_and_events_a">News about new features and events. A parent must confirm before turning this on.</string>
-    <!-- 주간 리포트 보호자 팁 -->
-    <string name="nice_consistency_use_review_weak_spots">Nice consistency! Use Review Weak Spots to sort out the tricky problems.</string>
     <string name="nice_try">Nice try!</string>
     <string name="nice_work">Nice work!</string>
-    <!-- 주간 리포트 보호자 팁 -->
-    <string name="no_activity_yet_this_week_start_together">No activity yet this week. Start together with a single round — just five minutes a day.</string>
-    <!-- 프로필 최고 기록 카드 TalkBack 낭독 — 모드 이름 뒤에 붙는다. 기록이 있으면 "최고 기록 %lld점"(Best: %lld points)을 쓴다 -->
-    <string name="no_best_score_yet">Best: none yet</string>
+    <!-- 테마 선택지 — 어두운 화면(밤하늘) -->
+    <string name="night">Night</string>
     <string name="no_extra_charges_all_updates_included">No extra charges · All updates included</string>
     <!-- 모드 선택 시 하단 설명 -->
     <string name="no_pressure_one_at_a_time_missed">No pressure, one at a time — missed problems come back.</string>
     <string name="no_purchases_to_restore">No purchases to restore.</string>
+    <!-- 보호자 리포트 단 상태 — 최근 2주 동안 이 단 문제를 안 풂 -->
+    <string name="no_record">No record</string>
+    <!-- 보호자 리포트 한마디 — 최근 14일 동안 푼 문제가 없음 -->
+    <string name="no_records_in_the_last_2_weeks_try_a">No records in the last 2 weeks. Try a round together with your child.</string>
     <string name="no_streak_yet_let_s_start_today">No streak yet — let\'s start today</string>
     <string name="no_thanks">No thanks</string>
-    <string name="normal_about_two_rounds_to_reach_it">Normal — about two rounds to reach it</string>
+    <!-- 보호자 리포트 한마디 — 약한 단 없음, %lld 는 오늘의 섬(다음에 연습할 단) -->
+    <string name="no_weak_tables_today_practice_table">No weak tables. Today, practice table %d.</string>
     <string name="not_a_subscription_buy_once_and_you_re">Not a subscription — buy once and you\'re done!</string>
     <string name="notifications">Notifications</string>
     <string name="notifications_are_off_you_can_turn_on">Notifications are off. You can turn on Gugu Adventure notifications in the Settings app.</string>
     <!-- 레벨 칭호 -->
     <string name="number_strategist">Number Strategist</string>
     <string name="often_missed">Often missed</string>
-    <string name="ok">OK</string>
     <string name="ok_2">OK</string>
     <string name="once_a_day_we_ll_remind_you_about_today">Once a day, we\'ll remind you about today\'s times tables. No notifications at night.</string>
     <!-- 설정 기록 보관 안내 -->
     <string name="once_this_is_confirmed_as_a_parent">Once this is confirmed as a parent account, records are stored safely.</string>
     <string name="one_payment_unlocks_every_feature_for">One payment unlocks every feature for life</string>
-    <string name="one_table_at_a_time_in_roadmap_order">One table at a time, in roadmap order</string>
     <string name="one_time">· one-time</string>
     <!-- 모드 카드 한 줄 소개 — 짧게 -->
     <string name="only_3_chances">Only 3 chances</string>
     <string name="open_settings">Open Settings</string>
+    <string name="open_the_grown_ups_door">Open the grown-ups\' door</string>
+    <string name="open_with_birth_year">Open with birth year</string>
+    <string name="opens_the_grown_ups_door">Opens the grown-ups\' door</string>
+    <string name="opens_the_report_settings_and_pass">Opens the report, settings and pass.</string>
     <!-- 알림 설정 문구 -->
     <string name="opt_out_recorded">Opt-out recorded</string>
     <!-- 알림 설정 문구 -->
     <string name="parent_check">Parent check</string>
+    <string name="parent_s_4_digit_birth_year">Parent\'s 4-digit birth year</string>
     <string name="parent_s_email">Parent\'s email</string>
     <string name="pay_once_keep_forever">Pay once, keep forever</string>
     <plurals name="paywall_games_desc">
@@ -442,6 +483,7 @@
     <!-- 업적 이름 -->
     <string name="perfect_week">Perfect Week</string>
     <string name="pick">Pick</string>
+    <string name="play">Play</string>
     <string name="play_again">Play again</string>
     <!-- 업적 설명 -->
     <string name="played_every_game_mode">Played every game mode</string>
@@ -449,7 +491,6 @@
     <string name="please_check_the_birth_year_again">Please check the birth year again.</string>
     <string name="please_check_the_email_address">Please check the email address</string>
     <string name="please_sign_in_again">Please sign in again</string>
-    <string name="please_verify_with_a_parent_s_email">Please verify with a parent\'s email</string>
     <string name="practice_every_day_to_grow_your_streak">Practice every day to grow your streak</string>
     <plurals name="practice_records_not_yet_uploaded_won_t">
         <item quantity="one">%d practice record not yet uploaded won\'t be kept on the server if you sign out.</item>
@@ -469,17 +510,16 @@
         <item quantity="one">Practiced %d day in a row</item>
         <item quantity="other">Practiced %d days in a row</item>
     </plurals>
+    <!-- 보호자 리포트 단 상태 — 문제가 적거나 정확도 70~89% -->
+    <string name="practicing">Practicing</string>
+    <string name="press_and_hold_for_3_seconds">Press and hold for 3 seconds</string>
+    <string name="press_and_hold_the_button_below_for_3">Press and hold the button below for 3 seconds.</string>
+    <string name="press_hold">Press &amp; hold</string>
     <string name="price_of_a_coffee">☕ Price of a coffee</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="problem_of">Problem %2$d of %1$d</string>
-    <plurals name="problems">
-        <item quantity="one">%d problem</item>
-        <item quantity="other">%d problems</item>
-    </plurals>
     <string name="problems_to_review">Problems to review</string>
     <string name="processing">Processing…</string>
-    <string name="profile">Profile</string>
-    <string name="profile_pass_all_modes_games">All modes &amp; Gugu Stairs · Gugu Monsters · buy once, keep playing</string>
     <string name="progress_of">Progress: %2$d of %1$d</string>
     <!-- Android 시스템 설정의 알림 채널 설명 — 이벤트·혜택(광고) 채널 -->
     <string name="promotion_channel_description">News about new features and events.</string>
@@ -492,10 +532,8 @@
     <string name="purchase_confirmed_turning_on_record">Purchase confirmed. Turning on record backup.</string>
     <string name="purchase_failed_please_try_again_in_a">Purchase failed. Please try again in a moment.</string>
     <string name="purchase_restored">Purchase restored! 🎉</string>
-    <string name="purchases">Purchases</string>
-    <string name="quick_start">Quick Start</string>
+    <string name="purchases_resets_and_account_deletion">Purchases, resets and account deletion ask again inside.</string>
     <string name="quit">Quit</string>
-    <string name="random_mix">%s · Random mix</string>
     <string name="re_enter_address">Re-enter address</string>
     <!-- 업적 설명 -->
     <string name="reached_level_15">Reached level 15</string>
@@ -506,12 +544,16 @@
     <string name="reads_each_new_problem_aloud">A teacher\'s voice reads each new problem aloud.</string>
     <string name="recent_accuracy">Recent Accuracy</string>
     <string name="recent_accuracy_2">Recent accuracy %s</string>
+    <!-- 섬 시트 추천 타일 낭독 -->
+    <string name="recommended">%s, recommended</string>
     <!-- 설정 기록 보관 안내 -->
     <string name="record_backup_is_available_on_the">Record backup is available on the account that bought the Lifetime Pass.</string>
     <!-- 설정 기록 보관 안내 -->
     <string name="record_backup_turns_on_once_the_parent_s">Record backup turns on once the parent\'s age is verified.</string>
     <string name="records_and_your_lifetime_pass_on_this">Records and your Lifetime Pass on this device stay as they are. You can get the pass back with “Restore Purchases.”</string>
     <string name="reminder_time">Reminder time</string>
+    <!-- 보호자 화면 쪽 고르기 — 아이 학습 리포트 -->
+    <string name="report">Report</string>
     <string name="resend_code">Resend code</string>
     <plurals name="resend_code_s">
         <item quantity="one">Resend code (%ds)</item>
@@ -522,11 +564,6 @@
     <string name="restore_on_same_google_account">Even without signing in, you can recover it with “Restore Purchases” on the same Google Account.</string>
     <string name="restore_purchases">Restore Purchases</string>
     <string name="retry_mistakes">Retry mistakes (%d)</string>
-    <plurals name="retry_the_problems_you_found_tricky">
-        <item quantity="one">Retry the %d problem you found tricky</item>
-        <item quantity="other">Retry the %d problems you found tricky</item>
-    </plurals>
-    <string name="review">Review</string>
     <!-- 학습 알림 제목 -->
     <string name="review_time">Review time</string>
     <string name="review_weak_spots">Review Weak Spots</string>
@@ -548,7 +585,6 @@
     <string name="s_3_day_streak">3-Day Streak</string>
     <!-- 업적 설명 -->
     <string name="s_3_stars_on_every_table">3 stars on every table</string>
-    <string name="s_3_stars_on_every_table_2">3 stars on every table! %s</string>
     <!-- 업적 이름 -->
     <string name="s_500_club">500 Club</string>
     <!-- 업적 설명 -->
@@ -561,34 +597,35 @@
     <string name="same_as_last_week">Same as last week</string>
     <!-- 업적 설명 -->
     <string name="scored_15_in_the_60_second_challenge">Scored 15 in the 60-Second Challenge</string>
-    <plurals name="sec_limit">
-        <item quantity="one">%d sec limit</item>
-        <item quantity="other">%d sec limit</item>
-    </plurals>
     <plurals name="seconds_left">
         <item quantity="one">%d second left</item>
         <item quantity="other">%d seconds left</item>
     </plurals>
-    <string name="see_lifetime_pass">See Lifetime Pass</string>
+    <string name="see_the_table_and_learn_it_by_ear">See the table and learn it by ear</string>
     <string name="sending">Sending…</string>
-    <string name="settings">Settings</string>
+    <!-- 보호자 화면 쪽 고르기 — 설정과 계정·이용권 -->
+    <string name="settings_account">Settings &amp; Account</string>
     <!-- 설정 화면 구역 제목 — 학습 관련 설정 -->
     <string name="settings_group_learning">Learning</string>
+    <string name="show_this_screen_to_a_grown_up">Show this screen to a grown-up.</string>
+    <string name="shows_all_badges">Shows all badges</string>
+    <string name="shows_the_lifetime_pass">Shows the Lifetime Pass.</string>
     <string name="sign_in">Sign in</string>
     <string name="sign_in_with_a_parent_s_email_and_your">Sign in with a parent\'s email and your Lifetime Pass stays with you, even if you reinstall the app or switch devices.</string>
-    <string name="sign_in_with_email_to_pick_up_where_you">Sign in with email to pick up where you left off on a new device</string>
     <string name="sign_in_with_this_email_on_another">Sign in with this email on another device to keep using your Lifetime Pass and learning records.</string>
     <string name="sign_out">Sign out</string>
     <string name="sign_out_2">Sign out?</string>
     <string name="sign_out_on_this_device">Sign out on this device</string>
     <string name="signed_in_as">Signed in as %s</string>
     <string name="signing_out">Signing out…</string>
+    <!-- 보호자 리포트 카드 제목 -->
+    <string name="skill_by_table">Skill by table</string>
     <!-- 암산 힌트 제목 — 5단 -->
     <string name="skip_count_by_5s">Skip-count by 5s</string>
     <!-- 모드 카드 한 줄 소개 — 짧게 -->
     <string name="slow_and_steady">Slow and steady</string>
+    <string name="solve">Solve</string>
     <string name="sound_effects">Sound effects</string>
-    <string name="sound_haptics">Sound &amp; Haptics</string>
     <string name="speech_unavailable">Speech is unavailable for this language. Please check your device’s speech settings.</string>
     <!-- 모드 선택 시 하단 설명 -->
     <string name="speed_is_your_score_the_faster_you">Speed is your score! The faster you answer, the more XP you get.</string>
@@ -619,11 +656,19 @@
     <string name="stars_levels_and_coins_are_saved_only_on">Stars, levels and coins are saved only on this device.</string>
     <string name="stars_levels_and_coins_on_this_device">Stars, levels, and coins on this device stay as they are. Your account\'s pass and learning records will be loaded.</string>
     <string name="stars_levels_coins_and_passes_bought_on">Stars, levels, coins, and passes bought on this device stay as they are. Passes from your account and record backup come back when you sign in again.</string>
-    <string name="start_review">Start review</string>
     <string name="starts_with_mixed_tables">Starts with mixed tables</string>
     <string name="starts_with_the_times_table">Starts with the %d times table</string>
+    <!-- 보물 탭 최고 기록 — 구구 계단에서 오른 칸 수 -->
+    <plurals name="steps">
+        <item quantity="one">%d step</item>
+        <item quantity="other">%d steps</item>
+    </plurals>
     <string name="stop">Stop</string>
     <string name="streak">Streak</string>
+    <!-- 보호자 리포트 단 상태 — 최근 2주 정확도 90% 이상 -->
+    <string name="strong">Strong</string>
+    <!-- 보호자 리포트 — 잘해요 판정 정확도 기준(막대의 점선 자리) -->
+    <string name="strong_at">Strong at %d%%+</string>
     <!-- 모드 이름 -->
     <string name="survival">Survival</string>
     <!-- 업적 설명 -->
@@ -632,15 +677,30 @@
     <string name="survivor">Survivor</string>
     <!-- 암산 힌트 제목 — 3 × 2 를 2 × 3 처럼 -->
     <string name="swap_the_order_and_add_it_twice">Swap the order and add it twice</string>
-    <string name="system">System</string>
     <string name="table">Table %d</string>
-    <string name="table_and_recite">See &amp; learn</string>
+    <!-- 보호자 리포트 단 행 화면 읽기 — 단, 정확도(%), 평균 시간(1.5초), 상태(잘해요 등) -->
+    <string name="table_accuracy_per_problem">Table %1$d, accuracy %2$d%%, %3$s per problem, %4$s</string>
+    <!-- 홈 말풍선 — 오늘의 섬 권유 -->
+    <string name="table_let_s_go">Table %d, let’s go!</string>
+    <!-- 섬 시트 ① 배우기 타일 -->
+    <string name="table_listen">Look &amp; learn</string>
     <string name="table_mastery">Table %d mastery</string>
     <string name="table_mastery_stars">Table %1$d mastery, stars: %2$d</string>
     <string name="table_mastery_stars_new_record">Table %1$d mastery, stars: %2$d, new record</string>
+    <!-- 보호자 리포트 한마디 — 약한 단 하나. 두 %lld 모두 같은 단. 「표 보고 외우기」는 섬 시트의 배우기 타일 이름 -->
+    <string name="table_needs_work_today_start_table_with">Table %1$d needs work. Today, start table %2$d with “Look &amp; learn”.</string>
+    <!-- 보호자 리포트 단 행 화면 읽기 — 최근 2주 기록 없음 -->
+    <string name="table_no_recent_records">Table %d, no recent records</string>
+    <string name="table_stars_of">Table stars: %1$d of %2$d</string>
     <string name="table_trick">Table %1$d trick · %2$s</string>
-    <string name="tap_a_table_to_choose_how_to_practice">Tap a table to choose how to practice</string>
-    <string name="tap_to_see_goals">Tap to see goals</string>
+    <!-- 보호자 리포트 한마디 — 약한 단 둘(약한 순). 첫째·셋째 %lld 는 같은 단(가장 약한 단) -->
+    <string name="tables_and_need_work_today_start_table">Tables %1$d and %2$d need work. Today, start table %3$d with “Look &amp; learn”.</string>
+    <string name="tap_to_call_a_grown_up">Tap to call a grown-up</string>
+    <string name="tap_to_choose_how_to_practice">Tap to choose how to practice</string>
+    <string name="tap_to_open_the_closet">Tap to open the closet</string>
+    <!-- 홈 미션 구슬 도움말 — %@ = 게임 이름 -->
+    <string name="tap_to_start">Tap to start %s</string>
+    <string name="tap_to_start_right_away">Tap to start right away</string>
     <string name="terms_of_use">Terms of Use</string>
     <string name="that_s_the_end_of_the_free_trial">That\'s the end of the free trial!</string>
     <string name="that_s_wrong">%1$d × %2$d = %3$d — that\'s wrong</string>
@@ -653,20 +713,18 @@
         <item quantity="one">The %d problem you\'ve solved so far will be saved.</item>
         <item quantity="other">The %d problems you\'ve solved so far will be saved.</item>
     </plurals>
-    <!-- 주간 리포트 보호자 팁 — %@ 는 식(7 × 8), %lld 는 단 -->
-    <string name="the_trickiest_one_this_week_is_try">The trickiest one this week is %1$s. Try saying the %2$d times table out loud together.</string>
     <string name="theme">Theme</string>
     <string name="there_s_no_account_for_this_email_please">There\'s no account for this email. Please check the address.</string>
     <string name="this_deletes_your_account_and_the">This deletes your account and the learning records stored on the server. This can\'t be undone.</string>
     <string name="this_email_address_can_t_be_used_please">This email address can\'t be used. Please enter a different one.</string>
     <string name="this_email_is_already_linked">This email is already linked.</string>
-    <string name="this_week">This Week</string>
+    <!-- 보호자 리포트 카드 제목 — 월~일 -->
+    <string name="this_week_2">This week</string>
     <string name="time_spent">Time spent</string>
     <!-- 암산 힌트 제목 — 9단 -->
     <string name="times_10_take_one_away">Times 10, take one away</string>
     <!-- 암산 힌트 제목 -->
     <string name="times_1_stays_the_same">Times 1 stays the same</string>
-    <string name="times_missed">%1$s, times missed: %2$d</string>
     <string name="times_table">times table</string>
     <!-- 레벨 칭호 -->
     <string name="times_table_beginner">Times Table Beginner</string>
@@ -677,20 +735,19 @@
     <!-- 레벨 칭호 -->
     <string name="times_table_runner">Times Table Runner</string>
     <string name="times_table_stars">%1$d times table, stars: %2$d</string>
-    <string name="times_table_stars_recommended">%1$d times table, stars: %2$d, recommended</string>
     <string name="times_tables_1_minute_a_day">Times tables, 1 minute a day</string>
     <!-- 온보딩 제목 — ** 사이는 강조색, 줄바꿈 위치도 언어에 맞게 -->
     <string name="times_tables_made_fun_like_a_game">Times tables,\nmade **fun**\nlike a game</string>
-    <string name="tip_for_parents">Tip for parents. %s</string>
     <string name="today_correct_wrong">%1$s, today: %2$d correct, %3$d wrong</string>
-    <string name="today_s_goal">Today\'s Goal</string>
-    <string name="today_s_goal_of_correct">Today\'s goal: %2$d of %1$d correct</string>
-    <string name="today_s_pick">Today\'s pick: %1$s, %2$s</string>
-    <string name="today_s_table">Today\'s table</string>
+    <string name="today_here">Here today!</string>
+    <!-- 지도 칸 낭독 뒤에 붙는 말 -->
+    <string name="today_s_island">Today\'s island</string>
+    <!-- 홈 말풍선 낭독 — %@ = 5단 또는 섞어서 -->
+    <string name="today_s_island_2">Today’s island, %s</string>
     <!-- 학습 알림 제목 -->
     <string name="today_s_times_tables">Today\'s times tables</string>
-    <string name="todays_pick">Today\'s pick</string>
     <string name="too_many_requests_please_try_again_in_a">Too many requests. Please try again in a moment.</string>
+    <string name="total_coins">Total coins %d</string>
     <string name="trial">Trial %1$d/%2$d</string>
     <!-- OX 퀴즈 버튼 — 식이 맞다 -->
     <string name="true_label">True</string>
@@ -713,27 +770,12 @@
     <string name="version_build_description">Version %1$s, build %2$d</string>
     <string name="vibration">Vibration</string>
     <string name="want_a_reminder_at_this_time_tomorrow">Want a reminder at this time tomorrow too?</string>
+    <string name="want_to_play_more_let_s_open_it_with_a">Want to play more? Let\'s open it with a grown-up.</string>
     <string name="want_to_stop">Want to stop?</string>
     <!-- 학습 알림 본문 — %@ 는 식(7 × 8) -->
     <string name="want_to_try_again">Want to try %s again?</string>
     <string name="wardrobe_back">Menu</string>
-    <plurals name="wardrobe_buy_for_stars">
-        <item quantity="one">Buy for %d star</item>
-        <item quantity="other">Buy for %d stars</item>
-    </plurals>
-    <plurals name="wardrobe_card_label">
-        <item quantity="one">Gugu Dress-up, %d star collected</item>
-        <item quantity="other">Gugu Dress-up, %d stars collected</item>
-    </plurals>
     <string name="wardrobe_card_open">Open closet</string>
-    <plurals name="wardrobe_card_stars">
-        <item quantity="one">%d star collected</item>
-        <item quantity="other">%d stars collected</item>
-    </plurals>
-    <plurals name="wardrobe_need_more_stars">
-        <item quantity="one">Collect %d more star</item>
-        <item quantity="other">Collect %d more stars</item>
-    </plurals>
     <string name="wardrobe_owned">Owned</string>
     <string name="wardrobe_pick_item">Pick an accessory</string>
     <string name="wardrobe_preview_bare">Gugu — no accessory</string>
@@ -749,27 +791,30 @@
     <string name="we_ll_also_send_important_announcements">We\'ll also send important announcements.</string>
     <!-- 알림 설정 문구 -->
     <string name="we_ll_let_you_know_when_the_weekly">We\'ll let you know when the weekly report is ready.</string>
-    <string name="we_ll_remind_you_every_day_at_you_can">We\'ll remind you every day at %s. You can change this in Profile &gt; Settings.</string>
+    <string name="we_ll_remind_you_every_day_at_you_can_2">We\'ll remind you every day at %s. You can change this in Grown-ups &gt; Settings &amp; Account.</string>
     <!-- 알림 설정 문구 -->
     <string name="we_ll_send_news_about_gugu_adventure_s">We\'ll send news about Gugu Adventure\'s new features, events and discounts as app notifications.\n· Sender: Gugu Adventure\n· Delivery hours: 8 AM – 9 PM (Korea time)\n· You can turn this off anytime in Settings &gt; Notifications.\nYou can keep using the app without agreeing.</string>
     <string name="we_ll_send_today_s_times_tables_every">We\'ll send today\'s times tables every day at %s. No notifications at night.</string>
     <string name="we_sent_a_6_digit_code_to">We sent a 6-digit code to %s.</string>
+    <!-- 보호자 리포트 단 상태 — 최근 2주 정확도 70% 미만 -->
+    <string name="weak">Weak</string>
     <!-- 알림 설정 문구 -->
     <string name="weekly_progress_for_parents">Weekly progress for parents</string>
     <!-- 모드 카드 한 줄 소개 — 짧게 -->
     <string name="what_goes_in_the">What goes in the ?</string>
-    <string name="with_the_lifetime_pass_you_can_keep">With the Lifetime Pass, you can keep playing and practicing with no limits.</string>
-    <string name="with_the_lifetime_pass_you_can_play_with">With the Lifetime Pass, you can play with no limits.</string>
+    <string name="when_the_trial_ends_you_can_open_it_with">When the trial ends, you can open it with a grown-up.</string>
+    <!-- 섬 시트 게임 타일 아래 줄 — 그 단으로 시작 -->
+    <string name="with_table">with table %d</string>
     <string name="wrong">Wrong. %s</string>
+    <string name="xp">%1$d/%2$d XP</string>
     <string name="xp_earned">XP earned</string>
-    <string name="xp_xp_to_next_level">%1$d XP · %2$d XP to next level</string>
     <string name="you_can_delete_your_account_after">You can delete your account after signing in again.</string>
     <string name="you_can_sign_in_with_this_email_on_other">You can sign in with this email on other devices too. Record backup is turned on for Lifetime Pass users.</string>
+    <string name="you_got_a_badge">You got a badge</string>
     <plurals name="you_got_problems_right">
         <item quantity="one">"You got %d problem right! "</item>
         <item quantity="other">"You got %d problems right! "</item>
     </plurals>
-    <string name="you_need_to_sign_in_again">You need to sign in again</string>
     <!-- 학습 알림 본문 — 첫 %lld 는 연속 일수, 둘째는 오늘 하면 되는 일수 -->
     <string name="you_re_on_a_day_streak_play_today_to">You\'re on a %1$d-day streak! Play today to make it %2$d days.</string>
     <string name="you_reached_today_s_goal">🎉 You reached today\'s goal!</string>

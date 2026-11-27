@@ -35,6 +35,14 @@ enum Achievements {
         Modes.list.filter { s.modesPlayed.contains($0.id) }.count
     }
 
+    /// 보물 탭 메달 줄 — 받은 것 먼저(정의 순서), 이어서 못 받은 것(정의 순서)에서 앞 limit 개
+    static func showcase(unlocked: Set<String>, limit: Int) -> [AchievementDef] {
+        precondition(limit >= 0, "메달 수는 0 이상이어야 함: \(limit)")
+        let earned = all.filter { unlocked.contains($0.id) }
+        let rest = all.filter { !unlocked.contains($0.id) }
+        return Array((earned + rest).prefix(limit))
+    }
+
     static let all: [AchievementDef] = [
         AchievementDef(id: "first_correct", name: String(localized: "첫 정답", comment: "업적 이름"), description: String(localized: "처음으로 정답을 맞혔어요", comment: "업적 설명"), icon: "Check", target: 1, metric: { $0.totalCorrect }),
         AchievementDef(id: "correct_100", name: String(localized: "백 문제 돌파", comment: "업적 이름"), description: String(localized: "누적 100문제 정답", comment: "업적 설명"), icon: "Target", target: 100, metric: { $0.totalCorrect }),
@@ -45,7 +53,7 @@ enum Achievements {
         AchievementDef(id: "streak_7", name: String(localized: "일주일 개근", comment: "업적 이름"), description: String(localized: "7일 연속 학습", comment: "업적 설명"), icon: "CalendarHeart", target: 7, metric: { $0.streak }),
         AchievementDef(id: "streak_30", name: String(localized: "한 달 개근", comment: "업적 이름"), description: String(localized: "30일 연속 학습", comment: "업적 설명"), icon: "Crown", target: 30, metric: { $0.streak }),
         AchievementDef(id: "first_master", name: String(localized: "첫 마스터", comment: "업적 이름"), description: String(localized: "한 단을 마스터(별 획득)", comment: "업적 설명"), icon: "Star", target: 1, metric: { masteredTables($0) }),
-        AchievementDef(id: "master_all", name: String(localized: "구구단 완전정복", comment: "업적 이름"), description: String(localized: "2~9단 모두 마스터", comment: "업적 설명"), icon: "GraduationCap", target: Problems.maxTable - Problems.minTable + 1, metric: { masteredTables($0) }),
+        AchievementDef(id: "master_all", name: String(localized: "구구단 완전정복", comment: "업적 이름"), description: String(localized: "2~19단 모두 마스터", comment: "업적 설명"), icon: "GraduationCap", target: Problems.maxTable - Problems.minTable + 1, metric: { masteredTables($0) }),
         AchievementDef(id: "stars_12", name: String(localized: "별 수집가", comment: "업적 이름"), description: String(localized: "별 12개 수집", comment: "업적 설명"), icon: "Sparkles", target: 12, metric: { totalStars($0) }),
         AchievementDef(id: "stars_24", name: String(localized: "올스타", comment: "업적 이름"), description: String(localized: "모든 단 별 3개", comment: "업적 설명"), icon: "Trophy", target: (Problems.maxTable - Problems.minTable + 1) * 3, metric: { totalStars($0) }),
         AchievementDef(id: "level_5", name: String(localized: "레벨 5", comment: "업적 이름"), description: String(localized: "레벨 5 도달", comment: "업적 설명"), icon: "TrendingUp", target: 5, metric: { Level.info(totalXp: $0.totalXp).level }),

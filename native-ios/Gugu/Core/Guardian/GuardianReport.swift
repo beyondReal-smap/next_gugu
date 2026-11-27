@@ -81,7 +81,7 @@ enum TableSkills {
     }
 }
 
-/// 리포트 맨 위 한마디의 경우 — 문장은 U4 에서 붙인다(지금은 값만)
+/// 리포트 맨 위 한마디의 경우
 enum ReportHeadline: Equatable {
     /// 14일 동안 한 문제도 풀지 않았다
     case noRecord
@@ -91,6 +91,29 @@ enum ReportHeadline: Equatable {
     case keepGoing(next: Int)
     /// 약한 단 없음, 오늘의 섬이 섞어서(남은 단이 모두 별 3개)
     case allStrong
+}
+
+extension ReportHeadline {
+    /// 한마디 문장 — "N단" 뒤 조사는 늘 "이"·"을"이라 한국어 조사 처리가 없다. 다른 언어는 번역문이 순서를 정한다
+    var text: String {
+        switch self {
+        case .noRecord:
+            return String(localized: "최근 2주 동안 기록이 없어요. 아이와 함께 한 판 해 보세요.",
+                          comment: "보호자 리포트 한마디 — 최근 14일 동안 푼 문제가 없음")
+        case .weak(let first, nil):
+            return String(localized: "\(first)단이 약해요. 오늘은 \(first)단 「표 보고 외우기」부터 권해요.",
+                          comment: "보호자 리포트 한마디 — 약한 단 하나. 두 %lld 모두 같은 단. 「표 보고 외우기」는 섬 시트의 배우기 타일 이름")
+        case .weak(let first, let second?):
+            return String(localized: "\(first)단·\(second)단이 약해요. 오늘은 \(first)단 「표 보고 외우기」부터 권해요.",
+                          comment: "보호자 리포트 한마디 — 약한 단 둘(약한 순). 첫째·셋째 %lld 는 같은 단(가장 약한 단)")
+        case .keepGoing(let next):
+            return String(localized: "약한 단은 없어요. 오늘은 \(next)단을 연습해 보세요.",
+                          comment: "보호자 리포트 한마디 — 약한 단 없음, %lld 는 오늘의 섬(다음에 연습할 단)")
+        case .allStrong:
+            return String(localized: "모든 단을 잘해요! 섞어서 60초 챌린지에 도전해 보세요.",
+                          comment: "보호자 리포트 한마디 — 약한 단 없고 모든 단 별 3개")
+        }
+    }
 }
 
 struct GuardianReport: Equatable {

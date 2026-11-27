@@ -17,10 +17,13 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import site.smap.gugudan.R
 import site.smap.gugudan.services.Haptics
+import kotlin.math.max
 import kotlin.math.roundToInt
 
 // 둥근 젤리 판·알약 (Unity 시험판 JellyUi.cs·HudBadge.MakePill 이식, iOS JellyBackground.swift 대응)
@@ -119,8 +122,31 @@ fun DrawScope.drawPill(images: GameImages, center: Offset, size: Size, color: Co
     drawPill(images, Rect(center.x - size.width / 2, center.y - size.height / 2, center.x + size.width / 2, center.y + size.height / 2), color, alpha)
 
 /**
+ * 젤리 버튼에 글자가 여러 줄로 감길 때 필요한 실제 높이(화면 px).
+ * 한 줄에 들어가면 원래 설계 높이(minHeightPx)를 그대로 쓰고, 두 줄 이상이면 위 여백·아래 입술을 포함해 버튼을 키운다.
+ */
+fun jellyButtonHeight(
+    measurer: TextMeasurer,
+    title: String,
+    widthPx: Float,
+    minHeightPx: Float,
+    fontSizePx: Float,
+    jellyScale: Float,
+    unit: Float,
+    density: Density,
+): Float {
+    val measured = measureGameTextBlock(measurer, title, fontSizePx, GamePalette.ink, density, maxWidth = widthPx * 0.85f)
+    if (measured.lineCount <= 1) return minHeightPx
+    val k = jellyScale * unit
+    // 글자 중심이 LABEL_LIFT*k 만큼 올라가므로 위 여백과 아래 입술(LIP_HEIGHT*k)을 모두 확보하는 최소 높이
+    val needed = measured.height + 96f * k
+    return max(minHeightPx, needed)
+}
+
+/**
  * 둥근 젤리 버튼(Unity JellyUi.MakeButton): 젤리 판 + 가운데 글자(입술만큼 위로). 크기는 modifier 가 정한다.
  * fontSize = 설계 px, jellyScale = 모서리·외곽선·입술 배율(Unity JellyUi scale), unit = GameViewport.unit.
+ * 글자가 폭을 넘으면 축소하지 않고 낱말 단위로 여러 줄 감싼다(호출부는 jellyButtonHeight 로 높이를 키운다).
  * 아직 누를 수 없을 때(결과 창 0.6초) Unity 버튼처럼 흐리게
  */
 @Composable
@@ -151,7 +177,7 @@ fun JellyButton(
                 drawJelly(images, Rect(Offset.Zero, size), color, k, alpha)
                 drawGameText(
                     measurer, title, Offset(size.width / 2, size.height / 2 - Jelly.LABEL_LIFT * k),
-                    fontSize * unit, textColor, maxWidth = size.width * 0.85f, minScale = 0.6f, alpha = alpha,
+                    fontSize * unit, textColor, maxWidth = size.width * 0.85f, alpha = alpha,
                 )
             },
     )

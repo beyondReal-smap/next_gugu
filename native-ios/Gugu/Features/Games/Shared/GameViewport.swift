@@ -59,4 +59,59 @@ extension View {
     func placed(at center: CGPoint, size: CGSize) -> some View {
         frame(width: size.width, height: size.height).position(center)
     }
+
+    /// DesignColumn 안 자리 — 판 가운데 기준 x·y(pt, y 는 위가 +)와 줄 폭(pt)
+    func designSlot(x: CGFloat = 0, y: CGFloat, width: CGFloat) -> some View {
+        layoutValue(key: DesignSlot.self, value: DesignSlot(x: x, y: y, width: width))
+    }
+}
+
+struct DesignSlot: LayoutValueKey, Equatable {
+    static let defaultValue = DesignSlot(x: 0, y: 0, width: 0)
+    let x: CGFloat
+    let y: CGFloat
+    let width: CGFloat
+}
+
+/// 설계 좌표에 줄을 놓는 판(쉬는 창·결과 창·계단 문제 판) — 글이 감겨 한 줄일 때보다 커지면 그만큼 아래 줄을 밀고
+/// 판이 길어진다(계획서 redesign-v1 3-0: 글자를 줄이거나 자르지 않고 상자를 키운다).
+/// 자식마다 designSlot 으로 가운데 x·y 와 폭을 준다. 같은 y 의 자식은 한 줄이라 같이 밀린다.
+/// 한 줄 높이는 폭 제한 없이 잰 높이, 실제 높이는 슬롯 폭에서 잰 높이 — 모두 한 줄이면 예전 고정 좌표와 같은 자리다
+struct DesignColumn: Layout {
+    /// 기본(아무것도 감기지 않을 때) 판 크기(pt)
+    let size: CGSize
+
+    private struct Row {
+        var members: [(index: Int, single: CGFloat, actual: CGFloat)] = []
+        var grow: CGFloat { members.map { max(0, $0.actual - $0.single) }.max() ?? 0 }
+    }
+
+    private func rows(_ subviews: Subviews) -> [Row] {
+        var byY: [CGFloat: Row] = [:]
+        for (i, sub) in subviews.enumerated() {
+            let slot = sub[DesignSlot.self]
+            let single = sub.sizeThatFits(ProposedViewSize(width: .infinity, height: nil)).height
+            let actual = sub.sizeThatFits(ProposedViewSize(width: slot.width, height: nil)).height
+            byY[slot.y, default: Row()].members.append((i, single, actual))
+        }
+        return byY.keys.sorted(by: >).map { byY[$0]! }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        CGSize(width: size.width, height: size.height + rows(subviews).map(\.grow).reduce(0, +))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var shift: CGFloat = 0
+        for row in rows(subviews) {
+            for m in row.members {
+                let slot = subviews[m.index][DesignSlot.self]
+                // 한 줄일 때의 위 끝에 붙여 아래로 자란다
+                let top = bounds.minY + size.height / 2 - slot.y - m.single / 2 + shift
+                subviews[m.index].place(at: CGPoint(x: bounds.midX + slot.x, y: top), anchor: .top,
+                                        proposal: ProposedViewSize(width: slot.width, height: m.actual))
+            }
+            shift += row.grow
+        }
+    }
 }

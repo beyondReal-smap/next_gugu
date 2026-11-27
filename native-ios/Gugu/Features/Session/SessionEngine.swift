@@ -15,6 +15,9 @@ struct SessionDone {
 
 @Observable
 final class SessionEngine {
+    /// 입력 칸에 넣을 수 있는 자리 수
+    static let maxInputDigits = 3
+
     let mode: GameMode
     let table: Int?
     /// 취약 문제 복습 세션 — 오답 풀의 문제를 먼저 낸다
@@ -127,7 +130,7 @@ final class SessionEngine {
 
     func handleInput(_ n: Int) {
         guard acceptsInput else { return }
-        if input.count >= 3 { return }
+        if input.count >= Self.maxInputDigits { return }
         Sound.shared.tap()
         input += String(n)
         let ans = mode == .missing ? problem.b : problem.a * problem.b

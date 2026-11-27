@@ -46,5 +46,50 @@ final class RedesignToolTests: XCTestCase {
         XCTAssertEqual(report.rows.map(\.table), Array(2...19))
         XCTAssertEqual(report.headline, .weak(first: 19, second: 18))
     }
+
+    /// empty — 온보딩만 마친 첫 실행: 홈 마당이 빈 상태(연속 0, Lv.1, 말풍선 2단, 미션 0/3, 상자 잠김)로 그려진다(U8)
+    func testDebugSeedEmptyIsFirstLaunchYard() {
+        let s = DebugSeed.state("empty", today: tuesday)
+        XCTAssertTrue(s.onboarded)
+        let yard = HomeYard(state: s, rewards: PlayRewards(), isPremium: true, now: localNoon(tuesday))
+        XCTAssertEqual([yard.streak, yard.coins, yard.level, yard.doneCount], [0, 0, 1, 0])
+        XCTAssertEqual(yard.bubble, .table(2))
+        XCTAssertEqual(yard.chest, .locked)
+    }
+
+    /// 보호자 화면 캡처 훅 — 문 카드(멈춘 고리 포함)·리포트·설정을 바로 띄우고, 멈춘 고리는 첫 사건 뒤에 사라진다
+    func testScreenHookOpensGuardianScreens() {
+        XCTAssertEqual(Router(environment: ["GUGU_SCREEN": "gate"]).guardian, .holding(.report))
+        XCTAssertEqual(Router(environment: ["GUGU_SCREEN": "report"]).guardian, .open(.report))
+        XCTAssertEqual(Router(environment: ["GUGU_SCREEN": "settings"]).guardian, .open(.settings(focus: nil)))
+
+        let frozen = Router(environment: ["GUGU_SCREEN": "gate:62"])
+        XCTAssertEqual(frozen.guardian, .holding(.report))
+        XCTAssertEqual(frozen.debugGateProgress, 0.62)
+        frozen.send(.dismiss)
+        XCTAssertEqual(frozen.guardian, .idle)
+        XCTAssertNil(frozen.debugGateProgress)
+        frozen.send(.tapKey)
+        XCTAssertEqual(frozen.guardian, .holding(.report))
+        XCTAssertNil(frozen.debugGateProgress)
+
+        XCTAssertEqual(Router(environment: [:]).guardian, .idle)
+    }
+
+    /// 섬 시트 캡처 값 — 지도 탭 + 그 시트, locked:<모드> 는 5단 섬 시트 위 잠김 카드
+    func testScreenHookOpensIslandSheets() {
+        let cases: [(String, IslandPick)] = [("island:5", .table(5)), ("island:19", .table(19)), ("island:mixed", .mixed)]
+        for (screen, pick) in cases {
+            let r = Router(environment: ["GUGU_SCREEN": screen])
+            XCTAssertEqual(r.tab, .map, screen)
+            XCTAssertEqual(r.islandSheet, pick, screen)
+            XCTAssertNil(r.debugIslandGuardian, screen)
+            XCTAssertEqual(r.guardian, .idle, screen)
+        }
+        let locked = Router(environment: ["GUGU_SCREEN": "locked:missing"])
+        XCTAssertEqual(locked.islandSheet, .table(5))
+        XCTAssertEqual(locked.debugIslandGuardian, .kidLocked(.missing))
+        XCTAssertEqual(locked.guardian, .idle, "잠김 카드는 섬 시트의 지역 흐름이다 — 루트 흐름은 그대로")
+    }
     #endif
 }

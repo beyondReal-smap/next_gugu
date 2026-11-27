@@ -46,7 +46,7 @@ class BannerState {
     }
 }
 
-/** fontSize = 글자 크기(설계 px). 화면 폭을 넘는 긴 번역은 폭에 맞게 줄인다 */
+/** fontSize = 글자 크기(설계 px). 화면 폭을 넘는 긴 번역은 축소하지 않고 낱말 단위로 여러 줄 감싼다 */
 fun DrawScope.drawBanner(state: BannerState, measurer: TextMeasurer, center: Offset, unit: Float, fontSize: Float = 84f) {
     val text = state.text ?: return
     drawOutlinedText(

@@ -1,7 +1,9 @@
 ko,en,ja,note
 구구단,times tables,九九,ja 九九 는 1학년 한자라 아이 화면에서도 그대로 쓴다
 n단,the n times table,nのだん,段(6학년 한자) 대신 히라가나
-별,star,ほし,
+별,star,ほし,단 실력 전용(마스터리). 옷장 화폐는 코인
+코인 (옷장 화폐),coin,コイン,게임에서 받아 옷장에서 쓴다. 저장 필드 PlayRewards.stars 는 이름만 별. hi सिक्का · vi xu · id koin
+배지,badge,バッジ,아이 화면의 업적. hi बैज · vi huy hiệu · id lencana
 별 조각,star pieces,ほしのかけら,어드벤처 상점 재화
 연속 (스트릭),streak / n days in a row,n日れんぞく,
 마스터,master,マスター,
@@ -34,7 +36,7 @@ OX 퀴즈,True or False,○×クイズ,en 버튼은 ✓/✗
 섞어서,Mixed,ミックス,학습 탭 단 지도 9번째 칸·미니게임 단 칩 (2~9단 전체)
 차근차근 (모드 이름),Step by step,じっくり,2.7.0 모드 이름 "학습"에서 변경 (내부 id practice)
 웨이브 / 짝꿍 보스,wave / pair boss,ウェーブ / ペアボス,구구 팡팡
-업적,achievement,じっせき,보호자 화면은 実績
+업적,achievement,じっせき,아이 화면은 배지. 보호자 화면은 実績
 로그인 / 로그아웃,Sign in / Sign out,ログイン / ログアウト,Apple 표기
 정확도,accuracy,正かいりつ,
 장착 / 장착중 / 보유,Equip / Equipped / Owned,そうび / そうび中 / もってる,어드벤처 상점

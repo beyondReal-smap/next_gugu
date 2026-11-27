@@ -13,7 +13,7 @@ object MissionText {
             MissionKind.STAIRS_STEPS -> strings.plural(R.plurals.mission_stairs_steps, n, n)
             MissionKind.MONSTERS_DEFEATED -> strings.plural(R.plurals.mission_monsters_defeated, n, n)
             MissionKind.BEST_STREAK -> strings.get(R.string.mission_best_streak, n)
-            MissionKind.STARS_EARNED -> strings.plural(R.plurals.mission_stars_earned, n, n)
+            MissionKind.STARS_EARNED -> strings.plural(R.plurals.collect_coins_in_games, n, n)
         }
     }
 

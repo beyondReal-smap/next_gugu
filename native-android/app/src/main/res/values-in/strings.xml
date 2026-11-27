@@ -4,30 +4,26 @@
     <string name="app_name">Petualangan Gugu</string>
     <string name="app_language_code">id</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">Getaran singkat saat mengetuk tombol atau menjawab dengan benar.</string>
-    <string name="a_round_of_times_tables_today">Main perkalian lagi hari ini!</string>
-    <string name="a_short_daily_habit_matters_most_turning">Belajar sebentar setiap hari itu penting. Pengingat belajar bisa membantu.</string>
-    <string name="about">Info aplikasi</string>
     <string name="accessory_flower_crown">Mahkota Bunga</string>
     <string name="accessory_party_hat">Topi Pesta</string>
     <string name="accessory_pirate_hat">Topi Bajak Laut</string>
     <string name="accessory_ribbon">Pita Merah</string>
     <string name="accessory_wizard_hat">Topi Penyihir</string>
     <string name="account_linked">Akun terhubung</string>
+    <string name="account_pass">Akun &amp; Akses</string>
     <string name="accuracy">Ketepatan</string>
-    <string name="achievement_unlocked">Pencapaian diraih</string>
-    <string name="achievements">Pencapaian (%1$d/%2$d)</string>
     <string name="active">Aktif</string>
     <string name="add_it_twice">Jumlahkan dua kali</string>
     <string name="add_the_5s_and_the_2s">Jumlahkan perkalian 5 dan 2</string>
     <string name="add_times">Tambahkan %1$d sebanyak %2$d kali</string>
     <string name="adventure">Petualangan</string>
+    <string name="adventure_map">Peta Petualangan</string>
     <string name="agree_and_turn_on">Setuju dan aktifkan</string>
     <string name="agreed_on">Disetujui pada %s</string>
     <string name="all_features_work_even_with">Semua fitur tetap dapat dipakai meski pemberitahuan dimatikan.</string>
     <string name="all_star">Semua Bintang</string>
     <string name="almost_there">Sedikit lagi!</string>
     <string name="already_has_an_account_enter_the_6_digit">%s sudah memiliki akun. Masukkan kode 6 digit dari email untuk masuk ke akun tersebut.</string>
-    <string name="an_even_mix_of_tables_2_9">Campuran merata perkalian 2–19</string>
     <string name="announcements">Pengumuman</string>
     <string name="announcements_service_channel">Pengumuman dan layanan</string>
     <plurals name="answers">
@@ -37,38 +33,60 @@
     <string name="available_after_you_link_an_email_and">Tersedia setelah menghubungkan email dan mengaktifkan penyimpanan catatan.</string>
     <string name="avg_speed">Kecepatan rata-rata</string>
     <string name="back">Kembali</string>
+    <string name="back_to_kids">Ke layar anak</string>
+    <string name="back_to_the_kids_screen">Kembali ke layar anak</string>
+    <string name="badges">Lencana</string>
+    <string name="badges_of">Lencana, %2$d dari %1$d</string>
     <string name="battle_in_the_world">Bertanding di dunia</string>
     <string name="battle_the_residents_of_a_3d_world_with">Bertanding perkalian dengan penghuni dunia 3D. Kemajuan petualangan disimpan terpisah dari mode latihan.</string>
     <string name="beat_the_clock">Poin terbanyak sebelum waktu habis</string>
-    <string name="beat_your_best">Tantang Rekor</string>
-    <string name="beat_your_best_with_speed_and_focus">Pecahkan rekor dengan kecepatan dan konsentrasi</string>
     <string name="best">Terbaik %d</string>
     <string name="best_combo">Kombo Terbaik</string>
+    <plurals name="best_monsters">
+        <item quantity="other">Rekor %d monster</item>
+    </plurals>
     <plurals name="best_points">
         <item quantity="other">Rekor terbaik %d poin</item>
     </plurals>
     <plurals name="best_points_2">
         <item quantity="other">%1$s, terbaik %2$d poin</item>
     </plurals>
-    <plurals name="best_pts">
-        <item quantity="other">Terbaik %1$d poin · %2$s</item>
-    </plurals>
     <string name="best_scores">Rekor Terbaik</string>
+    <plurals name="best_steps">
+        <item quantity="other">Rekor %d anak tangga</item>
+    </plurals>
+    <plurals name="buy_for_coins">
+        <item quantity="other">Beli dengan %d koin</item>
+    </plurals>
+    <string name="call_a_grown_up">Panggil orang tua</string>
+    <string name="can_t_be_undone">Tidak bisa dibatalkan</string>
     <string name="cancel">Batal</string>
-    <string name="challenge_about_five_rounds_to_reach_it">Menantang — sekitar lima ronde untuk mencapainya</string>
-    <string name="change_goal">Ubah target</string>
+    <string name="chase_the_clouds">Usir awan gelap</string>
+    <string name="chase_the_clouds_review_tricky_questions">Usir awan gelap, ulangi %d soal yang sulit</string>
     <string name="checking">Memeriksa…</string>
-    <string name="choose_a_table">Pilih perkalian</string>
     <string name="choose_how_far_each_table_goes">Pilih sampai berapa setiap perkalian. Pilih 9, maka Perkalian 19 pun hanya sampai 19 × 9.</string>
-    <string name="choose_how_many_correct_answers_to_aim">Pilih target jawaban benar setiap hari. Setelah target tercapai, pengingat belajar berhenti untuk hari itu.</string>
     <string name="choose_which_records_to_continue_with">Pilih catatan untuk dilanjutkan</string>
     <string name="close">Tutup</string>
+    <string name="closet">Lemari</string>
+    <string name="closet_of_accessories_owned">Lemari, punya %2$d dari %1$d aksesori</string>
+    <plurals name="coins">
+        <item quantity="other">%d koin</item>
+    </plurals>
+    <plurals name="coins_collected">
+        <item quantity="other">%d koin terkumpul</item>
+    </plurals>
+    <string name="coins_earned">Koin didapat</string>
+    <plurals name="collect_coins_in_games">
+        <item quantity="other">Kumpulkan %d koin di permainan</item>
+    </plurals>
+    <plurals name="collect_more_coins">
+        <item quantity="other">Kumpulkan %d koin lagi</item>
+    </plurals>
     <string name="collect_stars_on_each_table_to_master">Kumpulkan bintang di tiap perkalian sampai menguasai semuanya</string>
     <string name="collected_12_stars">Kumpulkan 12 bintang</string>
     <string name="combo">Kombo %d</string>
     <string name="combo_10">Kombo 10</string>
     <string name="combo_20">Kombo 20</string>
-    <string name="coming_in">Segera hadir di %s</string>
     <string name="complete">%s selesai</string>
     <string name="confirm_delete">Konfirmasi penghapusan</string>
     <string name="confirm_reset">Konfirmasi reset</string>
@@ -81,6 +99,7 @@
     <plurals name="correct_answers">
         <item quantity="other">%d soal benar</item>
     </plurals>
+    <string name="correct_answers_2">Jawaban benar</string>
     <string name="correct_answers_to_aim_for_each_day">Target jawaban benar setiap hari. Pengingat berhenti untuk hari itu setelah target tercapai.</string>
     <plurals name="correct_answers_vs_last_week">
         <item quantity="other">Jawaban benar +%d dari minggu lalu</item>
@@ -95,8 +114,12 @@
     <string name="couldn_t_resend_because_there_s_no">Tidak dapat mengirim ulang karena tidak ada sesi akun</string>
     <string name="count_by_5s_times">Hitung kelipatan 5 sebanyak %d kali</string>
     <string name="daily_goal">Target Harian</string>
-    <string name="dark">Gelap</string>
+    <string name="daily_goal_2">Target harian %d</string>
+    <string name="day">Siang</string>
     <plurals name="days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="days_2">
         <item quantity="other">%d hari</item>
     </plurals>
     <string name="days_practiced">Hari belajar</string>
@@ -104,15 +127,13 @@
     <string name="delete_account">Hapus Akun</string>
     <string name="deleting">Menghapus…</string>
     <string name="dismiss">Tutup panduan</string>
-    <string name="display">Tampilan</string>
-    <string name="done">Selesai</string>
+    <string name="display_sound_notifications">Tampilan, suara &amp; pemberitahuan</string>
     <string name="double_the_2s">Gandakan perkalian 2</string>
     <string name="double_the_4s">Gandakan perkalian 4</string>
     <string name="e_g_1985">Contoh: 1985</string>
     <string name="earn_levels_streaks_and_mastery_as_you">Kuasai perkalian sambil menaikkan level, menjaga rutinitas, dan mengumpulkan bintang.</string>
     <string name="earn_xp_for_every_correct_answer_and">Kumpulkan XP dari jawaban benar untuk naik level</string>
     <string name="earned">%s, diraih</string>
-    <string name="easy_one_round_10_problems_almost_does">Ringan — satu ronde (10 soal) hampir memenuhi target</string>
     <string name="enter_the_6_digit_code_sent_to_the">Masukkan kode 6 digit yang dikirim ke email orang tua untuk masuk kembali.</string>
     <string name="enter_the_parent_s_4_digit_birth_year">Masukkan 4 digit tahun lahir orang tua.</string>
     <string name="enter_the_verification_code">Masukkan kode verifikasi</string>
@@ -124,7 +145,6 @@
     <string name="finish_linking">Selesaikan penghubungan</string>
     <string name="first_correct">Jawaban Benar Pertama</string>
     <string name="first_mastery">Penguasaan Pertama</string>
-    <string name="focus_problems">Soal Fokus</string>
     <string name="for_a_single_500_yen_coin_build_your">Cukup satu koin 500 yen,\ntingkatkan kemampuan perkalian anak</string>
     <string name="for_about_the_price_of_a_coffee_build">Seharga secangkir kopi,\ntingkatkan kemampuan perkalian anak</string>
     <plurals name="free_problems">
@@ -134,7 +154,6 @@
     <plurals name="free_trial_problems">
         <item quantity="other">Uji coba gratis · %d soal</item>
     </plurals>
-    <string name="from_learning_to_games_it_s_all_times">Dari belajar sampai bermain, semuanya melatih perkalian.</string>
     <string name="game_back_to_menu">Kembali ke menu</string>
     <string name="game_keep_going">Lanjutkan</string>
     <string name="game_order">Urutan soal</string>
@@ -144,9 +163,6 @@
     <string name="game_order_sequential_hint">Angka pengali muncul berurutan dari 1</string>
     <string name="game_pause_button">Jeda</string>
     <string name="game_pause_lose_record">Keluar sekarang, catatan ronde ini hilang</string>
-    <plurals name="game_pause_lose_stars">
-        <item quantity="other">Keluar sekarang, %d bintang\ndan catatan ronde ini hilang</item>
-    </plurals>
     <string name="game_pause_title">Istirahat sebentar</string>
     <string name="game_play_again">Main lagi</string>
     <string name="game_result_best">Terbaik %d</string>
@@ -154,43 +170,35 @@
     <string name="game_result_no_miss">Tanpa salah</string>
     <string name="game_result_picked">Kamu memilih %d</string>
     <string name="game_result_review">Lihat lagi</string>
-    <string name="game_result_star_total">Total bintang %d</string>
-    <string name="game_result_stars_earned">Bintang didapat</string>
     <string name="game_result_steps_climbed">Anak tangga dinaiki</string>
     <string name="game_result_treasures">Harta karun</string>
     <string name="game_start">Mulai</string>
     <string name="game_tile_up_to_nine_label">%s, hanya sampai perkalian 9</string>
     <string name="game_time_up">Selesai!</string>
-    <string name="games_group_desc">Memanjat dan bertarung sambil berlatih perkalian</string>
-    <string name="games_group_title">Permainan</string>
     <string name="get_code">Dapatkan kode</string>
     <string name="get_lifetime_pass">Dapatkan Akses Seumur Hidup</string>
     <string name="get_started">Mulai</string>
-    <string name="goal_reached_awesome">Target tercapai! Hebat 🎉</string>
     <string name="golden_crown">Mahkota Emas</string>
     <string name="got_your_first_answer_right">Menjawab benar untuk pertama kali</string>
-    <string name="great_accuracy_try_the_60_second">Ketepatanmu hebat! Latih kecepatan juga di Tantangan 60 Detik.</string>
+    <string name="great_at_every_table_try_the_60_second">Semua perkalian sudah bagus! Coba Tantangan 60 Detik dengan campuran.</string>
     <string name="great_job">Hebat!</string>
     <string name="growing_learner">Pelajar yang Berkembang</string>
+    <string name="grown_ups">Orang tua</string>
+    <string name="grown_ups_only">Khusus orang tua</string>
     <string name="gugu_adventure">Petualangan Gugu</string>
     <string name="gugu_adventure_notifications_are_turned">Pemberitahuan Petualangan Gugu dimatikan di aplikasi Pengaturan.</string>
     <string name="hang_on_with_3_lives_you_lose_a_heart">Bertahan dengan 3 nyawa! Setiap jawaban salah mengurangi satu hati.</string>
-    <string name="hard_about_three_rounds_to_reach_it">Rajin — sekitar tiga ronde untuk mencapainya</string>
+    <string name="has_tricky_questions">ada soal yang sulit</string>
     <string name="hear_it_action">Dengarkan</string>
-    <plurals name="hearts">
-        <item quantity="other">%d hati</item>
-    </plurals>
     <plurals name="hearts_left">
         <item quantity="other">Sisa hati %d</item>
     </plurals>
-    <string name="hi_there">Halo 👋</string>
     <string name="hint">Petunjuk, %1$s, %2$s</string>
+    <string name="holding">Menahan…</string>
     <string name="home">Beranda</string>
     <plurals name="how_about_a_round_today_your_goal_is">
         <item quantity="other">Mau main hari ini? Targetnya %d jawaban benar.</item>
     </plurals>
-    <string name="how_do_you_want_to_play">Mau bermain apa?</string>
-    <string name="how_do_you_want_to_practice">Mau latihan bagaimana?</string>
     <string name="how_many_can_you_solve_in_60_seconds_go">Berapa soal yang bisa kamu jawab dalam 60 detik? Pecahkan rekormu!</string>
     <plurals name="if_you_sign_in_to_a_different_account">
         <item quantity="other">Jika masuk dengan akun lain, %d catatan belajar yang belum diunggah tidak akan tersimpan di server.</item>
@@ -198,7 +206,10 @@
     <string name="if_you_ve_used_an_email_before_please">Jika sudah pernah memakai email, masukkan alamat yang sama.</string>
     <string name="important_news_such_as_updates_and">Kami akan mengirim kabar penting seperti pembaruan dan pemeliharaan.</string>
     <string name="in_progress">%s, sedang berlangsung</string>
+    <string name="is_locked">%s sedang terkunci.</string>
     <string name="is_the_equation_right_decide_fast_and">Tentukan dengan cepat apakah perhitungannya benar! Temukan perbedaan kecil yang mengecoh.</string>
+    <string name="island">Pulau perkalian %d</string>
+    <string name="island_stars">Pulau perkalian %1$d, %2$d bintang</string>
     <string name="it_s_been_a_while_how_about_an_easy">Lama tak bertemu! Mulai santai dengan satu ronde perkalian?</string>
     <string name="it_was_true">Ternyata benar — %1$d × %2$d = %3$d</string>
     <plurals name="just_more_correct_answers_to_reach_today">
@@ -210,13 +221,19 @@
     <string name="keep_your_lifetime_pass_and_records_safe">Amankan akses dan catatan dengan email orang tua. Masuk dengan email yang sama setelah memasang ulang aplikasi atau berganti perangkat untuk melanjutkan. Tidak perlu kata sandi.</string>
     <string name="keep_your_streak_going">Lanjutkan rangkaian hari</string>
     <string name="language">Bahasa</string>
+    <string name="last_2_weeks_accuracy_average_time_per">2 minggu terakhir · ketepatan · rata-rata waktu per soal</string>
     <string name="last_practiced">Terakhir belajar %s</string>
     <plurals name="last_rounds_dashed_line_50">
         <item quantity="other">%d ronde terakhir · garis putus-putus = 50%%</item>
     </plurals>
     <string name="learn">Belajar</string>
     <string name="learning_records_from_a_child_s_account">Catatan belajar akun anak tidak diunggah ke server.</string>
+    <plurals name="leaving_now_loses_coins_and_this_round_s">
+        <item quantity="other">Keluar sekarang, %d koin\ndan catatan ronde ini hilang</item>
+    </plurals>
+    <string name="let_s_open_it_with_a_grown_up">Buka bersama orang dewasa</string>
     <string name="let_s_start_again">Mulai lagi</string>
+    <string name="level">Level %d</string>
     <string name="level_15">Level 15</string>
     <string name="level_5">Level 5</string>
     <string name="level_summary_a11y">Level %1$d, %2$s, %3$d XP menuju level berikutnya</string>
@@ -227,30 +244,27 @@
     <string name="lifetime_pass_just_one_500_yen_coin">Akses Seumur Hidup · cukup satu koin 500 yen</string>
     <string name="lifetime_pass_the_price_of_a_coffee">Akses Seumur Hidup · seharga secangkir kopi</string>
     <string name="lifetime_pass_unlocked">Akses Seumur Hidup terbuka 🎉</string>
-    <string name="light">Terang</string>
     <string name="lightning_math">Hitungan Kilat</string>
     <string name="link_an_email_first_to_turn_on_record">Hubungkan email terlebih dahulu untuk mengaktifkan penyimpanan catatan.</string>
     <string name="listen_learn">Hafalkan lewat suara</string>
-    <string name="locked_lifetime_pass_needed">%s, terkunci, perlu Akses Seumur Hidup</string>
+    <string name="locked">%s, terkunci</string>
+    <string name="lv">Lv.%d</string>
+    <string name="map">Peta</string>
     <string name="mastered_a_times_table_earned_a_star">Menguasai satu perkalian (meraih bintang)</string>
-    <string name="mastered_every_table_from_2_to_9">Menguasai semua perkalian 2–19</string>
+    <string name="mastered_every_table_from_2_to_19">Menguasai semua perkalian 2–19</string>
     <string name="mastery">Penguasaan</string>
+    <string name="match_device">Ikuti perangkat</string>
     <string name="math_master">Ahli Hitung</string>
     <string name="maybe_later">Nanti saja</string>
+    <string name="maybe_later_2">Nanti saja</string>
     <plurals name="min">
         <item quantity="other">%d menit</item>
-    </plurals>
-    <plurals name="misses">
-        <item quantity="other">%d kali</item>
     </plurals>
     <string name="missing_number">Angka Hilang</string>
     <string name="mission_all_done">Misi hari ini selesai! Buka peti harta karun di Beranda</string>
     <string name="mission_best_streak">Benar %d kali beruntun dalam satu permainan</string>
     <string name="mission_board_label">Misi hari ini, %2$d dari %1$d selesai</string>
     <string name="mission_chest_hint">Selesaikan 3 misi untuk membuka peti harta karun</string>
-    <plurals name="mission_chest_received">
-        <item quantity="other">Kamu dapat %d bintang!</item>
-    </plurals>
     <string name="mission_come_back_tomorrow">Misi baru datang besok!</string>
     <string name="mission_completed">Misi selesai! %s</string>
     <plurals name="mission_monsters_defeated">
@@ -260,15 +274,15 @@
     <plurals name="mission_stairs_steps">
         <item quantity="other">Naiki %d anak tangga</item>
     </plurals>
-    <plurals name="mission_stars_earned">
-        <item quantity="other">Kumpulkan %d bintang di permainan</item>
-    </plurals>
     <string name="mission_title">Misi Hari Ini</string>
     <string name="mission_week_stamps">Stempel Minggu Ini</string>
     <string name="mix_tables">Campuran</string>
-    <string name="mixed_tables_2_9_evenly">Campuran merata perkalian 2–19</string>
+    <string name="mixed_all_tables_evenly">Campuran, semua perkalian merata</string>
+    <string name="mixed_tables_let_s_go">Ayo, campuran!</string>
     <string name="mode_explorer">Penjelajah Mode</string>
     <string name="mode_practice_name">Langkah demi langkah</string>
+    <string name="monster_book_2">Buku monster</string>
+    <string name="monster_book_met_of_kinds">Buku monster, bertemu %2$d dari %1$d jenis</string>
     <string name="monster_card_desc">Pilih 2 kartu yang hasil kalinya sama dengan angka monster!</string>
     <string name="monster_dex_registered">Masuk buku monster!</string>
     <string name="monster_hint">Kalikan 2 kartu jadi angka ini!</string>
@@ -284,48 +298,51 @@
         <item quantity="other">"Kamu mengalahkan %d monster! "</item>
     </plurals>
     <string name="monster_up_to_nine">Sampai perkalian 9</string>
-    <plurals name="more_correct_answers_to_go">
-        <item quantity="other">Tinggal %d jawaban benar lagi!</item>
+    <plurals name="monsters">
+        <item quantity="other">%d monster</item>
     </plurals>
     <string name="multiplication_champ">Juara Perkalian</string>
     <string name="multiplication_in_reverse_find_the">Perkalian terbalik! Temukan angka yang hilang untuk bonus XP lebih besar.</string>
     <string name="multiply_up_to">Dikali sampai</string>
     <string name="my_answer">Jawabanku %d</string>
     <string name="my_pick">Pilihanku %s</string>
+    <string name="needs_work">Perkalian lemah</string>
     <string name="new_best">Rekor baru!</string>
-    <string name="new_game">Permainan baru</string>
     <string name="new_record">Rekor baru tercapai! 🏆</string>
     <string name="new_record_2">Rekor baru!</string>
     <string name="new_record_3">Rekor baru tercapai!</string>
     <string name="new_turn_on_announcements_to_hear_about">Fitur baru: aktifkan pengumuman untuk kabar pembaruan dan pemeliharaan.</string>
     <string name="news_about_new_features_and_events_a">Terima kabar fitur baru dan acara. Aktifkan setelah verifikasi orang tua.</string>
-    <string name="nice_consistency_use_review_weak_spots">Kamu sudah rajin belajar. Ulangi soal sulit agar makin paham.</string>
     <string name="nice_try">Usaha yang bagus!</string>
     <string name="nice_work">Kerja bagus!</string>
-    <string name="no_activity_yet_this_week_start_together">Belum ada catatan minggu ini. Mulailah bersama dengan satu ronde, 5 menit sehari.</string>
-    <string name="no_best_score_yet">Belum ada rekor terbaik</string>
+    <string name="night">Malam</string>
     <string name="no_extra_charges_all_updates_included">Tanpa biaya tambahan · Semua konten pembaruan termasuk</string>
     <string name="no_pressure_one_at_a_time_missed">Belajar dengan tenang tanpa tekanan — soal yang salah akan muncul lagi.</string>
     <string name="no_purchases_to_restore">Tidak ada pembelian untuk dipulihkan.</string>
+    <string name="no_record">Belum ada</string>
+    <string name="no_records_in_the_last_2_weeks_try_a">Belum ada catatan dalam 2 minggu terakhir. Coba main satu ronde bersama anak.</string>
     <string name="no_streak_yet_let_s_start_today">Belum ada rangkaian belajar, mulai hari ini</string>
     <string name="no_thanks">Tidak, terima kasih</string>
-    <string name="normal_about_two_rounds_to_reach_it">Sedang — sekitar dua ronde untuk mencapainya</string>
+    <string name="no_weak_tables_today_practice_table">Tidak ada perkalian yang lemah. Hari ini latih perkalian %d.</string>
     <string name="not_a_subscription_buy_once_and_you_re">Bukan langganan — cukup sekali beli!</string>
     <string name="notifications">Pemberitahuan</string>
     <string name="notifications_are_off_you_can_turn_on">Pemberitahuan dimatikan. Aktifkan pemberitahuan Petualangan Gugu di aplikasi Pengaturan.</string>
     <string name="number_strategist">Ahli Strategi Angka</string>
     <string name="often_missed">Soal yang Sering Salah</string>
-    <string name="ok">Oke</string>
     <string name="ok_2">Oke</string>
     <string name="once_a_day_we_ll_remind_you_about_today">Kami mengingatkan latihan perkalian sekali sehari. Tidak ada pemberitahuan malam hari.</string>
     <string name="once_this_is_confirmed_as_a_parent">Catatan disimpan dengan aman setelah akun orang tua terverifikasi.</string>
     <string name="one_payment_unlocks_every_feature_for">Sekali bayar untuk semua fitur seumur hidup</string>
-    <string name="one_table_at_a_time_in_roadmap_order">Satu perkalian demi satu sesuai urutan</string>
     <string name="one_time">· sekali bayar</string>
     <string name="only_3_chances">Hanya 3 kesempatan</string>
     <string name="open_settings">Buka Pengaturan</string>
+    <string name="open_the_grown_ups_door">Buka pintu orang tua</string>
+    <string name="open_with_birth_year">Buka dengan tahun lahir</string>
+    <string name="opens_the_grown_ups_door">Ketuk untuk membuka pintu orang tua</string>
+    <string name="opens_the_report_settings_and_pass">Laporan, pengaturan, dan akses akan terbuka.</string>
     <string name="opt_out_recorded">Pemberitahuan dinonaktifkan</string>
     <string name="parent_check">Verifikasi Orang Tua</string>
+    <string name="parent_s_4_digit_birth_year">Tahun lahir orang tua, 4 digit</string>
     <string name="parent_s_email">Email orang tua</string>
     <string name="pay_once_keep_forever">Sekali bayar, miliki selamanya</string>
     <plurals name="paywall_games_desc">
@@ -336,12 +353,12 @@
     <string name="perfect_month">Sebulan Penuh</string>
     <string name="perfect_week">Seminggu Penuh</string>
     <string name="pick">Disarankan</string>
+    <string name="play">Bermain</string>
     <string name="play_again">Main lagi</string>
     <string name="played_every_game_mode">Mainkan semua mode permainan</string>
     <string name="please_check_the_birth_year_again">Periksa kembali tahun lahir.</string>
     <string name="please_check_the_email_address">Periksa alamat email</string>
     <string name="please_sign_in_again">Silakan masuk kembali</string>
-    <string name="please_verify_with_a_parent_s_email">Verifikasi dengan email orang tua</string>
     <string name="practice_every_day_to_grow_your_streak">Belajar setiap hari untuk menambah rangkaian harimu</string>
     <plurals name="practice_records_not_yet_uploaded_won_t">
         <item quantity="other">Jika keluar, %d catatan belajar yang belum diunggah tidak akan tersimpan di server.</item>
@@ -355,16 +372,15 @@
     <plurals name="practiced_days_in_a_row">
         <item quantity="other">Belajar %d hari berturut-turut</item>
     </plurals>
+    <string name="practicing">Berlatih</string>
+    <string name="press_and_hold_for_3_seconds">Tekan dan tahan selama 3 detik</string>
+    <string name="press_and_hold_the_button_below_for_3">Tekan dan tahan tombol di bawah selama 3 detik.</string>
+    <string name="press_hold">Tekan tahan</string>
     <string name="price_of_a_coffee">☕ Seharga secangkir kopi</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="problem_of">Soal ke-%2$d dari %1$d</string>
-    <plurals name="problems">
-        <item quantity="other">%d soal</item>
-    </plurals>
     <string name="problems_to_review">Soal untuk diulang</string>
     <string name="processing">Memproses…</string>
-    <string name="profile">Profil</string>
-    <string name="profile_pass_all_modes_games">Semua mode, Tangga Gugu, dan Monster Gugu · sekali beli selamanya</string>
     <string name="progress_of">Kemajuan: %2$d dari %1$d</string>
     <string name="promotion_channel_description">Kabar fitur baru dan acara.</string>
     <string name="protect_your_records">Simpan Kemajuan</string>
@@ -375,10 +391,8 @@
     <string name="purchase_confirmed_turning_on_record">Pembelian terverifikasi. Mengaktifkan penyimpanan catatan.</string>
     <string name="purchase_failed_please_try_again_in_a">Pembelian gagal. Coba lagi sebentar lagi.</string>
     <string name="purchase_restored">Pembelian dipulihkan! 🎉</string>
-    <string name="purchases">Akses</string>
-    <string name="quick_start">Mulai latihan cepat</string>
+    <string name="purchases_resets_and_account_deletion">Pembelian, reset, dan hapus akun akan dikonfirmasi sekali lagi di dalam.</string>
     <string name="quit">Berhenti</string>
-    <string name="random_mix">%s · Campuran acak</string>
     <string name="re_enter_address">Masukkan ulang alamat</string>
     <string name="reached_level_15">Mencapai level 15</string>
     <string name="reached_level_5">Mencapai level 5</string>
@@ -386,10 +400,12 @@
     <string name="reads_each_new_problem_aloud">Suara guru membacakan setiap soal baru.</string>
     <string name="recent_accuracy">Tren Ketepatan Terkini</string>
     <string name="recent_accuracy_2">Ketepatan terkini %s</string>
+    <string name="recommended">%s, disarankan</string>
     <string name="record_backup_is_available_on_the">Penyimpanan catatan dapat diaktifkan pada akun yang membeli akses.</string>
     <string name="record_backup_turns_on_once_the_parent_s">Penyimpanan catatan aktif setelah verifikasi usia dewasa orang tua selesai.</string>
     <string name="records_and_your_lifetime_pass_on_this">Catatan dan akses di perangkat tetap tersimpan. Akses bisa digunakan lagi lewat “Pulihkan Pembelian”.</string>
     <string name="reminder_time">Waktu pemberitahuan</string>
+    <string name="report">Laporan</string>
     <string name="resend_code">Kirim ulang kode</string>
     <plurals name="resend_code_s">
         <item quantity="other">Kirim ulang kode (%d dtk)</item>
@@ -398,10 +414,6 @@
     <string name="restore_on_same_google_account">Tanpa masuk pun, pembelian dapat dipulihkan lewat “Pulihkan Pembelian” dengan akun Google yang sama.</string>
     <string name="restore_purchases">Pulihkan Pembelian</string>
     <string name="retry_mistakes">Ulangi soal yang salah (%d)</string>
-    <plurals name="retry_the_problems_you_found_tricky">
-        <item quantity="other">Ulangi %d soal yang sempat membingungkan</item>
-    </plurals>
-    <string name="review">Ulangi pelajaran</string>
     <string name="review_time">Ulangi Soal Sulit</string>
     <string name="review_weak_spots">Ulangi Soal Sulit</string>
     <string name="right_wrong">✓ jika benar, ✗ jika salah</string>
@@ -414,7 +426,6 @@
     <string name="s_20_correct_in_a_row">20 jawaban benar berturut-turut</string>
     <string name="s_3_day_streak">3 Hari Berturut-turut</string>
     <string name="s_3_stars_on_every_table">3 bintang di semua perkalian</string>
-    <string name="s_3_stars_on_every_table_2">3 bintang di semua perkalian! %s</string>
     <string name="s_500_club">Lima Ratus Soal</string>
     <string name="s_500_correct_answers_in_total">Total 500 jawaban benar</string>
     <string name="s_60_second_challenge">Tantangan 60 Detik</string>
@@ -422,29 +433,29 @@
     <string name="s_7">%s dtk</string>
     <string name="same_as_last_week">Sama dengan minggu lalu</string>
     <string name="scored_15_in_the_60_second_challenge">Meraih 15 poin di Tantangan 60 Detik</string>
-    <plurals name="sec_limit">
-        <item quantity="other">Batas %d detik</item>
-    </plurals>
     <plurals name="seconds_left">
         <item quantity="other">Sisa waktu %d detik</item>
     </plurals>
-    <string name="see_lifetime_pass">Lihat Akses Seumur Hidup</string>
+    <string name="see_the_table_and_learn_it_by_ear">Lihat tabel perkalian dan hafalkan lewat suara</string>
     <string name="sending">Mengirim…</string>
-    <string name="settings">Pengaturan</string>
+    <string name="settings_account">Pengaturan &amp; Akun</string>
     <string name="settings_group_learning">Pembelajaran</string>
+    <string name="show_this_screen_to_a_grown_up">Tunjukkan layar ini ke orang tua.</string>
+    <string name="shows_all_badges">Ketuk untuk melihat semua lencana</string>
+    <string name="shows_the_lifetime_pass">Bisa melihat Akses Seumur Hidup.</string>
     <string name="sign_in">Masuk</string>
     <string name="sign_in_with_a_parent_s_email_and_your">Masuk dengan email orang tua agar akses tetap tersedia saat memasang ulang aplikasi atau berganti perangkat.</string>
-    <string name="sign_in_with_email_to_pick_up_where_you">Masuk dengan email untuk melanjutkan di perangkat baru</string>
     <string name="sign_in_with_this_email_on_another">Masuk dengan email ini di perangkat lain untuk melanjutkan akses dan catatan belajar.</string>
     <string name="sign_out">Keluar dari akun</string>
     <string name="sign_out_2">Keluar dari akun?</string>
     <string name="sign_out_on_this_device">Keluar dari akun di perangkat ini</string>
     <string name="signed_in_as">Masuk sebagai %s</string>
     <string name="signing_out">Sedang keluar…</string>
+    <string name="skill_by_table">Kemampuan per perkalian</string>
     <string name="skip_count_by_5s">Hitung lompat lima-lima</string>
     <string name="slow_and_steady">Pelan dan pasti</string>
+    <string name="solve">Kerjakan</string>
     <string name="sound_effects">Efek suara</string>
-    <string name="sound_haptics">Suara dan getaran</string>
     <string name="speech_unavailable">Suara untuk bahasa ini tidak tersedia. Periksa pengaturan suara perangkat.</string>
     <string name="speed_is_your_score_the_faster_you">Kecepatan jadi poin! Makin cepat menjawab, makin banyak XP.</string>
     <string name="speed_run">Adu Cepat</string>
@@ -469,24 +480,36 @@
     <string name="stars_levels_and_coins_are_saved_only_on">Bintang, level, dan koin hanya disimpan di perangkat ini.</string>
     <string name="stars_levels_and_coins_on_this_device">Bintang, level, dan koin di perangkat ini tetap tersimpan. Akses dan catatan belajar akun akan dimuat.</string>
     <string name="stars_levels_coins_and_passes_bought_on">Bintang, level, koin, dan akses yang dibeli di perangkat ini tetap tersimpan. Akses dari akun dan penyimpanan catatan belajar kembali setelah masuk lagi.</string>
-    <string name="start_review">Mulai mengulang</string>
     <string name="starts_with_mixed_tables">Mulai dengan campuran</string>
     <string name="starts_with_the_times_table">Dimulai dari perkalian %d</string>
+    <plurals name="steps">
+        <item quantity="other">%d anak tangga</item>
+    </plurals>
     <string name="stop">Jeda</string>
     <string name="streak">Hari Berturut-turut</string>
+    <string name="strong">Bagus</string>
+    <string name="strong_at">Bagus: %d%% ke atas</string>
     <string name="survival">Bertahan</string>
     <string name="survived_20_problems_in_survival">Bertahan hingga 20 soal</string>
     <string name="survivor">Juara Bertahan</string>
     <string name="swap_the_order_and_add_it_twice">Tukar urutan, lalu jumlahkan dua kali</string>
-    <string name="system">Pengaturan perangkat</string>
     <string name="table">Perkalian %d</string>
-    <string name="table_and_recite">Lihat dan hafalkan</string>
+    <string name="table_accuracy_per_problem">Perkalian %1$d, ketepatan %2$d%%, rata-rata per soal %3$s, %4$s</string>
+    <string name="table_let_s_go">Ayo, perkalian %d!</string>
+    <string name="table_listen">Lihat tabel &amp; hafalkan</string>
     <string name="table_mastery">Penguasaan perkalian %d</string>
     <string name="table_mastery_stars">Penguasaan perkalian %1$d, %2$d bintang</string>
     <string name="table_mastery_stars_new_record">Penguasaan perkalian %1$d, %2$d bintang, rekor baru</string>
+    <string name="table_needs_work_today_start_table_with">Perkalian %1$d masih lemah. Hari ini mulai perkalian %2$d dengan “Lihat tabel &amp; hafalkan”.</string>
+    <string name="table_no_recent_records">Perkalian %d, belum ada catatan terbaru</string>
+    <string name="table_stars_of">Bintang perkalian: %1$d dari %2$d</string>
     <string name="table_trick">Trik perkalian %1$d · %2$s</string>
-    <string name="tap_a_table_to_choose_how_to_practice">Ketuk perkalian untuk memilih cara latihan</string>
-    <string name="tap_to_see_goals">Ketuk untuk melihat target</string>
+    <string name="tables_and_need_work_today_start_table">Perkalian %1$d dan %2$d masih lemah. Hari ini mulai perkalian %3$d dengan “Lihat tabel &amp; hafalkan”.</string>
+    <string name="tap_to_call_a_grown_up">Ketuk untuk memanggil orang tua</string>
+    <string name="tap_to_choose_how_to_practice">Ketuk untuk memilih cara latihan</string>
+    <string name="tap_to_open_the_closet">Ketuk untuk membuka lemari</string>
+    <string name="tap_to_start">Ketuk untuk mulai %s</string>
+    <string name="tap_to_start_right_away">Ketuk untuk langsung mulai</string>
     <string name="terms_of_use">Ketentuan Penggunaan</string>
     <string name="that_s_the_end_of_the_free_trial">Uji coba gratis selesai!</string>
     <string name="that_s_wrong">%1$d × %2$d = %3$d — ini salah</string>
@@ -496,35 +519,30 @@
     <plurals name="the_problems_you_ve_solved_so_far_will">
         <item quantity="other">%d soal yang sudah dikerjakan tetap dicatat.</item>
     </plurals>
-    <string name="the_trickiest_one_this_week_is_try">Soal yang sering membingungkan: %1$s. Coba hafalkan tabel perkalian %2$d bersama dengan suara keras.</string>
     <string name="theme">Tema</string>
     <string name="there_s_no_account_for_this_email_please">Tidak ada akun dengan email ini. Periksa alamatnya.</string>
     <string name="this_deletes_your_account_and_the">Akun dan catatan belajar di server akan dihapus. Tindakan ini tidak bisa dibatalkan.</string>
     <string name="this_email_address_can_t_be_used_please">Alamat email ini tidak dapat digunakan. Masukkan alamat lain.</string>
     <string name="this_email_is_already_linked">Email ini sudah terhubung.</string>
-    <string name="this_week">Belajar Minggu Ini</string>
+    <string name="this_week_2">Minggu ini</string>
     <string name="time_spent">Waktu pengerjaan</string>
     <string name="times_10_take_one_away">Kalikan 10, kurangi sekali</string>
     <string name="times_1_stays_the_same">Dikali 1 tetap sama</string>
-    <string name="times_missed">%1$s, salah %2$d kali</string>
     <string name="times_table">Perkalian</string>
     <string name="times_table_beginner">Pemula Perkalian</string>
     <string name="times_table_champion">Kuasai Semua Perkalian</string>
     <string name="times_table_legend">Legenda Perkalian</string>
     <string name="times_table_runner">Pelari Perkalian</string>
     <string name="times_table_stars">Perkalian %1$d, %2$d bintang</string>
-    <string name="times_table_stars_recommended">Perkalian %1$d, %2$d bintang, disarankan</string>
     <string name="times_tables_1_minute_a_day">Perkalian 1 menit setiap hari</string>
     <string name="times_tables_made_fun_like_a_game">Belajar perkalian\n**seru**\nseperti bermain</string>
-    <string name="tip_for_parents">Catatan untuk orang tua. %s</string>
     <string name="today_correct_wrong">%1$s, hari ini: %2$d benar, %3$d salah</string>
-    <string name="today_s_goal">Target hari ini</string>
-    <string name="today_s_goal_of_correct">Target hari ini, %2$d dari %1$d jawaban benar</string>
-    <string name="today_s_pick">Saran hari ini %1$s, %2$s</string>
-    <string name="today_s_table">Perkalian pilihan hari ini</string>
+    <string name="today_here">Hari ini di sini!</string>
+    <string name="today_s_island">Pulau hari ini</string>
+    <string name="today_s_island_2">Pulau hari ini, %s</string>
     <string name="today_s_times_tables">Perkalian Hari Ini</string>
-    <string name="todays_pick">Saran hari ini</string>
     <string name="too_many_requests_please_try_again_in_a">Terlalu banyak permintaan. Coba lagi sebentar lagi.</string>
+    <string name="total_coins">Total koin %d</string>
     <string name="trial">Uji coba %1$d/%2$d</string>
     <string name="true_label">Benar</string>
     <string name="true_or_false">Benar atau Salah</string>
@@ -542,22 +560,11 @@
     <string name="version_build_description">Versi %1$s, build %2$d</string>
     <string name="vibration">Getaran</string>
     <string name="want_a_reminder_at_this_time_tomorrow">Mau diingatkan besok pada jam ini?</string>
+    <string name="want_to_play_more_let_s_open_it_with_a">Mau main lagi? Buka bersama orang dewasa, ya.</string>
     <string name="want_to_stop">Mau berhenti?</string>
     <string name="want_to_try_again">Mau mencoba %s lagi?</string>
     <string name="wardrobe_back">Menu</string>
-    <plurals name="wardrobe_buy_for_stars">
-        <item quantity="other">Beli dengan %d bintang</item>
-    </plurals>
-    <plurals name="wardrobe_card_label">
-        <item quantity="other">Dandan Gugu, %d bintang terkumpul</item>
-    </plurals>
     <string name="wardrobe_card_open">Buka lemari</string>
-    <plurals name="wardrobe_card_stars">
-        <item quantity="other">%d bintang terkumpul</item>
-    </plurals>
-    <plurals name="wardrobe_need_more_stars">
-        <item quantity="other">Kumpulkan %d bintang lagi</item>
-    </plurals>
     <string name="wardrobe_owned">Dimiliki</string>
     <string name="wardrobe_pick_item">Pilih aksesori</string>
     <string name="wardrobe_preview_bare">Gugu — tanpa aksesori</string>
@@ -570,23 +577,24 @@
     <string name="we_just_sent_a_verification_email_please">Email verifikasi baru saja dikirim. Coba lagi sebentar lagi.</string>
     <string name="we_ll_also_send_important_announcements">Kami juga akan mengirim pengumuman penting.</string>
     <string name="we_ll_let_you_know_when_the_weekly">Kami akan memberi tahu saat laporan belajar mingguan siap.</string>
-    <string name="we_ll_remind_you_every_day_at_you_can">Kami akan mengingatkan setiap hari pukul %s. Ubah di Profil &gt; Pengaturan.</string>
+    <string name="we_ll_remind_you_every_day_at_you_can_2">Kami akan mengingatkan setiap hari pukul %s. Ubah di Orang tua &gt; Pengaturan &amp; Akun.</string>
     <string name="we_ll_send_news_about_gugu_adventure_s">Kami mengirim kabar fitur baru, acara, dan diskon Petualangan Gugu lewat pemberitahuan aplikasi.\n· Pengirim: Petualangan Gugu\n· Waktu pengiriman: 08.00–21.00\n· Bisa dinonaktifkan kapan saja di Pengaturan &gt; Pemberitahuan.\nAplikasi tetap bisa digunakan tanpa menyetujuinya.</string>
     <string name="we_ll_send_today_s_times_tables_every">Kami akan mengingatkan latihan perkalian setiap hari pukul %s. Tidak ada pemberitahuan malam hari.</string>
     <string name="we_sent_a_6_digit_code_to">Kami mengirim kode verifikasi 6 digit ke %s.</string>
+    <string name="weak">Lemah</string>
     <string name="weekly_progress_for_parents">Kabar belajar untuk orang tua</string>
     <string name="what_goes_in_the">Angka apa yang mengisi ?</string>
-    <string name="with_the_lifetime_pass_you_can_keep">Dengan Akses Seumur Hidup, kamu bisa terus bermain dan berlatih tanpa batas.</string>
-    <string name="with_the_lifetime_pass_you_can_play_with">Dengan Akses Seumur Hidup, kamu bisa bermain tanpa batas.</string>
+    <string name="when_the_trial_ends_you_can_open_it_with">Setelah uji coba selesai, kamu bisa membukanya bersama orang dewasa.</string>
+    <string name="with_table">dengan perkalian %d</string>
     <string name="wrong">Jawaban salah. %s</string>
+    <string name="xp">%1$d/%2$d XP</string>
     <string name="xp_earned">XP diraih</string>
-    <string name="xp_xp_to_next_level">%1$d XP · %2$d XP menuju level berikutnya</string>
     <string name="you_can_delete_your_account_after">Masuk kembali untuk menghapus akun.</string>
     <string name="you_can_sign_in_with_this_email_on_other">Email ini juga bisa dipakai untuk masuk di perangkat lain. Penyimpanan catatan belajar tersedia bagi pemilik akses.</string>
+    <string name="you_got_a_badge">Kamu dapat lencana</string>
     <plurals name="you_got_problems_right">
         <item quantity="other">"Kamu menjawab %d soal dengan benar! "</item>
     </plurals>
-    <string name="you_need_to_sign_in_again">Perlu masuk kembali</string>
     <string name="you_re_on_a_day_streak_play_today_to">Sudah %1$d hari berturut-turut! Main hari ini jadi %2$d hari.</string>
     <string name="you_reached_today_s_goal">🎉 Target hari ini tercapai!</string>
     <string name="you_ve_opted_out_of_event_offer">%1$s · %2$s\nPemberitahuan acara dan penawaran telah dinonaktifkan.</string>

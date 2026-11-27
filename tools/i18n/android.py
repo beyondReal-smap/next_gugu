@@ -376,7 +376,8 @@ def render(lang: str, keys: dict[str, str], entries: dict[str, Entry]) -> str:
         value = entry.values[lang]
         if entry.plural:
             forms = value if isinstance(value, dict) else {"other": value}
-            if lang != "en":
+            # 영어(en)·힌디어(hi)는 CLDR 단수/복수(one/other)를 구분하고, ko·ja·vi·id 는 other 하나만 쓴다
+            if lang not in ("en", "hi"):
                 forms = {"other": forms.get("other", next(iter(forms.values())))}
             lines.append(f'    <plurals name="{res}">')
             for q in ("zero", "one", "two", "few", "many", "other"):

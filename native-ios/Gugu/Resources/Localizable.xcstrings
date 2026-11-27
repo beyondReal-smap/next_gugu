@@ -86,46 +86,6 @@
         }
       }
     },
-    "%@ · 전체 랜덤" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ · Random mix"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ · सभी पहाड़ों का मिश्रण"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ · Campuran acak"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ · ぜんぶ ランダム"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · 전체 랜덤"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ · Trộn ngẫu nhiên"
-          }
-        }
-      }
-    },
     "%@ 로 6자리 확인 코드를 보냈어요." : {
       "localizations" : {
         "en" : {
@@ -327,48 +287,49 @@
         }
       }
     },
-    "%@, %@" : {
-      "shouldTranslate" : false
-    },
-    "%@, %lld번 틀림" : {
+    "%@ 잠겨 있어요." : {
+      "comment" : "잠김 카드 — %@ 는 모드 이름(한국어는 은/는까지 붙어 들어옴)",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, times missed: %2$lld"
+            "value" : "%@ is locked."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, %2$lld बार चूके"
+            "value" : "%@ बंद है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, salah %2$lld kali"
+            "value" : "%@ sedang terkunci."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@、%2$lld回間違い"
+            "value" : "%@は ロックされて いるよ。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, %2$lld번 틀림"
+            "value" : "%@ 잠겨 있어요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, sai %2$lld lần"
+            "value" : "%@ đang bị khóa."
           }
         }
       }
+    },
+    "%@, %@" : {
+      "shouldTranslate" : false
     },
     "%@, 9단까지만 할 수 있어요" : {
       "localizations" : {
@@ -531,42 +492,43 @@
         }
       }
     },
-    "%@, 잠김, 평생 이용권 필요" : {
+    "%@, 잠김" : {
+      "comment" : "섬 시트 잠긴 타일 낭독",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, locked, Lifetime Pass needed"
+            "value" : "%@, locked"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, बंद है, आजीवन पास चाहिए"
+            "value" : "%@, बंद"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, terkunci, perlu Akses Seumur Hidup"
+            "value" : "%@, terkunci"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@、ロック中、買い切りパスが ひつよう"
+            "value" : "%@、ロック中"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, 잠김, 평생 이용권 필요"
+            "value" : "%@, 잠김"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, đã khóa, cần Vé trọn đời"
+            "value" : "%@, đang khóa"
           }
         }
       }
@@ -687,6 +649,47 @@
         }
       }
     },
+    "%@, 추천" : {
+      "comment" : "섬 시트 추천 타일 낭독",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, recommended"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, सुझाया गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, disarankan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@、おすすめ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 추천"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, gợi ý"
+          }
+        }
+      }
+    },
     "%@. %@" : {
       "shouldTranslate" : false
     },
@@ -770,46 +773,6 @@
         }
       }
     },
-    "%@에서 구현 예정" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Coming in %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ में जल्द आएगा"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Segera hadir di %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@で実装予定"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@에서 구현 예정"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sắp có trong %@"
-          }
-        }
-      }
-    },
     "%@초" : {
       "comment" : "소수 한 자리 초 — 남은 시간·평균 속도",
       "localizations" : {
@@ -856,46 +819,6 @@
     },
     "%lld / %lld" : {
       "shouldTranslate" : false
-    },
-    "%lld XP · 다음 레벨까지 %lld XP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$lld XP · %2$lld XP to next level"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$lld XP · अगले स्तर तक %2$lld XP"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$lld XP · %2$lld XP menuju level berikutnya"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$lld XP · つぎの レベルまで %2$lld XP"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld XP · 다음 레벨까지 %2$lld XP"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$lld XP · Cần %2$lld XP để lên cấp"
-          }
-        }
-      }
     },
     "%lld × %lld = " : {
       "shouldTranslate" : false
@@ -1266,6 +1189,47 @@
         }
       }
     },
+    "%lld단 가 볼까?" : {
+      "comment" : "홈 말풍선 — 오늘의 섬 권유",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Table %lld, let’s go!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चलो, %lld का पहाड़ा!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ayo, perkalian %lld!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldのだん、いってみる？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld단 가 볼까?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bảng nhân %lld nhé!"
+          }
+        }
+      }
+    },
     "%lld단 마스터리" : {
       "localizations" : {
         "en" : {
@@ -1426,6 +1390,87 @@
         }
       }
     },
+    "%lld단 섬" : {
+      "comment" : "섬 시트 머리 — %lld 는 단",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Island %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld का द्वीप"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulau perkalian %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldのだんの しま"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld단 섬"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đảo bảng nhân %lld"
+          }
+        }
+      }
+    },
+    "%lld단 섬, 별 %lld개" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Island %1$lld, stars: %2$lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld का द्वीप, %2$lld तारे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulau perkalian %1$lld, %2$lld bintang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lldのだんの しま、ほし %2$lldこ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld단 섬, 별 %2$lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đảo bảng nhân %1$lld, %2$lld sao"
+          }
+        }
+      }
+    },
     "%lld단 연습" : {
       "localizations" : {
         "en" : {
@@ -1546,42 +1591,166 @@
         }
       }
     },
-    "%lld단, 별 %lld개, 추천" : {
+    "%lld단, 정확도 %lld%%, 한 문제 평균 %@, %@" : {
+      "comment" : "보호자 리포트 단 행 화면 읽기 — 단, 정확도(%), 평균 시간(1.5초), 상태(잘해요 등)",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld times table, stars: %2$lld, recommended"
+            "value" : "Table %1$lld, accuracy %2$lld%%, %3$@ per problem, %4$@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld का पहाड़ा, %2$lld तारे, सुझाया गया"
+            "value" : "%1$lld का पहाड़ा, सटीकता %2$lld%%, हर सवाल पर औसत %3$@, %4$@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perkalian %1$lld, %2$lld bintang, disarankan"
+            "value" : "Perkalian %1$lld, ketepatan %2$lld%%, rata-rata per soal %3$@, %4$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lldのだん、ほし %2$lldこ、おすすめ"
+            "value" : "%1$lldのだん、正かいりつ %2$lld%%、1もん へいきん %3$@、%4$@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld단, 별 %2$lld개, 추천"
+            "value" : "%1$lld단, 정확도 %2$lld%%, 한 문제 평균 %3$@, %4$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bảng nhân %1$lld, %2$lld sao, đề xuất"
+            "value" : "Bảng nhân %1$lld, độ chính xác %2$lld%%, trung bình mỗi câu %3$@, %4$@"
+          }
+        }
+      }
+    },
+    "%lld단, 최근 기록 없음" : {
+      "comment" : "보호자 리포트 단 행 화면 읽기 — 최근 2주 기록 없음",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Table %lld, no recent records"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld का पहाड़ा, हाल का कोई रिकॉर्ड नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perkalian %lld, belum ada catatan terbaru"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldのだん、さいきんの きろく なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld단, 최근 기록 없음"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bảng nhân %lld, chưa có kết quả gần đây"
+          }
+        }
+      }
+    },
+    "%lld단·%lld단이 약해요. 오늘은 %lld단 「표 보고 외우기」부터 권해요." : {
+      "comment" : "보호자 리포트 한마디 — 약한 단 둘(약한 순). 첫째·셋째 %lld 는 같은 단(가장 약한 단)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tables %1$lld and %2$lld need work. Today, start table %3$lld with “Look & learn”."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld और %2$lld के पहाड़े कमज़ोर हैं। आज %3$lld के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perkalian %1$lld dan %2$lld masih lemah. Hari ini mulai perkalian %3$lld dengan “Lihat tabel & hafalkan”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lldのだんと %2$lldのだんが にがてです。きょうは %3$lldのだん「ひょうを 見て おぼえる」から はじめましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld단·%2$lld단이 약해요. 오늘은 %3$lld단 「표 보고 외우기」부터 권해요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bảng nhân %1$lld và %2$lld còn yếu. Hôm nay hãy bắt đầu bảng nhân %3$lld với “Xem bảng và học thuộc”."
+          }
+        }
+      }
+    },
+    "%lld단으로" : {
+      "comment" : "섬 시트 게임 타일 아래 줄 — 그 단으로 시작",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "with table %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld के पहाड़े से"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "dengan perkalian %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldのだんで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld단으로"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "với bảng nhân %lld"
           }
         }
       }
@@ -1626,7 +1795,49 @@
         }
       }
     },
-    "%lld문제" : {
+    "%lld단이 약해요. 오늘은 %lld단 「표 보고 외우기」부터 권해요." : {
+      "comment" : "보호자 리포트 한마디 — 약한 단 하나. 두 %lld 모두 같은 단. 「표 보고 외우기」는 섬 시트의 배우기 타일 이름",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Table %1$lld needs work. Today, start table %2$lld with “Look & learn”."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld का पहाड़ा कमज़ोर है। आज %2$lld के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perkalian %1$lld masih lemah. Hari ini mulai perkalian %2$lld dengan “Lihat tabel & hafalkan”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lldのだんが にがてです。きょうは %2$lldのだん「ひょうを 見て おぼえる」から はじめましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld단이 약해요. 오늘은 %2$lld단 「표 보고 외우기」부터 권해요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bảng nhân %1$lld còn yếu. Hôm nay hãy bắt đầu bảng nhân %2$lld với “Xem bảng và học thuộc”."
+          }
+        }
+      }
+    },
+    "%lld마리" : {
+      "comment" : "보물 탭 최고 기록 — 구구 몬스터에서 물리친 몬스터 수",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -1634,13 +1845,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld problem"
+                  "value" : "%lld monster"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld problems"
+                  "value" : "%lld monsters"
                 }
               }
             }
@@ -1652,13 +1863,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld सवाल"
+                  "value" : "%lld मॉन्स्टर"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld सवाल"
+                  "value" : "%lld मॉन्स्टर"
                 }
               }
             }
@@ -1670,7 +1881,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld soal"
+                  "value" : "%lld monster"
                 }
               }
             }
@@ -1679,13 +1890,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lldもん"
+            "value" : "%lldひき"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld문제"
+            "value" : "%lld마리"
           }
         },
         "vi" : {
@@ -1694,7 +1905,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld câu hỏi"
+                  "value" : "%lld quái vật"
                 }
               }
             }
@@ -1887,82 +2098,6 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Bạn đã trả lời đúng %lld câu! "
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld번" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld miss"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld misses"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld बार"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld बार"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld kali"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%lld回"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld lần"
                 }
               }
             }
@@ -2401,6 +2536,71 @@
         }
       }
     },
+    "%lld일째" : {
+      "comment" : "홈 연속 칩 — 연속 학습 일수",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld दिन"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld दिन"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld hari"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld日め"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일째"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ngày"
+          }
+        }
+      }
+    },
     "%lld점" : {
       "localizations" : {
         "en" : {
@@ -2477,7 +2677,8 @@
         }
       }
     },
-    "%lld초 제한" : {
+    "%lld칸" : {
+      "comment" : "보물 탭 최고 기록 — 구구 계단에서 오른 칸 수",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -2485,13 +2686,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld sec limit"
+                  "value" : "%lld step"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld sec limit"
+                  "value" : "%lld steps"
                 }
               }
             }
@@ -2503,13 +2704,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld सेकंड की सीमा"
+                  "value" : "%lld सीढ़ी"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld सेकंड की सीमा"
+                  "value" : "%lld सीढ़ियाँ"
                 }
               }
             }
@@ -2521,7 +2722,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Batas %lld detik"
+                  "value" : "%lld anak tangga"
                 }
               }
             }
@@ -2530,13 +2731,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lldびょう せいげん"
+            "value" : "%lldだん"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld초 제한"
+            "value" : "%lld칸"
           }
         },
         "vi" : {
@@ -2545,7 +2746,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Giới hạn %lld giây"
+                  "value" : "%lld bậc"
                 }
               }
             }
@@ -2592,9 +2793,6 @@
           }
         }
       }
-    },
-    "/ %lld" : {
-      "shouldTranslate" : false
     },
     "0" : {
       "shouldTranslate" : false
@@ -2806,7 +3004,7 @@
         }
       }
     },
-    "2~9단 모두 마스터" : {
+    "2~19단 모두 마스터" : {
       "comment" : "업적 설명",
       "localizations" : {
         "en" : {
@@ -2843,46 +3041,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Thành thạo mọi bảng nhân từ 2 đến 19"
-          }
-        }
-      }
-    },
-    "2~9단을 골고루 섞어서" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "An even mix of tables 2–19"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "2–19 तक सभी पहाड़ों का बराबर मिश्रण"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Campuran merata perkalian 2–19"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "2〜19のだんを まんべんなく まぜて"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2~19단을 골고루 섞어서"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Trộn đều các bảng nhân từ 2 đến 19"
           }
         }
       }
@@ -3129,6 +3287,46 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Học 3 ngày liên tiếp"
+          }
+        }
+      }
+    },
+    "3초 동안 길게 누르세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Press and hold for 3 seconds"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3 सेकंड तक दबाकर रखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekan dan tahan selama 3 detik"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3びょう ながおし してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3초 동안 길게 누르세요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nhấn giữ trong 3 giây"
           }
         }
       }
@@ -3706,46 +3904,6 @@
         }
       }
     },
-    "Lv.%lld · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lv.%1$lld · %2$@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्तर %1$lld · %2$@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lv.%1$lld · %2$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lv.%1$lld · %2$@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lv.%1$lld · %2$@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cấp %1$lld · %2$@"
-          }
-        }
-      }
-    },
     "OX 퀴즈" : {
       "comment" : "모드 이름",
       "localizations" : {
@@ -4072,46 +4230,6 @@
         }
       }
     },
-    "가볍게 — 한 판(10문제)이면 거의 채워요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Easy — one round (10 problems) almost does it"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आसान — एक दौर (10 सवाल) से लगभग पूरा"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ringan — satu ronde (10 soal) hampir memenuhi target"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "かるめ — 1回（10もん）で ほぼ たっせい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "가볍게 — 한 판(10문제)이면 거의 채워요"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nhẹ nhàng — một lượt (10 câu) gần đủ rồi"
-          }
-        }
-      }
-    },
     "가짐" : {
       "localizations" : {
         "en" : {
@@ -4233,46 +4351,6 @@
         }
       }
     },
-    "게임" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Games"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "खेल"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Permainan"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ゲーム"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "게임"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Trò chơi"
-          }
-        }
-      }
-    },
     "게임 모드 전부 해제" : {
       "localizations" : {
         "en" : {
@@ -4313,7 +4391,7 @@
         }
       }
     },
-    "게임에서 별 %lld개 모으기" : {
+    "게임에서 코인 %lld개 모으기" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -4321,13 +4399,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Collect %lld star in games"
+                  "value" : "Collect %lld coin in games"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Collect %lld stars in games"
+                  "value" : "Collect %lld coins in games"
                 }
               }
             }
@@ -4339,13 +4417,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "गेम में %lld तारा जमा करें"
+                  "value" : "गेम में %lld सिक्का जमा करें"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "गेम में %lld तारे जमा करें"
+                  "value" : "गेम में %lld सिक्के जमा करें"
                 }
               }
             }
@@ -4357,7 +4435,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Kumpulkan %lld bintang di permainan"
+                  "value" : "Kumpulkan %lld koin di permainan"
                 }
               }
             }
@@ -4366,13 +4444,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ゲームで ほしを %lldこ あつめよう"
+            "value" : "ゲームで コインを %lldこ あつめよう"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "게임에서 별 %lld개 모으기"
+            "value" : "게임에서 코인 %lld개 모으기"
           }
         },
         "vi" : {
@@ -4381,10 +4459,50 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Thu %lld sao trong trò chơi"
+                  "value" : "Thu %lld xu trong trò chơi"
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "결제·초기화·계정 삭제는 안에서 한 번 더 확인해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Purchases, resets and account deletion ask again inside."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खरीदारी, रीसेट और खाता हटाने से पहले अंदर फिर से पुष्टि होगी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian, reset, dan hapus akun akan dikonfirmasi sekali lagi di dalam."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "けっさい・リセット・アカウントさくじょは 中で もう一ど かくにんします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결제·초기화·계정 삭제는 안에서 한 번 더 확인해요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thanh toán, đặt lại và xóa tài khoản sẽ được xác nhận thêm lần nữa bên trong."
           }
         }
       }
@@ -4701,6 +4819,47 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Không liên kết được vì không có phiên đăng nhập"
+          }
+        }
+      }
+    },
+    "계정·이용권" : {
+      "comment" : "보호자 설정 묶음 제목 — 평생 이용권·기록 지키기·버전",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Account & Pass"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खाता और पास"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Akun & Akses"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウント・パス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계정·이용권"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tài khoản và vé"
           }
         }
       }
@@ -5551,82 +5710,6 @@
         }
       }
     },
-    "구구 꾸미기, 모은 별 %lld개" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Gugu Dress-up, %lld star collected"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Gugu Dress-up, %lld stars collected"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "गुगु सजावट, %lld तारा जमा"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "गुगु सजावट, %lld तारे जमा"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Dandan Gugu, %lld bintang terkumpul"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "九九 きせかえ、あつめた ほし %lldこ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구구 꾸미기, 모은 별 %lld개"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Gugu Thay đồ, đã có %lld sao"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "구구 몬스터" : {
       "comment" : "게임 이름",
       "localizations" : {
@@ -6315,42 +6398,43 @@
         }
       }
     },
-    "기기 설정" : {
+    "기기 따라" : {
+      "comment" : "테마 선택지 — 기기의 밝은·어두운 모드를 따름",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "System"
+            "value" : "Match device"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "डिवाइस की सेटिंग"
+            "value" : "डिवाइस के अनुसार"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengaturan perangkat"
+            "value" : "Ikuti perangkat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "端末の設定"
+            "value" : "端末と おなじ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기기 설정"
+            "value" : "기기 따라"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cài đặt thiết bị"
+            "value" : "Theo thiết bị"
           }
         }
       }
@@ -6395,42 +6479,43 @@
         }
       }
     },
-    "기록 도전" : {
+    "기록 없음" : {
+      "comment" : "보호자 리포트 단 상태 — 최근 2주 동안 이 단 문제를 안 풂",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beat Your Best"
+            "value" : "No record"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड की चुनौती"
+            "value" : "कोई रिकॉर्ड नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tantang Rekor"
+            "value" : "Belum ada"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "きろくに ちょうせん"
+            "value" : "きろく なし"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록 도전"
+            "value" : "기록 없음"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Thử phá kỷ lục"
+            "value" : "Chưa có"
           }
         }
       }
@@ -6556,43 +6641,82 @@
         }
       }
     },
-    "꾸준히 하고 있어요. 취약 문제 복습으로 헷갈리는 문제를 정리해 보세요." : {
-      "comment" : "주간 리포트 보호자 팁",
+    "꾹 누르기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nice consistency! Use Review Weak Spots to sort out the tricky problems."
+            "value" : "Press & hold"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अच्छी नियमितता है। कठिन सवाल दोहराकर अपनी उलझन दूर करें।"
+            "value" : "दबाकर रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu sudah rajin belajar. Ulangi soal sulit agar makin paham."
+            "value" : "Tekan tahan"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "コツコツ続けていますね。「にがてふくしゅう」で間違えやすい問題を整理してみましょう。"
+            "value" : "ながおし"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "꾸준히 하고 있어요. 취약 문제 복습으로 헷갈리는 문제를 정리해 보세요."
+            "value" : "꾹 누르기"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bạn đang học rất đều đặn. Ôn lại những câu hay nhầm để nắm chắc hơn nhé."
+            "value" : "Nhấn giữ"
+          }
+        }
+      }
+    },
+    "꾹 누르는 중…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Holding…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दबाए रखें…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menahan…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おしています…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꾹 누르는 중…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đang giữ…"
           }
         }
       }
@@ -6829,6 +6953,47 @@
         }
       }
     },
+    "낮" : {
+      "comment" : "테마 선택지 — 밝은 화면(낮 하늘)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Day"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ひる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "낮"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ngày"
+          }
+        }
+      }
+    },
     "내 답 %lld" : {
       "localizations" : {
         "en" : {
@@ -6990,6 +7155,46 @@
         }
       }
     },
+    "놀기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Play"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खेलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bermain"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "あそぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "놀기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chơi"
+          }
+        }
+      }
+    },
     "누적 100문제 정답" : {
       "comment" : "업적 설명",
       "localizations" : {
@@ -7072,42 +7277,83 @@
         }
       }
     },
-    "눌러서 목표 보기" : {
+    "눌러서 %@ 시작" : {
+      "comment" : "홈 미션 구슬 도움말 — %@ = 게임 이름",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tap to see goals"
+            "value" : "Tap to start %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लक्ष्य देखने के लिए छुएँ"
+            "value" : "%@ शुरू करने के लिए टैप करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ketuk untuk melihat target"
+            "value" : "Ketuk untuk mulai %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "タップして もくひょうを 見る"
+            "value" : "タップして %@を はじめる"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "눌러서 목표 보기"
+            "value" : "눌러서 %@ 시작"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chạm để xem mục tiêu"
+            "value" : "Chạm để bắt đầu %@"
+          }
+        }
+      }
+    },
+    "눌러서 모든 배지 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shows all badges"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी बैज देखने के लिए दबाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketuk untuk melihat semua lencana"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おすと ぜんぶの バッジが みられます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눌러서 모든 배지 보기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nhấn để xem tất cả huy hiệu"
           }
         }
       }
@@ -7148,6 +7394,86 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Chạm để bắt đầu ngay"
+          }
+        }
+      }
+    },
+    "눌러서 보호자 문 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens the grown-ups' door"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बड़ों का दरवाज़ा खोलने के लिए दबाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketuk untuk membuka pintu orang tua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おすと おうちの人の ドアが ひらきます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눌러서 보호자 문 열기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nhấn để mở cửa phụ huynh"
+          }
+        }
+      }
+    },
+    "눌러서 보호자 부르기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tap to call a grown-up"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभिभावक को बुलाने के लिए दबाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketuk untuk memanggil orang tua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "タップで おうちの人を よぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눌러서 보호자 부르기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chạm để gọi phụ huynh"
           }
         }
       }
@@ -7268,86 +7594,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Chạm để mở tủ đồ"
-          }
-        }
-      }
-    },
-    "눌러서 평생 이용권 보기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tap to see the Lifetime Pass"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आजीवन पास देखने के लिए छुएँ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ketuk untuk melihat Akses Seumur Hidup"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "タップで 買い切りパスを 見る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "눌러서 평생 이용권 보기"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chạm để xem Vé trọn đời"
-          }
-        }
-      }
-    },
-    "눌러서 하루 목표 바꾸기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tap to change your daily goal"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "दैनिक लक्ष्य बदलने के लिए छुएँ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ketuk untuk mengubah target harian"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "タップして 1日の もくひょうを かえる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "눌러서 하루 목표 바꾸기"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chạm để đổi mục tiêu mỗi ngày"
           }
         }
       }
@@ -7504,46 +7750,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bạn cũng có thể dùng email này để đăng nhập trên thiết bị khác. Tính năng lưu lịch sử học tập dành cho người có vé."
-          }
-        }
-      }
-    },
-    "다시 로그인이 필요해요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You need to sign in again"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "फिर से साइन इन करना होगा"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Perlu masuk kembali"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "もう一度ログインが必要です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 로그인이 필요해요"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cần đăng nhập lại"
           }
         }
       }
@@ -7749,42 +7955,42 @@
         }
       }
     },
-    "다크" : {
+    "다음에 할래요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dark"
+            "value" : "Maybe later"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "गहरा"
+            "value" : "बाद में करेंगे"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gelap"
+            "value" : "Nanti saja"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ダーク"
+            "value" : "また こんどに する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다크"
+            "value" : "다음에 할래요"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tối"
+            "value" : "Để lần sau"
           }
         }
       }
@@ -7829,42 +8035,42 @@
         }
       }
     },
-    "단 고르기" : {
+    "단 별 %lld개, 모두 %lld개" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a table"
+            "value" : "Table stars: %1$lld of %2$lld"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पहाड़ा चुनें"
+            "value" : "पहाड़ों के तारे: %2$lld में से %1$lld"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pilih perkalian"
+            "value" : "Bintang perkalian: %1$lld dari %2$lld"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "だんを えらぶ"
+            "value" : "だんの ほし %1$lldこ、ぜんぶで %2$lldこ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "단 고르기"
+            "value" : "단 별 %1$lld개, 모두 %2$lld개"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chọn bảng nhân"
+            "value" : "Sao bảng nhân: %1$lld trên %2$lld"
           }
         }
       }
@@ -7909,6 +8115,47 @@
         }
       }
     },
+    "단별 실력" : {
+      "comment" : "보호자 리포트 카드 제목",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skill by table"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर पहाड़े की पकड़"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kemampuan per perkalian"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "だんごとの 力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단별 실력"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kỹ năng theo bảng nhân"
+          }
+        }
+      }
+    },
     "단별로 별을 모아 완전 정복해요" : {
       "localizations" : {
         "en" : {
@@ -7945,46 +8192,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Thu thập sao để chinh phục từng bảng nhân"
-          }
-        }
-      }
-    },
-    "단을 누르면 연습 방법을 고를 수 있어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tap a table to choose how to practice"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभ्यास का तरीका चुनने के लिए पहाड़े को छुएँ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ketuk perkalian untuk memilih cara latihan"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "だんを タップすると れんしゅうの しかたを えらべるよ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "단을 누르면 연습 방법을 고를 수 있어요"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chạm vào bảng nhân để chọn cách luyện tập"
           }
         }
       }
@@ -8189,6 +8396,46 @@
         }
       }
     },
+    "더 놀고 싶으면 어른이랑 같이 열어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Want to play more? Let's open it with a grown-up."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "और खेलना है? बड़ों के साथ खोलें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mau main lagi? Buka bersama orang dewasa, ya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "もっと あそびたいなら、おうちの人と いっしょに ひらこう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더 놀고 싶으면 어른이랑 같이 열어요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Muốn chơi tiếp thì cùng mở với người lớn nhé."
+          }
+        }
+      }
+    },
     "도감에 등록!" : {
       "localizations" : {
         "en" : {
@@ -8225,46 +8472,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đã vào sổ quái vật!"
-          }
-        }
-      }
-    },
-    "도전 — 다섯 판쯤이면 채워요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Challenge — about five rounds to reach it"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "चुनौती — लगभग पाँच दौर में पूरा"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Menantang — sekitar lima ronde untuk mencapainya"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "チャレンジ — 5回くらいで たっせい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "도전 — 다섯 판쯤이면 채워요"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Thử thách — khoảng năm lượt là đủ"
           }
         }
       }
@@ -8306,6 +8513,47 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đồng ý và bật"
+          }
+        }
+      }
+    },
+    "되돌릴 수 없는 일" : {
+      "comment" : "보호자 설정 묶음 제목 — 기록 초기화·계정 삭제(출생연도 확인 뒤 실행)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Can't be undone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जिन्हें वापस नहीं किया जा सकता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak bisa dibatalkan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "とりけせない そうさ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "되돌릴 수 없는 일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không thể hoàn tác"
           }
         }
       }
@@ -8471,42 +8719,83 @@
         }
       }
     },
-    "라이트" : {
+    "레벨 %lld" : {
+      "comment" : "홈 구구 발밑 레벨 딱지 낭독",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Light"
+            "value" : "Level %lld"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हल्का"
+            "value" : "स्तर %lld"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terang"
+            "value" : "Level %lld"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ライト"
+            "value" : "レベル %lld"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라이트"
+            "value" : "레벨 %lld"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sáng"
+            "value" : "Cấp %lld"
+          }
+        }
+      }
+    },
+    "레벨 %lld, %@, 다음 레벨까지 %lld XP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Level %1$lld, %2$@, %3$lld XP to next level"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्तर %1$lld, %2$@, अगले स्तर तक %3$lld XP"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Level %1$lld, %2$@, %3$lld XP menuju level berikutnya"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "レベル %1$lld、%2$@、つぎの レベルまで %3$lld XP"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 %1$lld, %2$@, 다음 레벨까지 %3$lld XP"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cấp %1$lld, %2$@, cần %3$lld XP để lên cấp"
           }
         }
       }
@@ -9075,42 +9364,83 @@
         }
       }
     },
-    "로드맵 순서대로 한 단씩" : {
+    "리포트" : {
+      "comment" : "보호자 화면 쪽 고르기 — 아이 학습 리포트",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "One table at a time, in roadmap order"
+            "value" : "Report"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सीखने की राह पर एक-एक पहाड़ा"
+            "value" : "रिपोर्ट"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Satu perkalian demi satu sesuai urutan"
+            "value" : "Laporan"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "じゅんばんに ひとつずつ"
+            "value" : "レポート"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "로드맵 순서대로 한 단씩"
+            "value" : "리포트"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Học từng bảng nhân theo lộ trình"
+            "value" : "Báo cáo"
+          }
+        }
+      }
+    },
+    "리포트·설정·이용권이 열려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens the report, settings and pass."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिपोर्ट, सेटिंग और पास खुलेंगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laporan, pengaturan, dan akses akan terbuka."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "レポート・設定・パスが ひらきます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "리포트·설정·이용권이 열려요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở báo cáo, cài đặt và vé sử dụng."
           }
         }
       }
@@ -9473,42 +9803,42 @@
         }
       }
     },
-    "매일 %@에 알려드릴게요. 프로필 > 설정에서 바꿀 수 있어요." : {
+    "매일 %@에 알려드릴게요. 보호자 > 설정·계정에서 바꿀 수 있어요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you every day at %@. You can change this in Profile > Settings."
+            "value" : "We'll remind you every day at %@. You can change this in Grown-ups > Settings & Account."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर दिन %@ पर याद दिलाएँगे। इसे प्रोफ़ाइल > सेटिंग में बदल सकते हैं।"
+            "value" : "हर दिन %@ पर याद दिलाएँगे। इसे अभिभावक > सेटिंग और खाता में बदल सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kami akan mengingatkan setiap hari pukul %@. Ubah di Profil > Pengaturan."
+            "value" : "Kami akan mengingatkan setiap hari pukul %@. Ubah di Orang tua > Pengaturan & Akun."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "毎日%@にお知らせします。プロフィール > 設定 で変更できます。"
+            "value" : "毎日%@にお知らせします。おうちの人 > 設定・アカウント で変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매일 %@에 알려드릴게요. 프로필 > 설정에서 바꿀 수 있어요."
+            "value" : "매일 %@에 알려드릴게요. 보호자 > 설정·계정에서 바꿀 수 있어요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sẽ nhắc bạn lúc %@ mỗi ngày. Có thể đổi tại Hồ sơ > Cài đặt."
+            "value" : "Sẽ nhắc bạn lúc %@ mỗi ngày. Có thể đổi tại Phụ huynh > Cài đặt và tài khoản."
           }
         }
       }
@@ -9670,6 +10000,86 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Thông báo khi báo cáo học tập hằng tuần sẵn sàng."
+          }
+        }
+      }
+    },
+    "먹구름 쫓기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clear the clouds"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "काले बादल भगाओ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usir awan gelap"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "くろくもを おいはらおう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먹구름 쫓기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Xua mây đen"
+          }
+        }
+      }
+    },
+    "먹구름 쫓기, 헷갈린 문제 %lld개 복습" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clear the clouds, review %lld tricky questions"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "काले बादल भगाओ, %lld मुश्किल सवाल दोहराओ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usir awan gelap, ulangi %lld soal yang sulit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "くろくもを おいはらおう、まちがえた もんだい %lldもんを ふくしゅう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먹구름 쫓기, 헷갈린 문제 %lld개 복습"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Xua mây đen, ôn lại %lld câu dễ nhầm"
           }
         }
       }
@@ -9917,127 +10327,88 @@
         }
       }
     },
-    "모든 단 별 3개! %@" : {
+    "모든 단을 잘해요! 섞어서 60초 챌린지에 도전해 보세요." : {
+      "comment" : "보호자 리포트 한마디 — 약한 단 없고 모든 단 별 3개",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "3 stars on every table! %@"
+            "value" : "Great at every table! Try the 60-Second Challenge with mixed tables."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर पहाड़े में 3 तारे! %@"
+            "value" : "सभी पहाड़े बढ़िया! मिलाकर 60 सेकंड की चुनौती आज़माएँ।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "3 bintang di semua perkalian! %@"
+            "value" : "Semua perkalian sudah bagus! Coba Tantangan 60 Detik dengan campuran."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ぜんぶの だんで ほし3こ！ %@"
+            "value" : "どの だんも よく できています！ミックスで 60びょうチャレンジに ちょうせんしてみましょう。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 단 별 3개! %@"
+            "value" : "모든 단을 잘해요! 섞어서 60초 챌린지에 도전해 보세요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "3 sao ở mọi bảng nhân! %@"
+            "value" : "Giỏi tất cả các bảng nhân! Hãy thử Thử thách 60 giây với bảng trộn."
           }
         }
       }
     },
-    "모든 모드와 구구 계단·구구 몬스터 · 한 번 구매로 계속" : {
+    "모은 코인 %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All modes & Gugu Stairs · Gugu Monsters · buy once, keep playing"
+            "value" : "Total coins %lld"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी खेल, गुगु सीढ़ियाँ और गुगु मॉन्स्टर · एक खरीद, हमेशा साथ"
+            "value" : "कुल सिक्के %lld"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua mode, Tangga Gugu, dan Monster Gugu · sekali beli selamanya"
+            "value" : "Total koin %lld"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "すべてのモードと九九かいだん・九九モンスター・一度の購入でずっと"
+            "value" : "あつめた コイン %lld"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 모드와 구구 계단·구구 몬스터 · 한 번 구매로 계속"
+            "value" : "모은 코인 %lld"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mọi chế độ, Gugu Cầu thang và Gugu Quái vật · Mua một lần, dùng mãi"
+            "value" : "Tổng xu %lld"
           }
         }
       }
     },
-    "모은 별 %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Total stars %lld"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "कुल तारे %lld"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Total bintang %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "あつめた ほし %lld"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "모은 별 %lld"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tổng sao %lld"
-          }
-        }
-      }
-    },
-    "모은 별 %lld개" : {
+    "모은 코인 %lld개" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -10045,13 +10416,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld star collected"
+                  "value" : "%lld coin collected"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld stars collected"
+                  "value" : "%lld coins collected"
                 }
               }
             }
@@ -10063,13 +10434,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld तारा जमा"
+                  "value" : "%lld सिक्का जमा"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld तारे जमा"
+                  "value" : "%lld सिक्के जमा"
                 }
               }
             }
@@ -10081,7 +10452,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld bintang terkumpul"
+                  "value" : "%lld koin terkumpul"
                 }
               }
             }
@@ -10090,13 +10461,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "あつめた ほし %lldこ"
+            "value" : "あつめた コイン %lldこ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모은 별 %lld개"
+            "value" : "모은 코인 %lld개"
           }
         },
         "vi" : {
@@ -10105,10 +10476,51 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Đã có %lld sao"
+                  "value" : "Đã có %lld xu"
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "모험 지도" : {
+      "comment" : "지도 탭 머리 제목",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adventure Map"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रोमांच का नक्शा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peta Petualangan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ぼうけんの ちず"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모험 지도"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bản đồ phiêu lưu"
           }
         }
       }
@@ -10150,86 +10562,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Trụ vững với 3 mạng! Mỗi câu sai mất một trái tim."
-          }
-        }
-      }
-    },
-    "목표 달성! 멋져요 🎉" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Goal reached! Awesome 🎉"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "लक्ष्य पूरा! बहुत खूब 🎉"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Target tercapai! Hebat 🎉"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "もくひょう たっせい！すごい 🎉"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 달성! 멋져요 🎉"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Đạt mục tiêu rồi! Tuyệt lắm 🎉"
-          }
-        }
-      }
-    },
-    "목표 바꾸기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Change goal"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "लक्ष्य बदलें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ubah target"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "もくひょうを かえる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 바꾸기"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Đổi mục tiêu"
           }
         }
       }
@@ -10386,6 +10718,46 @@
         }
       }
     },
+    "몬스터 도감" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Monster Book"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मॉन्स्टर संग्रह"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buku monster"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "モンスターずかん"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "몬스터 도감"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sổ quái vật"
+          }
+        }
+      }
+    },
     "몬스터 도감 %lld/%lld" : {
       "localizations" : {
         "en" : {
@@ -10422,6 +10794,46 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sổ quái vật %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "몬스터 도감, %lld종 중 %lld종 만남" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Monster Book, met %2$lld of %1$lld kinds"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मॉन्स्टर संग्रह, %1$lld में से %2$lld से मिले"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buku monster, bertemu %2$lld dari %1$lld jenis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "モンスターずかん、%1$lldしゅるいの うち %2$lldしゅるいに あった"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "몬스터 도감, %1$lld종 중 %2$lld종 만남"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sổ quái vật, đã gặp %2$lld trên %1$lld loài"
           }
         }
       }
@@ -10942,42 +11354,42 @@
         }
       }
     },
-    "받은 별" : {
+    "받은 코인" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stars earned"
+            "value" : "Coins earned"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मिले तारे"
+            "value" : "मिले सिक्के"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bintang didapat"
+            "value" : "Koin didapat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "もらった ほし"
+            "value" : "もらった コイン"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "받은 별"
+            "value" : "받은 코인"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sao nhận được"
+            "value" : "Xu nhận được"
           }
         }
       }
@@ -11023,42 +11435,203 @@
         }
       }
     },
-    "배우기부터 게임까지, 모두 구구단 연습이 돼요." : {
+    "밤" : {
+      "comment" : "테마 선택지 — 어두운 화면(밤하늘)",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From learning to games, it's all times table practice."
+            "value" : "Night"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सीखने से खेलने तक, हर चीज़ में पहाड़ों का अभ्यास है।"
+            "value" : "रात"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dari belajar sampai bermain, semuanya melatih perkalian."
+            "value" : "Malam"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "まなぶのも ゲームも、ぜんぶ 九九の れんしゅうに なるよ。"
+            "value" : "よる"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "배우기부터 게임까지, 모두 구구단 연습이 돼요."
+            "value" : "밤"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Từ học bài đến trò chơi, tất cả đều giúp luyện bảng nhân."
+            "value" : "Đêm"
+          }
+        }
+      }
+    },
+    "배우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Learn"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सीखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Belajar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "まなぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배우기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Học"
+          }
+        }
+      }
+    },
+    "배지" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Badges"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैज"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lencana"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "バッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Huy hiệu"
+          }
+        }
+      }
+    },
+    "배지, %lld개 중 %lld개" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Badges, %2$lld of %1$lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैज, %1$lld में से %2$lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lencana, %2$lld dari %1$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "バッジ、%1$lldこの うち %2$lldこ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지, %1$lld개 중 %2$lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Huy hiệu, %2$lld trên %1$lld"
+          }
+        }
+      }
+    },
+    "배지를 받았어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You got a badge"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैज मिल गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu dapat lencana"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "バッジを もらったよ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지를 받았어요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đã nhận huy hiệu"
           }
         }
       }
@@ -11261,234 +11834,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tháo ra"
-          }
-        }
-      }
-    },
-    "별 %lld개 더 모아요" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Collect %lld more star"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Collect %lld more stars"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld और तारा जमा करें"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld और तारे जमा करें"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Kumpulkan %lld bintang lagi"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ほしを あと %lldこ あつめよう"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별 %lld개 더 모아요"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Gom thêm %lld sao nhé"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "별 %lld개로 사기" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Buy for %lld star"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Buy for %lld stars"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld तारे में खरीदें"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld तारों में खरीदें"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Beli dengan %lld bintang"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ほし %lldこで かう"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별 %lld개로 사기"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Mua với %lld sao"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "별 %lld개를 받았어요!" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "You got %lld star!"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "You got %lld stars!"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "आपको %lld तारा मिला!"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "आपको %lld तारे मिले!"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Kamu dapat %lld bintang!"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ほしを %lldこ もらったよ！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "별 %lld개를 받았어요!"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Bạn nhận được %lld sao!"
-                }
-              }
-            }
           }
         }
       }
@@ -11735,42 +12080,42 @@
         }
       }
     },
-    "보통 — 두 판쯤이면 채워요" : {
+    "보호자" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Normal — about two rounds to reach it"
+            "value" : "Grown-ups"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सामान्य — लगभग दो दौर में पूरा"
+            "value" : "अभिभावक"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sedang — sekitar dua ronde untuk mencapainya"
+            "value" : "Orang tua"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ふつう — 2回くらいで たっせい"
+            "value" : "おうちの人"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보통 — 두 판쯤이면 채워요"
+            "value" : "보호자"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vừa sức — khoảng hai lượt là đủ"
+            "value" : "Phụ huynh"
           }
         }
       }
@@ -11812,6 +12157,86 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Khi xác minh tài khoản phụ huynh, lịch sử sẽ được lưu an toàn."
+          }
+        }
+      }
+    },
+    "보호자 문 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open the grown-ups' door"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बड़ों का दरवाज़ा खोलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka pintu orang tua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おうちの人の ドアを ひらく"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보호자 문 열기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở cửa phụ huynh"
+          }
+        }
+      }
+    },
+    "보호자 부르기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Call a grown-up"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभिभावक को बुलाओ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panggil orang tua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おうちの人を よぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보호자 부르기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gọi phụ huynh"
           }
         }
       }
@@ -12017,42 +12442,42 @@
         }
       }
     },
-    "보호자 이메일로 확인해 주세요" : {
+    "보호자 전용" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Please verify with a parent's email"
+            "value" : "Grown-ups only"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभिभावक के ईमेल से पुष्टि करें"
+            "value" : "सिर्फ़ अभिभावकों के लिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verifikasi dengan email orang tua"
+            "value" : "Khusus orang tua"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "保護者のメールアドレスで確認してください"
+            "value" : "おうちの人 せんよう"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보호자 이메일로 확인해 주세요"
+            "value" : "보호자 전용"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vui lòng xác minh bằng email phụ huynh"
+            "value" : "Chỉ dành cho phụ huynh"
           }
         }
       }
@@ -12138,46 +12563,6 @@
         }
       }
     },
-    "보호자 한마디. %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tip for parents. %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभिभावक के लिए सुझाव। %@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Catatan untuk orang tua. %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "保護者へのひとこと。%@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보호자 한마디. %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lời nhắn cho phụ huynh. %@"
-          }
-        }
-      }
-    },
     "보호자 확인" : {
       "comment" : "알림 설정 문구",
       "localizations" : {
@@ -12219,6 +12604,46 @@
         }
       }
     },
+    "보호자에게 이 화면을 보여 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Show this screen to a grown-up."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह स्क्रीन किसी अभिभावक को दिखाओ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tunjukkan layar ini ke orang tua."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おうちの人に この がめんを 見せてね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보호자에게 이 화면을 보여 주세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hãy cho phụ huynh xem màn hình này."
+          }
+        }
+      }
+    },
     "보호자의 출생연도 4자리를 입력해 주세요." : {
       "comment" : "알림 설정 문구",
       "localizations" : {
@@ -12256,86 +12681,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Vui lòng nhập năm sinh của phụ huynh gồm 4 chữ số."
-          }
-        }
-      }
-    },
-    "복습 시작" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Start review"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "दोहराना शुरू करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mulai mengulang"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ふくしゅう スタート"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "복습 시작"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bắt đầu ôn tập"
-          }
-        }
-      }
-    },
-    "복습하기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Review"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "दोहराएँ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ulangi pelajaran"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "復習する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "복습하기"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ôn tập"
           }
         }
       }
@@ -12417,46 +12762,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tìm số còn thiếu"
-          }
-        }
-      }
-    },
-    "빠른 학습 시작" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quick Start"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "झटपट अभ्यास शुरू करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mulai latihan cepat"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "クイックスタート"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "빠른 학습 시작"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bắt đầu học nhanh"
           }
         }
       }
@@ -12577,46 +12882,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Xác nhận xóa"
-          }
-        }
-      }
-    },
-    "새 게임" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "New game"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नया खेल"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Permainan baru"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "新しい ゲーム"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 게임"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ván mới"
           }
         }
       }
@@ -13026,6 +13291,47 @@
         }
       }
     },
+    "섞어서 가 볼까?" : {
+      "comment" : "홈 말풍선 — 모든 단을 다 했을 때 섞어서 권유",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mixed tables, let’s go!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चलो, मिलाकर करें!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ayo, campuran!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ミックス、いってみる？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섞어서 가 볼까?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trộn bảng nhé!"
+          }
+        }
+      }
+    },
     "섞어서 시작해요" : {
       "localizations" : {
         "en" : {
@@ -13066,82 +13372,42 @@
         }
       }
     },
-    "섞어서, 2~9단 골고루" : {
+    "섞어서, 모든 단 골고루" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mixed, tables 2–19 evenly"
+            "value" : "Mixed, all tables evenly"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "2–19 तक सभी पहाड़े मिलाकर"
+            "value" : "मिलाकर, सभी पहाड़े बराबर"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campuran merata perkalian 2–19"
+            "value" : "Campuran, semua perkalian merata"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ミックス、2〜19のだんを まんべんなく"
+            "value" : "ミックス、ぜんぶの だんを まんべんなく"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "섞어서, 2~19단 골고루"
+            "value" : "섞어서, 모든 단 골고루"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trộn đều bảng nhân từ 2 đến 19"
-          }
-        }
-      }
-    },
-    "설정" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Settings"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सेटिंग"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pengaturan"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "設定"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cài đặt"
+            "value" : "Trộn bảng, ôn đều mọi bảng"
           }
         }
       }
@@ -13266,6 +13532,47 @@
         }
       }
     },
+    "설정·계정" : {
+      "comment" : "보호자 화면 쪽 고르기 — 설정과 계정·이용권",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Settings & Account"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेटिंग और खाता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pengaturan & Akun"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "設定・アカウント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정·계정"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cài đặt và tài khoản"
+          }
+        }
+      }
+    },
     "성장하는 학습자" : {
       "comment" : "레벨 칭호",
       "localizations" : {
@@ -13347,46 +13654,6 @@
         }
       }
     },
-    "소리와 진동" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sound & Haptics"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आवाज़ और कंपन"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suara dan getaran"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "サウンドと振動"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "소리와 진동"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Âm thanh và rung"
-          }
-        }
-      }
-    },
     "속도가 곧 점수! 빠르게 풀수록 XP가 올라가요." : {
       "comment" : "모드 선택 시 하단 설명",
       "localizations" : {
@@ -13424,46 +13691,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Càng nhanh càng nhiều điểm! Giải càng nhanh, XP càng cao."
-          }
-        }
-      }
-    },
-    "속도와 집중력으로 최고 기록" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Beat your best with speed and focus"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "तेज़ी और ध्यान से नया रिकॉर्ड"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pecahkan rekor dengan kecepatan dan konsentrasi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "はやさと しゅうちゅうで さいこうきろく"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "속도와 집중력으로 최고 기록"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Phá kỷ lục bằng tốc độ và sự tập trung"
           }
         }
       }
@@ -14275,6 +14502,46 @@
         }
       }
     },
+    "아래 버튼을 3초 동안 꾹 눌러 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Press and hold the button below for 3 seconds."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नीचे दिए बटन को 3 सेकंड तक दबाकर रखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekan dan tahan tombol di bawah selama 3 detik."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下の ボタンを 3びょう ながおし してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 버튼을 3초 동안 꾹 눌러 주세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nhấn giữ nút bên dưới trong 3 giây."
+          }
+        }
+      }
+    },
     "아이 계정의 학습 기록은 서버에 올리지 않아요." : {
       "comment" : "설정 기록 보관 안내",
       "localizations" : {
@@ -14312,6 +14579,86 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Lịch sử học tập của tài khoản trẻ em không được tải lên máy chủ."
+          }
+        }
+      }
+    },
+    "아이 화면으로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Back to kids"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बच्चे की स्क्रीन पर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ke layar anak"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "子どもの 画面へ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이 화면으로"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Về màn hình của bé"
+          }
+        }
+      }
+    },
+    "아이 화면으로 돌아가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Back to the kids' screen"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बच्चे की स्क्रीन पर लौटें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kembali ke layar anak"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "子どもの 画面に もどる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이 화면으로 돌아가기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quay lại màn hình của bé"
           }
         }
       }
@@ -14429,46 +14776,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đóng hướng dẫn"
-          }
-        }
-      }
-    },
-    "안녕하세요 👋" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hi there 👋"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नमस्ते 👋"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Halo 👋"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "こんにちは 👋"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "안녕하세요 👋"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Xin chào 👋"
           }
         }
       }
@@ -14715,46 +15022,6 @@
         }
       }
     },
-    "앱 정보" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "About"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ऐप की जानकारी"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Info aplikasi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "アプリ情報"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앱 정보"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Thông tin ứng dụng"
-          }
-        }
-      }
-    },
     "약점 복습" : {
       "comment" : "학습 알림 제목",
       "localizations" : {
@@ -14792,6 +15059,129 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ôn câu hay nhầm"
+          }
+        }
+      }
+    },
+    "약한 단" : {
+      "comment" : "보호자 리포트 — 약한 단 딱지 줄 머리",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Needs work"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कमज़ोर पहाड़े"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perkalian lemah"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "にがてな だん"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "약한 단"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bảng còn yếu"
+          }
+        }
+      }
+    },
+    "약한 단은 없어요. 오늘은 %lld단을 연습해 보세요." : {
+      "comment" : "보호자 리포트 한마디 — 약한 단 없음, %lld 는 오늘의 섬(다음에 연습할 단)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No weak tables. Today, practice table %lld."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई पहाड़ा कमज़ोर नहीं है। आज %lld का पहाड़ा अभ्यास करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada perkalian yang lemah. Hari ini latih perkalian %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "にがてな だんは ありません。きょうは %lldのだんを れんしゅうしましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "약한 단은 없어요. 오늘은 %lld단을 연습해 보세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Không có bảng nhân nào còn yếu. Hôm nay hãy luyện bảng nhân %lld."
+          }
+        }
+      }
+    },
+    "약해요" : {
+      "comment" : "보호자 리포트 단 상태 — 최근 2주 정확도 70% 미만",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weak"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कमज़ोर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lemah"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "にがて"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "약해요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Còn yếu"
           }
         }
       }
@@ -14878,82 +15268,42 @@
         }
       }
     },
-    "어떻게 놀아볼까요?" : {
+    "어른이랑 같이 열어요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How do you want to play?"
+            "value" : "Let's open it with a grown-up"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कैसे खेलना चाहेंगे?"
+            "value" : "बड़ों के साथ खोलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mau bermain apa?"
+            "value" : "Buka bersama orang dewasa"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "どうやって あそぶ？"
+            "value" : "おうちの人と いっしょに ひらこう"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "어떻게 놀아볼까요?"
+            "value" : "어른이랑 같이 열어요"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mình chơi thế nào nhỉ?"
-          }
-        }
-      }
-    },
-    "어떻게 연습할까요?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "How do you want to practice?"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "कैसे अभ्यास करेंगे?"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mau latihan bagaimana?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "どうやって れんしゅうする？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "어떻게 연습할까요?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mình luyện thế nào nhỉ?"
+            "value" : "Cùng mở với người lớn nhé"
           }
         }
       }
@@ -15035,86 +15385,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nhận tin quan trọng như cập nhật và bảo trì."
-          }
-        }
-      }
-    },
-    "업적 (%lld/%lld)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Achievements (%1$lld/%2$lld)"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "उपलब्धियाँ (%1$lld/%2$lld)"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pencapaian (%1$lld/%2$lld)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "じっせき (%1$lld/%2$lld)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "업적 (%1$lld/%2$lld)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Thành tích (%1$lld/%2$lld)"
-          }
-        }
-      }
-    },
-    "업적 달성" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Achievement unlocked"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "उपलब्धि हासिल की"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pencapaian diraih"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "じっせき たっせい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "업적 달성"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Đạt thành tích"
           }
         }
       }
@@ -15281,42 +15551,43 @@
         }
       }
     },
-    "열심히 — 세 판쯤이면 채워요" : {
+    "연습 중" : {
+      "comment" : "보호자 리포트 단 상태 — 문제가 적거나 정확도 70~89%",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hard — about three rounds to reach it"
+            "value" : "Practicing"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मेहनत — लगभग तीन दौर में पूरा"
+            "value" : "अभ्यास जारी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rajin — sekitar tiga ronde untuk mencapainya"
+            "value" : "Berlatih"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "がんばる — 3回くらいで たっせい"
+            "value" : "れんしゅう中"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "열심히 — 세 판쯤이면 채워요"
+            "value" : "연습 중"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chăm chỉ — khoảng ba lượt là đủ"
+            "value" : "Đang luyện"
           }
         }
       }
@@ -15438,166 +15709,6 @@
         }
       }
     },
-    "오늘 추천" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Today's pick"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज का सुझाव"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saran hari ini"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "きょうの おすすめ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 추천"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gợi ý hôm nay"
-          }
-        }
-      }
-    },
-    "오늘 추천 %@, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Today's pick: %1$@, %2$@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज का सुझाव %1$@, %2$@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saran hari ini %1$@, %2$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "きょうの おすすめ %1$@、%2$@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 추천 %1$@, %2$@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gợi ý hôm nay: %1$@, %2$@"
-          }
-        }
-      }
-    },
-    "오늘 추천 단" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Today's table"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज का सुझाया पहाड़ा"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Perkalian pilihan hari ini"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "きょうの おすすめの だん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 추천 단"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bảng nhân gợi ý hôm nay"
-          }
-        }
-      }
-    },
-    "오늘도 구구단 한 판!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A round of times tables today!"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज भी एक दौर पहाड़े!"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Main perkalian lagi hari ini!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "きょうも 九九を 1回！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘도 구구단 한 판!"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hôm nay lại chơi bảng nhân nhé!"
-          }
-        }
-      }
-    },
     "오늘도 한 판 어때요? 목표는 정답 %lld개예요." : {
       "comment" : "학습 알림 본문 — %lld 는 하루 목표 정답 수",
       "localizations" : {
@@ -15675,6 +15786,46 @@
         }
       }
     },
+    "오늘은 여기!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Here today!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज यहाँ!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hari ini di sini!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "きょうは ここ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 여기!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hôm nay ở đây!"
+          }
+        }
+      }
+    },
     "오늘의 구구단" : {
       "comment" : "학습 알림 제목",
       "localizations" : {
@@ -15712,86 +15863,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bảng nhân hôm nay"
-          }
-        }
-      }
-    },
-    "오늘의 목표" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Today's Goal"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज का लक्ष्य"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Target hari ini"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "きょうの もくひょう"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘의 목표"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mục tiêu hôm nay"
-          }
-        }
-      }
-    },
-    "오늘의 목표, 정답 %lld개 중 %lld개" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Today's goal: %2$lld of %1$lld correct"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज का लक्ष्य, %1$lld में से %2$lld सही जवाब"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Target hari ini, %2$lld dari %1$lld jawaban benar"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "きょうの もくひょう、正かい %1$lldもん中 %2$lldもん"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘의 목표, 정답 %1$lld개 중 %2$lld개"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mục tiêu hôm nay: đúng %2$lld trên %1$lld câu"
           }
         }
       }
@@ -15916,6 +15987,88 @@
         }
       }
     },
+    "오늘의 섬" : {
+      "comment" : "지도 칸 낭독 뒤에 붙는 말",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Today's island"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज का द्वीप"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulau hari ini"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "きょうの しま"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 섬"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đảo hôm nay"
+          }
+        }
+      }
+    },
+    "오늘의 섬, %@" : {
+      "comment" : "홈 말풍선 낭독 — %@ = 5단 또는 섞어서",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Today’s island, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज का द्वीप, %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulau hari ini, %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "きょうの しま、%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 섬, %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đảo hôm nay, %@"
+          }
+        }
+      }
+    },
     "오답. %@" : {
       "localizations" : {
         "en" : {
@@ -15993,46 +16146,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Lâu rồi mới gặp! Bắt đầu nhẹ nhàng với một lượt bảng nhân nhé?"
-          }
-        }
-      }
-    },
-    "오르고, 물리치며 구구단 연습" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Climb and battle to practice times tables"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "चढ़ते और हराते हुए पहाड़ों का अभ्यास"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Memanjat dan bertarung sambil berlatih perkalian"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "のぼって、たおして、九九を れんしゅう"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오르고, 물리치며 구구단 연습"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Leo cao, hạ quái vật, luyện bảng nhân"
           }
         }
       }
@@ -16235,6 +16348,46 @@
         }
       }
     },
+    "옷장" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Closet"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अलमारी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lemari"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "クローゼット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "옷장"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tủ đồ"
+          }
+        }
+      }
+    },
     "옷장 열기" : {
       "localizations" : {
         "en" : {
@@ -16275,42 +16428,42 @@
         }
       }
     },
-    "완료" : {
+    "옷장, 장신구 %lld개 중 %lld개 가짐" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Done"
+            "value" : "Closet, %2$lld of %1$lld accessories owned"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ"
+            "value" : "अलमारी, %1$lld में से %2$lld चीज़ें आपके पास"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selesai"
+            "value" : "Lemari, punya %2$lld dari %1$lld aksesori"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "完了"
+            "value" : "クローゼット、アクセサリー %1$lldこの うち %2$lldこ もっている"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "완료"
+            "value" : "옷장, 장신구 %1$lld개 중 %2$lld개 가짐"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hoàn tất"
+            "value" : "Tủ đồ, có %2$lld trên %1$lld phụ kiện"
           }
         }
       }
@@ -16717,46 +16870,6 @@
         }
       }
     },
-    "이메일로 로그인하면 새 기기에서도 이어서 쓸 수 있어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sign in with email to pick up where you left off on a new device"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ईमेल से साइन इन करके नए डिवाइस पर भी जारी रखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Masuk dengan email untuk melanjutkan di perangkat baru"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "メールでログインすると、新しい端末でも続きから使えます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이메일로 로그인하면 새 기기에서도 이어서 쓸 수 있어요"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Đăng nhập bằng email để tiếp tục trên thiết bị mới"
-          }
-        }
-      }
-    },
     "이메일을 먼저 연결하면 기록 보관을 켤 수 있어요." : {
       "comment" : "설정 기록 보관 안내",
       "localizations" : {
@@ -16919,6 +17032,47 @@
         }
       }
     },
+    "이번 주" : {
+      "comment" : "보호자 리포트 카드 제목 — 월~일",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This week"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस हफ़्ते"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minggu ini"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今週"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tuần này"
+          }
+        }
+      }
+    },
     "이번 주 도장" : {
       "localizations" : {
         "en" : {
@@ -16955,87 +17109,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Con dấu tuần này"
-          }
-        }
-      }
-    },
-    "이번 주 학습" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "This Week"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इस हफ़्ते का अभ्यास"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belajar Minggu Ini"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "今週の学習"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이번 주 학습"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Học tập tuần này"
-          }
-        }
-      }
-    },
-    "이번 주는 아직 기록이 없어요. 하루 5분, 한 판부터 함께 시작해 보세요." : {
-      "comment" : "주간 리포트 보호자 팁",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No activity yet this week. Start together with a single round — just five minutes a day."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इस हफ़्ते अभी कोई रिकॉर्ड नहीं है। रोज़ 5 मिनट, एक दौर से साथ शुरू करें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada catatan minggu ini. Mulailah bersama dengan satu ronde, 5 menit sehari."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "今週はまだ記録がありません。1日5分、1回分から一緒に始めてみましょう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이번 주는 아직 기록이 없어요. 하루 5분, 한 판부터 함께 시작해 보세요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tuần này chưa có lịch sử. Cùng bắt đầu một lượt, mỗi ngày 5 phút nhé."
           }
         }
       }
@@ -17198,46 +17271,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đang sử dụng"
-          }
-        }
-      }
-    },
-    "이용권" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Purchases"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "पास"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Akses"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "購入"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이용권"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vé sử dụng"
           }
         }
       }
@@ -17444,43 +17477,84 @@
         }
       }
     },
-    "자주 헷갈리는 문제는 %@. %lld단 표를 소리 내어 함께 외워 보세요." : {
-      "comment" : "주간 리포트 보호자 팁 — %@ 는 식(7 × 8), %lld 는 단",
+    "잘해요" : {
+      "comment" : "보호자 리포트 단 상태 — 최근 2주 정확도 90% 이상",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The trickiest one this week is %1$@. Try saying the %2$lld times table out loud together."
+            "value" : "Strong"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अक्सर उलझाने वाला सवाल है %1$@। साथ में %2$lld का पहाड़ा बोलकर याद करें।"
+            "value" : "मज़बूत"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soal yang sering membingungkan: %1$@. Coba hafalkan tabel perkalian %2$lld bersama dengan suara keras."
+            "value" : "Bagus"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "よく間違える問題は %1$@ です。%2$lldの段を声に出して一緒に覚えてみましょう。"
+            "value" : "とくい"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자주 헷갈리는 문제는 %1$@. %2$lld단 표를 소리 내어 함께 외워 보세요."
+            "value" : "잘해요"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Câu hay nhầm là %1$@. Hãy cùng đọc to bảng nhân %2$lld nhé."
+            "value" : "Giỏi"
+          }
+        }
+      }
+    },
+    "잘해요 기준 %lld%%" : {
+      "comment" : "보호자 리포트 — 잘해요 판정 정확도 기준(막대의 점선 자리)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strong at %lld%%+"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मज़बूत: %lld%% या अधिक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bagus: %lld%% ke atas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "とくい は %lld%% いじょう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잘해요 기준 %lld%%"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Giỏi từ %lld%%"
           }
         }
       }
@@ -17805,82 +17879,6 @@
         }
       }
     },
-    "정답 %lld개 더 풀면 달성!" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld more correct answer to go!"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld more correct answers to go!"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "बस %lld और सही जवाब देकर लक्ष्य पूरा करें!"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "बस %lld और सही जवाब देकर लक्ष्य पूरा करें!"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Tinggal %lld jawaban benar lagi!"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "あと %lldもんで たっせい！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정답 %lld개 더 풀면 달성!"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Đúng thêm %lld câu để đạt mục tiêu!"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "정답 발판으로 점프! 먹구름보다 높이 올라가요." : {
       "localizations" : {
         "en" : {
@@ -17958,6 +17956,47 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nhảy lên bậc đúng và leo cao hơn đám mây đen."
+          }
+        }
+      }
+    },
+    "정답 수" : {
+      "comment" : "보호자 리포트 이번 주 막대가 나타내는 값",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Correct answers"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सही जवाब"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jawaban benar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正かい数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답 수"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Số câu đúng"
           }
         }
       }
@@ -18042,47 +18081,6 @@
         }
       }
     },
-    "정확도가 아주 좋아요! 60초 챌린지로 속도에도 도전해 보세요." : {
-      "comment" : "주간 리포트 보호자 팁",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Great accuracy! Try the 60-Second Challenge to work on speed too."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "बहुत अच्छे सही जवाब! अब 60 सेकंड की चुनौती से तेज़ी भी आज़माएँ।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ketepatanmu hebat! Latih kecepatan juga di Tantangan 60 Detik."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "正答率がとても高いです！「60びょうチャレンジ」でスピードにも挑戦してみましょう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정확도가 아주 좋아요! 60초 챌린지로 속도에도 도전해 보세요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Độ chính xác rất tốt! Thử tăng tốc với Thử thách 60 giây nhé."
-          }
-        }
-      }
-    },
     "제한 시간 최대 점수" : {
       "comment" : "모드 카드 한 줄 소개 — 짧게",
       "localizations" : {
@@ -18161,46 +18159,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Cố thêm chút nữa!"
-          }
-        }
-      }
-    },
-    "좋아요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OK"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ठीक है"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Oke"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OK"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "좋아요"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Đồng ý"
           }
         }
       }
@@ -18366,7 +18324,7 @@
         }
       }
     },
-    "지금 나가면 이번 판 별 %lld개와\n기록이 사라져요" : {
+    "지금 나가면 이번 판 코인 %lld개와\n기록이 사라져요" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -18374,13 +18332,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Leaving now loses %lld star\nand this round's record"
+                  "value" : "Leaving now loses %lld coin\nand this round's record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Leaving now loses %lld stars\nand this round's record"
+                  "value" : "Leaving now loses %lld coins\nand this round's record"
                 }
               }
             }
@@ -18392,13 +18350,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "अभी छोड़ा तो %lld तारा\nऔर रिकॉर्ड मिट जाएगा"
+                  "value" : "अभी छोड़ा तो %lld सिक्का\nऔर रिकॉर्ड मिट जाएगा"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "अभी छोड़ा तो %lld तारे\nऔर रिकॉर्ड मिट जाएँगे"
+                  "value" : "अभी छोड़ा तो %lld सिक्के\nऔर रिकॉर्ड मिट जाएँगे"
                 }
               }
             }
@@ -18410,7 +18368,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Keluar sekarang, %lld bintang\ndan catatan ronde ini hilang"
+                  "value" : "Keluar sekarang, %lld koin\ndan catatan ronde ini hilang"
                 }
               }
             }
@@ -18419,13 +18377,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "いま やめると ほし %lldこと\nきろくが きえるよ"
+            "value" : "いま やめると コイン %lldこと\nきろくが きえるよ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금 나가면 이번 판 별 %lld개와\n기록이 사라져요"
+            "value" : "지금 나가면 이번 판 코인 %lld개와\n기록이 사라져요"
           }
         },
         "vi" : {
@@ -18434,7 +18392,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Thoát bây giờ sẽ mất %lld sao\nvà kết quả ván này"
+                  "value" : "Thoát bây giờ sẽ mất %lld xu\nvà kết quả ván này"
                 }
               }
             }
@@ -18751,6 +18709,47 @@
         }
       }
     },
+    "지도" : {
+      "comment" : "아래 탭 이름 — 섬(단)을 고르는 모험 지도 탭",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Map"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नक्शा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ちず"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지도"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bản đồ"
+          }
+        }
+      }
+    },
     "지우기" : {
       "localizations" : {
         "en" : {
@@ -18867,87 +18866,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tiến độ: %2$lld trên %1$lld"
-          }
-        }
-      }
-    },
-    "집중 공략 문제" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Focus Problems"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ध्यान देने वाले सवाल"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Soal Fokus"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "とっくん もんだい"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "집중 공략 문제"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Câu cần tập trung luyện"
-          }
-        }
-      }
-    },
-    "짧게라도 매일 하는 습관이 가장 중요해요. 학습 알림을 켜 두면 도움이 돼요." : {
-      "comment" : "주간 리포트 보호자 팁",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A short daily habit matters most. Turning on practice reminders can help."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "थोड़ा ही सही, रोज़ अभ्यास की आदत सबसे ज़रूरी है। अभ्यास की याद दिलाने वाली सूचनाएँ मदद कर सकती हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belajar sebentar setiap hari itu penting. Pengingat belajar bisa membantu."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "短くても毎日続ける習慣がいちばん大切です。学習リマインダーをオンにすると続けやすくなります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "짧게라도 매일 하는 습관이 가장 중요해요. 학습 알림을 켜 두면 도움이 돼요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Duy trì học mỗi ngày dù chỉ một chút là quan trọng nhất. Bật nhắc học có thể giúp bạn."
           }
         }
       }
@@ -19196,6 +19114,46 @@
         }
       }
     },
+    "체험이 끝나면 어른이랑 같이 열 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "When the trial ends, you can open it with a grown-up."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज़माइश पूरी होने पर बड़ों के साथ खोल सकते हो।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setelah uji coba selesai, kamu bisa membukanya bersama orang dewasa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "おためしが おわったら、おうちの人と いっしょに ひらけるよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체험이 끝나면 어른이랑 같이 열 수 있어요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hết phần chơi thử thì có thể cùng mở với người lớn."
+          }
+        }
+      }
+    },
     "초기화 확인" : {
       "localizations" : {
         "en" : {
@@ -19276,7 +19234,8 @@
         }
       }
     },
-    "최고 %lld점 · %@" : {
+    "최고 %lld마리" : {
+      "comment" : "홈 게임 문 낭독 — 구구 몬스터 최고 기록",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -19284,13 +19243,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Best %1$lld pt · %2$@"
+                  "value" : "Best: %lld monster"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Best %1$lld pts · %2$@"
+                  "value" : "Best: %lld monsters"
                 }
               }
             }
@@ -19302,52 +19261,105 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "सर्वश्रेष्ठ %1$lld अंक · %2$@"
+                  "value" : "सर्वश्रेष्ठ %lld मॉन्स्टर"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "सर्वश्रेष्ठ %1$lld अंक · %2$@"
+                  "value" : "सर्वश्रेष्ठ %lld मॉन्स्टर"
                 }
               }
             }
           }
         },
         "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Terbaik %1$lld poin · %2$@"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rekor %lld monster"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "さいこう %1$lldてん · %2$@"
+            "value" : "さいこう %lldひき"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최고 %1$lld점 · %2$@"
+            "value" : "최고 %lld마리"
           }
         },
         "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kỷ lục %lld quái vật"
+          }
+        }
+      }
+    },
+    "최고 %lld칸" : {
+      "comment" : "홈 게임 문 낭독 — 구구 계단 최고 기록",
+      "localizations" : {
+        "en" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Best: %lld step"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Cao nhất %1$lld điểm · %2$@"
+                  "value" : "Best: %lld steps"
                 }
               }
             }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "सर्वश्रेष्ठ %lld सीढ़ी"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "सर्वश्रेष्ठ %lld सीढ़ियाँ"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rekor %lld anak tangga"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "さいこう %lldだん"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 %lld칸"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kỷ lục %lld bậc"
           }
         }
       }
@@ -19664,6 +19676,88 @@
         }
       }
     },
+    "최근 2주 · 정확도 · 한 문제 평균 시간" : {
+      "comment" : "보호자 리포트 단별 실력 카드 설명 — 기간과 칸의 뜻",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Last 2 weeks · accuracy · average time per problem"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछले 2 हफ़्ते · सटीकता · प्रति सवाल औसत समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "2 minggu terakhir · ketepatan · rata-rata waktu per soal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "さいきん 2週間 · 正かいりつ · 1もんの へいきん時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 2주 · 정확도 · 한 문제 평균 시간"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "2 tuần gần đây · độ chính xác · thời gian trung bình mỗi câu"
+          }
+        }
+      }
+    },
+    "최근 2주 동안 기록이 없어요. 아이와 함께 한 판 해 보세요." : {
+      "comment" : "보호자 리포트 한마디 — 최근 14일 동안 푼 문제가 없음",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No records in the last 2 weeks. Try a round together with your child."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछले 2 हफ़्तों में कोई रिकॉर्ड नहीं है। बच्चे के साथ एक राउंड खेलकर देखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Belum ada catatan dalam 2 minggu terakhir. Coba main satu ronde bersama anak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "さいきん 2週間の きろくが ありません。お子さんと いっしょに 1かい やってみましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 2주 동안 기록이 없어요. 아이와 함께 한 판 해 보세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chưa có kết quả trong 2 tuần gần đây. Hãy cùng bé chơi một lượt nhé."
+          }
+        }
+      }
+    },
     "최근 정확도 %@" : {
       "localizations" : {
         "en" : {
@@ -19860,6 +19954,46 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đi nào"
+          }
+        }
+      }
+    },
+    "출생연도로 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open with birth year"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जन्म वर्ष से खोलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka dengan tahun lahir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "生まれた年で ひらく"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출생연도로 열기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mở bằng năm sinh"
           }
         }
       }
@@ -20215,6 +20349,223 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Gửi lại mã (%lld giây)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "코인 %lld개" : {
+      "comment" : "홈 코인 칩 낭독 — 옷장 화폐 잔고",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld coin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld coins"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld सिक्का"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld सिक्के"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld koin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コイン %lldこ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코인 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld xu"
+          }
+        }
+      }
+    },
+    "코인 %lld개 더 모아요" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Collect %lld more coin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Collect %lld more coins"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld और सिक्का जमा करें"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld और सिक्के जमा करें"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kumpulkan %lld koin lagi"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コインを あと %lldこ あつめよう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코인 %lld개 더 모아요"
+          }
+        },
+        "vi" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Gom thêm %lld xu nhé"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "코인 %lld개로 사기" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Buy for %lld coin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Buy for %lld coins"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld सिक्के में खरीदें"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld सिक्कों में खरीदें"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Beli dengan %lld koin"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コイン %lldこで かう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코인 %lld개로 사기"
+          }
+        },
+        "vi" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Mua với %lld xu"
                 }
               }
             }
@@ -20664,46 +21015,6 @@
         }
       }
     },
-    "평생 이용권 보기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "See Lifetime Pass"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आजीवन पास देखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lihat Akses Seumur Hidup"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "買い切りパスを見る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "평생 이용권 보기"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Xem Vé trọn đời"
-          }
-        }
-      }
-    },
     "평생 이용권 시작하기" : {
       "localizations" : {
         "en" : {
@@ -20740,6 +21051,46 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Mua Vé trọn đời"
+          }
+        }
+      }
+    },
+    "평생 이용권을 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shows the Lifetime Pass."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आजीवन पास देख सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bisa melihat Akses Seumur Hidup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "買い切りパスを 見られます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평생 이용권을 볼 수 있어요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Có thể xem Vé trọn đời."
           }
         }
       }
@@ -20784,122 +21135,43 @@
         }
       }
     },
-    "평생 이용권이 있으면 제한 없이 계속 놀면서 연습할 수 있어요." : {
+    "표 보고 외우기" : {
+      "comment" : "섬 시트 ① 배우기 타일",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "With the Lifetime Pass, you can keep playing and practicing with no limits."
+            "value" : "Look & learn"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आजीवन पास के साथ बिना सीमा खेलते हुए अभ्यास करें।"
+            "value" : "पहाड़ा देखकर याद करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dengan Akses Seumur Hidup, kamu bisa terus bermain dan berlatih tanpa batas."
+            "value" : "Lihat tabel & hafalkan"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "買い切りパスが あれば、せいげん なしで あそびながら れんしゅう できるよ。"
+            "value" : "ひょうを 見て おぼえる"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평생 이용권이 있으면 제한 없이 계속 놀면서 연습할 수 있어요."
+            "value" : "표 보고 외우기"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Với Vé trọn đời, bạn có thể tiếp tục vừa chơi vừa luyện không giới hạn."
-          }
-        }
-      }
-    },
-    "평생 이용권이 있으면 제한 없이 놀 수 있어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "With the Lifetime Pass, you can play with no limits."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आजीवन पास के साथ बिना सीमा खेलें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dengan Akses Seumur Hidup, kamu bisa bermain tanpa batas."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "買い切りパスが あれば、せいげん なしで あそべるよ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "평생 이용권이 있으면 제한 없이 놀 수 있어요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Với Vé trọn đời, bạn có thể chơi không giới hạn."
-          }
-        }
-      }
-    },
-    "표·외우기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "See & learn"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "देखें और याद करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lihat dan hafalkan"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ひょう · おぼえる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "표·외우기"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Xem và học thuộc"
+            "value" : "Xem bảng và học thuộc"
           }
         }
       }
@@ -20944,6 +21216,46 @@
         }
       }
     },
+    "풀기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solve"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हल करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kerjakan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "とく"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "풀기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Giải"
+          }
+        }
+      }
+    },
     "풀밭" : {
       "localizations" : {
         "en" : {
@@ -20980,46 +21292,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đồng cỏ"
-          }
-        }
-      }
-    },
-    "프로필" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profile"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "प्रोफ़ाइल"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Profil"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プロフィール"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "프로필"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hồ sơ"
           }
         }
       }
@@ -21104,6 +21376,47 @@
         }
       }
     },
+    "하루 목표 %lld" : {
+      "comment" : "보호자 리포트 이번 주 막대의 점선 — 하루 목표 정답 수",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Daily goal %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दैनिक लक्ष्य %lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Target harian %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1日の もくひょう %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 목표 %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mục tiêu mỗi ngày %lld"
+          }
+        }
+      }
+    },
     "하루 한 번, 오늘의 구구단을 알려 드려요. 밤에는 보내지 않아요." : {
       "localizations" : {
         "en" : {
@@ -21144,46 +21457,6 @@
         }
       }
     },
-    "하루에 맞힐 정답 수를 골라요. 목표를 채우면 그날 학습 알림은 쉬어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose how many correct answers to aim for each day. Once you reach the goal, practice reminders take the rest of the day off."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "हर दिन कितने सही जवाब देने हैं, चुनें। लक्ष्य पूरा होने पर उस दिन अभ्यास की सूचनाएँ नहीं आएँगी।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pilih target jawaban benar setiap hari. Setelah target tercapai, pengingat belajar berhenti untuk hari itu."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "1日に 正かいする 数を えらぼう。もくひょうを たっせいすると、その日の 学習リマインダーは お休みだよ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하루에 맞힐 정답 수를 골라요. 목표를 채우면 그날 학습 알림은 쉬어요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chọn số câu đúng cần đạt mỗi ngày. Khi đạt mục tiêu, sẽ không nhắc học thêm trong ngày đó."
-          }
-        }
-      }
-    },
     "하루에 맞힐 정답 수예요. 목표를 채우면 그날 알림은 쉬어요." : {
       "localizations" : {
         "en" : {
@@ -21220,122 +21493,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Số câu đúng cần đạt mỗi ngày. Khi đạt mục tiêu, sẽ ngừng nhắc trong ngày đó."
-          }
-        }
-      }
-    },
-    "하트 %lld개" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld heart"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld hearts"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld दिल"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld दिल"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld hati"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ハート %lldこ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하트 %lld개"
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld trái tim"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "학습" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Learn"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सीखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belajar"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "がくしゅう"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "학습"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Học tập"
           }
         }
       }
@@ -21863,78 +22020,43 @@
         }
       }
     },
-    "헷갈렸던 문제 %lld개를 모아 다시 풀어요" : {
+    "헷갈린 문제가 있어요" : {
+      "comment" : "지도 칸 낭독 뒤에 붙는 말 — 먹구름",
       "localizations" : {
         "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Retry the %lld problem you found tricky"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Retry the %lld problems you found tricky"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "has tricky questions"
           }
         },
         "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "उलझाने वाला %lld सवाल फिर हल करें"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "उलझाने वाले %lld सवाल फिर हल करें"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुश्किल सवाल हैं"
           }
         },
         "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Ulangi %lld soal yang sempat membingungkan"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ada soal yang sulit"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "まちがえた %lldもんを もう1回 とこう"
+            "value" : "まちがえた もんだいが あるよ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "헷갈렸던 문제 %lld개를 모아 다시 풀어요"
+            "value" : "헷갈린 문제가 있어요"
           }
         },
         "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "Làm lại %lld câu bạn từng thấy khó"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "có câu dễ nhầm"
           }
         }
       }
@@ -21979,42 +22101,43 @@
         }
       }
     },
-    "화면" : {
+    "화면·소리·알림" : {
+      "comment" : "보호자 설정 묶음 제목 — 테마·언어·효과음·진동·알림",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Display"
+            "value" : "Display, Sound & Notifications"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्क्रीन"
+            "value" : "स्क्रीन, आवाज़ और सूचनाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tampilan"
+            "value" : "Tampilan, suara & pemberitahuan"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "表示"
+            "value" : "画面・音・通知"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "화면"
+            "value" : "화면·소리·알림"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hiển thị"
+            "value" : "Màn hình, âm thanh và thông báo"
           }
         }
       }

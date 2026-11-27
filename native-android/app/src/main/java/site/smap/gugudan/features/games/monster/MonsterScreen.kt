@@ -6,8 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pets
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -33,12 +31,12 @@ import site.smap.gugudan.core.games.MonsterKind
 import site.smap.gugudan.core.games.MonsterSession
 import site.smap.gugudan.core.games.PlayGame
 import site.smap.gugudan.core.games.ProblemOrder
+import site.smap.gugudan.core.guardian.GuardianEvent
 import site.smap.gugudan.designsystem.rememberReduceMotion
 import site.smap.gugudan.features.games.shared.GameCommit
 import site.smap.gugudan.features.games.shared.GameCommitFeedback
 import site.smap.gugudan.features.games.shared.GameImages
 import site.smap.gugudan.features.games.shared.GamePalette
-import site.smap.gugudan.features.games.shared.GamePanelCard
 import site.smap.gugudan.features.games.shared.GameResultPanel
 import site.smap.gugudan.features.games.shared.GameStartPanel
 import site.smap.gugudan.features.games.shared.GameViewport
@@ -71,6 +69,7 @@ import site.smap.gugudan.store.LocalGame
 import site.smap.gugudan.store.LocalGameOrders
 import site.smap.gugudan.store.LocalPlayRewards
 import site.smap.gugudan.store.LocalPremium
+import site.smap.gugudan.store.LocalRouter
 import site.smap.gugudan.store.LocalSync
 import site.smap.gugudan.store.MinigameStart
 import kotlin.math.abs
@@ -91,6 +90,7 @@ private val BACKDROP = Color(0xFF1E3A2C)
 fun MonsterScreen(start: MinigameStart, onExit: () -> Unit) {
     val rewards = LocalPlayRewards.current
     val premium = LocalPremium.current
+    val router = LocalRouter.current
     val strings = rememberStrings()
     val game = LocalGame.current
     val sync = LocalSync.current
@@ -108,7 +108,7 @@ fun MonsterScreen(start: MinigameStart, onExit: () -> Unit) {
             done
         }
         MonsterEngine(
-            start, orders.order(PlayGame.MONSTER), rewards, strings, commit, autoplay = debugAutoplayCount(),
+            start, orders.initialOrder(PlayGame.MONSTER, start), rewards, strings, commit, autoplay = debugAutoplayCount(),
             reduceMotion = reduceMotion,
         )
     }
@@ -173,7 +173,7 @@ fun MonsterScreen(start: MinigameStart, onExit: () -> Unit) {
                     engine.setOrder(order)
                     orders.setOrder(order, PlayGame.MONSTER)
                 },
-                onExit = exit, onUnlock = { premium.openPaywall() },
+                onExit = exit, onCallGuardian = { router.send(GuardianEvent.CallGuardian) },
             )
         }
     }
@@ -189,7 +189,7 @@ private fun MonsterPlayfield(
     /** 시작 전 패널의 [순서대로]·[무작위] */
     onOrder: (ProblemOrder) -> Unit,
     onExit: () -> Unit,
-    onUnlock: () -> Unit,
+    onCallGuardian: () -> Unit,
 ) {
     val measurer = rememberGameTextMeasurer()
     val hint = stringResource(R.string.monster_hint)
@@ -211,7 +211,7 @@ private fun MonsterPlayfield(
             Box(Modifier.centeredAt(viewport.safeBottom(0f, 130f))) { TrialProgressPill(left) }
         }
         if (engine.pauseButtonVisible) PauseButton(viewport) { engine.openPause() }
-        Overlays(engine, viewport, isPremium, onOrder, onExit, onUnlock)
+        Overlays(engine, viewport, isPremium, onOrder, onExit, onCallGuardian)
         // 학습 기록 알림(새 업적·레벨 업) — 결과·체험 종료 창 위
         GameCommitFeedback(engine.learning.commit, viewport)
     }
@@ -224,7 +224,7 @@ private fun Overlays(
     isPremium: Boolean,
     onOrder: (ProblemOrder) -> Unit,
     onExit: () -> Unit,
-    onUnlock: () -> Unit,
+    onCallGuardian: () -> Unit,
 ) {
     val result = engine.result
     if (engine.phase == MonsterEngine.Phase.READY) {
@@ -233,7 +233,7 @@ private fun Overlays(
             // 순서대로 + 단 시트에서 고른 단이면 이름 옆에 단을 붙인다(무작위는 고른 단을 쓰지 않음)
             title = if (table == null) stringResource(R.string.monster_title) else stringResource(R.string.monster_title_table, table),
             summary = stringResource(R.string.monster_summary),
-            icon = Icons.Filled.Pets, isPremium = isPremium,
+            art = R.drawable.game_monster_green, isPremium = isPremium,
             order = engine.order, onOrder = onOrder,
             onStart = {
                 // 여러 손가락·연타로 [시작]이 두 번 와도 한 번만(엔진은 두 번째 시작을 버그로 보고 멈춘다)
@@ -243,16 +243,14 @@ private fun Overlays(
         )
     } else if (result != null) {
         if (engine.trialFinished && !isPremium) {
-            // 무료 체험 수를 다 채움 — 다시 하기 대신 결제 화면으로(구매하면 바로 일반 결과 창으로 바뀜).
+            // 무료 체험 수를 다 채움 — 잠김 카드와 같은 월드 카드(TrialEndPanel)로 [보호자 부르기] → 3초 문 → 결제 화면.
             // 체험 수 전에 60초가 끝났으면 일반 결과 창([다시 하기]는 체험 수가 처음부터) — 2026-11-24 대표님 결정
-            GamePanelCard {
-                TrialEndPanel(
-                    correct = result.mainValue, onUnlock = onUnlock, onExit = onExit,
-                    lead = { pluralStringResource(R.plurals.monster_trial_defeated, it, it) },
-                    xpEarned = result.xpEarned,
-                    missionNote = result.missionNote,
-                )
-            }
+            TrialEndPanel(
+                correct = result.mainValue, onCallGuardian = onCallGuardian, onExit = onExit,
+                lead = { pluralStringResource(R.plurals.monster_trial_defeated, it, it) },
+                xpEarned = result.xpEarned,
+                missionNote = result.missionNote,
+            )
         } else {
             GameResultPanel(
                 viewport, result, engine.restartArmed,
@@ -299,8 +297,12 @@ private fun DrawScope.drawMonsterHud(
     drawCoinFlight(engine.reward.flight, images, u)
 }
 
+/** 몬스터 문제 판("9 × ? = 81", "9 × 9 = 81")이 별 테두리 보드 안쪽 남색 면에 줄임 없이 들어가는 고정 설계 크기 */
+private const val MONSTER_BOARD_PROBLEM_FONT = 116f
+private const val MONSTER_BOARD_SUB_FONT = 54f
+
 /**
- * 문제 판(별 테두리 보드, 10:3): 안쪽 남색 면에 문제(-352)와 보조 식(-452)을 함께 담는다.
+ * 문제 판(별 테두리 보드, 10:3): 안쪽 남색 면에 문제(-356)와 보조 식(-454)을 함께 담는다.
  * 몬스터 귀 꼭대기(약 -540)와 겹치지 않는 높이. 첫 카드 전 안내는 카드 윗줄 위
  */
 private fun DrawScope.drawProblemBoard(
@@ -311,22 +313,21 @@ private fun DrawScope.drawProblemBoard(
     hint: String,
 ) {
     val u = viewport.unit
-    drawGameImageFit(images[R.drawable.game_board_star], viewport.safeTop(0f, -375f), viewport.px(1000f, 262f))
+    drawGameImageFit(images[R.drawable.game_board_star], viewport.safeTop(0f, -380f), viewport.px(1000f, 276f))
     val revealing = engine.problemRevealing
     drawGameText(
-        measurer, engine.problemText, viewport.safeTop(0f, -352f), 132 * u,
+        measurer, engine.problemText, viewport.safeTop(0f, -356f), MONSTER_BOARD_PROBLEM_FONT * u,
         if (revealing) GamePalette.correct else GamePalette.text,
-        maxWidth = 1060 * u, minScale = 0.6f, pop = 1f + 0.12f * engine.problemPulse.toFloat(),
+        pop = 1f + 0.12f * engine.problemPulse.toFloat(),
     )
     drawGameText(
-        measurer, engine.subText, viewport.safeTop(0f, -452f), 54 * u,
+        measurer, engine.subText, viewport.safeTop(0f, -454f), MONSTER_BOARD_SUB_FONT * u,
         if (revealing) GamePalette.wrong else GamePalette.correct,
-        maxWidth = 1000 * u, minScale = 0.6f,
     )
     if (engine.hintVisible) {
         drawOutlinedText(
             measurer, hint, viewport.safeBottom(0f, 800f), 52 * u, Color.White, GamePalette.ink, 4 * u,
-            alpha = (0.55 + 0.45 * abs(sin(engine.time * 3))).toFloat(), maxWidth = size.width * 0.96f,
+            alpha = (0.55 + 0.45 * abs(sin(engine.time * 3))).toFloat(), maxWidth = size.width * 0.92f,
         )
     }
 }

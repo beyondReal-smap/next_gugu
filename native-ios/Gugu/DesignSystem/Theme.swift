@@ -16,28 +16,16 @@ private func solid(_ r: Int, _ g: Int, _ b: Int) -> Color {
     Color(red: Double(r) / 255, green: Double(g) / 255, blue: Double(b) / 255)
 }
 
-/// 앱 시맨틱 컬러 — 뷰에서 `Color.gg.accent` 형태로 사용
+/// 상태색 — 뷰에서 `Color.gg.danger` 형태로 사용. 화면 색·모양은 월드 토큰(WorldTheme.swift, `Color.world.*`)이고,
+/// 여기에는 월드에 없는 상태색(잘해요·연습 중·약해요, 오답·오류·위험 동작 글)만 남았다(spec-u15 3절).
+/// 새 토큰은 만들지 않는다 — 월드에 빨강·초록·노랑 상태 토큰이 없어 기존 값을 그대로 쓴다
 enum GG {
-    static let bg          = dyn(light: (248, 250, 252), dark: (8, 11, 22))
-    static let surface     = dyn(light: (255, 255, 255), dark: (17, 23, 39))
-    static let surface2    = dyn(light: (241, 245, 249), dark: (30, 39, 60))
-    static let text        = dyn(light: (15, 23, 42),    dark: (241, 245, 249))
-    static let textMuted   = dyn(light: (100, 116, 139), dark: (148, 163, 184))
-    static let border      = dyn(light: (226, 232, 240), dark: (39, 49, 73))
-    static let accent      = dyn(light: (99, 102, 241),  dark: (129, 140, 248))
-    static let accentStrong = dyn(light: (79, 70, 229),  dark: (165, 180, 252))
-    static let accentFg    = dyn(light: (255, 255, 255), dark: (10, 13, 25))
     static let success     = dyn(light: (16, 185, 129),  dark: (52, 211, 153))
     static let warning     = dyn(light: (245, 158, 11),  dark: (251, 191, 36))
     static let danger      = dyn(light: (244, 63, 94),   dark: (251, 113, 133))
 
-    // 모드 틴트 (Tailwind 500) — 라이트/다크 공용
+    /// 축하 색종이의 파랑(Feedback.swift) — 월드에 파랑 토큰이 없어 남김(spec-u14)
     static let sky     = solid(14, 165, 233)
-    static let amber   = solid(245, 158, 11)
-    static let rose    = solid(244, 63, 94)
-    static let violet  = solid(139, 92, 246)
-    static let emerald = solid(16, 185, 129)
-    static let indigo  = solid(99, 102, 241)
 }
 
 extension Color {
@@ -96,6 +84,16 @@ extension Font {
         }
         return .custom(weight.fontName, size: size)
     }
+    /// suite 와 같되 화면이 건 글꼴 크기 상한(`.dynamicTypeSize(...)`)을 지킨다 — 상한을 건 화면은 환경의 dynamicTypeSize 를 넘긴다.
+    /// hi/vi/id 시스템 글꼴은 UIFontMetrics.default 가 기기 설정만 봐서 상한을 넘어 커졌다(세션 AX5 vi: 키가 81pt 로 자라
+    /// 오답 설명이 키패드 밑에 가려짐). ko·en·ja 의 .custom 은 원래 환경을 따르므로 suite 그대로다
+    static func suite(_ weight: SUITE, _ size: CGFloat, in typeSize: DynamicTypeSize) -> Font {
+        if [.hi, .vi, .id].contains(AppLanguage.current) {
+            let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
+            return Font(UIFontMetrics.default.scaledFont(for: UIFont.systemFont(ofSize: size, weight: weight.systemWeight), compatibleWith: traits))
+        }
+        return suite(weight, size)
+    }
     /// 숫자 강조(고정폭) — SUITE + tabular-nums 느낌은 .monospacedDigit 모디파이어로 보강
     static func suiteNum(_ weight: SUITE, _ size: CGFloat) -> Font {
         if [.hi, .vi, .id].contains(AppLanguage.current) {
@@ -103,20 +101,25 @@ extension Font {
         }
         return .custom(weight.fontName, size: size)
     }
+    /// 게임 판 글꼴(계단 발판 숫자·문제 판·몬스터 카드·몬스터 위 숫자·판 위 알림 글자) — 판 그림의 일부라
+    /// 글꼴 크기 설정과 무관하게 설계 크기로 그린다(Android OutlinedText 의 fixedDensity 와 같음).
+    /// 기본 글꼴 크기에서는 suite 와 같은 크기이고, 큰 글꼴에서 커지지 않을 뿐 줄이지 않는다. 판 밖 읽는 글은 suite 를 쓴다
+    static func board(_ weight: SUITE, _ size: CGFloat) -> Font {
+        if [.hi, .vi, .id].contains(AppLanguage.current) {
+            return Font(UIFont.board(weight, size, language: .current))   // UIFontMetrics 를 거치지 않아 커지지 않음
+        }
+        return .custom(weight.fontName, fixedSize: size)
+    }
 }
 
-// MARK: - 공용 색/폰트 헬퍼 뷰 모디파이어
-
-extension View {
-    /// 카드형 표면 — border + surface + 라운드
-    func ggCard(padding: CGFloat = 20, radius: CGFloat = 24) -> some View {
-        self
-            .padding(padding)
-            .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(Color.gg.border, lineWidth: 1)
-            )
+extension UIFont {
+    /// Font.board 와 같은 글꼴 — 언어를 골라 잴 수 있게(최악값 글자가 칸에 드는지 재는 테스트, 계획서 3-0·spec-u13)
+    static func board(_ weight: SUITE, _ size: CGFloat, language: AppLanguage) -> UIFont {
+        switch language {
+        case .hi, .vi, .id: return .systemFont(ofSize: size, weight: weight.systemWeight)
+        case .ja: return UIFont(name: weight.japaneseFontName, size: size)!
+        case .ko, .en: return UIFont(name: weight.rawValue, size: size)!
+        }
     }
 }
 

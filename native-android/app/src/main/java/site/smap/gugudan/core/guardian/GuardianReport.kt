@@ -1,16 +1,17 @@
 package site.smap.gugudan.core.guardian
 
+import site.smap.gugudan.R
 import site.smap.gugudan.core.Commit
 import site.smap.gugudan.core.DayLogEntry
 import site.smap.gugudan.core.GameState
 import site.smap.gugudan.core.MissCount
 import site.smap.gugudan.core.Problems
+import site.smap.gugudan.core.Strings
 import site.smap.gugudan.core.TodayIsland
 import site.smap.gugudan.core.WeeklyReport
 import kotlin.math.roundToInt
 
 // 보호자 단별 실력·리포트 순수 계산 (계획서 2-4 — iOS Core/Guardian/GuardianReport.swift 대응)
-// 문구 생성 함수는 U4 에서 새 문자열 키와 함께 추가한다.
 
 /** 최근 14일 단별 실력 상태 */
 enum class SkillStatus { NO_RECORD, PRACTICING, STRONG, WEAK }
@@ -105,6 +106,18 @@ sealed interface ReportHeadline {
     data class KeepGoing(val next: Int) : ReportHeadline
     /** 약한 단 없고 오늘의 섬이 섞어서 */
     data object AllStrong : ReportHeadline
+
+    /** 보호자 리포트 맨 위 한마디 문장 (계획서 2-4, 3-7) — 약한 단이 있으면 첫째 단(오늘의 섬과 같음)을 권한다 */
+    fun text(strings: Strings): String = when (this) {
+        NoRecord -> strings.get(R.string.no_records_in_the_last_2_weeks_try_a)
+        is Weak -> if (second != null) {
+            strings.get(R.string.tables_and_need_work_today_start_table, first, second, first)
+        } else {
+            strings.get(R.string.table_needs_work_today_start_table_with, first, first)
+        }
+        is KeepGoing -> strings.get(R.string.no_weak_tables_today_practice_table, next)
+        AllStrong -> strings.get(R.string.great_at_every_table_try_the_60_second)
+    }
 }
 
 data class GuardianReport(

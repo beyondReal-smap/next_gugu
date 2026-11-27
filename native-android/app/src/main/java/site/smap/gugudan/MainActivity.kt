@@ -2,6 +2,7 @@ package site.smap.gugudan
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -12,41 +13,22 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.key
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import site.smap.gugudan.designsystem.GuguTheme
-import site.smap.gugudan.designsystem.LocalGG
-import site.smap.gugudan.designsystem.PressableCard
-import site.smap.gugudan.designsystem.suite
+import site.smap.gugudan.designsystem.LocalWorld
 import site.smap.gugudan.features.home.HomeScreen
-import site.smap.gugudan.features.learn.LearnScreen
+import site.smap.gugudan.features.map.MapScreen
 import site.smap.gugudan.features.onboarding.OnboardingScreen
 import site.smap.gugudan.features.paywall.PaywallScreen
-import site.smap.gugudan.features.profile.ProfileScreen
+import site.smap.gugudan.features.shell.WorldTabBar
+import site.smap.gugudan.features.treasure.TreasureScreen
 import site.smap.gugudan.features.games.monster.MonsterScreen
 import site.smap.gugudan.features.games.shared.blockTouches
 import site.smap.gugudan.features.games.stairs.StairsScreen
@@ -68,24 +50,20 @@ import androidx.compose.runtime.LaunchedEffect
 import android.graphics.Color as AndroidColor
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import site.smap.gugudan.core.guardian.GuardianDestination
+import site.smap.gugudan.core.guardian.GuardianEvent
+import site.smap.gugudan.core.guardian.GuardianStep
 import site.smap.gugudan.designsystem.resolvedDark
-import site.smap.gugudan.features.settings.SettingsScreen
+import site.smap.gugudan.features.guardian.GuardianGateCard
+import site.smap.gugudan.features.guardian.GuardianScreen
 import site.smap.gugudan.services.Speech
 
 class MainActivity : ComponentActivity() {
@@ -105,7 +83,7 @@ class MainActivity : ComponentActivity() {
         Haptics.init(applicationContext, persistence)
         Sound.init(persistence)
         Speech.init(applicationContext)
-        val game = GameStore(persistence)
+        val game = GameStore(persistence, debugSeed = DevProps.get("debug.gugu.seed"))
         // 구구 계단·몬스터 보상(모은 별·옷장·도감·최고 기록) — 처음 한 번 옛 어드벤처 저장본(gugu.adventure.v1)의 별 조각을 옮긴다
         val gameStorage = PersistencePlayRewardsStorage(persistence)
         val playRewards = PlayRewardsStore(gameStorage, debug = PlayRewardsDebug.from(DevProps::get))
@@ -119,7 +97,7 @@ class MainActivity : ComponentActivity() {
         val premium = PremiumStore(this, persistence, devForcePremium = devFlag("premium"))
         val theme = ThemeStore(persistence)
         val prefs = PrefsStore(persistence)
-        val router = Router().also { this.router = it }
+        val router = Router(debugScreen = DevProps.get("debug.gugu.screen")).also { this.router = it }
         val auth = AuthStore(persistence, lifecycleScope, AndroidStrings(this))
         val sync = SyncStore(
             LearningIdentityStore(persistence), LearningOutboxStore(persistence), lifecycleScope,
@@ -240,14 +218,22 @@ class MainActivity : ComponentActivity() {
         else sync.flush(auth)
     }
 
-    // 앱 화면이 보이는지 — 메시징 서비스가 광고를 조용히 둘지 정할 때 읽는다
+    // 앱 화면이 보이는지 — 메시징 서비스가 광고를 조용히 둘지 정할 때 읽는다.
+    // 백그라운드에서 5분 이상 떠났다 돌아오면 열려 있던 보호자 구역을 다시 잠근다(GuardianFlow.RELOCK_AFTER_AWAY_SECONDS).
     override fun onStart() {
         super.onStart()
         RemotePush.appInForeground = true
+        backgroundedAtMs?.let { since ->
+            backgroundedAtMs = null
+            val awaySeconds = DevProps.get("debug.gugu.away_seconds")?.toIntOrNull()?.coerceAtLeast(0)
+                ?: ((SystemClock.elapsedRealtime() - since) / 1000L).toInt().coerceAtLeast(0)
+            if (::router.isInitialized) router.onAppResumed(awaySeconds)
+        }
     }
 
     override fun onStop() {
         RemotePush.appInForeground = false
+        backgroundedAtMs = SystemClock.elapsedRealtime()
         super.onStop()
     }
 
@@ -263,7 +249,9 @@ class MainActivity : ComponentActivity() {
         if (!RemotePush.isPushIntent(intent)) return
         val link = intent?.getStringExtra(RemotePush.EXTRA_LINK)
         if (!PushRoute.isKnown(link)) Log.w("Push", "허용 목록 밖 링크 — 홈으로 이동: ${link?.take(40)}")
-        router.pendingRoute = PushRoute.parse(link)
+        val route = PushRoute.parse(link)
+        Log.i("Push", "알림 이동: ${route.link}")
+        router.pendingRoute = route
         // 같은 인텐트가 다시 전달돼도 반복 이동하지 않게 표시를 지운다
         intent?.removeExtra(RemotePush.EXTRA_LINK)
         intent?.removeExtra(RemotePush.EXTRA_FROM_PUSH)
@@ -276,6 +264,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var gameStore: GameStore
     private lateinit var premiumStore: PremiumStore
     private lateinit var authStore: AuthStore
+    private var backgroundedAtMs: Long? = null
 
     private fun getSystemProperty(key: String): String? = try {
         val cls = Class.forName("android.os.SystemProperties")
@@ -295,7 +284,7 @@ private val DEBUG_GAMES = listOf(DEBUG_GAME_STAIRS, DEBUG_GAME_MONSTER, DEBUG_GA
 // debugGame: DEBUG 훅(debug.gugu.game stairs|monster|wardrobe) — 구구 계단·구구 몬스터·옷장을 온보딩 여부와 상관없이 맨 위 전체 화면으로 띄운다
 @Composable
 fun RootScreen(debugGame: String? = null) {
-    val gg = LocalGG.current
+    val world = LocalWorld.current
     val game = LocalGame.current
     val session = LocalSession.current
     val premium = LocalPremium.current
@@ -305,102 +294,133 @@ fun RootScreen(debugGame: String? = null) {
     // 세션·게임 진행 중에는 원격 알림을 소리·배너 없이 목록에만 둔다
     val playing = session.active != null || router.minigame != null || debugOpen != null
     LaunchedEffect(playing) { RemotePush.playing = playing }
-    // 알림으로 들어온 이동 — 온보딩을 마치고 진행 중인 세션·게임이 끝나고 옷장을 닫은 뒤에 적용한다 (그 전에는 보관).
-    // 옷장은 진행 중은 아니지만(알림 소리는 그대로) 그 위에서 탭을 바꾸면 옷장 밑에 깔려 보이지 않는다
+    // 알림으로 들어온 이동 — 온보딩을 마치고 진행 중인 세션·게임·옷장이 끝난 뒤에 적용한다 (그 전에는 보관).
+    // 결제·보호자 화면은 Router.guardian 흐름 안이라 알림 이동이 그대로 처리한다 (iOS RootView 대응).
     val pendingRoute = router.pendingRoute
     val routeBlocked = playing || router.wardrobeOpen
     LaunchedEffect(pendingRoute, game.state.onboarded, routeBlocked) {
         router.applyPendingRoute(
             onboarded = game.state.onboarded, playing = routeBlocked, isPremium = premium.isPremium,
-        ) { premium.openPaywall() }
+        )
     }
 
-    Box(Modifier.fillMaxSize().background(gg.bg)) {
+    // 보호자 덮개(문 카드·보호자 화면·결제 화면)가 떠 있는 동안 뒤의 아이 화면·게임은 TalkBack 초점에서 숨긴다
+    val guardianHolding = router.guardian as? GuardianStep.Holding
+    val guardianOpen = router.guardian as? GuardianStep.Open
+    val guardianOverlayActive = guardianHolding != null || guardianOpen != null
+    var lastHolding by remember { mutableStateOf<GuardianDestination?>(null) }
+    var lastOpen by remember { mutableStateOf<GuardianDestination?>(null) }
+    if (guardianHolding != null) lastHolding = guardianHolding.destination
+    if (guardianOpen != null) lastOpen = guardianOpen.destination
+
+    Box(Modifier.fillMaxSize().background(world.paper2)) {
         if (!game.state.onboarded) {
             OnboardingScreen()
         } else {
-            MainTabs()
-
-            // 세션 오버레이 (fullScreenCover 대응)
-            AnimatedVisibility(
-                visible = session.active != null,
-                enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
-                exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
-            ) {
-                session.active?.let { active ->
-                    SessionScreen(
-                        mode = active.mode, table = active.table, review = active.review,
-                        onExit = { session.end() },
-                    )
+            Box(Modifier.fillMaxSize().semantics { if (guardianOverlayActive) hideFromAccessibility() }) {
+                // 세션·게임·옷장이 위에 덮인 동안 뒤의 홈·지도·보물 탭은 TalkBack·접근성 트리에서 숨긴다
+                Box(Modifier.fillMaxSize().semantics { if (playing || router.wardrobeOpen) hideFromAccessibility() }) {
+                    MainTabs()
                 }
-            }
 
-            // 게임 오버레이 (구구 계단·구구 몬스터) — 홈 "게임" 묶음·학습 탭 단 시트에서. 열 때마다 id 가 달라 새 판(새 엔진)이 된다.
-            // 맨 아래 형제 층이 빈 곳 탭을 삼켜 아래 메인 탭으로 새지 않게 한다(부모에 걸면 게임 버튼 클릭까지 취소된다)
-            AnimatedVisibility(
-                visible = router.minigame != null,
-                enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
-                exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
-            ) {
-                router.minigame?.let { open ->
-                    Box(Modifier.fillMaxSize()) {
-                        Box(Modifier.fillMaxSize().blockTouches())
-                        key(open.id) {
-                            when (open.game) {
-                                Minigame.STAIRS -> StairsScreen(start = open.start, onExit = router::closeMinigame)
-                                Minigame.MONSTER -> MonsterScreen(start = open.start, onExit = router::closeMinigame)
+                // 세션 오버레이 (fullScreenCover 대응) — 게임·옷장과 같이 맨 아래 형제 층이 빈 곳 탭을 삼킨다.
+                // 없으면 식 위 빈 곳을 누른 탭이 뒤의 지도로 새어 섬 시트가 열렸다
+                AnimatedVisibility(
+                    visible = session.active != null,
+                    enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
+                    exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
+                ) {
+                    session.active?.let { active ->
+                        Box(Modifier.fillMaxSize()) {
+                            Box(Modifier.fillMaxSize().blockTouches())
+                            SessionScreen(
+                                mode = active.mode, table = active.table, review = active.review,
+                                onExit = { session.end() },
+                            )
+                        }
+                    }
+                }
+
+                // 게임 오버레이 (구구 계단·구구 몬스터) — 홈 "게임" 묶음·지도 섬 시트에서. 열 때마다 id 가 달라 새 판(새 엔진)이 된다.
+                // 맨 아래 형제 층이 빈 곳 탭을 삼켜 아래 메인 탭으로 새지 않게 한다(부모에 걸면 게임 버튼 클릭까지 취소된다)
+                AnimatedVisibility(
+                    visible = router.minigame != null,
+                    enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
+                    exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
+                ) {
+                    router.minigame?.let { open ->
+                        Box(Modifier.fillMaxSize()) {
+                            Box(Modifier.fillMaxSize().blockTouches())
+                            key(open.id) {
+                                when (open.game) {
+                                    Minigame.STAIRS -> StairsScreen(start = open.start, onExit = router::closeMinigame)
+                                    Minigame.MONSTER -> MonsterScreen(start = open.start, onExit = router::closeMinigame)
+                                }
                             }
                         }
                     }
                 }
-            }
 
-            // 옷장 오버레이 (구구 꾸미기) — 홈 "게임" 묶음에서. 뒤로가기는 옷장 화면이 받아 닫는다
-            AnimatedVisibility(
-                visible = router.wardrobeOpen,
-                enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
-                exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
-            ) {
-                Box(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxSize().blockTouches())
-                    WardrobeScreen(onClose = router::closeWardrobe)
+                // 옷장 오버레이 (구구 꾸미기) — 홈 "게임" 묶음에서. 뒤로가기는 옷장 화면이 받아 닫는다
+                AnimatedVisibility(
+                    visible = router.wardrobeOpen,
+                    enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
+                    exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
+                ) {
+                    Box(Modifier.fillMaxSize()) {
+                        Box(Modifier.fillMaxSize().blockTouches())
+                        WardrobeScreen(onClose = router::closeWardrobe)
+                    }
                 }
-            }
-
-            // 설정 오버레이 (프로필 톱니바퀴)
-            AnimatedVisibility(
-                visible = router.settingsOpen,
-                enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
-                exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
-            ) {
-                SettingsScreen(onClose = { router.settingsOpen = false })
-            }
-
-            // 페이월 오버레이 (최상위 — 설정에서 열어도 그 위에 뜬다). 게임 화면(DEBUG 훅)이 떠 있으면 그 위에 따로 띄운다(아래)
-            AnimatedVisibility(
-                visible = premium.paywallOpen && debugOpen == null,
-                enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
-                exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
-            ) {
-                PaywallScreen(onDismiss = { premium.closePaywall() })
             }
         }
 
-        // DEBUG 훅(debug.gugu.game)으로 연 구구 계단·구구 몬스터·옷장 — 온보딩 전에도 뜨도록 게이트 밖, 체험 끝 결제 화면은 그 위에
+        // DEBUG 훅(debug.gugu.game)으로 연 구구 계단·구구 몬스터·옷장 — 온보딩 전에도 뜨도록 게이트 밖, 보호자 문·결제 화면은 그 위에 뜬다
         val openGame = debugOpen
         if (openGame != null) {
-            when (openGame) {
-                DEBUG_GAME_STAIRS -> StairsScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
-                DEBUG_GAME_MONSTER -> MonsterScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
-                DEBUG_GAME_WARDROBE -> WardrobeScreen(onClose = { debugOpen = null })
-                else -> error("모르는 debug.gugu.game: $openGame")
+            Box(Modifier.fillMaxSize().semantics { if (guardianOverlayActive) hideFromAccessibility() }) {
+                when (openGame) {
+                    DEBUG_GAME_STAIRS -> StairsScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
+                    DEBUG_GAME_MONSTER -> MonsterScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
+                    DEBUG_GAME_WARDROBE -> WardrobeScreen(onClose = { debugOpen = null })
+                    else -> error("모르는 debug.gugu.game: $openGame")
+                }
             }
-            AnimatedVisibility(
-                visible = premium.paywallOpen,
-                enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
-                exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
-            ) {
-                PaywallScreen(onDismiss = { premium.closePaywall() })
+        }
+
+        // 보호자 3초 문 카드 (GuardianStep.Holding) — 메인·게임·DEBUG 게임 모두 같은 루트 흐름을 쓴다
+        AnimatedVisibility(
+            visible = guardianHolding != null,
+            enter = fadeIn(),
+            exit = fadeOut(),
+        ) {
+            val dest = guardianHolding?.destination ?: lastHolding
+            if (dest != null) {
+                GuardianGateCard(
+                    destination = dest,
+                    initialProgress = router.debugGateProgress ?: 0f,
+                    onEvent = router::send,
+                )
+            }
+        }
+
+        // 보호자 화면 / 결제 화면 (GuardianStep.Open) — 닫으면 아래 게임(체험 끝 창)이나 탭으로 그대로 돌아온다
+        AnimatedVisibility(
+            visible = guardianOpen != null,
+            enter = slideInVertically(initialOffsetY = { it / 4 }) + fadeIn(),
+            exit = slideOutVertically(targetOffsetY = { it / 4 }) + fadeOut(),
+        ) {
+            val dest = guardianOpen?.destination ?: lastOpen
+            if (dest != null) {
+                Box(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxSize().blockTouches())
+                    when (dest) {
+                        GuardianDestination.Paywall -> PaywallScreen(onDismiss = { router.send(GuardianEvent.Dismiss) })
+                        GuardianDestination.Report,
+                        is GuardianDestination.Settings,
+                        -> GuardianScreen(destination = dest, onEvent = router::send)
+                    }
+                }
             }
         }
     }
@@ -409,7 +429,6 @@ fun RootScreen(debugGame: String? = null) {
 @Composable
 private fun MainTabs() {
     val router = LocalRouter.current
-    val gg = LocalGG.current
     // 탭별 저장 상태(스크롤 위치 등)를 탭을 오가도 보존한다 — 예전에는 탭을 바꿀 때마다 맨 위로 돌아갔다
     val tabState = rememberSaveableStateHolder()
 
@@ -421,51 +440,11 @@ private fun MainTabs() {
             tabState.SaveableStateProvider(router.tab) {
                 when (router.tab) {
                     AppTab.HOME -> HomeScreen()
-                    AppTab.LEARN -> LearnScreen()
-                    AppTab.PROFILE -> ProfileScreen()
+                    AppTab.MAP -> MapScreen()
+                    AppTab.TREASURE -> TreasureScreen()
                 }
             }
         }
-        // 하단 탭 바
-        Column(Modifier.fillMaxWidth().background(gg.surface)) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(gg.border))
-            Row(
-                Modifier.fillMaxWidth().navigationBarsPadding(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-            ) {
-                TabItem(Icons.Filled.Home, stringResource(R.string.home), router.tab == AppTab.HOME) { router.tab = AppTab.HOME }
-                TabItem(Icons.Filled.School, stringResource(R.string.learn), router.tab == AppTab.LEARN) { router.tab = AppTab.LEARN }
-                TabItem(Icons.Filled.Person, stringResource(R.string.profile), router.tab == AppTab.PROFILE) { router.tab = AppTab.PROFILE }
-            }
-        }
-    }
-}
-
-@Composable
-private fun RowScope.TabItem(icon: ImageVector, label: String, active: Boolean, onClick: () -> Unit) {
-    val gg = LocalGG.current
-    val tint = if (active) gg.accent else gg.textMuted
-    // 선택된 탭은 아이콘 뒤에 알약 모양 표시를 깐다 (Material 3 내비게이션 바 관례)
-    val pill by animateColorAsState(if (active) gg.accent.copy(alpha = 0.16f) else Color.Transparent, label = "tabPill")
-    PressableCard(
-        modifier = Modifier.weight(1f).semantics {
-            role = Role.Tab
-            selected = active
-        },
-        onClick = onClick,
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            Box(
-                Modifier.width(56.dp).height(28.dp).clip(CircleShape).background(pill),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-            }
-            Text(label, style = suite(if (active) FontWeight.ExtraBold else FontWeight.Bold, 11), color = tint)
-        }
+        WorldTabBar(selection = router.tab) { router.tab = it }
     }
 }

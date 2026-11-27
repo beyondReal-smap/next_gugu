@@ -6,8 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Stairs
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -29,12 +27,12 @@ import site.smap.gugudan.R
 import site.smap.gugudan.core.Problems
 import site.smap.gugudan.core.games.PlayGame
 import site.smap.gugudan.core.games.ProblemOrder
+import site.smap.gugudan.core.guardian.GuardianEvent
 import site.smap.gugudan.designsystem.rememberReduceMotion
 import site.smap.gugudan.features.games.shared.GameCommit
 import site.smap.gugudan.features.games.shared.GameCommitFeedback
 import site.smap.gugudan.features.games.shared.GameImages
 import site.smap.gugudan.features.games.shared.GamePalette
-import site.smap.gugudan.features.games.shared.GamePanelCard
 import site.smap.gugudan.features.games.shared.GameResultPanel
 import site.smap.gugudan.features.games.shared.GameStartPanel
 import site.smap.gugudan.features.games.shared.GameViewport
@@ -47,10 +45,12 @@ import site.smap.gugudan.features.games.shared.PausePanel
 import site.smap.gugudan.features.games.shared.drawBanner
 import site.smap.gugudan.features.games.shared.drawCoinFlight
 import site.smap.gugudan.features.games.shared.drawComboBadge
+import site.smap.gugudan.features.games.shared.drawGameImage
 import site.smap.gugudan.features.games.shared.drawGameImageFit
 import site.smap.gugudan.features.games.shared.drawGameText
 import site.smap.gugudan.features.games.shared.drawHudBadge
 import site.smap.gugudan.features.games.shared.drawOutlinedText
+import site.smap.gugudan.features.games.shared.measureGameText
 import site.smap.gugudan.features.games.shared.centeredAt
 import site.smap.gugudan.features.games.shared.onTouchDown
 import site.smap.gugudan.features.games.shared.rememberGameImages
@@ -66,6 +66,7 @@ import site.smap.gugudan.store.LocalGame
 import site.smap.gugudan.store.LocalGameOrders
 import site.smap.gugudan.store.LocalPlayRewards
 import site.smap.gugudan.store.LocalPremium
+import site.smap.gugudan.store.LocalRouter
 import site.smap.gugudan.store.LocalSync
 import site.smap.gugudan.store.MinigameStart
 import kotlin.math.abs
@@ -83,6 +84,7 @@ import kotlin.math.sin
 fun StairsScreen(start: MinigameStart, onExit: () -> Unit) {
     val rewards = LocalPlayRewards.current
     val premium = LocalPremium.current
+    val router = LocalRouter.current
     val strings = rememberStrings()
     val game = LocalGame.current
     val sync = LocalSync.current
@@ -100,7 +102,7 @@ fun StairsScreen(start: MinigameStart, onExit: () -> Unit) {
             done
         }
         StairsEngine(
-            start, orders.order(PlayGame.STAIRS), rewards, strings, commit, topStep = Problems.maxB,
+            start, orders.initialOrder(PlayGame.STAIRS, start), rewards, strings, commit, topStep = Problems.maxB,
             autoplay = debugAutoplayCount(), reduceMotion = reduceMotion,
         )
     }
@@ -149,7 +151,11 @@ fun StairsScreen(start: MinigameStart, onExit: () -> Unit) {
         val size = with(density) { Size(maxWidth.toPx(), maxHeight.toPx()) }
         val insets = rememberGameInsets()
         val viewport = remember(size, insets) { GameViewport(size, insets) }
-        SideEffect { engine.updateViewport(viewport) }
+        val trial = MinigameTrial.limit(premium.isPremium)
+        SideEffect {
+            engine.updateViewport(viewport)
+            engine.debugAutoStart(trial)
+        }
 
         CompositionLocalProvider(LocalGameImages provides images) {
             StairsPlayfield(
@@ -161,7 +167,7 @@ fun StairsScreen(start: MinigameStart, onExit: () -> Unit) {
                     engine.setOrder(order)
                     orders.setOrder(order, PlayGame.STAIRS)
                 },
-                onExit = exit, onUnlock = { premium.openPaywall() },
+                onExit = exit, onCallGuardian = { router.send(GuardianEvent.CallGuardian) },
             )
         }
     }
@@ -177,7 +183,7 @@ private fun StairsPlayfield(
     /** 시작 전 패널의 [순서대로]·[무작위] */
     onOrder: (ProblemOrder) -> Unit,
     onExit: () -> Unit,
-    onUnlock: () -> Unit,
+    onCallGuardian: () -> Unit,
 ) {
     val measurer = rememberGameTextMeasurer()
     val hint = stringResource(R.string.stairs_hint)
@@ -198,7 +204,7 @@ private fun StairsPlayfield(
             Box(Modifier.centeredAt(viewport.safeTop(0f, -610f))) { TrialProgressPill(left) }
         }
         if (engine.pauseButtonVisible) PauseButton(viewport) { engine.openPause() }
-        Overlays(engine, viewport, isPremium, onOrder, onExit, onUnlock)
+        Overlays(engine, viewport, isPremium, onOrder, onExit, onCallGuardian)
         // 학습 기록 알림(새 업적·레벨 업) — 결과·체험 종료 창 위
         GameCommitFeedback(engine.learning.commit, viewport)
     }
@@ -211,14 +217,14 @@ private fun Overlays(
     isPremium: Boolean,
     onOrder: (ProblemOrder) -> Unit,
     onExit: () -> Unit,
-    onUnlock: () -> Unit,
+    onCallGuardian: () -> Unit,
 ) {
     val result = engine.result
     if (engine.phase == StairsEngine.Phase.READY) {
         GameStartPanel(
             title = stringResource(R.string.stairs_title),
             summary = stringResource(R.string.stairs_summary),
-            icon = Icons.Filled.Stairs, isPremium = isPremium,
+            art = R.drawable.game_gugu_jump, isPremium = isPremium,
             order = engine.order, onOrder = onOrder,
             onStart = {
                 // 여러 손가락·연타로 [시작]이 두 번 와도 한 번만(엔진은 두 번째 시작을 버그로 보고 멈춘다)
@@ -228,14 +234,12 @@ private fun Overlays(
         )
     } else if (result != null) {
         if (engine.trialFinished && !isPremium) {
-            // 무료 체험 수를 다 채움 — 다시 하기 대신 결제 화면으로(구매하면 바로 일반 결과 창으로 바뀜).
+            // 무료 체험 수를 다 채움 — 잠김 카드와 같은 월드 카드(TrialEndPanel)로 [보호자 부르기] → 3초 문 → 결제 화면.
             // 체험 수 전에 먹구름에 잡혔으면 일반 결과 창([다시 하기]는 체험 수가 처음부터) — 2026-11-24 대표님 결정
-            GamePanelCard {
-                TrialEndPanel(
-                    correct = result.mainValue, onUnlock = onUnlock, onExit = onExit, xpEarned = result.xpEarned,
-                    missionNote = result.missionNote,
-                )
-            }
+            TrialEndPanel(
+                correct = result.mainValue, onCallGuardian = onCallGuardian, onExit = onExit, xpEarned = result.xpEarned,
+                missionNote = result.missionNote,
+            )
         } else {
             GameResultPanel(
                 viewport, result, engine.restartArmed,
@@ -281,6 +285,12 @@ private fun DrawScope.drawStairsHud(
     }
 }
 
+private const val BOARD_LABEL_FONT = 48f
+private const val BOARD_PROBLEM_FONT = 150f
+/** 오답 공개 식("19 × 19 = 361")이 별 테두리 보드 안쪽 남색 면(약 840px)에 줄임 없이 들어가는 고정 설계 크기 */
+private const val BOARD_REVEAL_FONT = 104f
+private const val BOARD_INNER_WIDTH = 840f
+
 /** 문제 판(별 테두리 보드): 안쪽 남색 면에 단 안내와 문제를 함께 담는다. 판 아래에 첫 점프 안내 */
 private fun DrawScope.drawProblemBoard(
     engine: StairsEngine,
@@ -290,20 +300,28 @@ private fun DrawScope.drawProblemBoard(
     hint: String,
 ) {
     val u = viewport.unit
-    drawGameImageFit(images[R.drawable.game_board_star], viewport.safeTop(0f, -320f), viewport.px(1000f, 300f))
+    val label = measureGameText(measurer, engine.tableLabel, BOARD_LABEL_FONT * u, GamePalette.textDim, maxWidth = BOARD_INNER_WIDTH * u)
+    val extraH = if (label.lineCount > 1) (label.height - 58f * u).coerceAtLeast(0f) else 0f
+    if (extraH <= 0f) {
+        drawGameImageFit(images[R.drawable.game_board_star], viewport.safeTop(0f, -320f), viewport.px(1000f, 300f))
+    } else {
+        drawGameImage(
+            images[R.drawable.game_board_star],
+            viewport.safeTop(0f, -320f - extraH / (2f * u)),
+            Size(1000f * u, 300f * u + extraH),
+        )
+    }
+    drawGameText(label, viewport.safeTop(0f, -255f - extraH / (2f * u)))
+    val problemFont = if (engine.problemRevealing) BOARD_REVEAL_FONT else BOARD_PROBLEM_FONT
     drawGameText(
-        measurer, engine.tableLabel, viewport.safeTop(0f, -255f), 48 * u, GamePalette.textDim,
-        maxWidth = 1000 * u, minScale = 0.5f,
-    )
-    drawGameText(
-        measurer, engine.problemText, viewport.safeTop(0f, -360f), 150 * u,
+        measurer, engine.problemText, viewport.safeTop(0f, -360f - extraH / u), problemFont * u,
         if (engine.problemRevealing) GamePalette.correct else GamePalette.text,
-        maxWidth = 1060 * u, minScale = 0.6f, pop = 1f + 0.12f * engine.problemPulse.toFloat(),
+        pop = 1f + 0.12f * engine.problemPulse.toFloat(),
     )
     if (engine.hintVisible) {
         drawOutlinedText(
-            measurer, hint, viewport.safeTop(0f, -525f), 56 * u, Color.White, GamePalette.ink, 4 * u,
-            alpha = (0.55 + 0.45 * abs(sin(engine.time * 3))).toFloat(), maxWidth = size.width * 0.96f,
+            measurer, hint, viewport.safeTop(0f, -525f - extraH / u), 56 * u, Color.White, GamePalette.ink, 4 * u,
+            alpha = (0.55 + 0.45 * abs(sin(engine.time * 3))).toFloat(), maxWidth = size.width * 0.92f,
         )
     }
 }

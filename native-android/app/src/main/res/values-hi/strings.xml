@@ -4,71 +4,99 @@
     <string name="app_name">गुगु एडवेंचर</string>
     <string name="app_language_code">hi</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">बटन छूने या सही जवाब देने पर हल्का कंपन होगा।</string>
-    <string name="a_round_of_times_tables_today">आज भी एक दौर पहाड़े!</string>
-    <string name="a_short_daily_habit_matters_most_turning">थोड़ा ही सही, रोज़ अभ्यास की आदत सबसे ज़रूरी है। अभ्यास की याद दिलाने वाली सूचनाएँ मदद कर सकती हैं।</string>
-    <string name="about">ऐप की जानकारी</string>
     <string name="accessory_flower_crown">फूलों का ताज</string>
     <string name="accessory_party_hat">पार्टी टोपी</string>
     <string name="accessory_pirate_hat">समुद्री डाकू टोपी</string>
     <string name="accessory_ribbon">लाल रिबन</string>
     <string name="accessory_wizard_hat">जादूगर टोपी</string>
     <string name="account_linked">खाता जुड़ा हुआ है</string>
+    <string name="account_pass">खाता और पास</string>
     <string name="accuracy">सटीकता</string>
-    <string name="achievement_unlocked">उपलब्धि हासिल की</string>
-    <string name="achievements">उपलब्धियाँ (%1$d/%2$d)</string>
     <string name="active">इस्तेमाल में</string>
     <string name="add_it_twice">दो बार जोड़ें</string>
     <string name="add_the_5s_and_the_2s">5 और 2 के पहाड़े जोड़ें</string>
     <string name="add_times">%1$d को %2$d बार जोड़ें</string>
     <string name="adventure">रोमांच</string>
+    <string name="adventure_map">रोमांच का नक्शा</string>
     <string name="agree_and_turn_on">सहमति देकर चालू करें</string>
     <string name="agreed_on">%s को सहमति दी गई</string>
     <string name="all_features_work_even_with">सूचनाएँ बंद करके भी सभी सुविधाएँ इस्तेमाल कर सकते हैं।</string>
     <string name="all_star">सभी तारों के विजेता</string>
     <string name="almost_there">बस थोड़ा और!</string>
     <string name="already_has_an_account_enter_the_6_digit">%s का खाता पहले से है। उसमें साइन इन करने के लिए ईमेल से मिला 6 अंकों का कोड डालें।</string>
-    <string name="an_even_mix_of_tables_2_9">2–19 तक सभी पहाड़ों का बराबर मिश्रण</string>
     <string name="announcements">घोषणाओं की सूचनाएँ</string>
     <string name="announcements_service_channel">घोषणाएँ और सेवा की सूचनाएँ</string>
     <plurals name="answers">
+        <item quantity="one">%d उत्तर</item>
         <item quantity="other">%d उत्तर</item>
     </plurals>
     <string name="any_number_times_1_is_just_that_number">किसी संख्या को 1 से गुणा करें तो वही संख्या मिलती है</string>
     <string name="available_after_you_link_an_email_and">ईमेल जोड़कर रिकॉर्ड सुरक्षित रखना चालू करने पर ये मिलेंगे।</string>
     <string name="avg_speed">औसत गति</string>
     <string name="back">पीछे</string>
+    <string name="back_to_kids">बच्चे की स्क्रीन पर</string>
+    <string name="back_to_the_kids_screen">बच्चे की स्क्रीन पर लौटें</string>
+    <string name="badges">बैज</string>
+    <string name="badges_of">बैज, %1$d में से %2$d</string>
     <string name="battle_in_the_world">दुनिया में मुकाबला</string>
     <string name="battle_the_residents_of_a_3d_world_with">3D दुनिया के निवासियों से पहाड़ों का मुकाबला करें। रोमांच की प्रगति अभ्यास से अलग रहती है।</string>
     <string name="beat_the_clock">समय के भीतर सबसे ज़्यादा अंक</string>
-    <string name="beat_your_best">रिकॉर्ड की चुनौती</string>
-    <string name="beat_your_best_with_speed_and_focus">तेज़ी और ध्यान से नया रिकॉर्ड</string>
     <string name="best">सर्वश्रेष्ठ %d</string>
     <string name="best_combo">सबसे बड़ा कॉम्बो</string>
+    <plurals name="best_monsters">
+        <item quantity="one">सर्वश्रेष्ठ %d मॉन्स्टर</item>
+        <item quantity="other">सर्वश्रेष्ठ %d मॉन्स्टर</item>
+    </plurals>
     <plurals name="best_points">
+        <item quantity="one">सर्वश्रेष्ठ रिकॉर्ड %d अंक</item>
         <item quantity="other">सर्वश्रेष्ठ रिकॉर्ड %d अंक</item>
     </plurals>
     <plurals name="best_points_2">
+        <item quantity="one">%1$s, सर्वश्रेष्ठ %2$d अंक</item>
         <item quantity="other">%1$s, सर्वश्रेष्ठ %2$d अंक</item>
     </plurals>
-    <plurals name="best_pts">
-        <item quantity="other">सर्वश्रेष्ठ %1$d अंक · %2$s</item>
-    </plurals>
     <string name="best_scores">सर्वश्रेष्ठ रिकॉर्ड</string>
+    <plurals name="best_steps">
+        <item quantity="one">सर्वश्रेष्ठ %d सीढ़ी</item>
+        <item quantity="other">सर्वश्रेष्ठ %d सीढ़ियाँ</item>
+    </plurals>
+    <plurals name="buy_for_coins">
+        <item quantity="one">%d सिक्के में खरीदें</item>
+        <item quantity="other">%d सिक्कों में खरीदें</item>
+    </plurals>
+    <string name="call_a_grown_up">अभिभावक को बुलाओ</string>
+    <string name="can_t_be_undone">जिन्हें वापस नहीं किया जा सकता</string>
     <string name="cancel">रद्द करें</string>
-    <string name="challenge_about_five_rounds_to_reach_it">चुनौती — लगभग पाँच दौर में पूरा</string>
-    <string name="change_goal">लक्ष्य बदलें</string>
+    <string name="chase_the_clouds">काले बादल भगाओ</string>
+    <string name="chase_the_clouds_review_tricky_questions">काले बादल भगाओ, %d मुश्किल सवाल दोहराओ</string>
     <string name="checking">जाँच रहे हैं…</string>
-    <string name="choose_a_table">पहाड़ा चुनें</string>
     <string name="choose_how_far_each_table_goes">चुनें कि हर पहाड़ा कहाँ तक जाए। 9 चुनने पर 19 का पहाड़ा भी 19 × 9 तक ही आएगा।</string>
-    <string name="choose_how_many_correct_answers_to_aim">हर दिन कितने सही जवाब देने हैं, चुनें। लक्ष्य पूरा होने पर उस दिन अभ्यास की सूचनाएँ नहीं आएँगी।</string>
     <string name="choose_which_records_to_continue_with">जारी रखने के लिए रिकॉर्ड चुनें</string>
     <string name="close">बंद करें</string>
+    <string name="closet">अलमारी</string>
+    <string name="closet_of_accessories_owned">अलमारी, %1$d में से %2$d चीज़ें आपके पास</string>
+    <plurals name="coins">
+        <item quantity="one">%d सिक्का</item>
+        <item quantity="other">%d सिक्के</item>
+    </plurals>
+    <plurals name="coins_collected">
+        <item quantity="one">%d सिक्का जमा</item>
+        <item quantity="other">%d सिक्के जमा</item>
+    </plurals>
+    <string name="coins_earned">मिले सिक्के</string>
+    <plurals name="collect_coins_in_games">
+        <item quantity="one">गेम में %d सिक्का जमा करें</item>
+        <item quantity="other">गेम में %d सिक्के जमा करें</item>
+    </plurals>
+    <plurals name="collect_more_coins">
+        <item quantity="one">%d और सिक्का जमा करें</item>
+        <item quantity="other">%d और सिक्के जमा करें</item>
+    </plurals>
     <string name="collect_stars_on_each_table_to_master">हर पहाड़े के तारे जुटाएँ और महारत पाएँ</string>
     <string name="collected_12_stars">12 तारे जुटाए</string>
     <string name="combo">%d का कॉम्बो</string>
     <string name="combo_10">10 का कॉम्बो</string>
     <string name="combo_20">20 का कॉम्बो</string>
-    <string name="coming_in">%s में जल्द आएगा</string>
     <string name="complete">%s पूरा हुआ</string>
     <string name="confirm_delete">हटाने की पुष्टि करें</string>
     <string name="confirm_reset">रीसेट की पुष्टि करें</string>
@@ -79,13 +107,17 @@
     <string name="consent_to_event_offer_notifications">कार्यक्रमों और ऑफ़र की सूचनाओं की सहमति (वैकल्पिक)</string>
     <string name="correct">सही जवाब</string>
     <plurals name="correct_answers">
+        <item quantity="one">%d सही सवाल</item>
         <item quantity="other">%d सही सवाल</item>
     </plurals>
+    <string name="correct_answers_2">सही जवाब</string>
     <string name="correct_answers_to_aim_for_each_day">हर दिन इतने सही जवाब देने हैं। लक्ष्य पूरा होने पर उस दिन सूचनाएँ नहीं आएँगी।</string>
     <plurals name="correct_answers_vs_last_week">
+        <item quantity="one">पिछले हफ़्ते से +%d सही जवाब</item>
         <item quantity="other">पिछले हफ़्ते से +%d सही जवाब</item>
     </plurals>
     <plurals name="correct_answers_vs_last_week_2">
+        <item quantity="one">पिछले हफ़्ते से −%d सही जवाब</item>
         <item quantity="other">पिछले हफ़्ते से −%d सही जवाब</item>
     </plurals>
     <string name="correct_wrong">%1$s: %2$d सही, %3$d गलत</string>
@@ -95,8 +127,14 @@
     <string name="couldn_t_resend_because_there_s_no">खाते का सत्र नहीं है, इसलिए दोबारा भेज नहीं सके</string>
     <string name="count_by_5s_times">5-5 करके %d बार गिनें</string>
     <string name="daily_goal">दैनिक लक्ष्य</string>
-    <string name="dark">गहरा</string>
+    <string name="daily_goal_2">दैनिक लक्ष्य %d</string>
+    <string name="day">दिन</string>
     <plurals name="days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="days_2">
+        <item quantity="one">%d दिन</item>
         <item quantity="other">%d दिन</item>
     </plurals>
     <string name="days_practiced">अभ्यास किए दिन</string>
@@ -104,15 +142,13 @@
     <string name="delete_account">खाता हटाएँ</string>
     <string name="deleting">हटा रहे हैं…</string>
     <string name="dismiss">निर्देश बंद करें</string>
-    <string name="display">स्क्रीन</string>
-    <string name="done">पूरा हुआ</string>
+    <string name="display_sound_notifications">स्क्रीन, आवाज़ और सूचनाएँ</string>
     <string name="double_the_2s">2 के पहाड़े को दोगुना करें</string>
     <string name="double_the_4s">4 के पहाड़े को दोगुना करें</string>
     <string name="e_g_1985">जैसे: 1985</string>
     <string name="earn_levels_streaks_and_mastery_as_you">स्तर बढ़ाते, लगातार अभ्यास करते और महारत पाते हुए पहाड़े आसानी से सीखें।</string>
     <string name="earn_xp_for_every_correct_answer_and">हर सही जवाब पर XP पाएँ और स्तर बढ़ाएँ</string>
     <string name="earned">%s, हासिल किया</string>
-    <string name="easy_one_round_10_problems_almost_does">आसान — एक दौर (10 सवाल) से लगभग पूरा</string>
     <string name="enter_the_6_digit_code_sent_to_the">फिर साइन इन करने के लिए अभिभावक के ईमेल पर मिला 6 अंकों का कोड डालें।</string>
     <string name="enter_the_parent_s_4_digit_birth_year">अभिभावक का 4 अंकों वाला जन्म वर्ष डालें।</string>
     <string name="enter_the_verification_code">पुष्टि कोड डालें</string>
@@ -124,17 +160,17 @@
     <string name="finish_linking">जोड़ना पूरा करें</string>
     <string name="first_correct">पहला सही जवाब</string>
     <string name="first_mastery">पहली महारत</string>
-    <string name="focus_problems">ध्यान देने वाले सवाल</string>
     <string name="for_a_single_500_yen_coin_build_your">सिर्फ़ 500 येन के एक सिक्के में,\nबच्चे को पहाड़ों में माहिर बनाएँ</string>
     <string name="for_about_the_price_of_a_coffee_build">एक कप कॉफ़ी की कीमत में,\nबच्चे को पहाड़ों में माहिर बनाएँ</string>
     <plurals name="free_problems">
+        <item quantity="one">%d सवाल मुफ़्त आज़माएँ</item>
         <item quantity="other">%d सवाल मुफ़्त आज़माएँ</item>
     </plurals>
     <string name="free_trial_problem_of">मुफ़्त आज़माइश: %1$d में से सवाल %2$d</string>
     <plurals name="free_trial_problems">
+        <item quantity="one">मुफ़्त आज़माएँ · %d सवाल</item>
         <item quantity="other">मुफ़्त आज़माएँ · %d सवाल</item>
     </plurals>
-    <string name="from_learning_to_games_it_s_all_times">सीखने से खेलने तक, हर चीज़ में पहाड़ों का अभ्यास है।</string>
     <string name="game_back_to_menu">मेनू पर लौटें</string>
     <string name="game_keep_going">जारी रखें</string>
     <string name="game_order">सवालों का क्रम</string>
@@ -144,9 +180,6 @@
     <string name="game_order_sequential_hint">गुणा करने वाली संख्या 1 से क्रम में आती है</string>
     <string name="game_pause_button">विराम</string>
     <string name="game_pause_lose_record">अभी छोड़ा तो इस दौर का रिकॉर्ड मिट जाएगा</string>
-    <plurals name="game_pause_lose_stars">
-        <item quantity="other">अभी छोड़ा तो %d तारे\nऔर रिकॉर्ड मिट जाएँगे</item>
-    </plurals>
     <string name="game_pause_title">थोड़ा आराम</string>
     <string name="game_play_again">फिर से खेलें</string>
     <string name="game_result_best">सर्वश्रेष्ठ %d</string>
@@ -154,54 +187,53 @@
     <string name="game_result_no_miss">कोई गलती नहीं</string>
     <string name="game_result_picked">आपने चुना %d</string>
     <string name="game_result_review">फिर से देखें</string>
-    <string name="game_result_star_total">कुल तारे %d</string>
-    <string name="game_result_stars_earned">मिले तारे</string>
     <string name="game_result_steps_climbed">चढ़ी सीढ़ियाँ</string>
     <string name="game_result_treasures">ख़ज़ाने</string>
     <string name="game_start">शुरू करें</string>
     <string name="game_tile_up_to_nine_label">%s, केवल 9 के पहाड़े तक</string>
     <string name="game_time_up">समय खत्म!</string>
-    <string name="games_group_desc">चढ़ते और हराते हुए पहाड़ों का अभ्यास</string>
-    <string name="games_group_title">खेल</string>
     <string name="get_code">कोड पाएँ</string>
     <string name="get_lifetime_pass">आजीवन पास पाएँ</string>
     <string name="get_started">शुरू करें</string>
-    <string name="goal_reached_awesome">लक्ष्य पूरा! बहुत खूब 🎉</string>
     <string name="golden_crown">सोने का मुकुट</string>
     <string name="got_your_first_answer_right">पहला सही जवाब दिया</string>
-    <string name="great_accuracy_try_the_60_second">बहुत अच्छे सही जवाब! अब 60 सेकंड की चुनौती से तेज़ी भी आज़माएँ।</string>
+    <string name="great_at_every_table_try_the_60_second">सभी पहाड़े बढ़िया! मिलाकर 60 सेकंड की चुनौती आज़माएँ।</string>
     <string name="great_job">शाबाश!</string>
     <string name="growing_learner">आगे बढ़ता विद्यार्थी</string>
+    <string name="grown_ups">अभिभावक</string>
+    <string name="grown_ups_only">सिर्फ़ अभिभावकों के लिए</string>
     <string name="gugu_adventure">गुगु रोमांच</string>
     <string name="gugu_adventure_notifications_are_turned">सेटिंग ऐप में गुगु रोमांच की सूचनाएँ बंद हैं।</string>
     <string name="hang_on_with_3_lives_you_lose_a_heart">3 जानों के साथ टिके रहें! हर गलत जवाब पर एक दिल कम होगा।</string>
-    <string name="hard_about_three_rounds_to_reach_it">मेहनत — लगभग तीन दौर में पूरा</string>
+    <string name="has_tricky_questions">मुश्किल सवाल हैं</string>
     <string name="hear_it_action">सुनें</string>
-    <plurals name="hearts">
-        <item quantity="other">%d दिल</item>
-    </plurals>
     <plurals name="hearts_left">
+        <item quantity="one">%d दिल बाकी</item>
         <item quantity="other">%d दिल बाकी</item>
     </plurals>
-    <string name="hi_there">नमस्ते 👋</string>
     <string name="hint">सुझाव, %1$s, %2$s</string>
+    <string name="holding">दबाए रखें…</string>
     <string name="home">होम</string>
     <plurals name="how_about_a_round_today_your_goal_is">
+        <item quantity="one">आज एक दौर खेलें? लक्ष्य है %d सही जवाब।</item>
         <item quantity="other">आज एक दौर खेलें? लक्ष्य है %d सही जवाब।</item>
     </plurals>
-    <string name="how_do_you_want_to_play">कैसे खेलना चाहेंगे?</string>
-    <string name="how_do_you_want_to_practice">कैसे अभ्यास करेंगे?</string>
     <string name="how_many_can_you_solve_in_60_seconds_go">60 सेकंड में कितने सवाल हल कर सकते हैं? अपना रिकॉर्ड तोड़ें!</string>
     <plurals name="if_you_sign_in_to_a_different_account">
+        <item quantity="one">दूसरे खाते से साइन इन करने पर, अब तक अपलोड न हुआ सीखने का %d रिकॉर्ड सर्वर पर नहीं बचेगा।</item>
         <item quantity="other">दूसरे खाते से साइन इन करने पर, अब तक अपलोड न हुए सीखने के %d रिकॉर्ड सर्वर पर नहीं बचेंगे।</item>
     </plurals>
     <string name="if_you_ve_used_an_email_before_please">पहले से कोई ईमेल इस्तेमाल करते हैं तो वही पता डालें।</string>
     <string name="important_news_such_as_updates_and">अपडेट और रखरखाव जैसी ज़रूरी खबरें मिलेंगी।</string>
     <string name="in_progress">%s, जारी है</string>
+    <string name="is_locked">%s बंद है।</string>
     <string name="is_the_equation_right_decide_fast_and">झटपट पहचानें कि गणना सही है या नहीं! छोटी-सी गलती पकड़ें।</string>
+    <string name="island">%d का द्वीप</string>
+    <string name="island_stars">%1$d का द्वीप, %2$d तारे</string>
     <string name="it_s_been_a_while_how_about_an_easy">काफ़ी दिन हो गए! एक दौर पहाड़ों से आसान शुरुआत करें?</string>
     <string name="it_was_true">यह सही था — %1$d × %2$d = %3$d</string>
     <plurals name="just_more_correct_answers_to_reach_today">
+        <item quantity="one">आज के लक्ष्य के लिए %d सही जवाब बाकी है।</item>
         <item quantity="other">आज के लक्ष्य के लिए %d सही जवाब बाकी हैं।</item>
     </plurals>
     <string name="just_once_every_feature_for_life">बस एक बार %s — सभी सुविधाएँ हमेशा के लिए</string>
@@ -210,13 +242,21 @@
     <string name="keep_your_lifetime_pass_and_records_safe">अभिभावक के ईमेल से पास और रिकॉर्ड सुरक्षित रखें। ऐप फिर इंस्टॉल करने या डिवाइस बदलने पर उसी ईमेल से साइन इन करके जारी रखें। पासवर्ड की ज़रूरत नहीं है।</string>
     <string name="keep_your_streak_going">लगातार दिनों का रिकॉर्ड बढ़ाएँ</string>
     <string name="language">भाषा</string>
+    <string name="last_2_weeks_accuracy_average_time_per">पिछले 2 हफ़्ते · सटीकता · प्रति सवाल औसत समय</string>
     <string name="last_practiced">आखिरी अभ्यास %s</string>
     <plurals name="last_rounds_dashed_line_50">
+        <item quantity="one">पिछला %d दौर · बिंदीदार रेखा = 50%%</item>
         <item quantity="other">पिछले %d दौर · बिंदीदार रेखा = 50%%</item>
     </plurals>
     <string name="learn">सीखें</string>
     <string name="learning_records_from_a_child_s_account">बच्चे के खाते के सीखने के रिकॉर्ड सर्वर पर अपलोड नहीं किए जाते।</string>
+    <plurals name="leaving_now_loses_coins_and_this_round_s">
+        <item quantity="one">अभी छोड़ा तो %d सिक्का\nऔर रिकॉर्ड मिट जाएगा</item>
+        <item quantity="other">अभी छोड़ा तो %d सिक्के\nऔर रिकॉर्ड मिट जाएँगे</item>
+    </plurals>
+    <string name="let_s_open_it_with_a_grown_up">बड़ों के साथ खोलें</string>
     <string name="let_s_start_again">फिर शुरू करें</string>
+    <string name="level">स्तर %d</string>
     <string name="level_15">स्तर 15</string>
     <string name="level_5">स्तर 5</string>
     <string name="level_summary_a11y">स्तर %1$d, %2$s, अगले स्तर तक %3$d XP</string>
@@ -227,48 +267,48 @@
     <string name="lifetime_pass_just_one_500_yen_coin">आजीवन पास · बस 500 येन का एक सिक्का</string>
     <string name="lifetime_pass_the_price_of_a_coffee">आजीवन पास · एक कप कॉफ़ी की कीमत</string>
     <string name="lifetime_pass_unlocked">आजीवन पास खुल गया 🎉</string>
-    <string name="light">हल्का</string>
     <string name="lightning_math">बिजली-सी गणना</string>
     <string name="link_an_email_first_to_turn_on_record">पहले ईमेल जोड़ें, फिर रिकॉर्ड सुरक्षित रखना चालू कर सकते हैं।</string>
     <string name="listen_learn">सुनकर याद करें</string>
-    <string name="locked_lifetime_pass_needed">%s, बंद है, आजीवन पास चाहिए</string>
+    <string name="locked">%s, बंद</string>
+    <string name="lv">स्तर %d</string>
+    <string name="map">नक्शा</string>
     <string name="mastered_a_times_table_earned_a_star">एक पहाड़े में महारत पाई (तारा मिला)</string>
-    <string name="mastered_every_table_from_2_to_9">2 से 19 तक सभी पहाड़ों में महारत</string>
+    <string name="mastered_every_table_from_2_to_19">2 से 19 तक सभी पहाड़ों में महारत</string>
     <string name="mastery">महारत</string>
+    <string name="match_device">डिवाइस के अनुसार</string>
     <string name="math_master">गणना के उस्ताद</string>
     <string name="maybe_later">बाद में</string>
+    <string name="maybe_later_2">बाद में करेंगे</string>
     <plurals name="min">
+        <item quantity="one">%d मिनट</item>
         <item quantity="other">%d मिनट</item>
-    </plurals>
-    <plurals name="misses">
-        <item quantity="other">%d बार</item>
     </plurals>
     <string name="missing_number">लापता संख्या</string>
     <string name="mission_all_done">आज के सारे मिशन पूरे! होम पर ख़ज़ाने का संदूक खोलें</string>
     <string name="mission_best_streak">एक गेम में लगातार %d सही जवाब दें</string>
     <string name="mission_board_label">आज के मिशन, %1$d में से %2$d पूरे</string>
     <string name="mission_chest_hint">तीनों मिशन पूरे करने पर ख़ज़ाने का संदूक खुलेगा</string>
-    <plurals name="mission_chest_received">
-        <item quantity="other">आपको %d तारे मिले!</item>
-    </plurals>
     <string name="mission_come_back_tomorrow">कल नए मिशन आएँगे!</string>
     <string name="mission_completed">मिशन पूरा! %s</string>
     <plurals name="mission_monsters_defeated">
+        <item quantity="one">%d मॉन्स्टर हराएँ</item>
         <item quantity="other">%d मॉन्स्टर हराएँ</item>
     </plurals>
     <string name="mission_open_chest">ख़ज़ाने का संदूक खोलें!</string>
     <plurals name="mission_stairs_steps">
+        <item quantity="one">%d सीढ़ी चढ़ें</item>
         <item quantity="other">%d सीढ़ियाँ चढ़ें</item>
-    </plurals>
-    <plurals name="mission_stars_earned">
-        <item quantity="other">गेम में %d तारे जमा करें</item>
     </plurals>
     <string name="mission_title">आज के मिशन</string>
     <string name="mission_week_stamps">इस हफ़्ते की मुहरें</string>
     <string name="mix_tables">मिलाकर</string>
-    <string name="mixed_tables_2_9_evenly">2–19 तक सभी पहाड़े मिलाकर</string>
+    <string name="mixed_all_tables_evenly">मिलाकर, सभी पहाड़े बराबर</string>
+    <string name="mixed_tables_let_s_go">चलो, मिलाकर करें!</string>
     <string name="mode_explorer">खेल खोजी</string>
     <string name="mode_practice_name">कदम दर कदम</string>
+    <string name="monster_book_2">मॉन्स्टर संग्रह</string>
+    <string name="monster_book_met_of_kinds">मॉन्स्टर संग्रह, %1$d में से %2$d से मिले</string>
     <string name="monster_card_desc">ऐसे 2 कार्ड चुनें जिनका गुणा मॉन्स्टर की संख्या हो!</string>
     <string name="monster_dex_registered">संग्रह में जुड़ा!</string>
     <string name="monster_hint">2 कार्ड गुणा करके यह संख्या बनाएँ!</string>
@@ -281,54 +321,60 @@
     <string name="monster_title">गुगु मॉन्स्टर</string>
     <string name="monster_title_table">गुगु मॉन्स्टर · %d का पहाड़ा</string>
     <plurals name="monster_trial_defeated">
+        <item quantity="one">"आपने %d मॉन्स्टर हराया! "</item>
         <item quantity="other">"आपने %d मॉन्स्टर हराए! "</item>
     </plurals>
     <string name="monster_up_to_nine">9 के पहाड़े तक</string>
-    <plurals name="more_correct_answers_to_go">
-        <item quantity="other">बस %d और सही जवाब देकर लक्ष्य पूरा करें!</item>
+    <plurals name="monsters">
+        <item quantity="one">%d मॉन्स्टर</item>
+        <item quantity="other">%d मॉन्स्टर</item>
     </plurals>
     <string name="multiplication_champ">गुणा के चैंपियन</string>
     <string name="multiplication_in_reverse_find_the">उल्टा गुणा! लापता संख्या ढूँढें और ज़्यादा XP बोनस पाएँ।</string>
     <string name="multiply_up_to">कहाँ तक गुणा करें</string>
     <string name="my_answer">मेरा जवाब %d</string>
     <string name="my_pick">मेरा चुनाव %s</string>
+    <string name="needs_work">कमज़ोर पहाड़े</string>
     <string name="new_best">नया रिकॉर्ड!</string>
-    <string name="new_game">नया खेल</string>
     <string name="new_record">नया रिकॉर्ड बनाया! 🏆</string>
     <string name="new_record_2">नया रिकॉर्ड!</string>
     <string name="new_record_3">नया रिकॉर्ड बनाया!</string>
     <string name="new_turn_on_announcements_to_hear_about">नई सुविधा: घोषणाओं की सूचनाएँ चालू करके अपडेट और रखरखाव की खबरें पाएँ।</string>
     <string name="news_about_new_features_and_events_a">नई सुविधाओं और कार्यक्रमों की खबरें पाएँ। अभिभावक की पुष्टि के बाद चालू कर सकते हैं।</string>
-    <string name="nice_consistency_use_review_weak_spots">अच्छी नियमितता है। कठिन सवाल दोहराकर अपनी उलझन दूर करें।</string>
     <string name="nice_try">अच्छी कोशिश!</string>
     <string name="nice_work">बहुत मेहनत की!</string>
-    <string name="no_activity_yet_this_week_start_together">इस हफ़्ते अभी कोई रिकॉर्ड नहीं है। रोज़ 5 मिनट, एक दौर से साथ शुरू करें।</string>
-    <string name="no_best_score_yet">अभी कोई सर्वश्रेष्ठ रिकॉर्ड नहीं</string>
+    <string name="night">रात</string>
     <string name="no_extra_charges_all_updates_included">अतिरिक्त भुगतान नहीं · सभी अपडेट शामिल</string>
     <string name="no_pressure_one_at_a_time_missed">बिना दबाव आराम से सीखें — गलत किए सवाल फिर आएँगे।</string>
     <string name="no_purchases_to_restore">बहाल करने के लिए कोई खरीद नहीं है।</string>
+    <string name="no_record">कोई रिकॉर्ड नहीं</string>
+    <string name="no_records_in_the_last_2_weeks_try_a">पिछले 2 हफ़्तों में कोई रिकॉर्ड नहीं है। बच्चे के साथ एक राउंड खेलकर देखें।</string>
     <string name="no_streak_yet_let_s_start_today">अभी लगातार दिनों का रिकॉर्ड नहीं है, आज शुरू करें</string>
     <string name="no_thanks">नहीं, रहने दें</string>
-    <string name="normal_about_two_rounds_to_reach_it">सामान्य — लगभग दो दौर में पूरा</string>
+    <string name="no_weak_tables_today_practice_table">कोई पहाड़ा कमज़ोर नहीं है। आज %d का पहाड़ा अभ्यास करें।</string>
     <string name="not_a_subscription_buy_once_and_you_re">बार-बार भुगतान नहीं — एक बार खरीदें, बस!</string>
     <string name="notifications">सूचनाएँ</string>
     <string name="notifications_are_off_you_can_turn_on">सूचनाएँ बंद हैं। सेटिंग ऐप में गुगु रोमांच की सूचनाएँ चालू कर सकते हैं।</string>
     <string name="number_strategist">संख्याओं के रणनीतिकार</string>
     <string name="often_missed">अक्सर गलत किए सवाल</string>
-    <string name="ok">ठीक है</string>
     <string name="ok_2">ठीक है</string>
     <string name="once_a_day_we_ll_remind_you_about_today">दिन में एक बार आज के पहाड़े याद दिलाएँगे। रात में सूचनाएँ नहीं भेजेंगे।</string>
     <string name="once_this_is_confirmed_as_a_parent">अभिभावक का खाता सत्यापित होने पर रिकॉर्ड सुरक्षित रखेंगे।</string>
     <string name="one_payment_unlocks_every_feature_for">एक बार खरीदें, सभी सुविधाएँ हमेशा इस्तेमाल करें</string>
-    <string name="one_table_at_a_time_in_roadmap_order">सीखने की राह पर एक-एक पहाड़ा</string>
     <string name="one_time">· बस एक बार</string>
     <string name="only_3_chances">बस 3 मौके</string>
     <string name="open_settings">सेटिंग खोलें</string>
+    <string name="open_the_grown_ups_door">बड़ों का दरवाज़ा खोलें</string>
+    <string name="open_with_birth_year">जन्म वर्ष से खोलें</string>
+    <string name="opens_the_grown_ups_door">बड़ों का दरवाज़ा खोलने के लिए दबाएँ</string>
+    <string name="opens_the_report_settings_and_pass">रिपोर्ट, सेटिंग और पास खुलेंगे।</string>
     <string name="opt_out_recorded">सूचनाएँ बंद हो गईं</string>
     <string name="parent_check">अभिभावक की पुष्टि</string>
+    <string name="parent_s_4_digit_birth_year">अभिभावक का 4 अंकों वाला जन्म वर्ष</string>
     <string name="parent_s_email">अभिभावक का ईमेल</string>
     <string name="pay_once_keep_forever">एक बार खरीदें, हमेशा रखें</string>
     <plurals name="paywall_games_desc">
+        <item quantity="one">चढ़ते और हराते हुए पहाड़ों का अभ्यास (हर खेल में %d सवाल मुफ़्त)</item>
         <item quantity="other">चढ़ते और हराते हुए पहाड़ों का अभ्यास (हर खेल में %d सवाल मुफ़्त)</item>
     </plurals>
     <string name="paywall_games_unlimited">गुगु सीढ़ियाँ · गुगु मॉन्स्टर, बिना सीमा</string>
@@ -336,14 +382,15 @@
     <string name="perfect_month">पूरा महीना अभ्यास</string>
     <string name="perfect_week">पूरा हफ़्ता अभ्यास</string>
     <string name="pick">सुझाव</string>
+    <string name="play">खेलें</string>
     <string name="play_again">फिर खेलें</string>
     <string name="played_every_game_mode">हर तरह का खेल खेला</string>
     <string name="please_check_the_birth_year_again">कृपया जन्म वर्ष फिर जाँचें।</string>
     <string name="please_check_the_email_address">कृपया ईमेल पता जाँचें</string>
     <string name="please_sign_in_again">कृपया फिर से साइन इन करें</string>
-    <string name="please_verify_with_a_parent_s_email">अभिभावक के ईमेल से पुष्टि करें</string>
     <string name="practice_every_day_to_grow_your_streak">रोज़ अभ्यास करके लगातार दिनों का रिकॉर्ड बढ़ाएँ</string>
     <plurals name="practice_records_not_yet_uploaded_won_t">
+        <item quantity="one">साइन आउट करने पर, अब तक अपलोड न हुआ सीखने का %d रिकॉर्ड सर्वर पर नहीं बचेगा।</item>
         <item quantity="other">साइन आउट करने पर, अब तक अपलोड न हुए सीखने के %d रिकॉर्ड सर्वर पर नहीं बचेंगे।</item>
     </plurals>
     <string name="practice_reminder">अभ्यास की याद</string>
@@ -353,32 +400,31 @@
     <string name="practiced_3_days_in_a_row">लगातार 3 दिन अभ्यास किया</string>
     <string name="practiced_7_days_in_a_row">लगातार 7 दिन अभ्यास किया</string>
     <plurals name="practiced_days_in_a_row">
+        <item quantity="one">लगातार %d दिन अभ्यास किया</item>
         <item quantity="other">लगातार %d दिन अभ्यास किया</item>
     </plurals>
+    <string name="practicing">अभ्यास जारी</string>
+    <string name="press_and_hold_for_3_seconds">3 सेकंड तक दबाकर रखें</string>
+    <string name="press_and_hold_the_button_below_for_3">नीचे दिए बटन को 3 सेकंड तक दबाकर रखें।</string>
+    <string name="press_hold">दबाकर रखें</string>
     <string name="price_of_a_coffee">☕ एक कप कॉफ़ी की कीमत</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="problem_of">%1$d में से सवाल %2$d</string>
-    <plurals name="problems">
-        <item quantity="other">%d सवाल</item>
-    </plurals>
     <string name="problems_to_review">दोहराने वाले सवाल</string>
     <string name="processing">काम हो रहा है…</string>
-    <string name="profile">प्रोफ़ाइल</string>
-    <string name="profile_pass_all_modes_games">सभी खेल, गुगु सीढ़ियाँ और गुगु मॉन्स्टर · एक खरीद, हमेशा साथ</string>
     <string name="progress_of">प्रगति: %1$d में से %2$d</string>
     <string name="promotion_channel_description">नई सुविधाओं और कार्यक्रमों की खबरें पाएँ।</string>
     <string name="protect_your_records">रिकॉर्ड सँभालें</string>
     <plurals name="pts">
+        <item quantity="one">%d अंक</item>
         <item quantity="other">%d अंक</item>
     </plurals>
     <string name="pts_2">अंक</string>
     <string name="purchase_confirmed_turning_on_record">खरीद की पुष्टि हो गई। रिकॉर्ड सुरक्षित रखना चालू हो रहा है।</string>
     <string name="purchase_failed_please_try_again_in_a">खरीद पूरी नहीं हुई। कृपया थोड़ी देर बाद फिर कोशिश करें।</string>
     <string name="purchase_restored">खरीद बहाल हो गई! 🎉</string>
-    <string name="purchases">पास</string>
-    <string name="quick_start">झटपट अभ्यास शुरू करें</string>
+    <string name="purchases_resets_and_account_deletion">खरीदारी, रीसेट और खाता हटाने से पहले अंदर फिर से पुष्टि होगी।</string>
     <string name="quit">रोकें</string>
-    <string name="random_mix">%s · सभी पहाड़ों का मिश्रण</string>
     <string name="re_enter_address">पता फिर डालें</string>
     <string name="reached_level_15">स्तर 15 पर पहुँचे</string>
     <string name="reached_level_5">स्तर 5 पर पहुँचे</string>
@@ -386,22 +432,21 @@
     <string name="reads_each_new_problem_aloud">हर नया सवाल शिक्षक की आवाज़ में सुनाया जाता है।</string>
     <string name="recent_accuracy">हाल की सटीकता का रुझान</string>
     <string name="recent_accuracy_2">हाल की सटीकता %s</string>
+    <string name="recommended">%s, सुझाया गया</string>
     <string name="record_backup_is_available_on_the">जिस खाते से पास खरीदा है, उसमें रिकॉर्ड सुरक्षित रखना चालू कर सकते हैं।</string>
     <string name="record_backup_turns_on_once_the_parent_s">अभिभावक के वयस्क होने की पुष्टि पर रिकॉर्ड सुरक्षित रखना चालू होगा।</string>
     <string name="records_and_your_lifetime_pass_on_this">डिवाइस के रिकॉर्ड और पास बने रहेंगे। पास फिर इस्तेमाल करने के लिए “खरीद बहाल करें” चुनें।</string>
     <string name="reminder_time">सूचना का समय</string>
+    <string name="report">रिपोर्ट</string>
     <string name="resend_code">कोड फिर भेजें</string>
     <plurals name="resend_code_s">
+        <item quantity="one">कोड फिर भेजें (%d सेकंड)</item>
         <item quantity="other">कोड फिर भेजें (%d सेकंड)</item>
     </plurals>
     <string name="reset_learning_records">सीखने के रिकॉर्ड रीसेट करें</string>
     <string name="restore_on_same_google_account">साइन इन किए बिना भी उसी Google खाते से “खरीद बहाल करें” चुनकर पास वापस पा सकते हैं।</string>
     <string name="restore_purchases">खरीद बहाल करें</string>
     <string name="retry_mistakes">गलत सवाल फिर करें (%d)</string>
-    <plurals name="retry_the_problems_you_found_tricky">
-        <item quantity="other">उलझाने वाले %d सवाल फिर हल करें</item>
-    </plurals>
-    <string name="review">दोहराएँ</string>
     <string name="review_time">कठिन सवाल दोहराएँ</string>
     <string name="review_weak_spots">कठिन सवाल दोहराएँ</string>
     <string name="right_wrong">सही हो तो ✓, गलत हो तो ✗</string>
@@ -414,7 +459,6 @@
     <string name="s_20_correct_in_a_row">लगातार 20 सही जवाब</string>
     <string name="s_3_day_streak">लगातार 3 दिन</string>
     <string name="s_3_stars_on_every_table">हर पहाड़े में 3 तारे</string>
-    <string name="s_3_stars_on_every_table_2">हर पहाड़े में 3 तारे! %s</string>
     <string name="s_500_club">पाँच सौ सवाल पार</string>
     <string name="s_500_correct_answers_in_total">कुल 500 सही जवाब</string>
     <string name="s_60_second_challenge">60 सेकंड की चुनौती</string>
@@ -422,29 +466,30 @@
     <string name="s_7">%s सेकंड</string>
     <string name="same_as_last_week">पिछले हफ़्ते जितना</string>
     <string name="scored_15_in_the_60_second_challenge">60 सेकंड की चुनौती में 15 अंक पाए</string>
-    <plurals name="sec_limit">
-        <item quantity="other">%d सेकंड की सीमा</item>
-    </plurals>
     <plurals name="seconds_left">
+        <item quantity="one">%d सेकंड बाकी</item>
         <item quantity="other">%d सेकंड बाकी</item>
     </plurals>
-    <string name="see_lifetime_pass">आजीवन पास देखें</string>
+    <string name="see_the_table_and_learn_it_by_ear">पहाड़े देखें और सुनकर याद करें</string>
     <string name="sending">भेज रहे हैं…</string>
-    <string name="settings">सेटिंग</string>
+    <string name="settings_account">सेटिंग और खाता</string>
     <string name="settings_group_learning">सीखना</string>
+    <string name="show_this_screen_to_a_grown_up">यह स्क्रीन किसी अभिभावक को दिखाओ।</string>
+    <string name="shows_all_badges">सभी बैज देखने के लिए दबाएँ</string>
+    <string name="shows_the_lifetime_pass">आजीवन पास देख सकते हैं।</string>
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_in_with_a_parent_s_email_and_your">अभिभावक के ईमेल से साइन इन करें। ऐप फिर इंस्टॉल करने या डिवाइस बदलने पर भी पास साथ रहेगा।</string>
-    <string name="sign_in_with_email_to_pick_up_where_you">ईमेल से साइन इन करके नए डिवाइस पर भी जारी रखें</string>
     <string name="sign_in_with_this_email_on_another">दूसरे डिवाइस पर इसी ईमेल से साइन इन करके पास और सीखने के रिकॉर्ड इस्तेमाल कर सकते हैं।</string>
     <string name="sign_out">साइन आउट करें</string>
     <string name="sign_out_2">साइन आउट करें?</string>
     <string name="sign_out_on_this_device">इस डिवाइस से साइन आउट करें</string>
     <string name="signed_in_as">%s के रूप में साइन इन हैं</string>
     <string name="signing_out">साइन आउट हो रहा है…</string>
+    <string name="skill_by_table">हर पहाड़े की पकड़</string>
     <string name="skip_count_by_5s">5-5 की छलाँग से गिनें</string>
     <string name="slow_and_steady">धीरे और ध्यान से</string>
+    <string name="solve">हल करें</string>
     <string name="sound_effects">खेल की आवाज़ें</string>
-    <string name="sound_haptics">आवाज़ और कंपन</string>
     <string name="speech_unavailable">इस भाषा की आवाज़ उपलब्ध नहीं है। कृपया डिवाइस की आवाज़ संबंधी सेटिंग जाँचें।</string>
     <string name="speed_is_your_score_the_faster_you">तेज़ी ही अंक है! जितनी जल्दी हल करेंगे, उतना ज़्यादा XP मिलेगा।</string>
     <string name="speed_run">झटपट हल</string>
@@ -469,24 +514,37 @@
     <string name="stars_levels_and_coins_are_saved_only_on">तारे, स्तर और सिक्के सिर्फ़ इस डिवाइस पर सहेजे जाते हैं।</string>
     <string name="stars_levels_and_coins_on_this_device">इस डिवाइस के तारे, स्तर और सिक्के वैसे ही रहेंगे। खाते का पास और सीखने के रिकॉर्ड लोड होंगे।</string>
     <string name="stars_levels_coins_and_passes_bought_on">इस डिवाइस के तारे, स्तर, सिक्के और यहाँ खरीदा पास बने रहेंगे। खाते से मिला पास और रिकॉर्ड सुरक्षित रखना फिर साइन इन करने पर लौट आएगा।</string>
-    <string name="start_review">दोहराना शुरू करें</string>
     <string name="starts_with_mixed_tables">मिलेजुले पहाड़ों से शुरू करें</string>
     <string name="starts_with_the_times_table">%d के पहाड़े से शुरुआत</string>
+    <plurals name="steps">
+        <item quantity="one">%d सीढ़ी</item>
+        <item quantity="other">%d सीढ़ियाँ</item>
+    </plurals>
     <string name="stop">रुकें</string>
     <string name="streak">लगातार दिन</string>
+    <string name="strong">मज़बूत</string>
+    <string name="strong_at">मज़बूत: %d%% या अधिक</string>
     <string name="survival">टिके रहो</string>
     <string name="survived_20_problems_in_survival">टिके रहो में 20 सवाल तक टिके</string>
     <string name="survivor">टिके रहने के बादशाह</string>
     <string name="swap_the_order_and_add_it_twice">क्रम बदलें और दो बार जोड़ें</string>
-    <string name="system">डिवाइस की सेटिंग</string>
     <string name="table">%d का पहाड़ा</string>
-    <string name="table_and_recite">देखें और याद करें</string>
+    <string name="table_accuracy_per_problem">%1$d का पहाड़ा, सटीकता %2$d%%, हर सवाल पर औसत %3$s, %4$s</string>
+    <string name="table_let_s_go">चलो, %d का पहाड़ा!</string>
+    <string name="table_listen">पहाड़ा देखकर याद करें</string>
     <string name="table_mastery">%d के पहाड़े में महारत</string>
     <string name="table_mastery_stars">%1$d के पहाड़े में महारत, %2$d तारे</string>
     <string name="table_mastery_stars_new_record">%1$d के पहाड़े में महारत, %2$d तारे, नया रिकॉर्ड</string>
+    <string name="table_needs_work_today_start_table_with">%1$d का पहाड़ा कमज़ोर है। आज %2$d के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।</string>
+    <string name="table_no_recent_records">%d का पहाड़ा, हाल का कोई रिकॉर्ड नहीं</string>
+    <string name="table_stars_of">पहाड़ों के तारे: %2$d में से %1$d</string>
     <string name="table_trick">%1$d के पहाड़े की तरकीब · %2$s</string>
-    <string name="tap_a_table_to_choose_how_to_practice">अभ्यास का तरीका चुनने के लिए पहाड़े को छुएँ</string>
-    <string name="tap_to_see_goals">लक्ष्य देखने के लिए छुएँ</string>
+    <string name="tables_and_need_work_today_start_table">%1$d और %2$d के पहाड़े कमज़ोर हैं। आज %3$d के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।</string>
+    <string name="tap_to_call_a_grown_up">अभिभावक को बुलाने के लिए दबाएँ</string>
+    <string name="tap_to_choose_how_to_practice">अभ्यास का तरीका चुनने के लिए छुएँ</string>
+    <string name="tap_to_open_the_closet">अलमारी खोलने के लिए टैप करें</string>
+    <string name="tap_to_start">%s शुरू करने के लिए टैप करें</string>
+    <string name="tap_to_start_right_away">तुरंत शुरू करने के लिए छुएँ</string>
     <string name="terms_of_use">उपयोग की शर्तें</string>
     <string name="that_s_the_end_of_the_free_trial">मुफ़्त आज़माइश पूरी हुई!</string>
     <string name="that_s_wrong">%1$d × %2$d = %3$d — यह गलत है</string>
@@ -494,37 +552,33 @@
     <string name="the_5s_plus_one_more">5 गुना में एक बार और जोड़ें</string>
     <string name="the_code_is_incorrect_or_has_expired">कोड गलत है या उसकी अवधि खत्म हो गई है। कृपया जाँचकर फिर कोशिश करें।</string>
     <plurals name="the_problems_you_ve_solved_so_far_will">
+        <item quantity="one">अब तक हल किया %d सवाल सहेजा जाएगा।</item>
         <item quantity="other">अब तक हल किए %d सवाल सहेजे जाएँगे।</item>
     </plurals>
-    <string name="the_trickiest_one_this_week_is_try">अक्सर उलझाने वाला सवाल है %1$s। साथ में %2$d का पहाड़ा बोलकर याद करें।</string>
     <string name="theme">थीम</string>
     <string name="there_s_no_account_for_this_email_please">इस ईमेल का कोई खाता नहीं है। कृपया पता जाँचें।</string>
     <string name="this_deletes_your_account_and_the">आपका खाता और सर्वर पर रखे सीखने के रिकॉर्ड मिट जाएँगे। इसे वापस नहीं किया जा सकता।</string>
     <string name="this_email_address_can_t_be_used_please">यह ईमेल इस्तेमाल नहीं कर सकते। कृपया दूसरा पता डालें।</string>
     <string name="this_email_is_already_linked">यह ईमेल पहले से जुड़ा है।</string>
-    <string name="this_week">इस हफ़्ते का अभ्यास</string>
+    <string name="this_week_2">इस हफ़्ते</string>
     <string name="time_spent">लगा समय</string>
     <string name="times_10_take_one_away">10 गुना में से एक बार घटाएँ</string>
     <string name="times_1_stays_the_same">1 से गुणा करने पर संख्या वही रहती है</string>
-    <string name="times_missed">%1$s, %2$d बार चूके</string>
     <string name="times_table">पहाड़ा</string>
     <string name="times_table_beginner">पहाड़ों के नए साथी</string>
     <string name="times_table_champion">पहाड़ों में पूरी महारत</string>
     <string name="times_table_legend">पहाड़ों के दिग्गज</string>
     <string name="times_table_runner">पहाड़ों के धावक</string>
     <string name="times_table_stars">%1$d का पहाड़ा, %2$d तारे</string>
-    <string name="times_table_stars_recommended">%1$d का पहाड़ा, %2$d तारे, सुझाया गया</string>
     <string name="times_tables_1_minute_a_day">रोज़ 1 मिनट पहाड़े</string>
     <string name="times_tables_made_fun_like_a_game">पहाड़े सीखें,\nखेल की तरह\n**मज़े से**</string>
-    <string name="tip_for_parents">अभिभावक के लिए सुझाव। %s</string>
     <string name="today_correct_wrong">%1$s, आज: %2$d सही, %3$d गलत</string>
-    <string name="today_s_goal">आज का लक्ष्य</string>
-    <string name="today_s_goal_of_correct">आज का लक्ष्य, %1$d में से %2$d सही जवाब</string>
-    <string name="today_s_pick">आज का सुझाव %1$s, %2$s</string>
-    <string name="today_s_table">आज का सुझाया पहाड़ा</string>
+    <string name="today_here">आज यहाँ!</string>
+    <string name="today_s_island">आज का द्वीप</string>
+    <string name="today_s_island_2">आज का द्वीप, %s</string>
     <string name="today_s_times_tables">आज के पहाड़े</string>
-    <string name="todays_pick">आज का सुझाव</string>
     <string name="too_many_requests_please_try_again_in_a">बहुत सारे अनुरोध हैं। कृपया थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="total_coins">कुल सिक्के %d</string>
     <string name="trial">आज़माइश %1$d/%2$d</string>
     <string name="true_label">सही</string>
     <string name="true_or_false">सही या गलत</string>
@@ -542,22 +596,11 @@
     <string name="version_build_description">संस्करण %1$s, बिल्ड %2$d</string>
     <string name="vibration">कंपन</string>
     <string name="want_a_reminder_at_this_time_tomorrow">कल भी इसी समय याद दिलाएँ?</string>
+    <string name="want_to_play_more_let_s_open_it_with_a">और खेलना है? बड़ों के साथ खोलें।</string>
     <string name="want_to_stop">खेल रोकें?</string>
     <string name="want_to_try_again">%s फिर आज़माएँ?</string>
     <string name="wardrobe_back">मेनू</string>
-    <plurals name="wardrobe_buy_for_stars">
-        <item quantity="other">%d तारों में खरीदें</item>
-    </plurals>
-    <plurals name="wardrobe_card_label">
-        <item quantity="other">गुगु सजावट, %d तारे जमा</item>
-    </plurals>
     <string name="wardrobe_card_open">अलमारी खोलें</string>
-    <plurals name="wardrobe_card_stars">
-        <item quantity="other">%d तारे जमा</item>
-    </plurals>
-    <plurals name="wardrobe_need_more_stars">
-        <item quantity="other">%d और तारे जमा करें</item>
-    </plurals>
     <string name="wardrobe_owned">आपका है</string>
     <string name="wardrobe_pick_item">पहनने के लिए कुछ चुनें</string>
     <string name="wardrobe_preview_bare">गुगु — बिना सजावट</string>
@@ -570,23 +613,25 @@
     <string name="we_just_sent_a_verification_email_please">अभी पुष्टि का ईमेल भेजा है। कृपया थोड़ी देर बाद फिर कोशिश करें।</string>
     <string name="we_ll_also_send_important_announcements">ज़रूरी घोषणाएँ भी भेजेंगे।</string>
     <string name="we_ll_let_you_know_when_the_weekly">हर हफ़्ते सीखने की रिपोर्ट तैयार होने पर बताएँगे।</string>
-    <string name="we_ll_remind_you_every_day_at_you_can">हर दिन %s पर याद दिलाएँगे। इसे प्रोफ़ाइल &gt; सेटिंग में बदल सकते हैं।</string>
+    <string name="we_ll_remind_you_every_day_at_you_can_2">हर दिन %s पर याद दिलाएँगे। इसे अभिभावक &gt; सेटिंग और खाता में बदल सकते हैं।</string>
     <string name="we_ll_send_news_about_gugu_adventure_s">गुगु रोमांच की नई सुविधाओं, कार्यक्रमों और छूट की खबरें ऐप की सूचनाओं से मिलेंगी।\n· भेजने वाला: गुगु रोमांच\n· समय: सुबह 8 से रात 9 बजे\n· कभी भी सेटिंग &gt; सूचनाएँ में बंद कर सकते हैं।\nसहमति दिए बिना भी ऐप इस्तेमाल कर सकते हैं।</string>
     <string name="we_ll_send_today_s_times_tables_every">हर दिन %s पर आज के पहाड़े याद दिलाएँगे। रात में सूचनाएँ नहीं भेजेंगे।</string>
     <string name="we_sent_a_6_digit_code_to">हमने %s पर 6 अंकों का पुष्टि कोड भेजा है।</string>
+    <string name="weak">कमज़ोर</string>
     <string name="weekly_progress_for_parents">अभिभावक के लिए सीखने की खबरें</string>
     <string name="what_goes_in_the">\? की जगह कौन-सी संख्या आएगी</string>
-    <string name="with_the_lifetime_pass_you_can_keep">आजीवन पास के साथ बिना सीमा खेलते हुए अभ्यास करें।</string>
-    <string name="with_the_lifetime_pass_you_can_play_with">आजीवन पास के साथ बिना सीमा खेलें।</string>
+    <string name="when_the_trial_ends_you_can_open_it_with">आज़माइश पूरी होने पर बड़ों के साथ खोल सकते हो।</string>
+    <string name="with_table">%d के पहाड़े से</string>
     <string name="wrong">गलत जवाब। %s</string>
+    <string name="xp">%1$d/%2$d XP</string>
     <string name="xp_earned">मिला XP</string>
-    <string name="xp_xp_to_next_level">%1$d XP · अगले स्तर तक %2$d XP</string>
     <string name="you_can_delete_your_account_after">फिर से साइन इन करने के बाद खाता हटा सकते हैं।</string>
     <string name="you_can_sign_in_with_this_email_on_other">दूसरे डिवाइस पर भी इस ईमेल से साइन इन कर सकते हैं। पास वाले उपयोगकर्ताओं के सीखने के रिकॉर्ड सुरक्षित रखे जाते हैं।</string>
+    <string name="you_got_a_badge">बैज मिल गया</string>
     <plurals name="you_got_problems_right">
+        <item quantity="one">"आपने %d सवाल सही किया! "</item>
         <item quantity="other">"आपने %d सवाल सही किए! "</item>
     </plurals>
-    <string name="you_need_to_sign_in_again">फिर से साइन इन करना होगा</string>
     <string name="you_re_on_a_day_streak_play_today_to">लगातार %1$d दिन हो गए! आज खेलें और इसे %2$d दिन करें।</string>
     <string name="you_reached_today_s_goal">🎉 आज का लक्ष्य पूरा कर लिया!</string>
     <string name="you_ve_opted_out_of_event_offer">%1$s · %2$s\nकार्यक्रमों और ऑफ़र की सूचनाएँ बंद कर दी गई हैं।</string>

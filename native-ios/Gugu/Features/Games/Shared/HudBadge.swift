@@ -66,7 +66,7 @@ struct HudBadgeView: View {
     let state: HudBadgeState
     /// 아이콘 그림 파일 이름(GameArt)
     let icon: String
-    /// 배지 폭(설계 px)
+    /// 배지 최소 폭(설계 px) — 숫자가 넓어지면 더 넓어진다
     let width: CGFloat
     var content: Content = .number
     /// 캐릭터 그림처럼 여백이 큰 정사각형 그림은 키워서 다른 아이콘과 크기를 맞춤
@@ -77,39 +77,46 @@ struct HudBadgeView: View {
     private static let iconSize: CGFloat = 124   // 알약보다 살짝 크게 — 아이콘이 테두리 밖으로 조금 나와 또렷함
     private static let barHeight: CGFloat = 38
 
+    /// [아이콘 칸 0.9h][숫자(또는 막대) 칸][오른쪽 반원 안쪽 0.2h]. 폭 width·높이 h 는 최소값이고, 숫자가 칸보다 넓으면(세 자리 이상)
+    /// 알약이 숫자만큼 넓어진다. 숫자는 게임 판 글자라 글꼴 크기 설정을 따르지 않는다(Font.board, spec-u13 1) — 줄이거나 "…" 로 자르지 않는다(계획서 redesign-v1 3-0, spec-u11a 1).
+    /// 배지 줄에서는 HudBadgeRow 가 자리를 잡아 커진 배지가 옆 배지와 겹치지 않게 다음 줄로 넘긴다
     var body: some View {
         let h = HudBadgeState.height
-        let left = -width / 2
-        // 아이콘 오른쪽 ~ 오른쪽 끝 반원 안쪽까지가 숫자(또는 막대) 자리
-        let x0 = left + h + 2
-        let x1 = width / 2 - h * 0.3
+        // 숫자 칸 가운데는 예전 고정 칸([h+2 … width−0.3h])과 같은 자리다. 칸을 양쪽으로 조금 넓혀 기본 글꼴의 두 자리 수는
+        // 예전처럼(그때는 살짝 줄여서) 기본 폭 안에 들어가고, 그보다 넓으면 알약이 커진다
+        let slotWidth = (width - h * 1.1) * unit
         let scale = state.scale
-        ZStack {
+        HStack(spacing: 0) {
+            Color.clear.frame(width: h * 0.9 * unit, height: 0)
+            switch content {
+            case .number:
+                Text(state.value.map(String.init) ?? "")
+                    .font(.board(.extrabold, 66 * unit))
+                    .foregroundStyle(state.danger ? GamePalette.wrong : GamePalette.ink)
+                    .fixedSize()
+                    .frame(minWidth: slotWidth)
+                    .scaleEffect(scale)
+                    .offset(y: -2 * unit)
+            case .bar:
+                // 막대 길이는 예전 칸 폭 그대로, 넓힌 칸 가운데에
+                bar(width: (width - h * 1.3 - 2) * unit)
+                    .frame(minWidth: slotWidth)
+            }
+            Color.clear.frame(width: h * 0.2 * unit, height: 0)
+        }
+        .frame(minWidth: width * unit, minHeight: h * unit)
+        .background {
             PillBackground()
-                .frame(width: width * unit, height: h * unit)
                 .scaleEffect(content == .bar && state.danger ? scale : 1)
+        }
+        .overlay(alignment: .leading) {
             GameArt.image(icon)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Self.iconSize * iconScale * unit, height: Self.iconSize * iconScale * unit)
                 .scaleEffect(scale)
-                .offset(x: (left + h / 2) * unit)
-            switch content {
-            case .number:
-                Text(state.value.map(String.init) ?? "")
-                    .font(.suiteNum(.extrabold, 66 * unit))
-                    .foregroundStyle(state.danger ? GamePalette.wrong : GamePalette.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(34.0 / 66.0)   // 세 자리(별 100+)는 칸에 맞게 줄임
-                    .frame(width: (x1 - x0) * unit, height: h * unit)
-                    .scaleEffect(scale)
-                    .offset(x: (x0 + x1) / 2 * unit, y: -2 * unit)
-            case .bar:
-                bar(width: (x1 - x0) * unit)
-                    .offset(x: (x0 + x1) / 2 * unit)
-            }
+                .frame(width: h * unit, height: h * unit)
         }
-        .frame(width: width * unit, height: h * unit)
         .allowsHitTesting(false)
     }
 
@@ -124,5 +131,42 @@ struct HudBadgeView: View {
             }
         }
         .frame(width: width, height: height)
+    }
+}
+
+/// 위 배지 줄 — [⏸] 오른쪽 left(설계 px)부터 오른쪽 끝까지 배지를 왼쪽부터 놓고, 숫자가 길어져 배지가 커져 한 줄에 안 들어가면
+/// 다음 줄로 쌓는다(글자를 줄이거나 자르지 않는다, 계획서 3-0). 기본 글꼴에서는 예전 고정 자리와 같다.
+/// extra 에는 한 줄(배지 높이)보다 늘어난 높이(pt)를 알린다 — 화면이 아래 문제 판을 그만큼 내려 배지가 판을 가리지 않게 한다
+struct HudBadgeRow<Content: View>: View {
+    let viewport: GameViewport
+    /// 첫 배지 왼쪽 끝(설계 px, 안전 영역 가운데 기준)
+    let left: CGFloat
+    /// 배지 사이(설계 px)
+    let spacing: CGFloat
+    @Binding var extra: CGFloat
+    @ViewBuilder var content: () -> Content
+
+    /// 마지막 배지 오른쪽 끝(설계 px) — 두 게임 모두 별 배지가 여기서 끝난다
+    static var right: CGFloat { 526 }
+
+    var body: some View {
+        let u = viewport.unit
+        let origin = viewport.safeTop(x: left, y: PauseLayout.hudRowY + HudBadgeState.height / 2)
+        FlowRow(spacing: spacing * u) { content() }
+            .frame(width: (Self.right - left) * u, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { max(0, $0.size.height - HudBadgeState.height * u) } action: { extra = $0 }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .offset(x: origin.x, y: origin.y)
+    }
+}
+
+extension View {
+    /// 별 배지 아이콘 가운데(게임 화면 좌표) — 코인이 날아가 닿는 곳. 배지가 커지거나 다음 줄로 가도 실제 자리를 알린다
+    func reportsCoinIcon(space: String, unit: CGFloat, _ report: @escaping (CGPoint) -> Void) -> some View {
+        onGeometryChange(for: CGPoint.self) { geo in
+            let f = geo.frame(in: .named(space))
+            return CGPoint(x: f.minX + HudBadgeState.height * unit / 2, y: f.midY)
+        } action: { report($0) }
     }
 }

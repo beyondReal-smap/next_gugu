@@ -343,7 +343,6 @@ final class GameLearningTests: XCTestCase {
             XCTAssertEqual(Modes.def(mode).id, mode)
             XCTAssertFalse(Modes.def(mode).scored, "최고 기록은 게임 보상 저장소가 따로 맡는다")
             XCTAssertFalse(PremiumConfig.isPremiumMode(mode), "잠금은 3문제 체험이 맡는다 — 모드 잠금 아님")
-            XCTAssertFalse(ModeStyle.icon(mode).isEmpty)
         }
         XCTAssertEqual(Set(GameMode.allCases).subtracting(ids), [.adventure, .stairs, .monster])
 

@@ -10,7 +10,9 @@ struct StairsView: View {
     private let start: MinigameStart
 
     @State private var engine: StairsEngine?
-    @State private var paywallOpen = false
+    /// 이 게임 화면 위의 보호자 흐름(체험 끝 [보호자 부르기] → 3초 문 → 결제 화면) — 목적지는 늘 결제 화면.
+    /// 게임은 루트의 fullScreenCover 라 루트 겹침이 위에 보이지 않아 값을 따로 든다(계획서 redesign-v1 2-2)
+    @State private var guardian: GuardianStep = .idle
     @Environment(PremiumStore.self) private var premium
     @Environment(PlayRewardsStore.self) private var rewards
     @Environment(GameOrderStore.self) private var orders
@@ -44,7 +46,7 @@ struct StairsView: View {
                                         engine.setOrder(order)
                                         orders.setOrder(order, for: .stairs)
                                     },
-                                    onExit: exit, onUnlock: { paywallOpen = true })
+                                    onExit: exit, onCallGuardian: { send(.callGuardian) })
                 } else {
                     StairsSky.skyTop[0].color
                 }
@@ -56,10 +58,13 @@ struct StairsView: View {
                     engine.setViewport(viewport)
                 } else {
                     // 엔진은 환경의 저장소가 필요해 화면이 뜰 때 만든다
-                    let created = StairsEngine(start: start, order: orders.order(.stairs), rewards: rewards,
+                    let created = StairsEngine(start: start, order: orders.startOrder(.stairs, start: start), rewards: rewards,
                                                 commit: commitSession)
                     created.setReduceMotion(reduceMotion)
                     created.setViewport(viewport)
+                    #if DEBUG
+                    created.debugAutoStart(trial: MinigameTrial.limit(isPremium: premium.isPremium))
+                    #endif
                     engine = created
                 }
             }
@@ -75,8 +80,12 @@ struct StairsView: View {
             }
         }
         .onDisappear { engine?.teardown() }
-        // 게임은 루트의 fullScreenCover 라 루트의 결제 시트가 위에 뜨지 못한다 — 여기서 직접 띄운다
-        .sheet(isPresented: $paywallOpen) { PaywallView() }
+        // 결제 화면을 닫으면 이 게임 화면(체험 끝 창)으로 돌아온다. 구매하면 isPremium 이 바뀌어 체험 끝 창이 결과 창으로 바뀐다
+        .guardianPresenter(guardian) { send($0) }
+    }
+
+    private func send(_ event: GuardianEvent) {
+        guardian = GuardianFlow.reduce(guardian, event)
     }
 
     /// 나가기 — 판 중간이면 푼 답을 부분 기록하고 닫는다(결과·체험 끝 뒤에는 이미 기록함)
@@ -104,7 +113,14 @@ private struct StairsPlayfield: View {
     /// 시작 전 패널의 [순서대로]·[무작위]
     let onOrder: (ProblemOrder) -> Void
     let onExit: () -> Void
-    let onUnlock: () -> Void
+    /// 체험 끝 [보호자 부르기]
+    let onCallGuardian: () -> Void
+    /// 큰 글꼴로 배지 줄이 한 줄보다 늘어난 높이(pt) — 문제 판을 그만큼 내린다(HudBadgeRow)
+    @State private var hudExtra: CGFloat = 0
+    /// 문제 판 윗줄이 감겨 판이 늘어난 높이(pt) — 판 아래 안내·체험 알약을 그만큼 내린다
+    @State private var boardGrow: CGFloat = 0
+
+    static let space = "stairs.playfield"
 
     var body: some View {
         let u = viewport.unit
@@ -121,6 +137,7 @@ private struct StairsPlayfield: View {
             GameCommitFeedback(commit: engine.learning.commit, round: engine.round, viewport: viewport)
         }
         .frame(width: viewport.size.width, height: viewport.size.height)
+        .coordinateSpace(.named(Self.space))
     }
 
     // MARK: - 배지 줄·문제 판·고도계·알림 (입력은 받지 않음 — 아래 TouchDownCatcher 로 통과)
@@ -128,19 +145,24 @@ private struct StairsPlayfield: View {
     private func hud(_ u: CGFloat) -> some View {
         ZStack {
             problemBoard(u)
+                .offset(y: hudExtra)
             AltimeterView(state: engine.altimeter, cloudTop: engine.session.cloud.top, best: engine.bestAtStart,
                           accessory: engine.accessory, viewport: viewport)
             BannerView(state: engine.banner, unit: u)
                 .position(viewport.safeCenter(x: 0, y: 300))
-            badge(engine.stairsBadge, icon: "icon_stairs", slot: StairsEngine.Hud.stairs)
-            badge(engine.cloudBadge, icon: "icon_cloud", slot: StairsEngine.Hud.cloud, content: .bar)
-            badge(engine.chestBadge, icon: "chest_closed", slot: StairsEngine.Hud.chest, iconScale: 1.2)
-            // 보상(별 배지·불꽃·코인)은 판·글자 위에
-            badge(engine.reward.coins, icon: "icon_coin", slot: StairsEngine.Hud.coin)
+            // 배지 줄(계단·먹구름·보물·별) — 보상(별 배지·불꽃·코인)은 판·글자 위에
+            HudBadgeRow(viewport: viewport, left: StairsEngine.Hud.stairs.x - StairsEngine.Hud.stairs.width / 2,
+                        spacing: StairsEngine.Hud.gap, extra: $hudExtra) {
+                badge(engine.stairsBadge, icon: "icon_stairs", slot: StairsEngine.Hud.stairs)
+                badge(engine.cloudBadge, icon: "icon_cloud", slot: StairsEngine.Hud.cloud, content: .bar)
+                badge(engine.chestBadge, icon: "chest_closed", slot: StairsEngine.Hud.chest, iconScale: 1.2)
+                badge(engine.reward.coins, icon: "icon_coin", slot: StairsEngine.Hud.coin)
+                    .reportsCoinIcon(space: Self.space, unit: u) { engine.setCoinBadgeIcon($0) }
+            }
             ComboBadgeView(state: engine.reward.combo, unit: u * StairsEngine.comboScale)
             CoinFlightView(state: engine.reward.flight, unit: u)
             if engine.caughtTextVisible {
-                OutlinedText(text: String(localized: "잡혔어요!"), font: .suite(.extrabold, 170 * u),
+                OutlinedText(text: String(localized: "잡혔어요!"), font: .board(.extrabold, 170 * u),
                              color: GamePalette.gold, width: 7 * u)
                     .position(viewport.safeCenter(x: 0, y: 200))
             }
@@ -151,38 +173,42 @@ private struct StairsPlayfield: View {
     private func badge(_ state: HudBadgeState, icon: String, slot: (x: CGFloat, width: CGFloat),
                        content: HudBadgeView.Content = .number, iconScale: CGFloat = 1) -> some View {
         HudBadgeView(state: state, icon: icon, width: slot.width, content: content, iconScale: iconScale, unit: viewport.unit)
-            .position(viewport.safeTop(x: slot.x, y: PauseLayout.hudRowY))
     }
 
-    /// 문제 판(별 테두리 보드): 안쪽 남색 면에 단 안내와 문제를 함께 담는다. 판 아래에 첫 점프 안내
+    /// 문제 판(별 테두리 보드): 안쪽 남색 면에 단 안내와 문제를 함께 담는다. 판 아래에 첫 점프 안내.
+    /// 윗줄(번역 글)이 칸보다 길면 낱말 경계에서 감기고 판이 아래로 길어진다. 문제·공개 식은 내용마다 고정 크기(StairsBoard)
     private func problemBoard(_ u: CGFloat) -> some View {
-        ZStack {
-            GameArt.image("board_star")
-                .resizable()
-                .scaledToFit()
-                .placed(at: viewport.safeTop(x: 0, y: -320), size: viewport.px(CGSize(width: 1000, height: 300)))
-            Text(verbatim: engine.tableLabel)
-                .font(.suite(.extrabold, 48 * u))
-                .foregroundStyle(GamePalette.textDim)
-                .lineLimit(1)
-                .placed(at: viewport.safeTop(x: 0, y: -255), size: viewport.px(CGSize(width: 1000, height: 70)))
-            Text(verbatim: engine.problemText)
-                .font(.suiteNum(.extrabold, 150 * u))
-                .foregroundStyle(engine.problemRevealing ? GamePalette.correct : GamePalette.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .scaleEffect(1 + 0.12 * engine.problemPulse)
-                .placed(at: viewport.safeTop(x: 0, y: -360), size: viewport.px(CGSize(width: 1060, height: 180)))
-                .accessibilityLabel(Text(verbatim: engine.problemText))
+        let center = viewport.safeTop(x: 0, y: -320)
+        return ZStack {
+            DesignColumn(size: viewport.px(CGSize(width: StairsBoard.width, height: StairsBoard.height))) {
+                WordWrappedText(engine.tableLabel)
+                    .font(.board(.extrabold, StairsBoard.labelFontSize * u))
+                    .foregroundStyle(GamePalette.textDim)
+                    .multilineTextAlignment(.center)
+                    .designSlot(y: 65 * u, width: StairsBoard.textWidth * u)
+                Text(verbatim: engine.problemText)
+                    .font(.board(.extrabold, (engine.problemRevealing ? StairsBoard.revealFontSize : StairsBoard.problemFontSize) * u))
+                    .foregroundStyle(engine.problemRevealing ? GamePalette.correct : GamePalette.text)
+                    .fixedSize()
+                    .scaleEffect(1 + StairsBoard.pulse * engine.problemPulse)
+                    .accessibilityLabel(Text(verbatim: engine.problemText))
+                    .designSlot(y: -40 * u, width: StairsBoard.textWidth * u)
+            }
+            .background { StarBoardBackground(pointsPerPixel: StairsBoard.width * u / GameArt.boardPixels.width) }
+            .onGeometryChange(for: CGFloat.self) { max(0, $0.size.height - StairsBoard.height * u) } action: { boardGrow = $0 }
+            // 위 끝에 붙여 아래로 자란다
+            .position(x: center.x, y: center.y + boardGrow / 2)
             if engine.hintVisible {
-                OutlinedText(text: String(localized: "답이 적힌 발판을 눌러 점프!"), font: .suite(.extrabold, 56 * u),
+                OutlinedText(text: String(localized: "답이 적힌 발판을 눌러 점프!"), font: .board(.extrabold, 56 * u),
                              color: .white, width: 4 * u)
                     .opacity(0.55 + 0.45 * abs(sin(engine.time * 3)))
                     .position(viewport.safeTop(x: 0, y: -525))
+                    .offset(y: boardGrow)
             }
             if let left = engine.trialLeft, engine.phase == .playing, !engine.roundOver {
                 TrialProgressPill(left: left)
                     .position(viewport.safeTop(x: 0, y: -610))
+                    .offset(y: boardGrow)
             }
         }
     }
@@ -194,7 +220,7 @@ private struct StairsPlayfield: View {
         if engine.phase == .ready {
             GameStartPanel(title: String(localized: "구구 계단"),
                            summary: String(localized: "답이 적힌 발판으로 점프해 먹구름보다 높이 올라가요!"),
-                           symbol: "stairs", isPremium: isPremium,
+                           art: GameArt.GuguPose.jump.file, isPremium: isPremium,
                            order: engine.order, onOrder: onOrder,
                            onStart: {
                                // 여러 손가락·연타로 [시작]이 두 번 와도 한 번만(엔진은 두 번째 시작을 버그로 보고 멈춘다)
@@ -204,12 +230,10 @@ private struct StairsPlayfield: View {
                            onExit: onExit)
         } else if let result = engine.result {
             if engine.trialFinished && !isPremium {
-                // 체험 문제 수를 다 풀어 끝남 — 다시 하기 대신 결제 화면으로(구매하면 바로 일반 결과 창으로 바뀜).
+                // 체험 문제 수를 다 풀어 끝남 — 다시 하기 대신 [보호자 부르기](구매하면 바로 일반 결과 창으로 바뀜).
                 // 그 전에 먹구름에 잡힌 판은 아래 일반 결과 창 → [다시 하기]도 같은 체험 수로 새 판
-                GamePanelCard {
-                    TrialEndPanel(correct: result.mainValue, xpEarned: result.xpEarned, missionNote: result.missionNote,
-                                  onUnlock: onUnlock, onExit: onExit)
-                }
+                TrialEndPanel(correct: result.mainValue, xpEarned: result.xpEarned, missionNote: result.missionNote,
+                              onCallGuardian: onCallGuardian, onExit: onExit)
             } else {
                 GameResultPanel(viewport: viewport, content: result, restartArmed: engine.restartArmed,
                                 onRestart: { engine.restart(trial: MinigameTrial.limit(isPremium: isPremium)) },
@@ -220,5 +244,38 @@ private struct StairsPlayfield: View {
             PausePanelView(viewport: viewport, starsThisRound: engine.session.stars,
                            onResume: { engine.resume() }, onQuit: onExit)
         }
+    }
+}
+
+/// 계단 문제 판 설계 값(설계 px) — 판 그림 1000×300(원본 800×240), 안쪽 남색 면 945 폭에 양쪽 30 여백을 둔 글 칸 885.
+/// 문제와 공개 식은 다른 내용이라 크기가 다르다: 문제 "19 × 19" 150, 공개 식 "19 × 19 = 361" 120(ja 가 가장 넓다).
+/// 가장 긴 값이 글 칸에 드는지는 StairsEngineTests 가 6개 언어 글꼴로 잰다
+enum StairsBoard {
+    static let width: CGFloat = 1000
+    static let height: CGFloat = 300
+    static let textWidth: CGFloat = 885
+    static let labelFontSize: CGFloat = 48
+    static let problemFontSize: CGFloat = 150
+    static let revealFontSize: CGFloat = 120
+    /// 정답 뒤 새 문제가 통통 커지는 배율(1 + pulse)
+    static let pulse: CGFloat = 0.12
+}
+
+/// 별 테두리 판(board_star 800×240, 네 귀 별) — 9분할로 세로만 늘어도 별·테두리가 찌그러지지 않게(JellyBackground 와 같은 방식)
+private struct StarBoardBackground: View {
+    /// 네 귀 별·금 테두리(원본 px)
+    static let capInsets = EdgeInsets(top: 60, leading: 60, bottom: 60, trailing: 60)
+    /// 원본 px 하나를 몇 pt 로 그릴지
+    let pointsPerPixel: CGFloat
+
+    var body: some View {
+        GeometryReader { geo in
+            let k = pointsPerPixel
+            GameArt.image("board_star")
+                .resizable(capInsets: Self.capInsets, resizingMode: .stretch)
+                .frame(width: geo.size.width / k, height: geo.size.height / k)
+                .scaleEffect(k, anchor: .topLeading)
+        }
+        .accessibilityHidden(true)
     }
 }

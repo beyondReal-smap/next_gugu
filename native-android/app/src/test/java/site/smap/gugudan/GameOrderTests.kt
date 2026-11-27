@@ -236,6 +236,119 @@ class GameOrderTests {
         assertEquals(Problem(7, 1), engine.session.current.problem, "순서대로로 돌아오면 고른 단부터")
     }
 
+    /** U11a 4번: 5단 섬 → 구구 계단은 순서대로면 늘 5×1 로 시작하고, 저장된 무작위 순서일 때만 4×9 같은 2~9단 무작위 식이 나온다 */
+    @Test fun table5StairsSequentialStartsAt5x1WhileRandomIgnoresTable() {
+        val seq = stairs(start = MinigameStart.Table(5), order = ProblemOrder.SEQUENTIAL)
+        assertEquals(Problem(5, 1), seq.session.current.problem)
+        assertEquals("5 × 1", seq.problemText)
+        assertEquals("5단 · 1번째 계단", seq.tableLabel)
+
+        // 무작위 순서가 저장된 상태면 Table(5) 여도 2~9단 × 1~9 무작위 식이 나오고, 순서대로로 돌리면 즉시 5×1 로 복구된다
+        val rnd = stairs(start = MinigameStart.Table(5), order = ProblemOrder.RANDOM)
+        assertTrue(rnd.session.current.problem.a in StairsSession.RANDOM_TABLES)
+        assertTrue(rnd.session.current.problem.b in 1..9)
+        assertEquals("1번째 계단", rnd.tableLabel)
+
+        rnd.setOrder(ProblemOrder.SEQUENTIAL)
+        assertEquals(Problem(5, 1), rnd.session.current.problem)
+        assertEquals("5 × 1", rnd.problemText)
+    }
+
+    /** U11a+ A2 (1): 저장 RANDOM + 섬 특정 단 시작(5단·하늘 섬 14단) → 순서대로 + 그 단 첫 문제(×1), 저장값은 RANDOM 그대로 */
+    @Test fun islandTableStartForcesSequentialWithoutOverwritingSavedRandom() {
+        val storage = MemoryStorage()
+        val key = "gugu.test.order"
+        val store = GameOrderStore(storage, key)
+        store.setOrder(ProblemOrder.RANDOM, PlayGame.STAIRS)
+        store.setOrder(ProblemOrder.RANDOM, PlayGame.MONSTER)
+        val savedBefore = storage.values[key]
+
+        // 구구 계단 5단 섬
+        val stairsStart = MinigameStart.Table(5)
+        val stairsInitial = store.initialOrder(PlayGame.STAIRS, stairsStart)
+        assertEquals(ProblemOrder.SEQUENTIAL, stairsInitial)
+        val stairsEngine = stairs(start = stairsStart, order = stairsInitial)
+        assertEquals(ProblemOrder.SEQUENTIAL, stairsEngine.order)
+        assertEquals(Problem(5, 1), stairsEngine.session.current.problem)
+        assertEquals("5 × 1", stairsEngine.problemText)
+        assertEquals("5단 · 1번째 계단", stairsEngine.tableLabel)
+
+        // 구구 계단 하늘 섬 14단
+        val skyStart = MinigameStart.Table(14)
+        val skyInitial = store.initialOrder(PlayGame.STAIRS, skyStart)
+        assertEquals(ProblemOrder.SEQUENTIAL, skyInitial)
+        val skyEngine = stairs(start = skyStart, order = skyInitial)
+        assertEquals(Problem(14, 1), skyEngine.session.current.problem)
+
+        // 구구 몬스터 5단 섬 (9단까지만 지원하는 기존 규칙 유지)
+        val monsterStart = MinigameStart.Table(5)
+        val monsterInitial = store.initialOrder(PlayGame.MONSTER, monsterStart)
+        assertEquals(ProblemOrder.SEQUENTIAL, monsterInitial)
+        val monsterEngine = monster(start = monsterStart, order = monsterInitial)
+        assertEquals(ProblemOrder.SEQUENTIAL, monsterEngine.order)
+        assertEquals(Problem(5, 1), monsterEngine.session.current.target)
+        assertEquals(5, monsterEngine.playedTable)
+        assertEquals(5, monsterEngine.stage.hp)
+
+        // 저장된 순서는 덮어쓰지 않음(둘 다 RANDOM 유지)
+        assertEquals(ProblemOrder.RANDOM, store.order(PlayGame.STAIRS))
+        assertEquals(ProblemOrder.RANDOM, store.order(PlayGame.MONSTER))
+        assertEquals(savedBefore, storage.values[key])
+    }
+
+    /** U11a+ A2 (2): 저장 RANDOM + 홈 문·미션 구슬(Default) 또는 섞어서(Table(null)) 시작 → 저장된 무작위 순서 그대로 */
+    @Test fun homeDoorAndMixedStartFollowSavedRandomOrder() {
+        val storage = MemoryStorage()
+        val key = "gugu.test.order"
+        val store = GameOrderStore(storage, key)
+        store.setOrder(ProblemOrder.RANDOM, PlayGame.STAIRS)
+        store.setOrder(ProblemOrder.RANDOM, PlayGame.MONSTER)
+
+        for (start in listOf(MinigameStart.Default, MinigameStart.Table(null))) {
+            val sOrder = store.initialOrder(PlayGame.STAIRS, start)
+            assertEquals(ProblemOrder.RANDOM, sOrder, "계단 $start")
+            val sEngine = stairs(start = start, order = sOrder)
+            assertEquals(ProblemOrder.RANDOM, sEngine.order)
+            assertEquals("1번째 계단", sEngine.tableLabel)
+
+            val mOrder = store.initialOrder(PlayGame.MONSTER, start)
+            assertEquals(ProblemOrder.RANDOM, mOrder, "몬스터 $start")
+            val mEngine = monster(start = start, order = mOrder)
+            assertEquals(ProblemOrder.RANDOM, mEngine.order)
+            assertNull(mEngine.playedTable)
+        }
+    }
+
+    /** U11a+ A2 (3): 섬 5단에서 [순서대로]로 열린 뒤 시작 창에서 직접 [무작위]를 누르면 무작위로 바뀌고 저장된다 */
+    @Test fun islandTableStartCanSwitchToRandomAndSavesChoice() {
+        val storage = MemoryStorage()
+        val key = "gugu.test.order"
+        val store = GameOrderStore(storage, key)
+        assertEquals(ProblemOrder.SEQUENTIAL, store.order(PlayGame.STAIRS))
+        assertEquals(ProblemOrder.SEQUENTIAL, store.order(PlayGame.MONSTER))
+
+        // 계단: 섬 5단 시작 → [무작위] 선택 → 무작위 전환 + RANDOM 저장
+        val sStart = MinigameStart.Table(5)
+        val sEngine = stairs(start = sStart, order = store.initialOrder(PlayGame.STAIRS, sStart))
+        assertEquals(Problem(5, 1), sEngine.session.current.problem)
+        sEngine.setOrder(ProblemOrder.RANDOM)
+        store.setOrder(ProblemOrder.RANDOM, PlayGame.STAIRS)
+        assertEquals(ProblemOrder.RANDOM, sEngine.order)
+        assertEquals("1번째 계단", sEngine.tableLabel)
+        assertEquals(ProblemOrder.RANDOM, GameOrderStore(storage, key).order(PlayGame.STAIRS))
+
+        // 몬스터: 섬 5단 시작 → [무작위] 선택 → 무작위 전환 + RANDOM 저장
+        val mStart = MinigameStart.Table(5)
+        val mEngine = monster(start = mStart, order = store.initialOrder(PlayGame.MONSTER, mStart))
+        assertEquals(Problem(5, 1), mEngine.session.current.target)
+        assertEquals(5, mEngine.playedTable)
+        mEngine.setOrder(ProblemOrder.RANDOM)
+        store.setOrder(ProblemOrder.RANDOM, PlayGame.MONSTER)
+        assertEquals(ProblemOrder.RANDOM, mEngine.order)
+        assertNull(mEngine.playedTable)
+        assertEquals(ProblemOrder.RANDOM, GameOrderStore(storage, key).order(PlayGame.MONSTER))
+    }
+
     /** 시작한 뒤에는 순서를 바꿀 수 없다(시작 창에만 버튼이 있음) — 화면 쪽 버그를 조용히 넘기지 않는다 */
     @Test fun orderCannotChangeAfterStart() {
         val s = stairs(order = ProblemOrder.SEQUENTIAL)

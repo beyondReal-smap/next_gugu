@@ -9,20 +9,21 @@ import site.smap.gugudan.core.ReviewPromptLog
 import site.smap.gugudan.services.InAppReview
 import site.smap.gugudan.services.Persistence
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.annotation.DrawableRes
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -34,7 +35,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -58,7 +58,9 @@ import java.time.LocalTime
 
 @Composable
 fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
+    // 월드 결과 화면 — 바탕은 세션의 하늘, 판은 젤리 판(worldCard), 틀림 표시만 gg.danger(월드에 빨강 토큰 없음)
     val gg = LocalGG.current
+    val world = LocalWorld.current
     val game = LocalGame.current
 
     val result = done.result
@@ -91,7 +93,7 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
         // 학습 알림을 허용하면 공지 알림도 함께 켠다 (카드 부제에서 안내)
         if (granted) push.setService(true)
         reminderNotice = if (granted) {
-            strings.get(R.string.we_ll_remind_you_every_day_at_you_can, ReminderPlanner.hourLabel(offerHour))
+            strings.get(R.string.we_ll_remind_you_every_day_at_you_can_2, ReminderPlanner.hourLabel(offerHour))
         } else {
             strings.get(R.string.notifications_are_off_you_can_turn_on)
         }
@@ -130,41 +132,48 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.complete, stringResource(engine.modeNameRes)), style = suite(FontWeight.Bold, 14), color = gg.textMuted)
-                Text(headline, style = suite(FontWeight.ExtraBold, 28), color = gg.text)
+                Text(stringResource(R.string.complete, stringResource(engine.modeNameRes)), style = suite(FontWeight.Bold, 14), color = world.text2)
+                Text(headline, style = suite(FontWeight.ExtraBold, 28), color = world.text)
             }
 
             // 점수형 모드 히어로
             if (def.scored && commit.score != null) {
                 Column(
-                    Modifier.fillMaxWidth().ggCard().padding(24.dp),
+                    Modifier.fillMaxWidth().worldCard().padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (commit.isNewBest) {
-                        Pill(bg = gg.warning.copy(alpha = 0.15f), fg = gg.warning) {
-                            Icon(Icons.Filled.EmojiEvents, null, Modifier.size(14.dp))
-                            Text(stringResource(R.string.new_record_2))
+                        WorldChip(stringResource(R.string.new_record_2)) {
+                            Image(WorldArt.image("icon_trophy"), null, Modifier.size(22.dp), contentScale = ContentScale.Fit)
                         }
                     }
                     Row(verticalAlignment = Alignment.Bottom) {
-                        Text("${commit.score}", style = suite(FontWeight.ExtraBold, 56), color = gg.text)
-                        Text(stringResource(R.string.pts_2), style = suite(FontWeight.Bold, 20), color = gg.textMuted,
+                        Text("${commit.score}", style = suite(FontWeight.ExtraBold, 56), color = world.text)
+                        Text(stringResource(R.string.pts_2), style = suite(FontWeight.Bold, 20), color = world.text2,
                             modifier = Modifier.padding(bottom = 10.dp, start = 4.dp))
                     }
-                    best?.let { Text(pluralStringResource(R.plurals.best_points, it, it), style = suite(FontWeight.Bold, 14), color = gg.textMuted) }
+                    best?.let { Text(pluralStringResource(R.plurals.best_points, it, it), style = suite(FontWeight.Bold, 14), color = world.text2) }
                 }
             }
 
-            // 핵심 수치 2×2
+            // 핵심 수치 2×2 — 같은 줄 두 판은 높이를 맞춘다(3-0). 그림은 게임 그림(모래시계·별·불꽃), 없으면 Material 기호
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatCard(Modifier.weight(1f), Icons.Filled.Check, gg.success, stringResource(R.string.accuracy), "$accuracy%")
-                    StatCard(Modifier.weight(1f), Icons.Filled.Speed, gg.accent, stringResource(R.string.avg_speed), Seconds.text(strings, avgMs / 1000.0))
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatCard(Modifier.weight(1f), stringResource(R.string.accuracy), "$accuracy%") {
+                        Icon(Icons.Filled.Check, null, tint = world.ok, modifier = Modifier.size(18.dp))
+                    }
+                    StatCard(Modifier.weight(1f), stringResource(R.string.avg_speed), Seconds.text(strings, avgMs / 1000.0)) {
+                        StatArt(R.drawable.game_icon_hourglass)
+                    }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatCard(Modifier.weight(1f), Icons.Filled.AutoAwesome, gg.warning, stringResource(R.string.xp_earned), "+${commit.xpEarned}")
-                    StatCard(Modifier.weight(1f), Icons.Filled.LocalFireDepartment, gg.danger, stringResource(R.string.best_combo), "${result.maxCombo}")
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatCard(Modifier.weight(1f), stringResource(R.string.xp_earned), "+${commit.xpEarned}") {
+                        StatArt(R.drawable.game_star)
+                    }
+                    StatCard(Modifier.weight(1f), stringResource(R.string.best_combo), "${result.maxCombo}") {
+                        StatArt(R.drawable.game_combo_flame)
+                    }
                 }
             }
 
@@ -175,16 +184,16 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
                     table, commit.newStars,
                 )
                 Row(
-                    Modifier.fillMaxWidth().ggCard(16.dp).padding(horizontal = 20.dp, vertical = 16.dp)
+                    Modifier.fillMaxWidth().padding(bottom = 5.dp).worldCard(radius = 20.dp).padding(horizontal = 20.dp, vertical = 16.dp)
                         .clearAndSetSemantics {
                             contentDescription = masteryLabel
                         },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.table_mastery, table), style = suite(FontWeight.Bold, 14), color = gg.text)
+                        Text(stringResource(R.string.table_mastery, table), style = suite(FontWeight.Bold, 14), color = world.text)
                         if (commit.improvedStars) {
-                            Text(stringResource(R.string.new_record_3), style = suite(FontWeight.Bold, 12), color = gg.accent)
+                            Text(stringResource(R.string.new_record_3), style = suite(FontWeight.Bold, 12), color = world.ok)
                         }
                     }
                     StarsView(commit.newStars, size = 24.dp)
@@ -195,12 +204,12 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
             val missed = result.answers.filter { !it.correct }.distinctBy { it.a to it.b }
             if (missed.isNotEmpty()) {
                 Column(
-                    Modifier.fillMaxWidth().ggCard(16.dp).padding(horizontal = 20.dp, vertical = 16.dp),
+                    Modifier.fillMaxWidth().padding(bottom = 5.dp).worldCard(radius = 20.dp).padding(horizontal = 20.dp, vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Replay, null, tint = gg.danger, modifier = Modifier.size(16.dp))
-                        Text(stringResource(R.string.problems_to_review), style = suite(FontWeight.Bold, 14), color = gg.text)
+                        Text(stringResource(R.string.problems_to_review), style = suite(FontWeight.Bold, 14), color = world.text)
                         Text("${missed.size}", style = suite(FontWeight.ExtraBold, 13), color = gg.danger)
                     }
                     missed.forEach { a ->
@@ -216,7 +225,7 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text("${a.a} × ${a.b} = ${a.a * a.b}", style = suite(FontWeight.ExtraBold, 18),
-                                color = gg.text, modifier = Modifier.weight(1f))
+                                color = world.text, modifier = Modifier.weight(1f))
                             if (mine != null) {
                                 Text(mine, style = suite(FontWeight.Bold, 13).copy(
                                     textDecoration = TextDecoration.LineThrough), color = gg.danger)
@@ -227,44 +236,51 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
             }
 
             if (commit.goalReached) {
+                // 안쪽 작은 상자 — paper2 + line 2dp, 글은 맞음 색(world.ok)
                 Text(
                     stringResource(R.string.you_reached_today_s_goal),
-                    style = suite(FontWeight.Bold, 14), color = gg.success, textAlign = TextAlign.Center,
+                    style = suite(FontWeight.Bold, 14), color = world.ok, textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                        .background(gg.success.copy(alpha = 0.15f)).padding(vertical = 12.dp),
+                        .background(world.paper2).border(2.dp, world.line, RoundedCornerShape(16.dp))
+                        .padding(vertical = 12.dp),
                 )
             }
 
             if ((reminder.shouldOfferAfterSession && !result.partial) || reminderNotice != null) {
                 Column(
-                    Modifier.fillMaxWidth().ggCard(16.dp).padding(16.dp),
+                    Modifier.fillMaxWidth().padding(bottom = 5.dp).worldCard(radius = 20.dp).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     val notice = reminderNotice
                     if (notice != null) {
-                        Text(notice, style = suite(FontWeight.Bold, 14), color = gg.text)
+                        Text(notice, style = suite(FontWeight.Bold, 14), color = world.text)
                     } else {
                         Row(verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Icon(Icons.Filled.NotificationsActive, null, tint = gg.accent,
+                            Icon(Icons.Filled.NotificationsActive, null, tint = world.text,
                                 modifier = Modifier.size(18.dp))
                             Text(stringResource(R.string.want_a_reminder_at_this_time_tomorrow),
-                                style = suite(FontWeight.ExtraBold, 15), color = gg.text)
+                                style = suite(FontWeight.ExtraBold, 15), color = world.text)
                         }
                         Text(
                             stringResource(R.string.we_ll_send_today_s_times_tables_every, ReminderPlanner.hourLabel(offerHour)) +
                                 "\n" + stringResource(R.string.we_ll_also_send_important_announcements),
-                            style = suite(FontWeight.Medium, 13), color = gg.textMuted,
+                            style = suite(FontWeight.Medium, 13), color = world.text2,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            GGButton(variant = GGButtonVariant.SURFACE, size = GGButtonSize.MD,
-                                modifier = Modifier.weight(1f), onClick = { reminder.declineOffer() }) {
-                                Text(stringResource(R.string.no_thanks))
-                            }
-                            GGButton(variant = GGButtonVariant.PRIMARY, size = GGButtonSize.MD,
-                                modifier = Modifier.weight(1f), onClick = { enableReminder(offerHour) }) {
-                                Text(stringResource(R.string.turn_on_reminders))
-                            }
+                        // [괜찮아요]·[알림 받기] 나란히 같은 높이 — 보조 단추에 주 단추 그림자 여백(위 4·아래 5)을 줘 판 높이를 맞춘다
+                        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            WorldSecondaryButton(
+                                label = stringResource(R.string.no_thanks),
+                                onClick = { reminder.declineOffer() },
+                                modifier = Modifier.weight(1f).fillMaxHeight().padding(top = 4.dp, bottom = 5.dp),
+                                fillHeight = true,
+                            )
+                            WorldPrimaryButton(
+                                label = stringResource(R.string.turn_on_reminders),
+                                onClick = { enableReminder(offerHour) },
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                fillHeight = true,
+                            )
                         }
                     }
                 }
@@ -272,23 +288,24 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
 
             Spacer(Modifier.weight(1f, fill = false))
 
-            // 액션
+            // 액션 — [한 판 더]는 sun 주 단추, [틀린 문제만 다시]·[닫기]는 보조 단추
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (def.kind == ModeKind.FIXED && done.wrongCount > 0) {
-                    GGButton(variant = GGButtonVariant.SURFACE, size = GGButtonSize.LG,
-                        onClick = { engine.restart(retryWrong = true) }) {
-                        Icon(Icons.Filled.Refresh, null, Modifier.size(20.dp))
-                        Text(stringResource(R.string.retry_mistakes, done.wrongCount))
-                    }
+                    WorldSecondaryButton(
+                        label = stringResource(R.string.retry_mistakes, done.wrongCount),
+                        onClick = { engine.restart(retryWrong = true) },
+                        icon = Icons.Filled.Refresh,
+                    )
                 }
-                GGButton(variant = GGButtonVariant.PRIMARY, size = GGButtonSize.LG,
-                    onClick = { engine.restart(retryWrong = false) }) {
-                    Text(stringResource(R.string.play_again))
-                }
-                GGButton(variant = GGButtonVariant.GHOST, size = GGButtonSize.MD, onClick = onClose) {
-                    Icon(Icons.Filled.Close, null, Modifier.size(16.dp))
-                    Text(stringResource(R.string.close))
-                }
+                WorldPrimaryButton(
+                    label = stringResource(R.string.play_again),
+                    onClick = { engine.restart(retryWrong = false) },
+                )
+                WorldSecondaryButton(
+                    label = stringResource(R.string.close),
+                    onClick = onClose,
+                    icon = Icons.Filled.Close,
+                )
             }
         }
 
@@ -302,18 +319,25 @@ fun ResultView(engine: SessionEngine, done: SessionDone, onClose: () -> Unit) {
 @Composable
 private fun StatCard(
     modifier: Modifier,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    tint: Color, label: String, value: String,
+    label: String, value: String,
+    icon: @Composable () -> Unit,
 ) {
-    val gg = LocalGG.current
+    val world = LocalWorld.current
     Column(
-        modifier.ggCard(16.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+        // 같은 줄의 두 판 높이 맞춤(fillMaxHeight) — 아래 5dp 는 젤리 판 그림자 자리
+        modifier.fillMaxHeight().padding(bottom = 5.dp).worldCard(radius = 20.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, null, tint = tint, modifier = Modifier.size(14.dp))
-            Text(label, style = suite(FontWeight.Bold, 12), color = gg.textMuted)
+            icon()
+            Text(label, style = suite(FontWeight.Bold, 12), color = world.text2)
         }
-        Text(value, style = suite(FontWeight.ExtraBold, 22), color = gg.text)
+        Text(value, style = suite(FontWeight.ExtraBold, 22), color = world.text)
     }
+}
+
+/** 수치 판 앞 게임 그림(모래시계·별·불꽃) — 그림이라 글꼴 크기를 따라 커지지 않는다 */
+@Composable
+private fun StatArt(@DrawableRes res: Int) {
+    Image(painterResource(res), null, Modifier.size(18.dp), contentScale = ContentScale.Fit)
 }

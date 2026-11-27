@@ -33,10 +33,6 @@ struct WeeklyReport: Equatable {
     /// 지난주 월요일부터 지난주의 오늘과 같은 요일까지의 정답 수 — 화요일이면 지난주 월·화만 비교한다.
     /// 월요일에 꽉 찬 지난주와 비교하면 늘 지기 때문
     let prevCorrect: Int
-    /// 이번 주(오늘까지) 자주 틀린 문제 (많이 틀린 순, 최대 3개)
-    let topMisses: [MissCount]
-
-    static let topMissLimit = 3
 
     var correct: Int { days.reduce(0) { $0 + $1.correct } }
     var wrong: Int { days.reduce(0) { $0 + $1.wrong } }
@@ -49,26 +45,6 @@ struct WeeklyReport: Equatable {
         solved > 0 ? Int((Double(correct) / Double(solved) * 100).rounded()) : nil
     }
     var correctDelta: Int { correct - prevCorrect }
-
-    /// 보호자에게 건네는 한마디 — 이번 주 기록에서 가장 도움이 될 행동 하나를 고른다
-    var parentTip: String {
-        if solved == 0 {
-            return String(localized: "이번 주는 아직 기록이 없어요. 하루 5분, 한 판부터 함께 시작해 보세요.", comment: "주간 리포트 보호자 팁")
-        }
-        if let miss = topMisses.first, miss.count >= 2, let p = Problems.parseKey(miss.key) {
-            // 한국어는 식 끝에 받침 맞춘 서술격 조사("7 × 8이에요")를 붙인다 — 다른 언어는 식만
-            let fact = AppLanguage.current == .ko ? "\(p.a) × \(KoreanReading.withCopula(p.b))" : "\(p.a) × \(p.b)"
-            return String(localized: "자주 헷갈리는 문제는 \(fact). \(p.a)단 표를 소리 내어 함께 외워 보세요.",
-                          comment: "주간 리포트 보호자 팁 — %@ 는 식(7 × 8), %lld 는 단")
-        }
-        if activeDays < 3 {
-            return String(localized: "짧게라도 매일 하는 습관이 가장 중요해요. 학습 알림을 켜 두면 도움이 돼요.", comment: "주간 리포트 보호자 팁")
-        }
-        if let accuracy, accuracy >= 90 {
-            return String(localized: "정확도가 아주 좋아요! 60초 챌린지로 속도에도 도전해 보세요.", comment: "주간 리포트 보호자 팁")
-        }
-        return String(localized: "꾸준히 하고 있어요. 취약 문제 복습으로 헷갈리는 문제를 정리해 보세요.", comment: "주간 리포트 보호자 팁")
-    }
 
     /// today 가 든 주(월~일) 리포트
     static func build(_ dayLog: [DayLogEntry]?, today: String) -> WeeklyReport {
@@ -85,13 +61,7 @@ struct WeeklyReport: Equatable {
             .map { shift($0, by: -7) }
             .reduce(0) { $0 + (byDate[$1]?.correct ?? 0) }
 
-        var misses: [String: Int] = [:]
-        for date in soFar {
-            guard let e = byDate[date] else { continue }
-            misses.merge(e.misses, uniquingKeysWith: +)
-        }
-
-        return WeeklyReport(days: days, prevCorrect: prevCorrect, topMisses: MissCount.ranked(misses, limit: topMissLimit))
+        return WeeklyReport(days: days, prevCorrect: prevCorrect)
     }
 
     // MARK: - 날짜 문자열 계산

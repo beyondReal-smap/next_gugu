@@ -13,6 +13,10 @@ import site.smap.gugudan.core.PushCopy
 import site.smap.gugudan.core.PushRegistrationState
 import site.smap.gugudan.core.PushRoute
 import site.smap.gugudan.core.PushSettings
+import site.smap.gugudan.core.guardian.GuardianDestination
+import site.smap.gugudan.core.guardian.GuardianEvent
+import site.smap.gugudan.core.guardian.GuardianStep
+import site.smap.gugudan.core.guardian.SettingsFocus
 import site.smap.gugudan.services.LearningApiException
 import site.smap.gugudan.services.PushConsentResponse
 import site.smap.gugudan.services.PushDeviceRequest
@@ -318,39 +322,121 @@ class PushStoreTests {
 
     @Test fun routeWaitsWhilePlaying() {
         val router = Router()
-        var paywall = 0
         router.pendingRoute = PushRoute.PROFILE_REPORT
-        assertFalse(router.applyPendingRoute(onboarded = true, playing = true, isPremium = false) { paywall++ })
+        assertFalse(router.applyPendingRoute(onboarded = true, playing = true, isPremium = false))
         assertEquals(PushRoute.PROFILE_REPORT, router.pendingRoute)
-        assertEquals(AppTab.HOME, router.tab)
-        assertFalse(router.applyPendingRoute(onboarded = false, playing = false, isPremium = false) { paywall++ })
+        assertEquals(GuardianStep.Idle, router.guardian)
+        assertFalse(router.applyPendingRoute(onboarded = false, playing = false, isPremium = false))
         assertEquals(PushRoute.PROFILE_REPORT, router.pendingRoute)
 
-        assertTrue(router.applyPendingRoute(onboarded = true, playing = false, isPremium = false) { paywall++ })
+        assertTrue(router.applyPendingRoute(onboarded = true, playing = false, isPremium = false))
         assertNull(router.pendingRoute)
-        assertEquals(AppTab.PROFILE, router.tab)
-        assertEquals(0, paywall)
+        assertEquals(GuardianStep.Holding(GuardianDestination.Report), router.guardian)
     }
 
-    @Test fun paywallRouteGoesHomeWhenPremium() {
+    @Test fun paywallRouteGoesHomeWhenPremiumAndGatesWhenFree() {
         val router = Router()
-        var paywall = 0
-        router.tab = AppTab.PROFILE
-        router.settingsOpen = true
-        router.open(PushRoute.PAYWALL, isPremium = true) { paywall++ }
-        assertEquals(0, paywall)
+        router.tab = AppTab.TREASURE
+        router.send(GuardianEvent.Route(GuardianDestination.Settings(null)))
+        router.send(GuardianEvent.HoldCompleted)
+        assertEquals(GuardianStep.Open(GuardianDestination.Settings(null)), router.guardian)
+
+        router.follow(PushRoute.PAYWALL, isPremium = true)
         assertEquals(AppTab.HOME, router.tab)
-        assertFalse(router.settingsOpen)
+        assertEquals(GuardianStep.Idle, router.guardian)
 
-        router.open(PushRoute.PAYWALL, isPremium = false) { paywall++ }
-        assertEquals(1, paywall)
+        router.follow(PushRoute.PAYWALL, isPremium = false)
+        assertEquals(GuardianStep.Holding(GuardianDestination.Paywall), router.guardian)
     }
 
-    @Test fun settingsRouteFocusesNotifications() {
+    @Test fun settingsRouteGatesAndFocusesNotifications() {
         val router = Router()
-        router.open(PushRoute.SETTINGS_NOTIFICATIONS, isPremium = false) { fail("페이월 아님") }
-        assertTrue(router.settingsOpen)
-        assertTrue(router.settingsFocusNotifications)
+        router.follow(PushRoute.SETTINGS_NOTIFICATIONS, isPremium = false)
+        assertEquals(
+            GuardianStep.Holding(GuardianDestination.Settings(SettingsFocus.NOTIFICATIONS)),
+            router.guardian,
+        )
+        router.send(GuardianEvent.HoldCompleted)
+        assertEquals(
+            GuardianStep.Open(GuardianDestination.Settings(SettingsFocus.NOTIFICATIONS)),
+            router.guardian,
+        )
+    }
+
+    /**
+     * 알림 이동을 Router.follow 에 적용한 결과 (iOS PushTests.testFollowRouteFromKidScreenAndOpenGuardian 대응) —
+     * 아이 화면에서 받으면 탭으로 가거나 3초 문이 뜨고(탭은 유지), 보호자 화면이 열려 있으면 탭 이동은 덮개를 닫고,
+     * 보호자 이동은 다시 묻지 않고 목적지만 바꾼다. 문 카드가 떠 있는 중 탭 이동도 문을 닫고 탭으로 간다.
+     */
+    @Test fun followRouteFromKidScreenAndOpenGuardian() {
+        fun makeRouter(tab: AppTab, step: GuardianStep = GuardianStep.Idle): Router = Router().apply {
+            this.tab = tab
+            when (step) {
+                GuardianStep.Idle -> Unit
+                is GuardianStep.Holding -> send(GuardianEvent.Route(step.destination))
+                is GuardianStep.Open -> {
+                    send(GuardianEvent.Route(step.destination))
+                    send(GuardianEvent.HoldCompleted)
+                }
+                is GuardianStep.KidLocked -> send(GuardianEvent.TapLocked(step.mode))
+            }
+            assertEquals(step, guardian)
+        }
+
+        val kidCases = listOf(
+            Triple(PushRoute.HOME, false, AppTab.HOME to GuardianStep.Idle),
+            Triple(PushRoute.LEARN, false, AppTab.MAP to GuardianStep.Idle),
+            Triple(PushRoute.PROFILE, false, AppTab.TREASURE to GuardianStep.Holding(GuardianDestination.Report)),
+            Triple(PushRoute.PROFILE_REPORT, false, AppTab.TREASURE to GuardianStep.Holding(GuardianDestination.Report)),
+            Triple(
+                PushRoute.SETTINGS_NOTIFICATIONS,
+                false,
+                AppTab.TREASURE to GuardianStep.Holding(GuardianDestination.Settings(SettingsFocus.NOTIFICATIONS)),
+            ),
+            Triple(PushRoute.PAYWALL, false, AppTab.TREASURE to GuardianStep.Holding(GuardianDestination.Paywall)),
+            Triple(PushRoute.PAYWALL, true, AppTab.HOME to GuardianStep.Idle),
+        )
+        for ((route, premium, expected) in kidCases) {
+            val r = makeRouter(AppTab.TREASURE)
+            r.follow(route, isPremium = premium)
+            assertEquals(expected.first, r.tab, "$route premium=$premium tab")
+            assertEquals(expected.second, r.guardian, "$route premium=$premium guardian")
+        }
+
+        val openCases = listOf(
+            Triple(PushRoute.HOME, false, AppTab.HOME to GuardianStep.Idle),
+            Triple(PushRoute.LEARN, false, AppTab.MAP to GuardianStep.Idle),
+            Triple(PushRoute.PROFILE_REPORT, false, AppTab.TREASURE to GuardianStep.Open(GuardianDestination.Report)),
+            Triple(
+                PushRoute.SETTINGS_NOTIFICATIONS,
+                false,
+                AppTab.TREASURE to GuardianStep.Open(GuardianDestination.Settings(SettingsFocus.NOTIFICATIONS)),
+            ),
+            Triple(PushRoute.PAYWALL, false, AppTab.TREASURE to GuardianStep.Open(GuardianDestination.Paywall)),
+            Triple(PushRoute.PAYWALL, true, AppTab.HOME to GuardianStep.Idle),
+        )
+        for ((route, premium, expected) in openCases) {
+            val r = makeRouter(AppTab.TREASURE, GuardianStep.Open(GuardianDestination.Report))
+            r.follow(route, isPremium = premium)
+            assertEquals(expected.first, r.tab, "open $route premium=$premium tab")
+            assertEquals(expected.second, r.guardian, "open $route premium=$premium guardian")
+        }
+
+        // 문 카드가 떠 있는 중 탭 목적지 알림이 오면 문을 닫고 그 탭으로 이동한다
+        val holdingToLearn = makeRouter(AppTab.TREASURE, GuardianStep.Holding(GuardianDestination.Report))
+        holdingToLearn.follow(PushRoute.LEARN, isPremium = false)
+        assertEquals(AppTab.MAP, holdingToLearn.tab)
+        assertEquals(GuardianStep.Idle, holdingToLearn.guardian)
+
+        val holdingToHome = makeRouter(AppTab.MAP, GuardianStep.Holding(GuardianDestination.Report))
+        holdingToHome.follow(PushRoute.HOME, isPremium = false)
+        assertEquals(AppTab.HOME, holdingToHome.tab)
+        assertEquals(GuardianStep.Idle, holdingToHome.guardian)
+    }
+
+    /** 탭 바 글꼴 배율 상한은 1.3배 이하(iOS xxxLarge 상한 대응) */
+    @Test fun worldTabBarMaxFontScaleCap() {
+        assertEquals(1.3f, site.smap.gugudan.features.shell.WORLD_TAB_MAX_FONT_SCALE)
     }
 
     // MARK: 가짜 세계

@@ -46,20 +46,20 @@ final class WardrobeModelTests: XCTestCase {
         model.select(.partyHat)
         XCTAssertEqual(model.previewWearing, .partyHat)
         XCTAssertEqual(model.action, .buy(price: 50))
-        XCTAssertEqual(model.actionTitle, "별 50개로 사기")
+        XCTAssertEqual(model.actionTitle, "코인 50개로 사기")
         XCTAssertEqual(store.stars, 62)
         XCTAssertNil(store.equipped)
         XCTAssertFalse(store.owns(.partyHat))
     }
 
-    /// 별 부족: 왕관을 써 볼 수는 있지만 버튼은 "별 N개 더 모아요" — 누르면 흔들리고 아무것도 안 바뀜
+    /// 별 부족: 왕관을 써 볼 수는 있지만 버튼은 "코인 N개 더 모아요" — 누르면 흔들리고 아무것도 안 바뀜
     func testNotEnoughStarsIsRefused() {
         let store = makeStore(stars: 62)
         let model = WardrobeModel(rewards: store, runsLoop: false)
         model.select(.crown)
         XCTAssertEqual(model.previewWearing, .crown)
         XCTAssertEqual(model.action, .needMore(lack: 138))
-        XCTAssertEqual(model.actionTitle, "별 138개 더 모아요")
+        XCTAssertEqual(model.actionTitle, "코인 138개 더 모아요")
         XCTAssertTrue(model.cannotAfford(.crown))
 
         model.pressAction()

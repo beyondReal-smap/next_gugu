@@ -35,10 +35,25 @@ sealed class WardrobeError(message: String) : Exception(message) {
 /** buy 결과 (Swift 는 튜플) — 새 잔고와 가진 목록 */
 data class WardrobePurchase(val balance: Int, val ownedMask: Int)
 
+/** 보물 탭 옷장 칸 모습 — 쓰는 중 → 가짐 → 살 수 있음 → 별 모자람 (iOS WardrobeSlot 대응) */
+enum class WardrobeSlot {
+    WEARING,
+    OWNED,
+    AFFORDABLE,
+    TOO_PRICEY,
+}
+
 object Wardrobe {
     val COUNT = Accessory.entries.size
 
     fun owns(item: Accessory, ownedMask: Int): Boolean = (ownedMask and item.bit) != 0
+
+    /** 보물 탭 옷장 칸 상태: 쓰는 중이면 WEARING, 가졌으면 OWNED, 못 가졌으면 잔고로 살 수 있는지 판정 */
+    fun slot(item: Accessory, ownedMask: Int, equipped: Accessory?, balance: Int): WardrobeSlot {
+        if (equipped == item) return WardrobeSlot.WEARING
+        if (owns(item, ownedMask)) return WardrobeSlot.OWNED
+        return if (shortfall(item, balance) == 0) WardrobeSlot.AFFORDABLE else WardrobeSlot.TOO_PRICEY
+    }
 
     /** 사려면 별이 몇 개 더 필요한지(0 = 살 수 있음) */
     fun shortfall(item: Accessory, balance: Int): Int {

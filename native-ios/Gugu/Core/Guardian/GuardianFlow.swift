@@ -79,6 +79,23 @@ enum GuardianFlow {
     }
 }
 
+/// 앱을 떠난 시각을 기억했다가 돌아오면 resumed 사건을 만든다 — 흐름 값을 든 곳(GuardianPresenter: 탭 화면·섬 시트·게임 화면)마다 하나씩.
+/// 백그라운드를 거치지 않은 비활성(결제 창·알림 센터)은 떠난 것으로 치지 않는다
+struct GuardianAwayClock {
+    private var backgroundedAt: Date?
+
+    mutating func wentBackground(at now: Date) {
+        backgroundedAt = now
+    }
+
+    /// 다시 활성 — 백그라운드에 갔다 왔으면 떠나 있던 초로 resumed, 아니면 nil
+    mutating func becameActive(at now: Date) -> GuardianEvent? {
+        guard let since = backgroundedAt else { return nil }
+        backgroundedAt = nil
+        return .resumed(awaySeconds: Int(now.timeIntervalSince(since)))
+    }
+}
+
 /// 보호자 구역 안에서도 실행 직전에 출생연도 확인(GuardianGate.isValidBirthYear)을 한 번 더 거치는 동작.
 /// 통과 값은 기억하지 않고 동작마다 묻는다
 enum GuardedAction: Equatable {

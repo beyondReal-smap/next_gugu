@@ -74,12 +74,14 @@ class PersistencePlayRewardsStorage(private val persistence: Persistence) : Play
 
 /**
  * DEBUG 스크린숏 훅(iOS GUGU_PLAY_* 와 같은 뜻) — 저장본에 덮어쓴다.
+ * fresh = 1 이면 기존 저장본을 비운(PlayRewards(adventureMigrated = true)) 뒤 아래 훅을 덮어쓴다(첫 실행·깨끗한 시드 재현),
  * stars = 모은 별, equip = 가진 것으로 만들고 씀, stairsBest = 구구 계단 최고 기록(깃발),
  * dex = 몬스터 누적 처치 N(그때까지 해금된 종은 모두 만난 것으로 — 9 면 다음 처치로 10번째가 되며 새 종이 바로 등장),
  * missions = 오늘의 미션 화면(iOS GUGU_PLAY_MISSIONS): half 첫 미션만 완료·둘째 절반 / ready 3개 다 채움·상자 안 엶 /
  * opened 다 채움·연 상태 + 이번 주 월요일부터 오늘까지 도장
  */
 data class PlayRewardsDebug(
+    val fresh: Boolean = false,
     val stars: Int? = null,
     val equip: Accessory? = null,
     val stairsBest: Int? = null,
@@ -94,6 +96,7 @@ data class PlayRewardsDebug(
          * 잘못된 값은 조용히 넘기지 않고 멈춘다
          */
         fun from(prop: (String) -> String?): PlayRewardsDebug = PlayRewardsDebug(
+            fresh = prop("debug.gugu.play_fresh") == "1",
             stars = prop("debug.gugu.play_stars")?.let { count("debug.gugu.play_stars", it) },
             equip = prop("debug.gugu.play_equip")?.let { raw ->
                 requireNotNull(Accessory.entries.firstOrNull { debugName(it) == raw }) {
@@ -301,7 +304,7 @@ class PlayRewardsStore(
         }
 
         private fun applyDebug(r: PlayRewards, debug: PlayRewardsDebug, now: LocalDate): PlayRewards {
-            var next = r
+            var next = if (debug.fresh) PlayRewards(adventureMigrated = true) else r
             debug.stars?.let { next = next.copy(stars = it) }
             debug.equip?.let { next = next.copy(ownedMask = next.ownedMask or it.bit, equipped = it.ordinal) }
             debug.stairsBest?.let { next = next.copy(stairsBest = it) }

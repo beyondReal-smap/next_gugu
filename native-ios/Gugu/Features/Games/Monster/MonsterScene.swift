@@ -149,7 +149,7 @@ struct MonsterScene: View {
                   in: CGRect(x: -w / 2, y: -h / 2, width: w, height: h))
 
         let panel = CGPoint(x: GameArt.monsterPanelCenter.x * h, y: -GameArt.monsterPanelCenter.y * h)
-        let font = Font.suiteNum(.extrabold, CGFloat(MonsterStage.hpEm) * u)
+        let font = Font.board(.extrabold, CGFloat(MonsterStage.hpEm) * u)
         c.draw(c.resolve(Text(verbatim: "\(stage.hp)").font(font).foregroundColor(GamePalette.background)),
                at: panel, anchor: .center)
     }

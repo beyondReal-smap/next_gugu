@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -51,8 +52,8 @@ import site.smap.gugudan.features.games.shared.drawGameText
 import site.smap.gugudan.features.games.shared.drawGugu
 import site.smap.gugudan.features.games.shared.drawHudBadge
 import site.smap.gugudan.features.games.shared.drawPill
-import site.smap.gugudan.features.games.shared.gameTextStyle
-import site.smap.gugudan.features.games.shared.measureGameText
+import site.smap.gugudan.features.games.shared.jellyButtonHeight
+import site.smap.gugudan.features.games.shared.measureGameTextBlock
 import site.smap.gugudan.features.games.shared.multiplyFilter
 import site.smap.gugudan.features.games.shared.placed
 import site.smap.gugudan.features.games.shared.rememberGameImages
@@ -61,6 +62,7 @@ import site.smap.gugudan.features.games.shared.rememberGameTextMeasurer
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.rememberStrings
 import site.smap.gugudan.store.LocalPlayRewards
+import kotlin.math.max
 import kotlin.math.min
 
 // 구구 꾸미기(옷장) 화면 (Unity 시험판 WardrobeScreen.cs 의 화면 구성 이식, iOS WardrobeView.swift 대응)
@@ -130,28 +132,37 @@ fun WardrobeScreen(onClose: () -> Unit) {
 @Composable
 private fun WardrobeContent(model: WardrobeModel, viewport: GameViewport, images: GameImages, onClose: () -> Unit) {
     val measurer = rememberGameTextMeasurer()
+    val density = LocalDensity.current
     val u = viewport.unit
     Box(Modifier.fillMaxSize()) {
         TopRow(model, viewport, images, measurer, onClose)
 
         val title = stringResource(R.string.wardrobe_title)
+        val titleLayout = measureGameTextBlock(measurer, title, 84f * u, GamePalette.ink, density, maxWidth = 980f * u)
+        val titleH = max(120f * u, titleLayout.height + 24f * u)
+        val titleBottomU = STAGE_TOP + max(0f, titleH / u - 120f) / 2f
         Box(
             Modifier
-                .placed(viewport.safeTop(0f, -210f), viewport.px(1000f, 120f))
+                .placed(viewport.safeTop(0f, -210f), Size(1000f * u, titleH))
                 .semantics {
                     heading()
                     contentDescription = title
                 }
                 .drawBehind {
-                    drawGameText(measurer, title, center, 84 * u, GamePalette.ink, maxWidth = size.width, minScale = 0.6f)
+                    drawGameText(titleLayout, center)
                 },
         )
 
-        Preview(model, viewport, images)
+        // 아래 큰 버튼이 긴 번역으로 두 줄 이상 커지면 그만큼 카드 2줄과 미리보기 칸을 함께 위로 밀어 겹치지 않게 한다
+        val actionBtnW = 860f * u
+        val actionBtnH = jellyButtonHeight(measurer, model.actionTitle, actionBtnW, 160f * u, 60f * u, 0.75f, u, density)
+        val extraActionU = max(0f, actionBtnH / u - 160f)
 
-        for (item in Accessory.entries) Card(model, item, viewport, images, measurer)
+        Preview(model, viewport, images, titleBottomU = titleBottomU, extraBottomU = extraActionU)
 
-        ActionButton(model, viewport)
+        for (item in Accessory.entries) Card(model, item, viewport, images, measurer, liftU = extraActionU)
+
+        ActionButton(model, viewport, actionBtnW, actionBtnH, extraActionU)
     }
 }
 
@@ -165,11 +176,16 @@ private fun TopRow(
     measurer: TextMeasurer,
     onClose: () -> Unit,
 ) {
+    val density = LocalDensity.current
     val u = viewport.unit
     val back = stringResource(R.string.wardrobe_back)
+    val backLayout = measureGameTextBlock(measurer, back, 50f * u, GamePalette.ink, density, maxWidth = 340f * u)
+    val backW = max(260f * u, backLayout.width + 76f * u)
+    val backH = max(HudBadgeState.HEIGHT * u, backLayout.height + 36f * u)
+    val backCenterX = -500f + (backW / u) / 2f
     Box(
         Modifier
-            .placed(viewport.safeTop(-370f, PauseLayout.HUD_ROW_Y), viewport.px(260f, HudBadgeState.HEIGHT))
+            .placed(viewport.safeTop(backCenterX, PauseLayout.HUD_ROW_Y), Size(backW, backH))
             .semantics { contentDescription = back }
             .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) {
                 Haptics.impactLight()
@@ -178,14 +194,15 @@ private fun TopRow(
             .drawBehind {
                 drawPill(images, Rect(Offset.Zero, size))
                 // 글꼴(SUITE)에 화살표 기호가 없을 수 있어 글자만
-                drawGameText(measurer, back, center, 50 * u, GamePalette.ink, maxWidth = size.width * 0.85f, minScale = 0.6f)
+                drawGameText(backLayout, center)
             },
     )
-    val starsLabel = stringResource(R.string.game_result_star_total, model.stars)
-    val badgeWidth = 280f
+    val starsLabel = pluralStringResource(R.plurals.coins_collected, model.stars, model.stars)
+    // 옷장 잔고는 누적 코인 — 6자리(999999)까지 줄임 없이 들어가도록 오른쪽 끝(526)에 맞춰 340 폭
+    val badgeWidth = 340f
     Box(
         Modifier
-            .placed(viewport.safeTop(370f, PauseLayout.HUD_ROW_Y), viewport.px(badgeWidth, HudBadgeState.HEIGHT))
+            .placed(viewport.safeTop(526f - badgeWidth / 2f, PauseLayout.HUD_ROW_Y), viewport.px(badgeWidth, HudBadgeState.HEIGHT))
             .semantics { contentDescription = starsLabel }
             .drawBehind {
                 model.frame   // 배지 통통
@@ -197,7 +214,13 @@ private fun TopRow(
 // MARK: 큰 구구(써 보기)
 
 @Composable
-private fun Preview(model: WardrobeModel, viewport: GameViewport, images: GameImages) {
+private fun Preview(
+    model: WardrobeModel,
+    viewport: GameViewport,
+    images: GameImages,
+    titleBottomU: Float,
+    extraBottomU: Float,
+) {
     val u = viewport.unit
     val wearing = model.previewWearing
     val label = if (wearing == null) {
@@ -206,8 +229,12 @@ private fun Preview(model: WardrobeModel, viewport: GameViewport, images: GameIm
         stringResource(R.string.wardrobe_preview_wearing, accessoryName(wearing))
     }
     val safe = viewport.safeRect
-    val center = Offset(safe.center.x, (safe.top + STAGE_TOP * u + safe.bottom - STAGE_BOTTOM * u) / 2)
-    val box = (PREVIEW_SIZE + 60) * u
+    val stageTopPx = safe.top + max(STAGE_TOP, titleBottomU) * u
+    val stageBottomPx = safe.bottom - (STAGE_BOTTOM + extraBottomU) * u
+    val center = Offset(safe.center.x, (stageTopPx + stageBottomPx) / 2f)
+    val availableH = max(240f * u, stageBottomPx - stageTopPx - 24f * u)
+    val box = min((PREVIEW_SIZE + 60f) * u, availableH)
+    val guguSize = box * (PREVIEW_SIZE / (PREVIEW_SIZE + 60f))
     // 받침은 두고 구구만 홈 게임 카드와 같은 숨쉬기(Motion.cardBreath, 동작 줄이기면 멈춤) — 써 보기 통통과 곱한다
     val breathing = !rememberReduceMotion()
     val time = rememberMotionSeconds(running = breathing)
@@ -222,7 +249,7 @@ private fun Preview(model: WardrobeModel, viewport: GameViewport, images: GameIm
                 val breath = if (breathing) Motion.cardBreath(time.value) else Motion.CardBreath(0.0, 1.0)
                 translate(top = (-breath.lift).toFloat().dp.toPx()) {
                     scale((model.previewScale * breath.scale).toFloat(), pivot = c) {
-                        drawGugu(images, GameArt.GuguPose.HAPPY, model.previewWearing, c, PREVIEW_SIZE * u)
+                        drawGugu(images, GameArt.GuguPose.HAPPY, model.previewWearing, c, guguSize)
                     }
                 }
             },
@@ -238,6 +265,7 @@ private fun Card(
     viewport: GameViewport,
     images: GameImages,
     measurer: TextMeasurer,
+    liftU: Float,
 ) {
     val u = viewport.unit
     val i = item.ordinal
@@ -250,7 +278,7 @@ private fun Card(
         else -> "${item.price}"
     }
     val label = "${accessoryName(item)}, $priceText"
-    val center = viewport.safeBottom((i % 3 - 1) * CARD_GAP_X, ROW_Y[i / 3])
+    val center = viewport.safeBottom((i % 3 - 1) * CARD_GAP_X, ROW_Y[i / 3] + liftU)
     Box(
         Modifier
             .placed(center, viewport.px(CARD_SIZE.width + CARD_GLOW_PAD, CARD_SIZE.height + CARD_GLOW_PAD))
@@ -267,31 +295,37 @@ private fun Card(
                 // 고른 카드: 같은 젤리 모양을 조금 크게 흰색으로 뒤에 깔아 빛 테두리
                 if (isSelected) drawGameImage(jelly, c, size)
                 drawGameImage(jelly, c, Size(w, h), colorFilter = multiplyFilter(CARD_COLORS[i]))
-                drawGameImageFit(images[GameArt.res(item)], Offset(c.x, c.y - 34 * u), Size(190 * u, 120 * u))
                 if (owned) {
-                    drawGameText(measurer, priceText, Offset(c.x, c.y + 64 * u), 50 * u, GamePalette.ink, maxWidth = 280 * u, minScale = 0.6f)
+                    val ownedLayout = measureGameTextBlock(measurer, priceText, 50f * u, GamePalette.ink, this, maxWidth = 260f * u)
+                    val artY = if (ownedLayout.lineCount > 1) c.y - 46f * u else c.y - 34f * u
+                    val textY = if (ownedLayout.lineCount > 1) c.y + 52f * u else c.y + 64f * u
+                    drawGameImageFit(images[GameArt.res(item)], Offset(c.x, artY), Size(190 * u, 120 * u))
+                    drawGameText(ownedLayout, Offset(c.x, textY))
                 } else {
-                    drawGameImageFit(images[R.drawable.game_icon_coin], Offset(c.x - 50 * u, c.y + 66 * u), Size(52 * u, 52 * u))
-                    // 값은 코인 오른쪽에 왼쪽 맞춤(140 칸 — 가운데 +50)
-                    drawLeading(
-                        measurer, priceText, left = c.x - 20 * u, centerY = c.y + 64 * u, px = 50 * u,
-                        color = if (cannotAfford) GamePalette.wrong else GamePalette.ink,
-                    )
+                    drawGameImageFit(images[GameArt.res(item)], Offset(c.x, c.y - 34 * u), Size(190 * u, 120 * u))
+                    val priceColor = if (cannotAfford) GamePalette.wrong else GamePalette.ink
+                    val priceLayout = measureGameTextBlock(measurer, priceText, 50f * u, priceColor, this)
+                    val coinSide = 52f * u
+                    val gap = 10f * u
+                    val groupW = coinSide + gap + priceLayout.width
+                    val groupLeft = c.x - groupW / 2f
+                    drawGameImageFit(images[R.drawable.game_icon_coin], Offset(groupLeft + coinSide / 2f, c.y + 66 * u), Size(coinSide, coinSide))
+                    drawGameText(priceLayout, Offset(groupLeft + coinSide + gap + priceLayout.width / 2f, c.y + 64 * u))
                 }
             },
     )
 }
 
-/** 왼쪽 끝을 맞춘 한 줄 글자(카드 값) */
-private fun DrawScope.drawLeading(measurer: TextMeasurer, text: String, left: Float, centerY: Float, px: Float, color: Color) {
-    val w = measureGameText(measurer, text, gameTextStyle(px, color)).size.width
-    drawGameText(measurer, text, Offset(left + w / 2f, centerY), px, color)
-}
-
 // MARK: 아래 큰 버튼
 
 @Composable
-private fun ActionButton(model: WardrobeModel, viewport: GameViewport) {
+private fun ActionButton(
+    model: WardrobeModel,
+    viewport: GameViewport,
+    btnW: Float,
+    btnH: Float,
+    extraU: Float,
+) {
     val u = viewport.unit
     // 사기·쓰기 초록, 벗기 금색, 고르기 전·별 부족 회색
     val color = when (model.action) {
@@ -299,10 +333,11 @@ private fun ActionButton(model: WardrobeModel, viewport: GameViewport) {
         WardrobeModel.Action.TakeOff -> GamePalette.gold
         WardrobeModel.Action.None, is WardrobeModel.Action.NeedMore -> GamePalette.quit
     }
+    // 아래 끝(60u)은 고정하고 위쪽으로만 키워 하단 안전 영역 침범·카드 겹침을 모두 막는다
     JellyButton(
         model.actionTitle, color, GamePalette.ink, fontSize = 60f, jellyScale = 0.75f, unit = u,
         modifier = Modifier
-            .placed(viewport.safeBottom(0f, 140f), viewport.px(860f, 160f))
+            .placed(viewport.safeBottom(0f, 140f + extraU / 2f), Size(btnW, btnH))
             .graphicsLayer {
                 model.frame   // 별 부족 흔들림
                 translationX = model.actionShakeX.toFloat() * u

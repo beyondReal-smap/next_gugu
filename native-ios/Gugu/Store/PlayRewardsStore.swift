@@ -162,12 +162,18 @@ final class PlayRewardsStore {
     }
 
     #if DEBUG
-    /// 시뮬레이터 스크린숏용 — SIMCTL_CHILD_GUGU_PLAY_STARS=N(모은 별), GUGU_PLAY_EQUIP=<장신구 이름>(가진 것으로 만들고 씀),
+    /// 시뮬레이터 스크린숏용 — SIMCTL_CHILD_GUGU_PLAY_FRESH=1(먼저 저장본을 처음 상태로 — 홈 빈 상태 캡처, 아래 훅은 그 위에 덮음),
+    /// GUGU_PLAY_STARS=N(모은 별), GUGU_PLAY_EQUIP=<장신구 이름>(가진 것으로 만들고 씀),
     /// GUGU_PLAY_STAIRS_BEST=N(구구 계단 최고 기록 → 깃발), GUGU_PLAY_DEX=N(몬스터 누적 처치 N, 그때까지 해금된 종은
     /// 모두 만난 것으로 — N=9 면 다음 처치로 10번째가 되며 새 종이 바로 등장),
     /// GUGU_PLAY_MISSIONS=half(첫 미션 완료·둘째 절반)|ready(3개 다 함·상자 안 엶 — 둘 다 오늘 도장은 뺌)|opened(다 함·연 상태 + 이번 주 월요일부터 오늘까지 도장).
     /// 잘못된 값은 조용히 넘기지 않고 멈춘다
     private static func applyDebugOverrides(_ r: inout PlayRewards, environment env: [String: String]) {
+        if let raw = env["GUGU_PLAY_FRESH"] {
+            guard raw == "1" else { preconditionFailure("GUGU_PLAY_FRESH 는 1 만: \(raw)") }
+            r = PlayRewards()
+            r.adventureMigrated = true   // 어드벤처 조각을 다시 옮기지 않게
+        }
         if let raw = env["GUGU_PLAY_STARS"] {
             guard let n = Int(raw), n >= 0 else { preconditionFailure("GUGU_PLAY_STARS 는 0 이상 정수: \(raw)") }
             r.stars = n

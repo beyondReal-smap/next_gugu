@@ -22,7 +22,7 @@ struct Mission: Equatable {
         case .stairsSteps: return String(localized: "계단 \(target)칸 오르기")
         case .monstersDefeated: return String(localized: "몬스터 \(target)마리 물리치기")
         case .bestStreak: return String(localized: "한 판에 \(target)번 연속 맞히기")
-        case .starsEarned: return String(localized: "게임에서 별 \(target)개 모으기")
+        case .starsEarned: return String(localized: "게임에서 코인 \(target)개 모으기")
         }
     }
 }

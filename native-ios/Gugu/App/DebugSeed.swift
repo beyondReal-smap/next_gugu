@@ -7,12 +7,17 @@ import Foundation
 //   v1 : V1 시제품 숫자 — Lv.8 38/305, 연속 3일, 2단 별 3·3단 별 2·4단 별 1, 배지 7/17, 헷갈린 문제 11개(7·8단),
 //        14일 단별 2단 98%·3단 92%·4단 85%·5단 88%·6단 71%·7단 58%·8단 62%·9단 없음, 이번 주 월 32·화 45(오늘이 화요일일 때 V1 과 같다)
 //   max: 가장 긴 내용 — Lv.99, 연속 365일, 최고 기록 999, 10~19단 모두 기록, 헷갈린 문제에 19×19, 약한 단 18·19단, 배지 전부
+//   empty: 첫 실행(온보딩만 마친 새 저장본) — 홈 빈 상태 캡처용(U8). 옷장·미션·최고 기록은 GUGU_PLAY_FRESH=1 로 같이 비운다
 enum DebugSeed {
     static func state(_ name: String, today: String) -> GameState {
         switch name {
         case "v1": return v1(today: today)
         case "max": return longest(today: today)
-        default: preconditionFailure("GUGU_SEED 는 v1|max 중 하나: \(name)")
+        case "empty":
+            var s = GameState()
+            s.onboarded = true
+            return s
+        default: preconditionFailure("GUGU_SEED 는 v1|max|empty 중 하나: \(name)")
         }
     }
 

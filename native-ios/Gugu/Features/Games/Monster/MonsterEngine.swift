@@ -46,6 +46,8 @@ final class MonsterEngine {
         static let monster = (x: CGFloat(-250), width: CGFloat(280))
         static let time = (x: CGFloat(68), width: CGFloat(280))
         static let coin = (x: CGFloat(386), width: CGFloat(280))
+        /// 배지 사이(설계 px) — 위 자리들의 간격(38)보다 2 좁게: 세 배지 합이 줄 폭과 딱 같으면 반올림으로 다음 줄로 넘어갈 수 있다
+        static let gap: CGFloat = 36
         /// 배지 줄(-80) 아래 도감 띠 — 띠 위 끝 -144 가 배지 아래 끝(-135) 바로 밑
         static let dexY: CGFloat = -190
     }
@@ -180,19 +182,36 @@ final class MonsterEngine {
     /// 문제 판 글자 — 공개 중이면 정답 식, 아니면 "고른 카드 × ? = 체력"
     var problemText: String {
         if problemRevealing, let wrong = lastWrong {
-            return "\(wrong.problem.a) × \(wrong.problem.b) = \(wrong.problem.a * wrong.problem.b)"
+            return Self.equationText(wrong.problem.a, wrong.problem.b, wrong.problem.a * wrong.problem.b)
         }
         let q = session.current
-        let first = session.selected.map { String(q.cards[$0]) } ?? "?"
-        return "\(first) × ? = \(q.target.a * q.target.b)"
+        return Self.problemText(first: session.selected.map { q.cards[$0] }, target: q.target)
     }
 
     /// 문제 아래 줄 — 공개 중이면 고른 식(빨강), 방금 처치했으면 푼 식(초록) 0.8초
     var subText: String {
         if problemRevealing, let wrong = lastWrong, let a = wrong.pickA, let b = wrong.pickB {
-            return "\(a) × \(b) = \(wrong.given)"
+            return Self.equationText(a, b, wrong.given)
         }
         return solvedLeft > 0 ? solvedText : ""
+    }
+
+    /// "고른 카드 × ? = 체력"(고르기 전은 "? × ? = 체력")
+    static func problemText(first: Int?, target: Problem) -> String {
+        "\(first.map(String.init) ?? "?") × ? = \(target.a * target.b)"
+    }
+
+    /// 공개 식·고른 식·푼 식 "a × b = c"
+    static func equationText(_ a: Int, _ b: Int, _ c: Int) -> String { "\(a) × \(b) = \(c)" }
+
+    /// 문제 판에 나올 수 있는 모든 글 — 목표(2~9단 × 1~9) × 먼저 고른 카드(없음·1~9), 공개 식, 카드 두 장의 고른 식.
+    /// 판 글자 최악값 후보(spec-u13 ①)
+    static var boardTexts: (problems: [String], equations: [String]) {
+        let cards = Array(MonsterSession.cardValues)
+        let problems = MonsterSession.targets.flatMap { t in ([nil] + cards.map { Optional($0) }).map { problemText(first: $0, target: t) } }
+        let equations = MonsterSession.targets.map { equationText($0.a, $0.b, $0.a * $0.b) }
+            + cards.flatMap { a in cards.map { b in equationText(a, b, a * b) } }
+        return (problems, equations)
     }
 
     func cardValue(_ index: Int) -> Int { session.current.cards[index] }
@@ -364,7 +383,7 @@ final class MonsterEngine {
                 recordDefeat()
                 stage.defeat()
                 guard let a = attempt.pickA, let b = attempt.pickB else { preconditionFailure("B 채점에는 고른 카드가 있어야 함") }
-                solvedText = "\(a) × \(b) = \(target.a * target.b)"
+                solvedText = Self.equationText(a, b, target.a * target.b)
                 solvedLeft = Self.solvedEchoSec
                 Sound.shared.correct()
                 Haptics.impact(.light)
@@ -504,9 +523,14 @@ final class MonsterEngine {
         reward.followCombo(camera.point(Self.comboWorld.x, Self.comboWorld.y))
     }
 
-    /// 별 배지 아이콘 가운데(화면 pt) — 코인이 날아가 닿는 곳
+    /// 화면이 잰 별 배지 아이콘 자리 — 큰 글꼴로 배지가 커지거나 다음 줄로 가면 고정 자리와 달라진다(HudBadgeRow)
+    @ObservationIgnored private var measuredCoinIcon: CGPoint?
+
+    func setCoinBadgeIcon(_ point: CGPoint) { measuredCoinIcon = point }
+
+    /// 별 배지 아이콘 가운데(화면 pt) — 코인이 날아가 닿는 곳. 화면이 재기 전(첫 그리기 전·테스트)에는 기본 글꼴의 고정 자리
     private func coinBadgeIcon(_ viewport: GameViewport) -> CGPoint {
-        viewport.safeTop(x: Hud.coin.x - Hud.coin.width / 2 + HudBadgeState.height / 2, y: PauseLayout.hudRowY)
+        measuredCoinIcon ?? viewport.safeTop(x: Hud.coin.x - Hud.coin.width / 2 + HudBadgeState.height / 2, y: PauseLayout.hudRowY)
     }
 
     // MARK: - 프레임 루프

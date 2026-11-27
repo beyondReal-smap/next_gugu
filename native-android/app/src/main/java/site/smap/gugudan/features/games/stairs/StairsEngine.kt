@@ -219,7 +219,12 @@ class StairsEngine(
         if (viewport == next) return
         viewport = next
         frame += 1
-        if (autoplayLeft > 0 && phase == Phase.READY) start(trial = null)
+    }
+
+    /** 자동 정답이 켜져 있으면 시작 패널을 건너뛴다 — 화면이 이용권 여부에 맞춘 체험 수를 넘긴다(무료면 MinigameTrial.questions 칸에서 체험 끝) */
+    fun debugAutoStart(trial: Int?) {
+        if (autoplayLeft <= 0 || phase != Phase.READY || viewport == null) return
+        start(trial)
     }
 
     /** 시작 전 패널의 [시작]. trial: 무료 체험 문제 수(이용권이 있으면 null) */
@@ -548,11 +553,16 @@ class StairsEngine(
         /** 프레임 하나에 흘릴 최대 시간(초) — 복귀 직후·긴 프레임에 먹구름이 한 번에 튀어 오르지 않게 */
         const val MAX_FRAME_SEC = 0.1
 
-        /** 위쪽 배지 줄: [⏸](-471) · 계단 · 먹구름 거리 · 보물 · 별 */
-        val HUD_STAIRS = HudSlot(-292f, 220f)
-        val HUD_CLOUD = HudSlot(-56f, 224f)
-        val HUD_CHEST = HudSlot(182f, 220f)
-        val HUD_COIN = HudSlot(416f, 220f)
+        /** 위쪽 배지 줄: [⏸](-471) · 계단 · 먹구름 거리 · 보물 · 별 (세 자리 숫자가 줄임 없이 들어가도록 숫자 배지 폭 확보) */
+        val HUD_STAIRS = HudSlot(-291f, 226f)
+        val HUD_CLOUD = HudSlot(-67f, 198f)
+        val HUD_CHEST = HudSlot(155f, 222f)
+        val HUD_COIN = HudSlot(400f, 244f)
+
+        /** 문제 판 최장 글자 (2~19단 × 1~19, spec-u13-no-shrink-all.md 2·4절 검증 기준) */
+        fun worstProblemText(): String = "${Problems.MAX_TABLE} × ${Problems.SUPPORTED_MAX_B}"
+        fun worstRevealText(): String =
+            "${Problems.MAX_TABLE} × ${Problems.SUPPORTED_MAX_B} = ${Problems.MAX_TABLE * Problems.SUPPORTED_MAX_B}"
 
         /** 단마다 발판 색을 바꿔 "새 단에 올라왔다"를 눈으로 알게 한다(2단부터 8색 반복) */
         val TABLE_COLORS = listOf(

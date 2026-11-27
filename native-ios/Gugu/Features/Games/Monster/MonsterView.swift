@@ -10,7 +10,9 @@ struct MonsterView: View {
     private let start: MinigameStart
 
     @State private var engine: MonsterEngine?
-    @State private var paywallOpen = false
+    /// 이 게임 화면 위의 보호자 흐름(체험 끝 [보호자 부르기] → 3초 문 → 결제 화면) — 목적지는 늘 결제 화면.
+    /// 게임은 루트의 fullScreenCover 라 루트 겹침이 위에 보이지 않아 값을 따로 든다(계획서 redesign-v1 2-2)
+    @State private var guardian: GuardianStep = .idle
     @Environment(PremiumStore.self) private var premium
     @Environment(PlayRewardsStore.self) private var rewards
     @Environment(GameOrderStore.self) private var orders
@@ -47,7 +49,7 @@ struct MonsterView: View {
                                          engine.setOrder(order)
                                          orders.setOrder(order, for: .monster)
                                      },
-                                     onExit: exit, onUnlock: { paywallOpen = true })
+                                     onExit: exit, onCallGuardian: { send(.callGuardian) })
                 } else {
                     Self.backdrop
                 }
@@ -59,7 +61,7 @@ struct MonsterView: View {
                     engine.setViewport(viewport)
                 } else {
                     // 엔진은 환경의 저장소가 필요해 화면이 뜰 때 만든다
-                    let created = MonsterEngine(start: start, order: orders.order(.monster), rewards: rewards,
+                    let created = MonsterEngine(start: start, order: orders.startOrder(.monster, start: start), rewards: rewards,
                                                 commit: commitSession)
                     created.setReduceMotion(reduceMotion)
                     created.setViewport(viewport)
@@ -81,8 +83,12 @@ struct MonsterView: View {
             }
         }
         .onDisappear { engine?.teardown() }
-        // 게임은 루트의 fullScreenCover 라 루트의 결제 시트가 위에 뜨지 못한다 — 여기서 직접 띄운다
-        .sheet(isPresented: $paywallOpen) { PaywallView() }
+        // 결제 화면을 닫으면 이 게임 화면(체험 끝 창)으로 돌아온다. 구매하면 isPremium 이 바뀌어 체험 끝 창이 결과 창으로 바뀐다
+        .guardianPresenter(guardian) { send($0) }
+    }
+
+    private func send(_ event: GuardianEvent) {
+        guardian = GuardianFlow.reduce(guardian, event)
     }
 
     /// 나가기 — 판 중간이면 푼 답을 부분 기록하고 닫는다(결과·체험 끝 뒤에는 이미 기록함)
@@ -110,7 +116,12 @@ private struct MonsterPlayfield: View {
     /// 시작 전 패널의 [순서대로]·[무작위]
     let onOrder: (ProblemOrder) -> Void
     let onExit: () -> Void
-    let onUnlock: () -> Void
+    /// 체험 끝 [보호자 부르기]
+    let onCallGuardian: () -> Void
+    /// 큰 글꼴로 배지 줄이 한 줄보다 늘어난 높이(pt) — 문제 판·도감 띠를 그만큼 내린다(HudBadgeRow)
+    @State private var hudExtra: CGFloat = 0
+
+    static let space = "monster.playfield"
 
     var body: some View {
         let u = viewport.unit
@@ -127,6 +138,7 @@ private struct MonsterPlayfield: View {
             GameCommitFeedback(commit: engine.learning.commit, round: engine.round, viewport: viewport)
         }
         .frame(width: viewport.size.width, height: viewport.size.height)
+        .coordinateSpace(.named(Self.space))
     }
 
     // MARK: - 문제 판·카드·배지 줄·도감·알림 (입력은 받지 않음 — 아래 TouchDownCatcher 로 통과)
@@ -139,19 +151,19 @@ private struct MonsterPlayfield: View {
         }
         return ZStack {
             problemBoard(u)
+                .offset(y: hudExtra)
             ForEach(faces) { face in
                 MonsterCardView(face: face, unit: u)
                     .position(MonsterEngine.Cards.center(face.id, viewport))
             }
-            badge(engine.monsterBadge, icon: GameArt.monsterFile(.green), slot: MonsterEngine.Hud.monster, iconScale: 1.2)
-            badge(engine.timeBadge, icon: "icon_hourglass", slot: MonsterEngine.Hud.time)
             DexStripView(state: engine.dex, unit: u)
                 .position(viewport.safeTop(x: 0, y: MonsterEngine.Hud.dexY))
+                .offset(y: hudExtra)
             // 알림: 몬스터 배 숫자를 가리지 않게 몬스터 아래(그루터기 근처, 카드 줄 위)
             BannerView(state: engine.banner, fontSize: 76, unit: u)
                 .position(viewport.safeCenter(x: 0, y: -165))
             if engine.timeUpVisible {
-                OutlinedText(text: String(localized: "타임업!"), font: .suite(.extrabold, 170 * u),
+                OutlinedText(text: String(localized: "타임업!"), font: .board(.extrabold, 170 * u),
                              color: GamePalette.gold, width: 7 * u)
                     .position(viewport.safeCenter(x: 0, y: 200))
             }
@@ -160,9 +172,17 @@ private struct MonsterPlayfield: View {
                 TrialProgressPill(left: left)
                     .position(viewport.safeBottom(x: 0, y: 130))
             }
-            // 보상(별 배지·불꽃·코인)은 판·카드 위에
-            badge(engine.reward.coins, icon: "icon_coin", slot: MonsterEngine.Hud.coin)
+            // 배지 줄(몬스터·남은 시간·별) — 보상(별 배지·불꽃·코인)은 판·카드 위에
+            HudBadgeRow(viewport: viewport, left: MonsterEngine.Hud.monster.x - MonsterEngine.Hud.monster.width / 2,
+                        spacing: MonsterEngine.Hud.gap, extra: $hudExtra) {
+                badge(engine.monsterBadge, icon: GameArt.monsterFile(.green), slot: MonsterEngine.Hud.monster, iconScale: 1.2)
+                badge(engine.timeBadge, icon: "icon_hourglass", slot: MonsterEngine.Hud.time)
+                badge(engine.reward.coins, icon: "icon_coin", slot: MonsterEngine.Hud.coin)
+                    .reportsCoinIcon(space: Self.space, unit: u) { engine.setCoinBadgeIcon($0) }
+            }
+            // 문제 판과 같이 내린다 — 큰 글꼴로 판이 내려와도 판 왼쪽 아래 자리를 지켜 문제를 가리지 않는다
             ComboBadgeView(state: engine.reward.combo, unit: u)
+                .offset(y: hudExtra)
             CoinFlightView(state: engine.reward.flight, unit: u)
         }
         .allowsHitTesting(false)
@@ -171,7 +191,6 @@ private struct MonsterPlayfield: View {
     private func badge(_ state: HudBadgeState, icon: String, slot: (x: CGFloat, width: CGFloat),
                        iconScale: CGFloat = 1) -> some View {
         HudBadgeView(state: state, icon: icon, width: slot.width, iconScale: iconScale, unit: viewport.unit)
-            .position(viewport.safeTop(x: slot.x, y: PauseLayout.hudRowY))
     }
 
     /// 문제 판(별 테두리 보드, 10:3): 안쪽 남색 면에 문제(-352)와 보조 식(-452)을 함께 담는다.
@@ -182,22 +201,21 @@ private struct MonsterPlayfield: View {
                 .resizable()
                 .scaledToFit()
                 .placed(at: viewport.safeTop(x: 0, y: -375), size: viewport.px(CGSize(width: 1000, height: 262)))
+            // 수·식만 — 감지 않고 한 줄 그대로. 가장 긴 값이 판 글 칸(MonsterBoard)에 드는지는 MonsterEngineTests 가 잰다
             Text(verbatim: engine.problemText)
-                .font(.suiteNum(.extrabold, 132 * u))
+                .font(.board(.extrabold, MonsterBoard.problemFontSize * u))
                 .foregroundStyle(engine.problemRevealing ? GamePalette.correct : GamePalette.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .scaleEffect(1 + 0.12 * engine.problemPulse)
-                .placed(at: viewport.safeTop(x: 0, y: -352), size: viewport.px(CGSize(width: 1060, height: 170)))
+                .fixedSize()
+                .scaleEffect(1 + MonsterBoard.pulse * engine.problemPulse)
                 .accessibilityLabel(Text(verbatim: engine.problemText))
+                .position(viewport.safeTop(x: 0, y: -352))
             Text(verbatim: engine.subText)
-                .font(.suiteNum(.extrabold, 54 * u))
+                .font(.board(.extrabold, MonsterBoard.subFontSize * u))
                 .foregroundStyle(engine.problemRevealing ? GamePalette.wrong : GamePalette.correct)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .placed(at: viewport.safeTop(x: 0, y: -452), size: viewport.px(CGSize(width: 1000, height: 76)))
+                .fixedSize()
+                .position(viewport.safeTop(x: 0, y: -452))
             if engine.hintVisible {
-                OutlinedText(text: String(localized: "곱해서 몬스터 숫자가 되는 카드 2장!"), font: .suite(.extrabold, 52 * u),
+                OutlinedText(text: String(localized: "곱해서 몬스터 숫자가 되는 카드 2장!"), font: .board(.extrabold, 52 * u),
                              color: .white, width: 4 * u)
                     .opacity(0.55 + 0.45 * abs(sin(engine.time * 3)))
                     .position(viewport.safeBottom(x: 0, y: 800))
@@ -212,7 +230,7 @@ private struct MonsterPlayfield: View {
         if engine.phase == .ready {
             GameStartPanel(title: title,
                            summary: String(localized: "곱해서 몬스터 숫자가 되는 카드 2장을 골라 몬스터를 물리쳐요!"),
-                           symbol: "pawprint.fill", isPremium: isPremium,
+                           art: GameArt.monsterFile(.green), isPremium: isPremium,
                            order: engine.order, onOrder: onOrder,
                            onStart: {
                                // 여러 손가락·연타로 [시작]이 두 번 와도 한 번만(엔진은 두 번째 시작을 버그로 보고 멈춘다)
@@ -222,14 +240,12 @@ private struct MonsterPlayfield: View {
                            onExit: onExit)
         } else if let result = engine.result {
             if engine.trialFinished && !isPremium {
-                // 체험 처치 수를 다 채워 끝남 — 다시 하기 대신 결제 화면으로(구매하면 바로 일반 결과 창으로 바뀜).
+                // 체험 처치 수를 다 채워 끝남 — 다시 하기 대신 [보호자 부르기](구매하면 바로 일반 결과 창으로 바뀜).
                 // 그 전에 시간이 다 된 판은 아래 일반 결과 창 → [다시 하기]도 같은 체험 수로 새 판
-                GamePanelCard {
-                    TrialEndPanel(correct: result.mainValue,
-                                  lead: String(localized: "몬스터 \(result.mainValue)마리를 물리쳤어요! "),
-                                  xpEarned: result.xpEarned, missionNote: result.missionNote,
-                                  onUnlock: onUnlock, onExit: onExit)
-                }
+                TrialEndPanel(correct: result.mainValue,
+                              lead: String(localized: "몬스터 \(result.mainValue)마리를 물리쳤어요! "),
+                              xpEarned: result.xpEarned, missionNote: result.missionNote,
+                              onCallGuardian: onCallGuardian, onExit: onExit)
             } else {
                 GameResultPanel(viewport: viewport, content: result, restartArmed: engine.restartArmed,
                                 onRestart: { engine.restart(trial: MinigameTrial.limit(isPremium: isPremium)) },
@@ -286,7 +302,7 @@ private struct MonsterCardView: View {
                 .colorMultiply(color)
                 .frame(width: w, height: h)
             Text(verbatim: "\(face.value)")
-                .font(.suiteNum(.extrabold, 130 * unit))
+                .font(.board(.extrabold, 130 * unit))
                 .foregroundStyle(GamePalette.ink)
                 .offset(y: -h * Self.labelLift)
         }
@@ -303,4 +319,12 @@ private struct MonsterCardView: View {
         case .wrong: return GamePalette.wrong
         }
     }
+}
+
+/// 몬스터 문제 판 설계 값(설계 px) — 판 그림은 1000×262 칸에 비율대로(873 폭), 안쪽 남색 면 825 폭에 양쪽 30 여백을 둔 글 칸 765
+enum MonsterBoard {
+    static let textWidth: CGFloat = 765
+    static let problemFontSize: CGFloat = 132
+    static let subFontSize: CGFloat = 54
+    static let pulse: CGFloat = 0.12
 }

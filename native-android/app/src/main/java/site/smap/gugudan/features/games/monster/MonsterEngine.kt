@@ -635,5 +635,16 @@ class MonsterEngine(
         val HUD_COIN = HudSlot(386f, 280f)
         /** 배지 줄(-80) 아래 도감 띠 — 띠 위 끝 -144 가 배지 아래 끝(-135) 바로 밑 */
         const val DEX_Y = -190f
+
+        /** 문제 판 최장 글자 (2~9단 × 1~9, spec-u13-no-shrink-all.md 2·4절 검증 기준) */
+        fun worstProblemText(): String {
+            val max = MonsterSession.TABLES.last
+            return "$max × ? = ${max * MonsterSession.MULTIPLIERS.last}"
+        }
+        fun worstRevealText(): String {
+            val maxA = MonsterSession.TABLES.last
+            val maxB = MonsterSession.MULTIPLIERS.last
+            return "$maxA × $maxB = ${maxA * maxB}"
+        }
     }
 }

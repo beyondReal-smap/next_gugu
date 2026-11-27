@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -21,6 +22,7 @@ import site.smap.gugudan.R
 import site.smap.gugudan.core.Strings
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.rememberStrings
+import kotlin.math.max
 
 // 게임 중 나가기 (Unity 시험판 PausePanel.cs 이식, iOS PausePanel.swift 대응):
 // 위 배지 줄 왼쪽 끝 [⏸] → "잠깐 쉬는 중" 젤리 창([계속 하기] / [메뉴로 나가기]).
@@ -40,9 +42,9 @@ object PauseLayout {
     fun buttonFrame(viewport: GameViewport): Rect =
         viewport.rect(viewport.safeTop(BUTTON_X, HUD_ROW_Y), BUTTON_SIZE, BUTTON_SIZE)
 
-    /** 창 문구 — 이번 판에 받은 별이 있으면 별 수도 */
+    /** 창 문구 — 이번 판에 받은 코인이 있으면 코인 수도 */
     fun message(strings: Strings, starsThisRound: Int): String =
-        if (starsThisRound > 0) strings.plural(R.plurals.game_pause_lose_stars, starsThisRound, starsThisRound)
+        if (starsThisRound > 0) strings.plural(R.plurals.leaving_now_loses_coins_and_this_round_s, starsThisRound, starsThisRound)
         else strings.get(R.string.game_pause_lose_record)
 }
 
@@ -82,34 +84,81 @@ fun PauseButton(viewport: GameViewport, onClick: () -> Unit) {
 fun PausePanel(viewport: GameViewport, starsThisRound: Int, onResume: () -> Unit, onQuit: () -> Unit) {
     val images = LocalGameImages.current
     val measurer = rememberGameTextMeasurer()
+    val density = LocalDensity.current
     val title = stringResource(R.string.game_pause_title)
     val message = PauseLayout.message(rememberStrings(), starsThisRound)
+    val keepGoing = stringResource(R.string.game_keep_going)
+    val backToMenu = stringResource(R.string.game_back_to_menu)
     val u = viewport.unit
-    // 아래 입술(72px)에 [메뉴로 나가기]가 걸리지 않게 860 높이
+    val cardW = 880f * u
+    val btnW = 760f * u
+    val textMaxW = 780f * u
+
+    // 글자를 줄이지 않고 낱말 단위로 감싸 잰다 — 넘치면 판·단추 높이를 키우고 아래 요소를 민다
+    val titleLayout = measureGameTextBlock(measurer, title, 88f * u, GamePalette.text, density, maxWidth = textMaxW)
+    val msgLayout = measureGameTextBlock(measurer, message, 46f * u, GamePalette.gold, density, maxWidth = textMaxW)
+    val resumeH = jellyButtonHeight(measurer, keepGoing, btnW, 200f * u, 84f * u, 0.9f, u, density)
+    val quitH = jellyButtonHeight(measurer, backToMenu, btnW, 150f * u, 56f * u, 0.7f, u, density)
+
+    val fitsOriginal = titleLayout.lineCount <= 1 &&
+        msgLayout.height <= 148f * u &&
+        resumeH <= 200f * u + 1f &&
+        quitH <= 150f * u + 1f
+
+    val cardH: Float
+    val titleYFromTop: Float
+    val msgYFromTop: Float
+    val resumeYFromTop: Float
+    val quitYFromTop: Float
+    if (fitsOriginal) {
+        // 기본 크기(한 줄 제목·두 줄 안내)는 원래 좌표 그대로 유지
+        cardH = 860f * u
+        titleYFromTop = cardH / 2f - 300f * u
+        msgYFromTop = cardH / 2f - 155f * u
+        resumeYFromTop = cardH / 2f + 50f * u
+        quitYFromTop = cardH / 2f + 280f * u
+    } else {
+        val topPad = 76f * u
+        val gapTitleMsg = 26f * u
+        val gapMsgBtn = 38f * u
+        val gapBtns = 44f * u
+        val bottomPad = 84f * u   // 아래 입술(72u)에 걸리지 않게
+        var cur = topPad
+        titleYFromTop = cur + titleLayout.height / 2f
+        cur += titleLayout.height + gapTitleMsg
+        msgYFromTop = cur + msgLayout.height / 2f
+        cur += msgLayout.height + gapMsgBtn
+        resumeYFromTop = cur + resumeH / 2f
+        cur += resumeH + gapBtns
+        quitYFromTop = cur + quitH / 2f
+        cur += quitH + bottomPad
+        cardH = max(860f * u, cur)
+    }
+
     val card = viewport.screenCenter(0f, 60f)
+    val cardTop = card.y - cardH / 2f
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)).blockTouches())
         Box(
             Modifier
-                .placed(card, viewport.px(880f, 860f))
+                .placed(card, Size(cardW, cardH))
                 .semantics { contentDescription = "$title. $message" }
                 .drawBehind {
                     drawJelly(images, Rect(Offset.Zero, size), GamePalette.card, u)
-                    val c = Offset(size.width / 2, size.height / 2)
-                    drawGameText(measurer, title, Offset(c.x, c.y - 300 * u), 88 * u, GamePalette.text, maxWidth = size.width * 0.9f, minScale = 0.5f)
-                    drawGameParagraph(measurer, message, Offset(c.x, c.y - 155 * u), 46 * u, GamePalette.gold, 820 * u, 140 * u)
+                    drawGameText(titleLayout, Offset(size.width / 2f, titleYFromTop))
+                    drawGameText(msgLayout, Offset(size.width / 2f, msgYFromTop))
                 },
         )
         JellyButton(
-            stringResource(R.string.game_keep_going), GamePalette.correct, GamePalette.background,
+            keepGoing, GamePalette.correct, GamePalette.background,
             fontSize = 84f, jellyScale = 0.9f, unit = u,
-            modifier = Modifier.placed(Offset(card.x, card.y + 50 * u), viewport.px(760f, 200f)),
+            modifier = Modifier.placed(Offset(card.x, cardTop + resumeYFromTop), Size(btnW, resumeH)),
             onClick = onResume,
         )
         JellyButton(
-            stringResource(R.string.game_back_to_menu), GamePalette.quit, GamePalette.ink,
+            backToMenu, GamePalette.quit, GamePalette.ink,
             fontSize = 56f, jellyScale = 0.7f, unit = u,
-            modifier = Modifier.placed(Offset(card.x, card.y + 280 * u), viewport.px(760f, 150f)),
+            modifier = Modifier.placed(Offset(card.x, cardTop + quitYFromTop), Size(btnW, quitH)),
             onClick = onQuit,
         )
     }

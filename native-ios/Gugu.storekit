@@ -5,6 +5,7 @@
       {
         "locale" : "ko_KR",
         "policyID" : 1,
+        "policyText" : "",
         "policyURL" : "https://gugu.aiagnt.kr/terms"
       }
     ]

@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Size
 import org.junit.Before
 import org.junit.Test
 import site.smap.gugudan.core.AppLanguage
+import site.smap.gugudan.core.Problems
 import site.smap.gugudan.core.SeededRandom
 import site.smap.gugudan.core.games.MissionKind
 import site.smap.gugudan.core.games.PlayGame
@@ -14,6 +15,7 @@ import site.smap.gugudan.core.games.StairsSession
 import site.smap.gugudan.features.games.shared.GameInsets
 import site.smap.gugudan.features.games.shared.GameResultContent
 import site.smap.gugudan.features.games.shared.GameViewport
+import site.smap.gugudan.features.games.shared.HudBadgeState
 import site.smap.gugudan.features.games.shared.PauseLayout
 import site.smap.gugudan.features.games.stairs.StairsCamera
 import site.smap.gugudan.features.games.stairs.StairsEngine
@@ -326,7 +328,7 @@ class StairsEngineTests {
         assertEquals(0, store.missionBoard().items[0].progress)   // 오늘의 미션에도 안 쌓임
         val stars = engine.session.stars
         assertTrue(stars > 0)
-        assertEquals("지금 나가면 이번 판 별 ${stars}개와\n기록이 사라져요", PauseLayout.message(strings, stars))
+        assertEquals("지금 나가면 이번 판 코인 ${stars}개와\n기록이 사라져요", PauseLayout.message(strings, stars))
         assertEquals("지금 나가면 이번 판 기록이 사라져요", PauseLayout.message(strings, 0))
     }
 
@@ -387,17 +389,88 @@ class StairsEngineTests {
         assertEquals("${step.a} × ${step.b}", engine.problemText)
     }
 
-    /** DEBUG 자동 정답: 화면 크기를 알면 바로 시작하고, 실제 탭 경로로 N칸을 오른다 */
+    /** DEBUG 자동 정답: 시작 패널을 건너뛰고(체험 수는 화면이 넘김) 실제 탭 경로로 N칸을 오른다 */
     @Test fun autoplayClimbsThroughTapQueue() {
         val engine = StairsEngine(
             MinigameStart.Table(2), ProblemOrder.SEQUENTIAL, makeStore(), strings, LearningSpy()::commit, topStep = 9,
             random = SeededRandom.mulberry32(7u), autoplay = 4,
         )
+        engine.debugAutoStart(trial = null)
+        assertEquals(StairsEngine.Phase.READY, engine.phase, "화면 크기를 알기 전에는 시작하지 않음")
         engine.updateViewport(viewport)
+        engine.debugAutoStart(trial = null)
         assertEquals(StairsEngine.Phase.PLAYING, engine.phase)
         assertNull(engine.trial)
         repeat(240) { engine.advance(frame) }
         assertEquals(4, engine.session.climbed)
         assertEquals(0, engine.session.wrongCount)
+    }
+
+    /** DEBUG 자동 정답도 무료 체험 수를 받아 체험 끝에서 멈춘다 (U9 계단 체험 끝 재현 경로) */
+    @Test fun debugAutoStartRespectsTrialLimit() {
+        val engine = StairsEngine(
+            MinigameStart.Default, ProblemOrder.RANDOM, makeStore(), strings, LearningSpy()::commit, topStep = 9,
+            random = SeededRandom.mulberry32(7u), autoplay = 10,
+        )
+        engine.updateViewport(viewport)
+        engine.debugAutoStart(trial = 3)
+        assertEquals(StairsEngine.Phase.PLAYING, engine.phase)
+        assertEquals(3, engine.trial)
+        repeat(300) { engine.advance(frame) }
+        assertTrue(engine.trialFinished)
+        assertTrue(engine.roundOver)
+        assertEquals(3, engine.session.climbed)
+    }
+
+    // MARK: 넘침 방지 최댓값·배지 폭 (U13)
+
+    /** 2~19단 × 1~19 전 구간에서 최장 문제·오답 공개 식이 worstProblemText·worstRevealText 를 넘지 않으며 실제 19×19 에서 일치한다 */
+    @Test fun worstCaseProblemAndRevealCoverAllTablesAndSteps() {
+        val worstProblem = StairsEngine.worstProblemText()
+        val worstReveal = StairsEngine.worstRevealText()
+        assertEquals("19 × 19", worstProblem)
+        assertEquals("19 × 19 = 361", worstReveal)
+
+        for (a in Problems.MIN_TABLE..Problems.MAX_TABLE) {
+            for (b in 1..Problems.SUPPORTED_MAX_B) {
+                assertTrue("$a × $b".length <= worstProblem.length, "$a × $b 길이 초과")
+                assertTrue("$a × $b = ${a * b}".length <= worstReveal.length, "$a × $b = ${a * b} 길이 초과")
+            }
+        }
+
+        val engine = StairsEngine(
+            MinigameStart.Table(Problems.MAX_TABLE), ProblemOrder.SEQUENTIAL, makeStore(), strings, LearningSpy()::commit,
+            topStep = Problems.SUPPORTED_MAX_B, random = SeededRandom.mulberry32(7u),
+        )
+        engine.updateViewport(viewport)
+        engine.start(trial = null)
+        repeat(Problems.SUPPORTED_MAX_B - 1) { climb(engine) }
+        assertEquals(worstProblem, engine.problemText)
+
+        val wrong = (engine.session.current.correctLane + 1) % StairsSession.LANES
+        engine.enqueueTap(point(wrong))
+        engine.advance(frame)
+        assertTrue(engine.problemRevealing)
+        assertEquals(worstReveal, engine.problemText)
+    }
+
+    /** 계단 위쪽 배지 4개가 [⏸] 와 서로 겹치지 않고, 숫자 배지마다 세 자리(999)가 줄임 없이 들어갈 폭을 가진다 */
+    @Test fun hudSlotsFitThreeDigitsWithoutOverlap() {
+        val slots = listOf(StairsEngine.HUD_STAIRS, StairsEngine.HUD_CLOUD, StairsEngine.HUD_CHEST, StairsEngine.HUD_COIN)
+        val pauseRight = PauseLayout.BUTTON_X + PauseLayout.BUTTON_SIZE / 2f
+        assertTrue(slots.first().x - slots.first().width / 2f > pauseRight, "[⏸] 와 계단 배지 겹침")
+        for (i in 0 until slots.lastIndex) {
+            val leftRightEdge = slots[i].x + slots[i].width / 2f
+            val nextLeftEdge = slots[i + 1].x - slots[i + 1].width / 2f
+            assertTrue(leftRightEdge < nextLeftEdge, "배지 $i 와 ${i + 1} 겹침: $leftRightEdge >= $nextLeftEdge")
+        }
+        assertTrue(slots.last().x + slots.last().width / 2f <= 540f, "오른쪽 끝 540 초과")
+
+        // drawHudBadge 숫자 칸 폭 = width - HEIGHT * 1.1f (아이콘 0.9*H + 오른쪽 여백 0.2*H)
+        val numericSlots = listOf(StairsEngine.HUD_STAIRS, StairsEngine.HUD_CHEST, StairsEngine.HUD_COIN)
+        for (slot in numericSlots) {
+            val numberSlotWidth = slot.width - HudBadgeState.HEIGHT * 1.1f
+            assertTrue(numberSlotWidth >= HudBadgeState.NUMBER_FONT_SIZE * 2.0f, "세 자리 숫자 칸 부족: $slot -> $numberSlotWidth")
+        }
     }
 }

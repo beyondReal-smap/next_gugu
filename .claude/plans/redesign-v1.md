@@ -336,6 +336,7 @@ extension Theme { static func initial(saved: String?) -> Theme }   // ios/Core/M
 - 한 줄에 안 들어가면 이 순서로 푼다. ① 개수를 줄인다(칩 2개 → 1개). ② 두 줄로 감싼다(`FlowRow`, `fixedSize(horizontal: false, vertical: true)`, Compose `FlowRow`). ③ 배치를 바꾼다(iOS `ViewThatFits`, Compose 폭 측정으로 가로 → 세로, 2열 → 1열).
 - 크기를 고정해도 되는 것은 그림(캐릭터·아이콘·섬)과 원형 숫자 딱지의 **최소** 지름뿐이다. 숫자가 커지면 원도 커진다.
 - 이 규칙은 스크립트로 막는다(U3 에서 만듦). `tools/redesign/no-shrink.sh` 가 1단계에서 새로 만들거나 고친 폴더(`ios/Features/{Home,Map,Treasure,Guardian,Shell}`, `and/features/{home,map,treasure,guardian,shell}`, 섬 시트·표 시트 파일)에서 위 패턴을 찾아 0건이어야 통과한다. 꼭 필요한 줄은 끝에 `// fit:ok <이유>` 를 달아 검토받는다.
+- **같은 줄의 상자는 높이를 맞춘다** (대표님 지적 2026-11-24: 영문판 최고 기록 "60-Second Challenge" 카드만 두 줄이 되어 옆 "Survival" 카드보다 키가 커짐). 한 줄(가로 줄, 그리드 한 행)에 나란히 놓인 카드·타일·칩·단추는 그 줄에서 가장 큰 것의 높이를 같이 쓴다. iOS: 줄 `HStack`(또는 `Grid` 행)에 `.fixedSize(horizontal: false, vertical: true)`, 각 상자는 배경·`ggCard`·`worldCard` 앞에 `.frame(maxHeight: .infinity, alignment: 원래 정렬)`. Android: 줄 `Row` 에 `Modifier.height(IntrinsicSize.Min)`, 각 상자는 카드 수정자 앞에 `.fillMaxHeight()`. 세로 정렬(가운데·위)은 상자 안에서 원래대로 둔다. 줄바꿈되는 칩 묶음(`FlowRow`)은 줄마다 높이가 달라도 된다.
 - 기존 공용 부품 `FlowRow`(지금 `ios/Features/Profile/ProfileView.swift` 안)는 `ios/DesignSystem/Layout.swift` 로 옮긴다. Android 는 Compose `FlowRow` 를 쓴다.
 
 **색과 모양.** 아이 화면(홈·지도·보물·섬 시트·잠김 카드·문 카드·탭 바)은 V1 `DESIGN.md` 색 토큰을 새 토큰 묶음으로 만든다. `ios/DesignSystem/WorldTheme.swift`(`Color.world.*`), `and/designsystem/WorldTheme.kt`(`LocalWorld`). 낮·밤 두 벌이고 테마 선택(`colorScheme`)을 따른다.
@@ -796,6 +797,8 @@ U4~U9 가 자기 문구를 넣고, 표의 문구 중 다른 화면 문구와 겹
 4. 1과 2와 3을 함께(vi + max + 130%).
 5. 좁은 화면: iPhone SE(3세대) 시뮬.
 
+같은 줄 상자 높이가 다르면(3-0) 넘침과 같은 실패로 센다.
+
 판정 방법: 캡처를 눈으로 보고, 화면 읽기 트리(iOS `snapshot_ui`, Android `uiautomator dump`)에서 글 요소의 사각형이 부모 상자를 벗어나지 않는지 확인한다. `no-shrink.sh` 0건도 같이 본다.
 
 ### 6-5. 실제 동작 확인 (시뮬·에뮬 실제 탭)
@@ -821,3 +824,29 @@ U4~U9 가 자기 문구를 넣고, 표의 문구 중 다른 화면 문구와 겹
    - 커밋·브랜치는 대표님만 하시므로 에이전트가 정할 수 없다. 답을 받기 전에도 U1~U3(Core·토대)은 진행할 수 있다. 이 부분은 2.9.0 화면을 바꾸지 않는다(U3 의 테마 첫값만 화면에 보인다).
 
 참고로 정해 둔 것(반대하실 때만 알려 주세요): 지도 탭 1단계 임시안 채택(1-3), "약해요" 기준 14일·10문제·70%/90%(2-4), 결제는 3초 문 + 구매 직전 출생연도 두 번(2-3), 고른 적 없는 사용자는 낮으로 전환(2-10), 세 번째 미션 구슬은 아직 안 끝낸 게임으로(2-7), 화폐 이름 코인·업적 이름 배지(4-4). 스토어 분류: App Store 는 교육 4+ 로 키즈 카테고리가 아니고, Play 는 대상 연령 6~8·9~12세라 가족 정책 대상이다. 이번 변경은 아이 화면에서 결제 권유를 빼고 결제 앞에 보호자 확인을 더하는 쪽이라 두 정책과 부딪히지 않는다고 판단했다. 정책 원문 대조는 하지 않았으므로 스토어 제출 때 심사 메모에 보호자 문을 적는다.
+
+---
+
+## 8. U11 로 넘어온 일 (검수 중 발견, 2026-11-24)
+
+- 기존 넘침(U9 보고): AX5 결제 화면 vi 구매 단추 글 잘림·가격 줄바꿈, 문 카드 "꾹 누르기" 가 "꾹/누르/기" 로 끊김(U4 부터), 계단 HUD 칩 vi·hi AX5 "…" 잘림. 3-0 규칙대로 상자를 키우거나 줄을 나눠 고친다(두 플랫폼).
+- 게임 화면(구구 계단·구구 몬스터) 위 보호자 흐름은 앱 복귀 신호를 받지 않아 "5분 뒤 다시 잠금" 이 적용되지 않는다(iOS U9 보고). 탭 화면·섬 시트와 같게 맞춘다.
+- 체험 끝 창(TrialEndPanel)은 문구만 바뀌고 모양은 옛 보라 단추 카드다. 잠김 카드(V1 08)와 같은 월드 모양으로 맞출지 U11 캡처 검수에서 본다.
+- 2.9.0 오른 결과 "4 × 9" 관찰(5단 섬에서 계단 시작 시 시작 창 뒤 문제)이 저장된 무작위 순서 때문인지 확인.
+- `isPremiumMode` 는 쓰는 곳이 없다(iOS U9 보고). 남길지 정한다.
+- 키 큰 화면 홈: iPad 에서 블록 간격이 하나에 92pt 까지 벌어진다(선택지 A 규칙대로). U11 캡처에서 어색하면 간격 상한을 논의.
+- Android 결제 시트(Play)는 에뮬레이터에 Play 계정이 없어 purchase() 호출·콜백까지만 확인했다(Android U9). Play 로그인 실기기·라이선스 테스터로 출생연도 통과 → 결제 시트 → 이용권 반영을 확인한다.
+- iOS U10 은 시뮬레이터 멈춤(맥 load 400~900, diagnosticd·SimRenderServer)으로 못 한 것이 있다: 테스트 재실행(Claude 검수용), ko 미션 완료 줄·배지 받음 알림·보물 탭 배지 캡처, 넘침 vi·hi × xxxLarge·AX5, Gugu.storekit(policyText 보강)로 Xcode 실행해 상품이 보이는지. 멈춘 iPhone 17e(FAA29B9B)는 "Shutting Down" 고착 — CoreSimulatorService 재시작은 다른 세션 시뮬도 끄므로 대표님 판단.
+
+## 9. 지도 2단계 앞당김 (대표님 결정, 2026-11-25)
+
+- 대표님이 임시 숫자 칸 지도를 보시고 "지금 섬 지도로" 결정. 5-6절 2단계 지도를 U12 로 앞당긴다. 명세 `.claude/scratch/redesign/spec-u12-map.md`(V1 시제품 좌표를 390×620 캔버스로 옮김, 배율 상한 1.5, 짧은 화면은 세로 스크롤, 안개 섬 규칙, 지나온 길 = 오늘의 섬까지, 먹구름 쫓기 단추가 섬을 가리지 않음).
+- 키 큰 화면 홈 간격 상한 48(대표님 결정 같은 날, `spec-homefill-cap.md`).
+- 섬에서 "%lld단으로" 시작하면 저장 순서와 상관없이 순서대로 + 그 단(`spec-u11a-plus.md` A2).
+
+## 10. U13 — 넘침 규칙 앱 전체 (2026-11-25)
+
+- 대표님 "그대로 두고 계속 진행해": R1(ja·id 넓은 덩어리 금칙 줄바꿈)은 지금대로 수용, U13 진행.
+- 검사기 `tools/redesign/no-shrink.sh` 를 앱 소스 전체 + 새 모양(truncationMode·allowsTightening·lineLimit(숫자)·autoSize·TextOverflow.Clip·maxLines=숫자·minScale=)으로 확대(Claude). 시작 위반 43건(iOS 24·Android 19, 전부 게임·세션).
+- 게임 캔버스 글자는 고정 크기(Android fixedDensity 와 같게 iOS 도 Font.board) — G1 확장. 숫자·식은 최악값이 들어가는 고정 설계 크기, 번역 낱말은 낱말 경계 감싸기 + 상자 키우기, 세션 식은 고정 크기 + 안 들어가면 '=' 뒤 두 줄.
+- 명세 `.claude/scratch/redesign/spec-u13-no-shrink-all.md`, 증거 ios-u13 / android-u13.

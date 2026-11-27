@@ -6,7 +6,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 
-// 햅틱 (iOS Haptics.swift 대응) — 전역 탭 피드백은 GGButton 등 공통 컴포넌트가 호출.
+// 햅틱 (iOS Haptics.swift 대응) — 전역 탭 피드백은 PressableCard·월드 단추 등 공통 컴포넌트가 호출.
 // 설정의 「진동」을 끄면 모든 호출이 조용히 무시된다 (PrefsStore 가 enabled 를 바꾼다).
 
 object Haptics {

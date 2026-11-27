@@ -46,8 +46,18 @@ class GameOrderStore(
     var saved: GameOrderChoice by mutableStateOf(load() ?: GameOrderChoice.DEFAULT)
         private set
 
-    /** 이 게임을 열 때 쓸 순서 */
+    /** 이 게임을 열 때 쓸 저장된 순서(DEBUG 훅 포함) */
     fun order(game: PlayGame): ProblemOrder = overrides[game] ?: saved.order(game)
+
+    /**
+     * 게임을 열 때의 초기 순서(A2) — 섬 시트(하늘 섬 포함)에서 특정 단(`MinigameStart.Table(n)`, `n != null`)으로
+     * 시작하면 저장된 순서와 상관없이 [ProblemOrder.SEQUENTIAL] + 그 단으로 시작한다(저장값은 덮어쓰지 않음).
+     * 홈 문·미션 구슬(`MinigameStart.Default`)이나 섞어서(`MinigameStart.Table(null)`)는 저장된 순서를 따른다.
+     */
+    fun initialOrder(game: PlayGame, start: MinigameStart): ProblemOrder = when {
+        start is MinigameStart.Table && start.table != null -> ProblemOrder.SEQUENTIAL
+        else -> order(game)
+    }
 
     /** 시작 창에서 고름 — 바로 저장한다 */
     fun setOrder(order: ProblemOrder, game: PlayGame) {

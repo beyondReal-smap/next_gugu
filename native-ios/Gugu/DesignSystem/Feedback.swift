@@ -27,11 +27,37 @@ enum IconMap {
         default: return "star.fill"
         }
     }
+}
 
-    /// 업적 id → (이름, SF 아이콘) — 정의된 업적(Achievements.all)만. 2.9.0 에서 지운 어드벤처 업적 id 는 nil
-    static func achievement(_ id: String) -> (name: String, icon: String)? {
-        guard let a = Achievements.get(id) else { return nil }
-        return (a.name, sf(a.icon))
+// MARK: - 배지 메달
+
+/// 동그란 배지 메달(보물 탭·배지 목록·업적 상세·업적 알림이 같이 쓴다) — 받은 것은 sun 원 + 업적 기호, 못 받은 것은 점선 원 + 회색 기호. 기호는 그림이라 글꼴 크기를 따라 커지지 않는다
+struct BadgeMedal: View {
+    /// AchievementDef.icon (IconMap 이 SF 기호로 바꾼다)
+    let icon: String
+    let earned: Bool
+    let diameter: CGFloat
+
+    var body: some View {
+        Image(systemName: IconMap.sf(icon))
+            .font(.system(size: diameter * 0.4, weight: .bold))
+            .foregroundStyle(earned ? Color.world.ink : Color.world.text3)
+            .frame(width: diameter, height: diameter)
+            .background {
+                if earned {
+                    ZStack {
+                        Circle().fill(Color.world.line).offset(y: 4)
+                        Circle().fill(Color.world.sun)
+                        Circle().strokeBorder(Color.world.line, lineWidth: 3)
+                    }
+                } else {
+                    ZStack {
+                        Circle().fill(Color.world.paper2)
+                        Circle().strokeBorder(Color.world.line.opacity(0.7), style: StrokeStyle(lineWidth: 2.5, dash: [5, 4]))
+                    }
+                }
+            }
+            .accessibilityHidden(true)
     }
 }
 
@@ -39,7 +65,8 @@ enum IconMap {
 
 struct ConfettiView: View {
     var trigger: Int
-    private let colors: [Color] = [.gg.accent, .gg.warning, .gg.success, .gg.danger, .gg.sky, .gg.violet]
+    /// 월드 색(낮·밤 같은 값) + 월드에 없는 빨강·파랑은 GG 색(새 토큰을 만들지 않는다) — 밤 바탕에서도 보이는 밝은 조각만
+    private let colors: [Color] = [.world.sun, .world.ok, .world.pink, .world.lav, .gg.danger, .gg.sky]
 
     struct Piece: Identifiable {
         let id = UUID()
@@ -96,16 +123,26 @@ struct LevelUpOverlay: View {
 
     var body: some View {
         if show {
+            // 월드 창(잠김 카드·게임 시작 창)과 같은 남색 막 + paper 젤리 판 + 월드 글색.
+            // 예전 흰 글은 밝은 테마의 흰 카드 위에서 보이지 않았다
             ZStack {
-                Color.black.opacity(0.6).ignoresSafeArea().onTapGesture(perform: onClose)
+                Color(red: 27 / 255, green: 29 / 255, blue: 70 / 255).opacity(0.55).ignoresSafeArea().onTapGesture(perform: onClose)
                 VStack(spacing: 12) {
-                    Image(systemName: "sparkles").font(.system(size: 44)).foregroundStyle(Color.gg.warning)
-                    Text("레벨 업!").font(.suite(.extrabold, 28)).foregroundStyle(.white)
-                    Text("Lv.\(level)").font(.suite(.heavy, 48)).foregroundStyle(Color.gg.accent).monospacedDigit()
-                    Text(Level.title(level)).font(.suite(.bold, 15)).foregroundStyle(.white.opacity(0.8))
+                    Image(systemName: "sparkles").font(.system(size: 44)).foregroundStyle(Color.world.sun)
+                        .accessibilityHidden(true)
+                    WordWrappedText(String(localized: "레벨 업!"))
+                        .font(.suite(.heavy, 28)).foregroundStyle(Color.world.text)
+                    // 큰 숫자는 고정 설계 크기(게임 판 숫자와 같은 규칙) — "Lv.999" 도 휴대폰 폭에 든다
+                    Text("Lv.\(level)").font(.board(.heavy, 48)).foregroundStyle(Color.world.text).monospacedDigit()
+                        .fixedSize()
+                    WordWrappedText(Level.title(level))
+                        .font(.suite(.bold, 15)).foregroundStyle(Color.world.text2)
                 }
-                .padding(40)
-                .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 32).padding(.vertical, 28)
+                .worldCard(radius: 30)
+                .padding(.horizontal, 24)
                 .transition(.scale.combined(with: .opacity))
             }
             .onAppear { Haptics.success() }
@@ -122,22 +159,19 @@ struct AchievementToast: View {
     var body: some View {
         VStack(spacing: 8) {
             ForEach(visible, id: \.self) { id in
-                if let a = IconMap.achievement(id) {
+                // 정의된 업적(Achievements.all)만 — 2.9.0 에서 지운 어드벤처 업적 id 는 그리지 않는다
+                if let a = Achievements.get(id) {
+                    // 보물 탭과 같은 sun 메달 + paper 젤리 판(블러 그림자 없음)
                     HStack(spacing: 10) {
-                        Image(systemName: a.icon).font(.system(size: 18, weight: .bold))
-                            .foregroundStyle(Color.gg.warning)
-                            .frame(width: 40, height: 40)
-                            .background(Color.gg.warning.opacity(0.15), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        BadgeMedal(icon: a.icon, earned: true, diameter: 40)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("업적 달성").font(.suite(.bold, 11)).foregroundStyle(Color.gg.textMuted)
-                            Text(a.name).font(.suite(.extrabold, 15)).foregroundStyle(Color.gg.text)
+                            Text("배지를 받았어요").font(.suite(.bold, 11)).foregroundStyle(Color.world.text2)
+                            Text(a.name).font(.suite(.extrabold, 15)).foregroundStyle(Color.world.text)
                         }
                         Spacer()
                     }
                     .padding(12)
-                    .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.gg.border, lineWidth: 1))
-                    .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+                    .worldCard(radius: 18)
                     .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }

@@ -69,7 +69,7 @@ class WardrobeModelTests {
         model.select(Accessory.PARTY_HAT)
         assertEquals(Accessory.PARTY_HAT, model.previewWearing)
         assertEquals(WardrobeModel.Action.Buy(50), model.action)
-        assertEquals("별 50개로 사기", model.actionTitle)
+        assertEquals("코인 50개로 사기", model.actionTitle)
         assertEquals(62, store.stars)
         assertNull(store.equipped)
         assertFalse(store.owns(Accessory.PARTY_HAT))
@@ -83,7 +83,7 @@ class WardrobeModelTests {
         model.select(Accessory.CROWN)
         assertEquals(Accessory.CROWN, model.previewWearing)
         assertEquals(WardrobeModel.Action.NeedMore(138), model.action)
-        assertEquals("별 138개 더 모아요", model.actionTitle)
+        assertEquals("코인 138개 더 모아요", model.actionTitle)
         assertTrue(model.cannotAfford(Accessory.CROWN))
 
         model.pressAction()
@@ -176,13 +176,13 @@ class WardrobeModelTests {
         assertEquals(62 - 15, reopened.starsBadge.value)
     }
 
-    /** 영어 버튼 문구 — 모자란 별이 1개면 단수 */
+    /** 영어 버튼 문구 — 모자란 코인이 1개면 단수 */
     @Test fun needMoreStarsUsesPluralForms() {
         val store = makeStore(14)
         val model = WardrobeModel(store, TestStrings(AppLanguage.EN))
         model.select(Accessory.RIBBON)
-        assertEquals("Collect 1 more star", model.actionTitle)
+        assertEquals("Collect 1 more coin", model.actionTitle)
         model.select(Accessory.FLOWER_CROWN)
-        assertEquals("Collect 16 more stars", model.actionTitle)
+        assertEquals("Collect 16 more coins", model.actionTitle)
     }
 }

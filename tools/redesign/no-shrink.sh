@@ -2,9 +2,10 @@
 # 재디자인 V1 넘침 규칙 검사 (계획서 .claude/plans/redesign-v1.md 3-0) — iOS·Android 같이 본다.
 #
 # 규칙: 글자를 줄이거나 잘라서 상자에 맞추지 않는다. 안 들어가면 개수를 줄이거나, 두 줄로 감싸거나, 배치를 바꾼다.
-# 1단계에서 새로 만들거나 고친 폴더에서 아래 모양을 찾아 0건이어야 통과(종료 코드 0)한다.
-#   iOS      .minimumScaleFactor(…)   .lineLimit(1)
-#   Android  FitText(…)   maxLines = 1   TextOverflow.Ellipsis   softWrap = false (한 줄 강제 — 넘치면 잘린다)
+# 앱 소스 전체(U13 부터, 게임·세션·설정·결제 포함)에서 아래 모양을 찾아 0건이어야 통과(종료 코드 0)한다.
+#   iOS      .minimumScaleFactor(…)   .lineLimit(숫자…)   .truncationMode(…)   .allowsTightening(…)
+#   Android  FitText(…)   maxLines = 숫자   TextOverflow.Ellipsis/Clip   softWrap = false (한 줄 강제 — 넘치면 잘린다)
+#            autoSize / TextAutoSize (글자 자동 축소)   minScale = …(캔버스 게임 글자 drawGameText 축소)
 # 꼭 필요한 줄은 끝에 `// fit:ok <이유>` 를 달면 허용으로 세고 목록에 보여 준다(검토용). 이유 없는 fit:ok 는 위반이다.
 # 주석(// 뒤, * 로 시작하는 문서 줄) 안의 글은 보지 않는다.
 #
@@ -20,27 +21,16 @@ STRICT=0
 IOS=native-ios/Gugu
 AND=native-android/app/src/main/java/site/smap/gugudan
 
-# 검사 대상 — 계획서 3-0 의 폴더(섬 시트·표 시트는 Map/map 안) + 아이 화면 토큰 파일
-TARGETS=(
-  "$IOS/Features/Home" "$IOS/Features/Map" "$IOS/Features/Treasure" "$IOS/Features/Guardian" "$IOS/Features/Shell"
-  "$IOS/DesignSystem/WorldTheme.swift"
-  "$AND/features/home" "$AND/features/map" "$AND/features/treasure" "$AND/features/guardian" "$AND/features/shell"
-  "$AND/designsystem/WorldTheme.kt"
-)
+# 검사 대상 — 앱 소스 전체(U13: 계획서 3-0 넘침 규칙을 모든 화면에). 테스트 코드는 보지 않는다
+TARGETS=("$IOS" "$AND")
 
 # 보류 — 대상 폴더에 있지만 아직 다시 만들지 않은 기존 파일과 그 파일을 고치는 단위.
 # 그 단위에서 파일을 고치면 줄을 지운다(지우지 않으면 새 위반도 보류로 숨는다). U11 은 --strict 로 0건이어야 한다
-PENDING=(
-  "$IOS/Features/Home/HomeView.swift U8"
-  "$IOS/Features/Home/DailyMissionsCard.swift U8"
-  "$IOS/Features/Home/DailyGoalSheet.swift U8"
-  "$AND/features/home/HomeScreen.kt U8"
-  "$AND/features/home/DailyMissionsCard.kt U8"
-)
+PENDING=()
 
 pending_unit() {
   local file="$1" entry
-  for entry in "${PENDING[@]}"; do
+  for entry in ${PENDING[@]+"${PENDING[@]}"}; do
     [[ "${entry% *}" == "$file" ]] && { echo "${entry##* }"; return; }
   done
   echo ""
@@ -73,17 +63,21 @@ for f in ${files[@]+"${files[@]}"}; do
         fi ;;
     esac
   done < <(awk -v f="$f" '
-    BEGIN { pat = "minimumScaleFactor|\\.lineLimit\\([[:space:]]*1[[:space:]]*[,)]|FitText\\(|maxLines[[:space:]]*=[[:space:]]*1([^0-9]|$)|TextOverflow\\.Ellipsis|softWrap[[:space:]]*=[[:space:]]*false" }
+    BEGIN { pat = "minimumScaleFactor|\\.lineLimit\\([[:space:]]*[0-9]|truncationMode|allowsTightening|FitText\\(|maxLines[[:space:]]*=[[:space:]]*[0-9]|TextOverflow\\.(Ellipsis|Clip)|softWrap[[:space:]]*=[[:space:]]*false|autoSize|TextAutoSize|minScale[[:space:]]*=" }
     {
       line = $0; code = line
       sub(/\/\/.*$/, "", code)
       if (code ~ /^[[:space:]]*\*/ || code ~ /^[[:space:]]*\/\*/) next
       if (!match(code, pat)) next
       if (code ~ /minimumScaleFactor/) what = "minimumScaleFactor"
-      else if (code ~ /\.lineLimit/) what = "lineLimit(1)"
+      else if (code ~ /\.lineLimit/) what = "lineLimit(숫자)"
+      else if (code ~ /truncationMode/) what = "truncationMode"
+      else if (code ~ /allowsTightening/) what = "allowsTightening"
       else if (code ~ /FitText\(/) what = "FitText"
-      else if (code ~ /TextOverflow\.Ellipsis/) what = "TextOverflow.Ellipsis"
-      else if (code ~ /maxLines/) what = "maxLines = 1"
+      else if (code ~ /TextOverflow\./) what = "TextOverflow 자르기"
+      else if (code ~ /autoSize|TextAutoSize/) what = "autoSize"
+      else if (code ~ /minScale/) what = "minScale"
+      else if (code ~ /maxLines/) what = "maxLines = 숫자"
       else what = "softWrap = false"
       src = line; gsub(/^[[:space:]]+/, "", src); gsub(/\t/, " ", src)
       if (line ~ /\/\/[[:space:]]*fit:ok[[:space:]]+[^[:space:]]/) { printf "OK\t%s:%d\t%s\t%s\n", f, NR, what, src; next }

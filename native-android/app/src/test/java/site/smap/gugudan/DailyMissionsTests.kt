@@ -293,7 +293,7 @@ class DailyMissionsTests {
         assertEquals("오늘의 미션 완료! 홈에서 보물상자를 열어 봐요", MissionText.resultNote(strings, listOf(stairs), true))
         assertEquals("", MissionText.resultNote(strings, emptyList(), false))
         assertEquals("몬스터 8마리 물리치기", MissionText.title(strings, Mission(MissionKind.MONSTERS_DEFEATED, 8)))
-        assertEquals("게임에서 별 25개 모으기", MissionText.title(strings, Mission(MissionKind.STARS_EARNED, 25)))
+        assertEquals("게임에서 코인 25개 모으기", MissionText.title(strings, Mission(MissionKind.STARS_EARNED, 25)))
     }
 
     // MARK: DEBUG 스크린숏 훅

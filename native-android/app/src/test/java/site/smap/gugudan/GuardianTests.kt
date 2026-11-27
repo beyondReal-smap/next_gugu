@@ -1,6 +1,7 @@
 package site.smap.gugudan
 
 import org.junit.Test
+import site.smap.gugudan.core.AppLanguage
 import site.smap.gugudan.core.DayLogEntry
 import site.smap.gugudan.core.GameMode
 import site.smap.gugudan.core.GameState
@@ -28,6 +29,11 @@ import site.smap.gugudan.core.guardian.TableSkills
 import site.smap.gugudan.designsystem.DayWorldColors
 import site.smap.gugudan.designsystem.NightWorldColors
 import site.smap.gugudan.designsystem.WorldArt
+import site.smap.gugudan.features.guardian.kidLockedLine
+import site.smap.gugudan.store.AppTab
+import site.smap.gugudan.store.DebugSeed
+import site.smap.gugudan.store.IslandPick
+import site.smap.gugudan.store.Router
 import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -373,5 +379,169 @@ class GuardianTests {
         for (table in Problems.MIN_TABLE..Problems.MAX_TABLE) {
             assertTrue(WorldArt.isle(table) in ids, "table=$table")
         }
+    }
+
+    // MARK: U4 보호자 — 한마디 문장 · DebugSeed · Router DEBUG 화면
+
+    /** 한마디 문장(한국어 원문) — 5경우 전부. 약한 단 문장은 권하는 단(first)을 두 번 쓴다 */
+    @Test fun reportHeadlineSentences() {
+        val ko = TestStrings(AppLanguage.KO)
+        assertEquals("최근 2주 동안 기록이 없어요. 아이와 함께 한 판 해 보세요.", ReportHeadline.NoRecord.text(ko))
+        assertEquals(
+            "7단이 약해요. 오늘은 7단 「표 보고 외우기」부터 권해요.",
+            ReportHeadline.Weak(first = 7, second = null).text(ko),
+        )
+        assertEquals(
+            "7단·8단이 약해요. 오늘은 7단 「표 보고 외우기」부터 권해요.",
+            ReportHeadline.Weak(first = 7, second = 8).text(ko),
+        )
+        assertEquals("약한 단은 없어요. 오늘은 5단을 연습해 보세요.", ReportHeadline.KeepGoing(next = 5).text(ko))
+        assertEquals("모든 단을 잘해요! 섞어서 60초 챌린지에 도전해 보세요.", ReportHeadline.AllStrong.text(ko))
+    }
+
+    /** DebugSeed v1·max — V1 시제품과 최장 값 재현, 모르는 이름은 즉시 예외 */
+    @Test fun debugSeedBuildsV1AndMaxStates() {
+        val v1 = DebugSeed.state("v1", today)
+        assertTrue(v1.onboarded)
+        assertEquals(3, v1.streak)
+        assertEquals(45, v1.dailyCorrect)
+        val v1Report = GuardianReport.build(v1, today)
+        assertEquals(ReportHeadline.Weak(first = 7, second = 8), v1Report.headline)
+        assertEquals(listOf(7, 8), v1Report.weak)
+        assertEquals((2..9).toList(), v1Report.rows.map { it.table })
+
+        val max = DebugSeed.state("max", today)
+        assertTrue(max.onboarded)
+        assertEquals(365, max.streak)
+        assertEquals(50, max.dailyGoal)
+        val maxReport = GuardianReport.build(max, today)
+        assertEquals(ReportHeadline.Weak(first = 19, second = 18), maxReport.headline)
+        assertEquals((2..19).toList(), maxReport.rows.map { it.table })
+
+        assertFailsWith<IllegalArgumentException> { DebugSeed.state("unknown", today) }
+    }
+
+    /** Router DEBUG 훅 — gate:62·report·settings·탭 지정, 첫 사건 뒤 캡처용 고리 진행률 해제, 모르는 값은 예외 */
+    @Test fun routerDebugScreensAndSendReset() {
+        assertEquals(listOf(AppTab.HOME, AppTab.MAP, AppTab.TREASURE), AppTab.entries)
+        assertEquals(AppTab.HOME, Router("home").tab)
+        assertEquals(AppTab.MAP, Router("map").tab)
+        assertEquals(AppTab.TREASURE, Router("treasure").tab)
+        assertEquals(GuardianStep.Open(GuardianDestination.Report), Router("report").guardian)
+        assertEquals(GuardianStep.Open(GuardianDestination.Settings(null)), Router("settings").guardian)
+
+        val gate = Router("gate:62")
+        assertEquals(GuardianStep.Holding(GuardianDestination.Report), gate.guardian)
+        assertEquals(0.62f, gate.debugGateProgress)
+        gate.send(GuardianEvent.HoldCompleted)
+        assertEquals(GuardianStep.Open(GuardianDestination.Report), gate.guardian)
+        assertNull(gate.debugGateProgress)
+        // 5분 이상 떠났다 오면 다시 잠근다
+        gate.send(GuardianEvent.Resumed(299))
+        assertEquals(GuardianStep.Open(GuardianDestination.Report), gate.guardian)
+        gate.send(GuardianEvent.Resumed(300))
+        assertEquals(GuardianStep.Idle, gate.guardian)
+
+        assertFailsWith<IllegalArgumentException> { Router("gate:101") }
+        assertFailsWith<IllegalArgumentException> { Router("gate:-1") }
+        assertFailsWith<IllegalArgumentException> { Router("bogus") }
+    }
+
+    // MARK: U7 지도 탭 · 섬 시트 · 잠김 카드
+
+    /** 섬 시트는 지도 탭에서 열리고, 알림 이동은 떠 있는 섬 시트를 먼저 닫는다 (iOS PushTests.testFollowRouteClosesIslandSheet 대응) */
+    @Test fun followRouteClosesIslandSheet() {
+        val r = Router()
+        r.openIsland(IslandPick.Table(7))
+        assertEquals(AppTab.MAP, r.tab)
+        assertEquals(IslandPick.Table(7), r.islandSheet)
+
+        r.follow(PushRoute.PROFILE_REPORT, isPremium = false)
+        assertNull(r.islandSheet)
+        assertEquals(AppTab.MAP, r.tab, "보호자 대상은 탭을 바꾸지 않는다")
+        assertEquals(GuardianStep.Holding(GuardianDestination.Report), r.guardian)
+
+        r.send(GuardianEvent.Dismiss)
+        r.openIsland(IslandPick.Table(13))
+        r.follow(PushRoute.HOME, isPremium = true)
+        assertNull(r.islandSheet)
+        assertEquals(AppTab.HOME, r.tab)
+        assertEquals(GuardianStep.Idle, r.guardian)
+
+        r.openIsland(IslandPick.Mixed)
+        r.follow(PushRoute.PAYWALL, isPremium = false)
+        assertNull(r.islandSheet)
+        assertEquals(GuardianStep.Holding(GuardianDestination.Paywall), r.guardian)
+    }
+
+    /** 섬 시트 DEBUG 훅 — island:<2..19>, island:mixed, locked:<잠긴 모드>, 범위 밖·무료 모드·없어진 sky(U16)는 예외 */
+    @Test fun screenHookOpensIslandSheets() {
+        val cases = listOf(
+            "island:5" to IslandPick.Table(5),
+            "island:19" to IslandPick.Table(19),
+            "island:10" to IslandPick.Table(10),
+            "island:mixed" to IslandPick.Mixed,
+        )
+        for ((screen, pick) in cases) {
+            val r = Router(screen)
+            assertEquals(AppTab.MAP, r.tab, screen)
+            assertEquals(pick, r.islandSheet, screen)
+            assertNull(r.debugIslandGuardian, screen)
+            assertEquals(GuardianStep.Idle, r.guardian, screen)
+        }
+        val locked = Router("locked:missing")
+        assertEquals(AppTab.MAP, locked.tab)
+        assertEquals(IslandPick.Table(5), locked.islandSheet)
+        assertEquals(GuardianStep.KidLocked(GameMode.MISSING), locked.debugIslandGuardian)
+        assertEquals(GuardianStep.Idle, locked.guardian, "잠김 카드는 섬 시트의 지역 흐름 — 루트 흐름은 그대로")
+
+        assertFailsWith<IllegalArgumentException> { Router("island:1") }
+        assertFailsWith<IllegalArgumentException> { Router("island:20") }
+        assertFailsWith<IllegalArgumentException> { Router("sky") }
+        assertFailsWith<IllegalArgumentException> { Router("locked:practice") }
+        assertFailsWith<IllegalArgumentException> { Router("locked:unknown") }
+    }
+
+    /** openIsland 범위 검증 — 2~19단 외에는 거부 */
+    @Test fun openIslandValidatesTableRange() {
+        val r = Router()
+        r.openIsland(IslandPick.Table(2))
+        assertEquals(IslandPick.Table(2), r.islandSheet)
+        r.openIsland(IslandPick.Table(19))
+        assertEquals(IslandPick.Table(19), r.islandSheet)
+        assertFailsWith<IllegalArgumentException> { r.openIsland(IslandPick.Table(1)) }
+        assertFailsWith<IllegalArgumentException> { r.openIsland(IslandPick.Table(20)) }
+    }
+
+    /** 잠김 카드 둘째 줄 — 한국어는 모드 이름에 은/는을 붙이고, 다른 5개 언어는 이름을 그대로 넣는다 (iOS testKidLockedLine 대응) */
+    @Test fun kidLockedLineKoreanAndOtherLanguages() {
+        val ko = TestStrings(AppLanguage.KO)
+        assertEquals("빈칸 추리는 잠겨 있어요.", kidLockedLine(GameMode.MISSING, ko, AppLanguage.KO))
+        assertEquals("OX 퀴즈는 잠겨 있어요.", kidLockedLine(GameMode.TRUEFALSE, ko, AppLanguage.KO))
+        assertEquals("60초 챌린지는 잠겨 있어요.", kidLockedLine(GameMode.CHALLENGE, ko, AppLanguage.KO))
+        assertEquals("서바이벌은 잠겨 있어요.", kidLockedLine(GameMode.SURVIVAL, ko, AppLanguage.KO))
+
+        val en = TestStrings(AppLanguage.EN)
+        val ja = TestStrings(AppLanguage.JA)
+        val hi = TestStrings(AppLanguage.HI)
+        val vi = TestStrings(AppLanguage.VI)
+        val id = TestStrings(AppLanguage.ID)
+        assertEquals("Missing Number is locked.", kidLockedLine(GameMode.MISSING, en, AppLanguage.EN))
+        assertEquals("${ja.get(R.string.missing_number)}は ロックされて いるよ。", kidLockedLine(GameMode.MISSING, ja, AppLanguage.JA))
+        assertEquals("${hi.get(R.string.missing_number)} बंद है।", kidLockedLine(GameMode.MISSING, hi, AppLanguage.HI))
+        assertEquals("${vi.get(R.string.missing_number)} đang bị khóa.", kidLockedLine(GameMode.MISSING, vi, AppLanguage.VI))
+        assertEquals("${id.get(R.string.missing_number)} sedang terkunci.", kidLockedLine(GameMode.MISSING, id, AppLanguage.ID))
+    }
+
+    /** 2열 지도 격자에서 옆·위아래 인접 섬(2~9) 그림이 겹치지 않고 5단은 분홍 섬(isle_3)이다 */
+    @Test fun worldArtIsleMappingDistinctForAdjacentLandCells() {
+        assertEquals(WorldArt.res("isle_3"), WorldArt.isle(5))
+        assertNotEquals(WorldArt.isle(3), WorldArt.isle(5))
+        assertNotEquals(WorldArt.isle(2), WorldArt.isle(3))
+        assertNotEquals(WorldArt.isle(4), WorldArt.isle(5))
+        assertNotEquals(WorldArt.isle(6), WorldArt.isle(7))
+        assertNotEquals(WorldArt.isle(8), WorldArt.isle(9))
+        assertFailsWith<IllegalArgumentException> { WorldArt.isle(1) }
+        assertFailsWith<IllegalArgumentException> { WorldArt.isle(20) }
     }
 }

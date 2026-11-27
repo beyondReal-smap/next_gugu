@@ -1,8 +1,9 @@
 import SwiftUI
 
-// 계정 — 보호자 이메일로 로그인해 이용권과 학습 기록을 지킨다 (ProfileView 에서 설정 화면으로 이동).
+// 계정 — 보호자 이메일로 로그인해 이용권과 학습 기록을 지킨다 (보호자 설정 › 기록 지키기, 결제 직후 권유).
 // 처음 쓰는 주소는 지금 계정에 연결하고, 이미 있는 주소는 그 계정으로 로그인한다.
-// 로그아웃·계정 삭제(App Store 5.1.1(v))도 여기서 제공한다.
+// 로그아웃도 여기서 제공한다. 계정 삭제(App Store 5.1.1(v))는 출생연도 확인을 거치도록 설정의 "되돌릴 수 없는 일"(DeleteAccountRow)로 옮겼다.
+// 모양은 월드 스타일(spec-u15) — paper 젤리 판, 입력 칸·후보 줄은 paper2 + line 2, 진행 단추는 sun 주 단추.
 
 struct AccountSettingsCard: View {
     @Environment(AuthStore.self) private var auth
@@ -10,24 +11,21 @@ struct AccountSettingsCard: View {
     @Environment(PremiumStore.self) private var premium
     @Environment(PushStore.self) private var push
 
-    /// 로그아웃·계정 삭제까지 보일지 — 결제 직후 로그인 권유(페이월)에서는 로그인만 보여 준다
+    /// 로그아웃까지 보일지 — 결제 직후 로그인 권유(페이월)에서는 로그인만 보여 준다
     var showsAccountManagement = true
 
     @State private var email = ""
     @State private var code = ""
     @State private var confirmSignOut = false
     @State private var signingOut = false
-    @State private var confirmDeleteAccount = false
-    @State private var deletingAccount = false
-    @State private var deleteNotice: String?
 
     var body: some View {
         if auth.state != .disabled {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 8) {
                     Image(systemName: "person.badge.shield.checkmark")
-                        .font(.system(size: 14, weight: .bold)).foregroundStyle(Color.gg.accent)
-                    Text("기록 지키기").font(.suite(.extrabold, 15)).foregroundStyle(Color.gg.text)
+                        .font(.system(size: 14, weight: .bold)).foregroundStyle(Color.world.text)
+                    Text("기록 지키기").font(.suite(.extrabold, 15)).foregroundStyle(Color.world.text)
                 }
 
                 switch auth.promotion {
@@ -50,7 +48,7 @@ struct AccountSettingsCard: View {
                 if case let .needsLearnerChoice(candidates) = sync.state, !candidates.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("이어서 쓸 기록을 골라 주세요")
-                            .font(.suite(.extrabold, 13)).foregroundStyle(Color.gg.text)
+                            .font(.suite(.extrabold, 13)).foregroundStyle(Color.world.text)
                         ForEach(candidates) { candidate in
                             Button {
                                 Haptics.impact(.light)
@@ -59,20 +57,20 @@ struct AccountSettingsCard: View {
                                 HStack(spacing: 10) {
                                     Image(systemName: "clock.arrow.circlepath")
                                         .font(.system(size: 14, weight: .bold))
-                                        .foregroundStyle(Color.gg.accent)
+                                        .foregroundStyle(Color.world.text)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(candidate.displayName)
-                                            .font(.suite(.extrabold, 13)).foregroundStyle(Color.gg.text)
+                                            .font(.suite(.extrabold, 13)).foregroundStyle(Color.world.text)
                                         Text("마지막 학습 \(candidate.updatedAt.prefix(10))")
-                                            .font(.suite(.medium, 11)).foregroundStyle(Color.gg.textMuted)
+                                            .font(.suite(.medium, 11)).foregroundStyle(Color.world.text2)
                                     }
                                     Spacer()
                                     Image(systemName: "chevron.right")
                                         .font(.system(size: 12, weight: .bold))
-                                        .foregroundStyle(Color.gg.textMuted)
+                                        .foregroundStyle(Color.world.text3)
                                 }
                                 .padding(.horizontal, 12).frame(minHeight: 48)
-                                .background(Color.gg.surface2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .background { WorldPlate(selected: false, radius: 12) }
                             }
                         }
                     }
@@ -81,7 +79,7 @@ struct AccountSettingsCard: View {
                 // 보호자 검증 전이면 왜 보관이 꺼져 있는지 알려 준다
                 if case let .waitingForGuardian(message) = sync.state {
                     Text(message)
-                        .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
+                        .font(.suite(.medium, 12)).foregroundStyle(Color.world.text2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -92,11 +90,10 @@ struct AccountSettingsCard: View {
                 if sync.restoreFailed {
                     warningText(String(localized: "학습 기록을 불러오지 못했어요. 다음에 다시 시도할게요."))
                 }
-
-                if showsAccountManagement { deleteAccountSection }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .ggCard()
+            .padding(20)
+            .worldCard()
         }
     }
 
@@ -106,28 +103,26 @@ struct AccountSettingsCard: View {
     private func emailEntry(intro: String, hint: String?) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(intro)
-                .font(.suite(.medium, 13)).foregroundStyle(Color.gg.textMuted)
+                .font(.suite(.medium, 13)).foregroundStyle(Color.world.text2)
                 .fixedSize(horizontal: false, vertical: true)
             if let hint {
                 Text(hint)
-                    .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.medium, 12)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            TextField("", text: $email, prompt: Text("보호자 이메일").foregroundStyle(Color.gg.textMuted))
+            TextField("", text: $email, prompt: Text("보호자 이메일").foregroundStyle(Color.world.text2))
                 .textFieldStyle(.plain)
                 .keyboardType(.emailAddress)
                 .textContentType(.emailAddress)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .font(.suite(.medium, 15))
-                .foregroundStyle(Color.gg.text)
-                .tint(Color.gg.accent)
+                .foregroundStyle(Color.world.text)
+                .tint(Color.world.text)
                 .padding(.horizontal, 14).frame(height: 48)
-                .background(Color.gg.surface2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            GGButton(variant: .primary, size: .md, action: {
+                .background { WorldPlate(selected: false, radius: 12) }
+            WorldPrimaryButton(title: auth.promotion == .sending ? String(localized: "보내는 중…") : String(localized: "확인 코드 받기")) {
                 Task { await auth.requestEmailCode(email: email) }
-            }) {
-                Text(auth.promotion == .sending ? "보내는 중…" : "확인 코드 받기")
             }
         }
     }
@@ -137,32 +132,34 @@ struct AccountSettingsCard: View {
             switch purpose {
             case .link:
                 Text("\(email) 로 6자리 확인 코드를 보냈어요.")
-                    .font(.suite(.medium, 13)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.medium, 13)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
             case .signIn:
                 Text("\(email) 은 이미 쓰던 계정이에요. 메일로 받은 6자리 코드를 넣으면 그 계정으로 로그인해요.")
-                    .font(.suite(.medium, 13)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.medium, 13)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("이 기기의 별·레벨·코인은 그대로 두고, 계정의 이용권과 학습 기록을 불러와요.")
-                    .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.medium, 12)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
                 if sync.pendingCount > 0 {
                     warningText(String(localized: "다른 계정으로 로그인하면 아직 서버에 올리지 못한 학습 기록 \(sync.pendingCount)개는 서버에 남지 않아요."))
                 }
             }
-            TextField("", text: $code, prompt: Text("확인 코드").foregroundStyle(Color.gg.textMuted))
+            TextField("", text: $code, prompt: Text("확인 코드").foregroundStyle(Color.world.text2))
                 .textFieldStyle(.plain)
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
                 .font(.suiteNum(.extrabold, 20))
-                .foregroundStyle(Color.gg.text)
-                .tint(Color.gg.accent)
+                .foregroundStyle(Color.world.text)
+                .tint(Color.world.text)
                 .padding(.horizontal, 14).frame(height: 48)
-                .background(Color.gg.surface2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background { WorldPlate(selected: false, radius: 12) }
             if case let .codeSent(_, _, error?) = auth.promotion {
                 warningText(error)
             }
-            GGButton(variant: .primary, size: .md, action: {
+            WorldPrimaryButton(title: auth.promotion == .verifying(email: email, purpose: purpose)
+                               ? String(localized: "확인 중…")
+                               : (purpose == .signIn ? String(localized: "로그인") : String(localized: "연결 완료하기"))) {
                 Task {
                     await auth.confirmEmailCode(code: code, onAccountSwitch: {
                         sync.resetForAccountChange()
@@ -172,14 +169,10 @@ struct AccountSettingsCard: View {
                     })
                     if case .done = auth.promotion { code = "" }
                 }
-            }) {
-                Text(auth.promotion == .verifying(email: email, purpose: purpose)
-                     ? "확인 중…"
-                     : (purpose == .signIn ? "로그인" : "연결 완료하기"))
             }
             HStack(spacing: 16) {
                 Button("주소 다시 입력") { Haptics.impact(.light); auth.resetPromotion(); code = "" }
-                    .font(.suite(.bold, 12)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.bold, 12)).foregroundStyle(Color.world.text2)
                     .frame(minHeight: 44)
                 resendButton
             }
@@ -195,7 +188,7 @@ struct AccountSettingsCard: View {
                 Haptics.impact(.light)
                 Task { await auth.resendCode() }
             }
-            .font(.suite(.bold, 12)).foregroundStyle(Color.gg.textMuted)
+            .font(.suite(.bold, 12)).foregroundStyle(remaining > 0 ? Color.world.text3 : Color.world.text2)
             .frame(minHeight: 44)
             .disabled(remaining > 0)
         }
@@ -209,7 +202,7 @@ struct AccountSettingsCard: View {
                            ? String(localized: "다른 기기에서도 이 이메일로 로그인하면 이용권과 학습 기록을 이어서 쓸 수 있어요.")
                            : String(localized: "다른 기기에서도 이 이메일로 로그인할 수 있어요. 학습 기록 보관은 이용권 사용자에게 켜져요."))
             Text("별·레벨·코인은 이 기기에만 저장돼요.")
-                .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
+                .font(.suite(.medium, 12)).foregroundStyle(Color.world.text2)
                 .fixedSize(horizontal: false, vertical: true)
             if showsAccountManagement { signOutControl(label: String(localized: "로그아웃")) }
         }
@@ -234,19 +227,20 @@ struct AccountSettingsCard: View {
         if confirmSignOut {
             VStack(alignment: .leading, spacing: 8) {
                 Text("로그아웃할까요?")
-                    .font(.suite(.bold, 13)).foregroundStyle(Color.gg.text)
+                    .font(.suite(.bold, 13)).foregroundStyle(Color.world.text)
                 Text("이 기기의 별·레벨·코인과 이 기기에서 산 이용권은 그대로예요. 계정으로 받은 이용권과 학습 기록 보관은 다시 로그인하면 돌아와요.")
-                    .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.medium, 12)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
                 if sync.pendingCount > 0 {
                     warningText(String(localized: "아직 서버에 올리지 못한 학습 기록 \(sync.pendingCount)개는 로그아웃하면 서버에 남지 않아요."))
                 }
-                HStack(spacing: 8) {
-                    GGButton(variant: .surface, size: .md, action: { confirmSignOut = false }) { Text("취소") }
-                    GGButton(variant: .danger, size: .md, action: signOut) {
-                        Text(signingOut ? "로그아웃 중…" : "로그아웃")
-                    }
+                // 나란한 두 단추는 높이를 맞추고, 가장 긴 낱말이 반 폭에 안 들면 위아래로 쌓는다(3-0)
+                TileGrid(maxColumns: 2, spacing: 8) {
+                    WorldSecondaryButton(title: String(localized: "취소"), fillsHeight: true) { confirmSignOut = false }
+                    WorldSecondaryButton(title: signingOut ? String(localized: "로그아웃 중…") : String(localized: "로그아웃"),
+                                         destructive: true, fillsHeight: true, action: signOut)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
         } else {
             Button {
@@ -261,7 +255,7 @@ struct AccountSettingsCard: View {
                     Text(label).font(.suite(.bold, 13))
                     Spacer(minLength: 0)
                 }
-                .foregroundStyle(Color.gg.textMuted)
+                .foregroundStyle(Color.world.text2)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
             }
@@ -287,80 +281,6 @@ struct AccountSettingsCard: View {
         }
     }
 
-    /// 계정 삭제 (App Store 5.1.1(v)) — 계정 생성을 지원하는 앱은 앱 안에서 삭제도 제공해야 한다.
-    /// 되돌릴 수 없으므로 「기록 초기화」와 같은 2단 확인을 둔다.
-    @ViewBuilder
-    private var deleteAccountSection: some View {
-        Divider().overlay(Color.gg.border)
-
-        if let deleteNotice {
-            Text(deleteNotice)
-                .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-
-        if auth.needsReauth {
-            // 삭제 요청엔 유효한 로그인이 필요하다
-            Text("계정 삭제는 다시 로그인한 뒤에 할 수 있어요.")
-                .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
-        } else if confirmDeleteAccount {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("계정과 서버에 보관된 학습 기록을 지웁니다. 되돌릴 수 없어요.")
-                    .font(.suite(.bold, 13)).foregroundStyle(Color.gg.text)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("기기에 있는 기록과 이용권은 그대로예요. 이용권은 「구매 복원」으로 다시 쓸 수 있어요.")
-                    .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 8) {
-                    GGButton(variant: .surface, size: .md,
-                             action: { confirmDeleteAccount = false }) { Text("취소") }
-                    GGButton(variant: .danger, size: .md, action: deleteAccount) {
-                        Text(deletingAccount ? "삭제 중…" : "삭제 확인")
-                    }
-                }
-            }
-        } else {
-            Button {
-                Haptics.impact(.light)
-                deleteNotice = nil
-                confirmDeleteAccount = true
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "person.crop.circle.badge.xmark")
-                        .font(.system(size: 14, weight: .bold))
-                    Text("계정 삭제").font(.suite(.bold, 13))
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(Color.gg.danger)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    private func deleteAccount() {
-        guard !deletingAccount else { return }
-        deletingAccount = true
-        deleteNotice = nil
-        Task {
-            // 기기에 남은 신원·아웃박스·서버 부여 이용권은 서버 삭제 직후(익명 재로그인을 기다리기 전)에 정리한다
-            let ok = await auth.deleteAccount(onLocalSessionCleared: {
-                sync.resetForAccountChange()
-                premium.clearServerGrant()
-                // 서버 purge 가 기기 행·동의 이력을 지웠다 — 광고 동의 초기화, 공지 토글은 유지
-                push.resetForAccountDeletion()
-            })
-            deletingAccount = false
-            confirmDeleteAccount = false
-            if ok { email = "" }
-            deleteNotice = ok
-                ? String(localized: "계정과 서버에 보관된 학습 기록을 지웠어요.")
-                : String(localized: "계정을 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.")
-        }
-    }
-
     private func warningText(_ message: String) -> some View {
         Text(message)
             .font(.suite(.bold, 12)).foregroundStyle(Color.gg.warning)
@@ -371,8 +291,8 @@ struct AccountSettingsCard: View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(tint)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.suite(.extrabold, 14)).foregroundStyle(Color.gg.text)
-                Text(desc).font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
+                Text(title).font(.suite(.extrabold, 14)).foregroundStyle(Color.world.text)
+                Text(desc).font(.suite(.medium, 12)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

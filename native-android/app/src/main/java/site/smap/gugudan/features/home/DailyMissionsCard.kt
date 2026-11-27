@@ -1,7 +1,5 @@
 package site.smap.gugudan.features.home
 
-import android.provider.Settings
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -11,260 +9,685 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.unit.sp
 import site.smap.gugudan.R
-import site.smap.gugudan.core.games.MissionItem
+import site.smap.gugudan.core.AppLanguage
+import site.smap.gugudan.core.Commit
+import site.smap.gugudan.core.WeeklyReport
+import site.smap.gugudan.core.games.DailyMissionPlan
 import site.smap.gugudan.core.games.MissionKind
 import site.smap.gugudan.core.games.MissionText
+import site.smap.gugudan.core.games.MonsterKind
 import site.smap.gugudan.core.games.WeekStamp
+import site.smap.gugudan.designsystem.CircleFit
 import site.smap.gugudan.designsystem.ConfettiView
-import site.smap.gugudan.designsystem.GGButton
-import site.smap.gugudan.designsystem.GGButtonSize
-import site.smap.gugudan.designsystem.GGButtonVariant
-import site.smap.gugudan.designsystem.LocalGG
-import site.smap.gugudan.designsystem.ggCard
-import site.smap.gugudan.designsystem.phraseBreak
+import site.smap.gugudan.designsystem.HorizontalFitChoice
+import site.smap.gugudan.designsystem.HorizontalViewThatFits
+import site.smap.gugudan.designsystem.LocalWorld
+import site.smap.gugudan.designsystem.PhraseText
+import site.smap.gugudan.designsystem.PressableCard
+import site.smap.gugudan.designsystem.TileGrid
+import site.smap.gugudan.designsystem.WorldFlowRow
+import site.smap.gugudan.designsystem.rememberReduceMotion
 import site.smap.gugudan.designsystem.suite
+import site.smap.gugudan.designsystem.worldCard
 import site.smap.gugudan.features.games.Minigames
+import site.smap.gugudan.features.games.monster.MonsterArt
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Sound
 import site.smap.gugudan.services.rememberStrings
 import site.smap.gugudan.store.LocalPlayRewards
 import site.smap.gugudan.store.Minigame
 import java.time.LocalDate
-import java.time.format.TextStyle as DateTextStyle
 
-// 홈 "오늘의 미션" 카드 (iOS DailyMissionsCard 대응, .claude/plans/daily-missions.md) — 날마다 바뀌는 미션 3개 /
-// 다 하면 [보물상자 열기!](별 +10, 꽃가루) / 이번 주 도장(월~일). 진행도는 PlayRewardsStore.missionBoard 가 rewards 에서 읽어
-// 게임에서 돌아오면 바로 바뀐다. "오늘"은 앱으로 돌아올 때마다 다시 읽는다(어제 띄워 둔 앱을 아침에 열어도 새 미션). 낭독은 미션 부분 한 덩어리("오늘의 미션, 3개 중 N개 완료") + 버튼·도장 줄 따로.
+// 홈 미션 판 (계획서 redesign-v1 3-2, V1 shots/01-home.png, iOS DailyMissionsCard.swift 대응) —
+// "오늘의 미션" + "1 / 3", 미션 구슬 3개 + 보물상자, 점선, 이번 주 도장 7칸.
+// 구슬 = 게임 그림 + ok 진행 고리 + 아래 "3 / 5", 다 하면 초록 ✓, 아니면 sun ▶. 누르면 그 미션의 게임을 시작한다(다 한 미션도).
+// 보물상자는 준비됐을 때만 단추 — 기존 openChest + 꽃가루 + 소리 + 진동. 연 코인은 머리 줄 코인 칩에 바로 더해진다.
+// 같은 줄 높이(3-0): 구슬 줄은 가장 큰 칸의 높이를 같이 쓰고, 한 줄에 안 들어가면(큰 글꼴) 2칸씩 두 줄로 바꾼다.
+
+/** 구슬 고리 지름 — 그림이라 고정한다(글은 아래 줄이 받는다) */
+private val MISSION_RING_SIZE = 64.dp
 
 @Composable
-fun DailyMissionsCard() {
-    val gg = LocalGG.current
+fun DailyMissionsCard(
+    yard: HomeYard,
+    today: LocalDate,
+    onOrb: (Minigame) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val world = LocalWorld.current
     val rewards = LocalPlayRewards.current
-    val strings = rememberStrings()
-    var today by remember { mutableStateOf(LocalDate.now()) }
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) today = LocalDate.now()
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-    val board = rewards.missionBoard(today)
-    // 이번 화면에서 상자를 열고 받은 별 — 다른 탭에 다녀오거나 날이 바뀌면 "내일 새 미션이 와요!" 만 남는다
-    var received by rememberSaveable(today) { mutableStateOf<Int?>(null) }
+    val reduceMotion = rememberReduceMotion()
+
     var confetti by remember { mutableIntStateOf(0) }
-    val summary = stringResource(R.string.mission_board_label, board.items.size, board.doneCount)
+    var popTrigger by remember { mutableIntStateOf(0) }
+    val popScale = remember { Animatable(1f) }
 
-    Box(Modifier.fillMaxWidth().ggCard()) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column(
-                Modifier.clearAndSetSemantics { contentDescription = summary },
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.mission_title), style = suite(FontWeight.ExtraBold, 17), color = gg.text,
-                        modifier = Modifier.weight(1f))
-                    Chest(open = board.chestOpened, ready = board.chestReady, popKey = received)
-                }
-                board.items.forEach { MissionRow(it, MissionText.title(strings, it.mission)) }
+    LaunchedEffect(popTrigger) {
+        if (popTrigger <= 0) return@LaunchedEffect
+        popScale.snapTo(1.35f)
+        popScale.animateTo(
+            targetValue = 1f,
+            animationSpec = spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow),
+        )
+    }
+
+    val bouncing = yard.chest == HomeYard.Chest.READY && !reduceMotion
+    val bouncePhase = if (bouncing) {
+        val transition = rememberInfiniteTransition(label = "chestBounce")
+        val value by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 420, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "chestY",
+        )
+        value
+    } else {
+        0f
+    }
+
+    fun openChest() {
+        // 단추는 상자가 준비됐을 때만 보이지만, 연타로 두 번째 탭이 화면이 바뀌기 전에 오면 무시한다
+        if (!rewards.missionBoard(today).chestReady) return
+        rewards.openChest(today)
+        Sound.complete()
+        Haptics.success()
+        confetti += 1
+        if (!reduceMotion) popTrigger += 1
+    }
+
+    Box(modifier.fillMaxWidth().worldCard()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            MissionHeader(doneCount = yard.doneCount, totalCount = yard.orbs.size)
+            HorizontalViewThatFits(
+                modifier = Modifier.fillMaxWidth(),
+                choices = listOf(
+                    HorizontalFitChoice(
+                        probe = {
+                            // TrailRow 는 4칸이 같은 폭(weight 1)을 나눠 쓰므로, 가장 넓은 칸 × 4 + 간격이 들어가야 한 줄 유지
+                            EqualSlotRowProbe(spacing = 4.dp) {
+                                yard.orbs.forEach { orb -> OrbContent(orb) }
+                                ChestContent(state = yard.chest, bouncePhase = 0f, popScale = 1f)
+                            }
+                        },
+                        content = {
+                            TrailRow(
+                                orbs = yard.orbs,
+                                chest = yard.chest,
+                                bouncePhase = bouncePhase,
+                                popScale = popScale.value,
+                                onOrb = onOrb,
+                                onOpenChest = ::openChest,
+                            )
+                        },
+                    ),
+                    HorizontalFitChoice(
+                        probe = {},
+                        content = {
+                            TrailGrid(
+                                orbs = yard.orbs,
+                                chest = yard.chest,
+                                bouncePhase = bouncePhase,
+                                popScale = popScale.value,
+                                onOrb = onOrb,
+                                onOpenChest = ::openChest,
+                            )
+                        },
+                    ),
+                ),
+            )
+            // 점선 구분선
+            Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+                val y = size.height / 2f
+                drawLine(
+                    color = world.track,
+                    start = Offset(0f, y),
+                    end = Offset(size.width, y),
+                    strokeWidth = 2.dp.toPx(),
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())),
+                )
             }
-
-            when {
-                board.chestReady -> GGButton(
-                    variant = GGButtonVariant.PRIMARY, size = GGButtonSize.LG,
-                    onClick = {
-                        received = rewards.openChest(today)
-                        confetti += 1
-                        Sound.complete()
-                        Haptics.success()
-                    },
-                ) { Text(stringResource(R.string.mission_open_chest)) }
-                board.chestOpened -> Column(
-                    Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    received?.let {
-                        Text(pluralStringResource(R.plurals.mission_chest_received, it, it), style = suite(FontWeight.ExtraBold, 15),
-                            color = gg.warning, textAlign = TextAlign.Center)
-                    }
-                    Text(stringResource(R.string.mission_come_back_tomorrow), style = suite(FontWeight.Bold, 13).phraseBreak(),
-                        color = gg.textMuted, textAlign = TextAlign.Center)
-                }
-                else -> Text(stringResource(R.string.mission_chest_hint), style = suite(FontWeight.Bold, 13).phraseBreak(),
-                    color = gg.textMuted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-            }
-
-            WeekStamps(board.week)
+            WeekStamps(yard.week)
         }
         // 꽃가루는 카드 안에서만 — 카드를 덮어도 터치는 막지 않는다(Canvas 만 그림)
         ConfettiView(confetti, Modifier.matchParentSize())
     }
 }
 
-/** 보물상자 — 준비되면 통통 튀고(동작 줄이기 = 애니메이션 길이 0 이면 멈춤), 열면 열린 그림으로 바뀌며 스프링으로 커진다 */
+// MARK: 머리
+
 @Composable
-private fun Chest(open: Boolean, ready: Boolean, popKey: Int?) {
-    val reduceMotion = rememberReduceMotion()
-    val bounce = if (ready && !reduceMotion) {
-        rememberInfiniteTransition(label = "chest").animateFloat(
-            0f, 1f, infiniteRepeatable(tween(520, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "bounce",
+private fun MissionHeader(doneCount: Int, totalCount: Int) {
+    val world = LocalWorld.current
+    val summary = stringResource(R.string.mission_board_label, totalCount, doneCount)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clearAndSetSemantics {
+                contentDescription = summary
+                heading()
+            },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.game_flag),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(22.dp),
         )
-    } else {
-        null   // 튀지 않음 — 준비 전·연 뒤·동작 줄이기
+        PhraseText(
+            stringResource(R.string.mission_title),
+            style = suite(FontWeight.Black, 16),
+            color = world.text,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            "$doneCount / $totalCount",
+            style = suite(FontWeight.Black, 14),
+            color = world.text2,
+        )
     }
-    val pop = remember { Animatable(1f) }
-    LaunchedEffect(popKey) {
-        if (popKey == null) return@LaunchedEffect
-        pop.snapTo(0.5f)
-        pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+}
+
+// MARK: 구슬 줄
+
+/** 한 줄: 구슬 3개 + 상자, 고리 가운데 높이에 점선 길 */
+@Composable
+private fun TrailRow(
+    orbs: List<HomeYard.Orb>,
+    chest: HomeYard.Chest,
+    bouncePhase: Float,
+    popScale: Float,
+    onOrb: (Minigame) -> Unit,
+    onOpenChest: () -> Unit,
+) {
+    val world = LocalWorld.current
+    Box(Modifier.fillMaxWidth()) {
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 30.dp)
+                .padding(top = MISSION_RING_SIZE / 2 - 2.5.dp)
+                .height(5.dp),
+        ) {
+            val y = size.height / 2f
+            drawLine(
+                color = world.track,
+                start = Offset(0f, y),
+                end = Offset(size.width, y),
+                strokeWidth = 5.dp.toPx(),
+                cap = StrokeCap.Round,
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(0.1f, 9.dp.toPx())),
+            )
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            orbs.forEach { orb ->
+                OrbButton(
+                    orb = orb,
+                    onClick = { onOrb(orb.game) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+            ChestSlot(
+                state = chest,
+                bouncePhase = bouncePhase,
+                popScale = popScale,
+                onOpen = onOpenChest,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
     }
-    Image(
-        painterResource(if (open) R.drawable.game_chest_open else R.drawable.game_chest_closed), null,
-        Modifier.size(56.dp).graphicsLayer {
-            val b = bounce?.value ?: 0f
-            translationY = -b * 8.dp.toPx()
-            scaleX = pop.value * (1f + b * 0.05f)
-            scaleY = pop.value * (1f - b * 0.03f)
+}
+
+/** 두 줄 이상: 2칸씩(그래도 안 들어가면 1칸씩), 마지막 칸이 상자 — 줄마다 높이를 맞춘다(TileGrid) */
+@Composable
+private fun TrailGrid(
+    orbs: List<HomeYard.Orb>,
+    chest: HomeYard.Chest,
+    bouncePhase: Float,
+    popScale: Float,
+    onOrb: (Minigame) -> Unit,
+    onOpenChest: () -> Unit,
+) {
+    TileGrid(maxColumns = 2, spacing = 12.dp, modifier = Modifier.fillMaxWidth()) {
+        orbs.forEach { orb ->
+            OrbButton(
+                orb = orb,
+                onClick = { onOrb(orb.game) },
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+        ChestSlot(
+            state = chest,
+            bouncePhase = bouncePhase,
+            popScale = popScale,
+            onOpen = onOpenChest,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@Composable
+private fun OrbButton(
+    orb: HomeYard.Orb,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val strings = rememberStrings()
+    val missionTitle = MissionText.title(strings, orb.mission)
+    val gameTitle = stringResource(Minigames.nameRes(orb.game))
+    val hint = stringResource(R.string.tap_to_start, gameTitle)
+    val a11yLabel = "$missionTitle, ${orb.progress} / ${orb.mission.target}"
+
+    PressableCard(
+        modifier = modifier.clearAndSetSemantics {
+            contentDescription = a11yLabel
+            role = Role.Button
+            onClick(label = hint) {
+                onClick()
+                true
+            }
         },
-        contentScale = ContentScale.Fit,
+        onClickLabel = hint,
+        onClick = onClick,
+    ) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            OrbContent(orb)
+        }
+    }
+}
+
+@Composable
+private fun OrbContent(orb: HomeYard.Orb) {
+    val world = LocalWorld.current
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        OrbRing(orb)
+        Text(
+            "${orb.progress} / ${orb.mission.target}",
+            style = suite(FontWeight.Black, 14),
+            color = if (orb.done) world.ok else world.text,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** 그림 원 + ok 진행 고리 + 오른쪽 아래 딱지(완료 ✓ / 아직 ▶) */
+@Composable
+private fun OrbRing(orb: HomeYard.Orb) {
+    val world = LocalWorld.current
+    val fraction = (orb.progress.toFloat() / orb.mission.target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val innerBg = orbBackground(orb.mission.kind)
+    val artRes = when (orb.mission.kind) {
+        MissionKind.STAIRS_STEPS -> R.drawable.game_icon_stairs
+        MissionKind.MONSTERS_DEFEATED -> MonsterArt.res(MonsterKind.GREEN)
+        MissionKind.BEST_STREAK -> R.drawable.game_combo_flame
+        MissionKind.STARS_EARNED -> R.drawable.game_icon_coin
+    }
+
+    Box(Modifier.size(MISSION_RING_SIZE), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            val radius = size.minDimension / 2f
+            drawCircle(color = world.track, radius = radius)
+            if (fraction > 0f) {
+                val stroke = 6.dp.toPx()
+                val inset = 3.dp.toPx()
+                val arcSize = size.minDimension - inset * 2f
+                drawArc(
+                    color = world.ok,
+                    startAngle = -90f,
+                    sweepAngle = 360f * fraction,
+                    useCenter = false,
+                    topLeft = Offset(inset, inset),
+                    size = Size(arcSize, arcSize),
+                    style = Stroke(width = stroke, cap = StrokeCap.Butt),
+                )
+            }
+            drawCircle(color = innerBg, radius = (radius - 6.dp.toPx()).coerceAtLeast(0f))
+            val borderStroke = 2.5.dp.toPx()
+            drawCircle(
+                color = world.line,
+                radius = radius - borderStroke / 2f,
+                style = Stroke(width = borderStroke),
+            )
+        }
+        Image(
+            painter = painterResource(artRes),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(38.dp),
+        )
+        Box(
+            Modifier
+                .align(Alignment.BottomEnd)
+                .offset(x = 4.dp, y = 2.dp),
+        ) {
+            if (orb.done) {
+                Box(
+                    Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(world.ok)
+                        .border(2.dp, world.line, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(14.dp),
+                    )
+                }
+            } else {
+                GoCircle(size = 24.dp)
+            }
+        }
+    }
+}
+
+private fun orbBackground(kind: MissionKind): Color = when (kind) {
+    MissionKind.STAIRS_STEPS -> Color(0xFFDDF1FF)
+    MissionKind.MONSTERS_DEFEATED -> Color(0xFFDDF7E7)
+    MissionKind.BEST_STREAK -> Color(0xFFFFE5DC)
+    MissionKind.STARS_EARNED -> Color(0xFFFFF3C4)
+}
+
+// MARK: 보물상자
+
+@Composable
+private fun ChestSlot(
+    state: HomeYard.Chest,
+    bouncePhase: Float,
+    popScale: Float,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (state == HomeYard.Chest.READY) {
+        val openLabel = stringResource(R.string.mission_open_chest)
+        PressableCard(
+            modifier = modifier.clearAndSetSemantics {
+                contentDescription = openLabel
+                role = Role.Button
+                onClick(label = openLabel) {
+                    onOpen()
+                    true
+                }
+            },
+            onClickLabel = openLabel,
+            onClick = onOpen,
+        ) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                ChestContent(state = state, bouncePhase = bouncePhase, popScale = popScale)
+            }
+        }
+    } else {
+        val label = if (state == HomeYard.Chest.OPENED) {
+            stringResource(R.string.mission_come_back_tomorrow)
+        } else {
+            stringResource(R.string.mission_chest_hint)
+        }
+        Box(
+            modifier = modifier.clearAndSetSemantics { contentDescription = label },
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            ChestContent(state = state, bouncePhase = 0f, popScale = popScale)
+        }
+    }
+}
+
+@Composable
+private fun ChestContent(
+    state: HomeYard.Chest,
+    bouncePhase: Float,
+    popScale: Float,
+) {
+    val world = LocalWorld.current
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.height(MISSION_RING_SIZE), contentAlignment = Alignment.Center) {
+            Image(
+                painter = painterResource(
+                    if (state == HomeYard.Chest.OPENED) R.drawable.game_chest_open else R.drawable.game_chest_closed,
+                ),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(width = 62.dp, height = 58.dp)
+                    .graphicsLayer {
+                        translationY = -bouncePhase * 6.dp.toPx()
+                        scaleX = popScale
+                        scaleY = popScale
+                    },
+            )
+        }
+        Row(
+            Modifier.alpha(if (state == HomeYard.Chest.OPENED) 0.45f else 1f),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "+${DailyMissionPlan.CHEST_STARS}",
+                style = suite(FontWeight.Black, 13),
+                color = world.text,
+            )
+            Image(
+                painter = painterResource(R.drawable.game_icon_coin),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+/** 균등 분할 가로 줄(weight 1f)의 자연 폭 계산용 프로브 — 가장 넓은 칸 폭 × 칸 수 + 간격 */
+@Composable
+private fun EqualSlotRowProbe(
+    spacing: androidx.compose.ui.unit.Dp,
+    content: @Composable () -> Unit,
+) {
+    Layout(content = content) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(constraints) }
+        val maxSlotW = placeables.maxOfOrNull { it.width } ?: 0
+        val maxH = placeables.maxOfOrNull { it.height } ?: 0
+        val gap = spacing.roundToPx()
+        val totalW = if (placeables.isEmpty()) 0 else maxSlotW * placeables.size + gap * (placeables.size - 1)
+        layout(totalW, maxH) {}
+    }
+}
+
+// MARK: 이번 주 도장 — 월~일, 상자를 연 날은 분홍 ✓, 오늘은 line 테두리
+
+@Composable
+private fun WeekStamps(week: List<WeekStamp>) {
+    val title = stringResource(R.string.mission_week_stamps)
+    val stamped = week.filter { it.stamped }.map { WeeklyReport.weekdayName(Commit.todayStr(it.date)) }
+    val a11yLabel = if (stamped.isEmpty()) title else "$title, ${stamped.joinToString(", ")}"
+
+    // 큰 글꼴에서 긴 낱말(예: id "Stempel")이 84dp 안에서 가운데가 끊기지 않게 가장 긴 낱말 폭을 확인
+    val titleStyle = suite(FontWeight.ExtraBold, 12)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val locale = AppLanguage.formatLocale
+    val titleFitsInline = remember(title, titleStyle, density.density, density.fontScale, locale) {
+        val longestWordPx = splitBubbleWords(title, locale).maxOfOrNull { word ->
+            measurer.measure(text = word, style = titleStyle).size.width
+        } ?: 0
+        longestWordPx <= with(density) { 82.dp.roundToPx() }
+    }
+
+    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = a11yLabel }) {
+        if (!titleFitsInline) {
+            StackedWeekStamps(title = title, week = week)
+        } else {
+            HorizontalViewThatFits(
+                modifier = Modifier.fillMaxWidth(),
+                choices = listOf(
+                    HorizontalFitChoice(
+                        probe = {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(Modifier.widthIn(max = 84.dp)) { WeekTitle(title) }
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { DayCircles(week) }
+                            }
+                        },
+                        content = {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(Modifier.widthIn(max = 84.dp)) { WeekTitle(title) }
+                                Spacer(Modifier.weight(1f))
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { DayCircles(week) }
+                            }
+                        },
+                    ),
+                    HorizontalFitChoice(
+                        probe = {},
+                        content = { StackedWeekStamps(title = title, week = week) },
+                    ),
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun StackedWeekStamps(title: String, week: List<WeekStamp>) {
+    Column(
+        Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        WeekTitle(title)
+        WorldFlowRow(horizontalSpacing = 6.dp, verticalSpacing = 6.dp) {
+            DayCircles(week)
+        }
+    }
+}
+
+@Composable
+private fun WeekTitle(title: String) {
+    val world = LocalWorld.current
+    PhraseText(
+        title,
+        style = suite(FontWeight.ExtraBold, 12),
+        color = world.text2,
     )
 }
 
-/** 시스템 "애니메이션 삭제"(접근성) — 애니메이터 길이 배율 0. 설정한 적 없는 기기는 키가 없고 기본 배율은 1 */
 @Composable
-private fun rememberReduceMotion(): Boolean {
-    val resolver = LocalContext.current.contentResolver
-    return remember(resolver) { Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
-}
-
-@Composable
-private fun MissionRow(item: MissionItem, title: String) {
-    val gg = LocalGG.current
-    val target = item.mission.target
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        MissionIcon(item.mission.kind)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = suite(FontWeight.Bold, 14), color = gg.text, modifier = Modifier.weight(1f))
-                Text("${item.progress}/$target", style = suite(FontWeight.ExtraBold, 13),
-                    color = if (item.done) gg.success else gg.textMuted, maxLines = 1, softWrap = false)
-            }
-            GaugeBar(item.progress.toDouble() / target, height = 8.dp, color = if (item.done) gg.success else gg.accent)
-        }
-        // 다 하면 초록 체크 도장, 아직이면 빈 동그라미
-        Box(
-            Modifier.size(26.dp).clip(CircleShape)
-                .background(if (item.done) gg.success else Color.Transparent)
-                .border(2.dp, if (item.done) gg.success else gg.border, CircleShape),
-            contentAlignment = Alignment.Center,
+private fun DayCircles(week: List<WeekStamp>) {
+    val world = LocalWorld.current
+    week.forEach { day ->
+        CircleFit(
+            minDiameter = 30.dp,
+            padding = 3.dp,
+            background = {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                        .background(if (day.stamped) world.pink else world.paper2)
+                        .border(
+                            width = if (day.isToday) 2.5.dp else 2.dp,
+                            color = if (day.stamped || day.isToday) world.line else world.track,
+                            shape = CircleShape,
+                        ),
+                )
+            },
         ) {
-            if (item.done) Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp))
-        }
-    }
-}
-
-/** 미션 아이콘 — 계단·몬스터는 게임 카드 썸네일, 연속은 불꽃, 별은 코인 */
-@Composable
-private fun MissionIcon(kind: MissionKind) {
-    val gg = LocalGG.current
-    when (kind) {
-        MissionKind.STAIRS_STEPS -> IconTile(Minigames.iconBg(Minigame.STAIRS)) { TileImage(Minigames.thumbnail(Minigame.STAIRS)) }
-        MissionKind.MONSTERS_DEFEATED -> IconTile(Minigames.iconBg(Minigame.MONSTER)) { TileImage(Minigames.thumbnail(Minigame.MONSTER)) }
-        MissionKind.BEST_STREAK -> IconTile(gg.danger.copy(alpha = 0.12f)) {
-            Icon(Icons.Filled.LocalFireDepartment, null, tint = gg.danger, modifier = Modifier.size(22.dp))
-        }
-        MissionKind.STARS_EARNED -> IconTile(gg.warning.copy(alpha = 0.15f)) { TileImage(R.drawable.game_icon_coin) }
-    }
-}
-
-@Composable
-private fun IconTile(bg: Color, content: @Composable () -> Unit) {
-    Box(
-        Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(bg).padding(4.dp),
-        contentAlignment = Alignment.Center,
-    ) { content() }
-}
-
-@Composable
-private fun TileImage(@DrawableRes res: Int) {
-    Image(painterResource(res), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-}
-
-/** 이번 주 도장 — 월~일 동그라미 7개(요일 글자는 앱 언어의 요일 약자), 도장 찍힌 날은 별, 오늘은 테두리 강조 */
-@Composable
-private fun WeekStamps(week: List<WeekStamp>) {
-    val gg = LocalGG.current
-    val locale = LocalConfiguration.current.locales[0]
-    val title = stringResource(R.string.mission_week_stamps)
-    // 낭독: "이번 주 도장, 월요일, 화요일" — 도장 찍힌 요일만(요일 이름은 OS 현지 이름이라 새 문구가 아님)
-    val label = (listOf(title) + week.filter { it.stamped }.map { it.date.dayOfWeek.getDisplayName(DateTextStyle.FULL_STANDALONE, locale) })
-        .joinToString(", ")
-    Column(Modifier.clearAndSetSemantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(title, style = suite(FontWeight.Bold, 13), color = gg.textMuted)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            week.forEach { day ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(day.date.dayOfWeek.getDisplayName(DateTextStyle.NARROW_STANDALONE, locale),
-                        style = suite(FontWeight.Bold, 11), color = if (day.isToday) gg.accent else gg.textMuted)
-                    Box(
-                        Modifier.size(34.dp).clip(CircleShape)
-                            .background(if (day.stamped) gg.warning else gg.surface2)
-                            .then(if (day.isToday) Modifier.border(2.5.dp, gg.accent, CircleShape) else Modifier),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (day.stamped) Icon(Icons.Filled.Star, null, tint = Color.White, modifier = Modifier.size(20.dp))
-                    }
-                }
+            if (day.stamped) {
+                Icon(
+                    imageVector = Icons.Filled.Check,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(16.dp),
+                )
+            } else {
+                Text(
+                    WeeklyReport.weekdayLabel(Commit.todayStr(day.date)),
+                    style = suite(if (day.isToday) FontWeight.Black else FontWeight.ExtraBold, 12).copy(fontSize = 11.5.sp),
+                    color = if (day.isToday) world.text else world.text3,
+                )
             }
         }
     }

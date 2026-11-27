@@ -137,6 +137,60 @@ final class GameOrderTests: XCTestCase {
         XCTAssertEqual(plain.order(.monster), .random)
     }
 
+    // MARK: - 섬에서 단을 골라 시작 (spec-u11a-plus A2)
+
+    /// 저장 [무작위] + 섬 5단으로 시작 → 그 판은 순서대로 5 × 1, 시작 창도 [순서대로]. 저장값은 [무작위] 그대로 (두 게임)
+    func testIslandTableStartIsSequentialAndKeepsSavedRandom() {
+        let key = uniqueKey("order")
+        let store = GameOrderStore(key: key, environment: [:])
+        store.setOrder(.random, for: .stairs)
+        store.setOrder(.random, for: .monster)
+
+        let climb = stairs(start: .table(5), order: store.startOrder(.stairs, start: .table(5)))
+        XCTAssertEqual(climb.order, .sequential, "시작 창도 [순서대로]")
+        XCTAssertEqual(climb.session.current.problem, Problem(a: 5, b: 1))
+        let fight = monster(start: .table(5), order: store.startOrder(.monster, start: .table(5)))
+        XCTAssertEqual(fight.order, .sequential)
+        XCTAssertEqual(fight.session.current.target, Problem(a: 5, b: 1))
+        // 10~19단 섬에서 고른 단도 같다 — 몬스터는 9단까지만(Router.open 이 막는다)
+        XCTAssertEqual(stairs(start: .table(17), order: store.startOrder(.stairs, start: .table(17))).session.current.problem,
+                       Problem(a: 17, b: 1))
+
+        XCTAssertEqual(GameOrderStore(key: key, environment: [:]).saved, GameOrderChoice(stairs: .random, monster: .random),
+                       "섬에서 시작해도 저장된 선택은 바꾸지 않는다")
+    }
+
+    /// 저장 [무작위] + 단을 정하지 않은 길(홈 문·미션 구슬 = .standard, 섞어서 = .table(nil)) → 지금처럼 무작위
+    func testStartWithoutTableFollowsSavedRandom() {
+        let store = GameOrderStore(key: uniqueKey("order"), environment: [:])
+        store.setOrder(.random, for: .stairs)
+        store.setOrder(.random, for: .monster)
+        for start: MinigameStart in [.standard, .table(nil)] {
+            XCTAssertEqual(stairs(start: start, order: store.startOrder(.stairs, start: start)).session.order, .random, "\(start)")
+            XCTAssertEqual(monster(start: start, order: store.startOrder(.monster, start: start)).session.order, .random, "\(start)")
+        }
+    }
+
+    /// 섬 5단으로 연 뒤 시작 창에서 [무작위]를 누르면(화면 onOrder 와 같은 두 줄) 그 판은 무작위, 선택은 저장된다
+    func testIslandStartThenPickingRandomFollowsAndSavesChoice() {
+        let key = uniqueKey("order")
+        let store = GameOrderStore(key: key, environment: [:])
+
+        let climb = stairs(start: .table(5), order: store.startOrder(.stairs, start: .table(5)))
+        climb.setOrder(.random)
+        store.setOrder(.random, for: .stairs)
+        XCTAssertEqual(climb.session.order, .random)
+        XCTAssertTrue(StairsSession.randomTables.contains(climb.session.current.problem.a))
+
+        let fight = monster(start: .table(5), order: store.startOrder(.monster, start: .table(5)))
+        fight.setOrder(.random)
+        store.setOrder(.random, for: .monster)
+        XCTAssertEqual(fight.session.order, .random)
+        XCTAssertNil(fight.session.table)
+
+        XCTAssertEqual(GameOrderStore(key: key, environment: [:]).saved, GameOrderChoice(stairs: .random, monster: .random))
+    }
+
     // MARK: - 시작 창에서 바꾸기 (엔진)
 
     /// 계단: 순서를 바꾸면 새 세션 — 뒤에 비치는 첫 줄 발판·문제 판 글자도 새 순서. 무작위는 고른 단(7)을 쓰지 않는다

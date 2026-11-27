@@ -70,8 +70,8 @@ final class WardrobeModel {
     var actionTitle: String {
         switch action {
         case .none: return String(localized: "장신구를 골라 보세요")
-        case .buy(let price): return String(localized: "별 \(price)개로 사기")
-        case .needMore(let lack): return String(localized: "별 \(lack)개 더 모아요")
+        case .buy(let price): return String(localized: "코인 \(price)개로 사기")
+        case .needMore(let lack): return String(localized: "코인 \(lack)개 더 모아요")
         case .wear: return String(localized: "쓰기")
         case .takeOff: return String(localized: "벗기")
         }

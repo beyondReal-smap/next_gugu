@@ -3,7 +3,8 @@ import UIKit
 
 // 재디자인 V1 「구구의 모험 지도」 아이 화면 토큰 (홈·지도·보물·섬 시트·잠김 카드·문 카드·탭 바, 계획서 redesign-v1 3-0).
 // 낮·밤 두 벌이고 테마 선택(preferredColorScheme)을 따른다 — GG 토큰과 같은 UIColor 동적 색.
-// 보호자 구역(문 카드 제외)은 새 토큰을 만들지 않고 GG 를 쓴다. Android designsystem/WorldTheme.kt(LocalWorld)와 같은 값.
+// 보호자 구역(리포트·설정·결제 등)도 같은 토큰을 쓴다(spec-u15, 대표님 결정 11-27) — 상태색(잘해요·약해요·오답)만 GG.
+// Android designsystem/WorldTheme.kt(LocalWorld)와 같은 값.
 
 /// 0xRRGGBB → 색
 private func rgb(_ hex: UInt32) -> UIColor {
@@ -91,7 +92,8 @@ extension View {
 }
 
 /// 알약 칩 — 그림 + 글. 폭은 내용대로 커지고 글이 길면 두 줄로 감긴다(고정 폭·글자 줄이기 없음, 계획서 3-0).
-/// 고정하는 것은 최소 높이와 안쪽 여백뿐이다
+/// 고정하는 것은 최소 높이와 안쪽 여백뿐이다. 줄(HStack)에 `.fixedSize(horizontal: false, vertical: true)` 를 걸면
+/// 그 줄의 가장 큰 상자 높이로 늘어난다(같은 줄 높이 맞춤) — 높이 제안이 없는 곳에서는 내용 높이 그대로다
 struct WorldChip<Icon: View>: View {
     let text: String
     var fill: Color = .world.paper
@@ -111,7 +113,7 @@ struct WorldChip<Icon: View>: View {
         .padding(.leading, 7)
         .padding(.trailing, 12)
         .padding(.vertical, 4)
-        .frame(minHeight: Self.minHeight)
+        .frame(minHeight: Self.minHeight, maxHeight: .infinity)
         .background {
             ZStack {
                 Capsule().fill(Color.world.line).offset(y: 3)
@@ -125,6 +127,33 @@ struct WorldChip<Icon: View>: View {
 extension WorldChip where Icon == EmptyView {
     init(text: String, fill: Color = .world.paper, foreground: Color = .world.text) {
         self.init(text: text, fill: fill, foreground: foreground) { EmptyView() }
+    }
+}
+
+// MARK: - 언덕
+
+/// 풀밭 언덕 — 화면보다 양옆으로 overhang 넓은 타원 윗부분(가운데 꼭대기에서 끝으로 drop 만큼 내려감) + 아래로 끝까지.
+/// 홈 마당 언덕(기본값 60·90)과 지도 맨 아래 땅이 같은 모양을 쓴다. edgeOnly 는 위 테두리 선만
+struct WorldHill: Shape {
+    var drop: CGFloat = 90
+    var overhang: CGFloat = 60
+    var edgeOnly = false
+
+    func path(in rect: CGRect) -> Path {
+        let left = rect.minX - overhang, right = rect.maxX + overhang
+        return Path { p in
+            p.move(to: CGPoint(x: left, y: rect.minY + drop))
+            p.addCurve(to: CGPoint(x: rect.midX, y: rect.minY),
+                       control1: CGPoint(x: left, y: rect.minY + drop * 0.45),
+                       control2: CGPoint(x: rect.midX - (rect.midX - left) * 0.55, y: rect.minY))
+            p.addCurve(to: CGPoint(x: right, y: rect.minY + drop),
+                       control1: CGPoint(x: rect.midX + (right - rect.midX) * 0.55, y: rect.minY),
+                       control2: CGPoint(x: right, y: rect.minY + drop * 0.45))
+            if edgeOnly { return }
+            p.addLine(to: CGPoint(x: right, y: rect.maxY))
+            p.addLine(to: CGPoint(x: left, y: rect.maxY))
+            p.closeSubpath()
+        }
     }
 }
 

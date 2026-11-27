@@ -1,7 +1,7 @@
 import SwiftUI
 import StoreKit
 
-// 세션 결과 화면 (ResultScreen.tsx 이식)
+// 세션 결과 화면 (ResultScreen.tsx 이식) — 홈·지도와 같은 월드 스타일(하늘 바탕, paper 젤리 판, [한 판 더] sun 주 단추, spec-u14)
 
 struct ResultView: View {
     @Bindable var engine: SessionEngine
@@ -49,36 +49,36 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 10) {
             if let reminderNotice {
                 Label(reminderNotice, systemImage: "bell")
-                    .font(.suite(.bold, 14)).foregroundStyle(Color.gg.text)
+                    .font(.suite(.bold, 14)).foregroundStyle(Color.world.text)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 HStack(spacing: 8) {
                     Image(systemName: "bell.badge").font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Color.gg.accent)
+                        .foregroundStyle(Color.world.text)
                     Text("내일도 이 시간에 알려드릴까요?")
-                        .font(.suite(.extrabold, 15)).foregroundStyle(Color.gg.text)
+                        .font(.suite(.extrabold, 15)).foregroundStyle(Color.world.text)
                 }
                 Text("매일 \(ReminderPlanner.hourLabel(offerHour))에 오늘의 구구단을 알려드려요. 밤에는 보내지 않아요.")
-                    .font(.suite(.medium, 13)).foregroundStyle(Color.gg.textMuted)
+                    .font(.suite(.medium, 13)).foregroundStyle(Color.world.text2)
                     .fixedSize(horizontal: false, vertical: true)
                 // 허용하면 공지 알림도 켠다 — 원격 푸시를 쓸 수 있는 빌드에서만 알린다
                 if push.isAvailable {
                     Text(PushCopy.reminderOfferNoticeLine)
-                        .font(.suite(.medium, 13)).foregroundStyle(Color.gg.textMuted)
+                        .font(.suite(.medium, 13)).foregroundStyle(Color.world.text2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                HStack(spacing: 8) {
-                    GGButton(variant: .surface, size: .md, action: { reminder.declineOffer() }) {
-                        Text("괜찮아요")
-                    }
-                    GGButton(variant: .primary, size: .md, action: acceptReminder) {
-                        Text(reminderBusy ? "설정 중…" : "알림 받기")
-                    }
+                // 나란한 두 단추는 높이를 맞추고, 가장 긴 낱말이 반 폭에 안 들면 위아래로 쌓는다(글이 낱말 안에서 끊기지 않게, 계획서 3-0)
+                TileGrid(maxColumns: 2, spacing: 8) {
+                    WorldSecondaryButton(title: String(localized: "괜찮아요"), fillsHeight: true) { reminder.declineOffer() }
+                    WorldPrimaryButton(title: reminderBusy ? String(localized: "설정 중…") : String(localized: "알림 받기"),
+                                       fillsHeight: true, action: acceptReminder)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .ggCard(padding: 16)
+        .padding(16)
+        .worldCard()
     }
 
     private func acceptReminder() {
@@ -95,7 +95,7 @@ struct ResultView: View {
             }
             reminderBusy = false
             reminderNotice = granted
-                ? String(localized: "매일 \(ReminderPlanner.hourLabel(hour))에 알려드릴게요. 프로필 > 설정에서 바꿀 수 있어요.")
+                ? String(localized: "매일 \(ReminderPlanner.hourLabel(hour))에 알려드릴게요. 보호자 > 설정·계정에서 바꿀 수 있어요.")
                 : String(localized: "알림이 꺼져 있어요. 설정 앱에서 구구 어드벤처 알림을 켤 수 있어요.")
         }
     }
@@ -105,8 +105,8 @@ struct ResultView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(engine.modeName) 완료").font(.suite(.bold, 14)).foregroundStyle(Color.gg.textMuted)
-                        Text(headline).font(.suite(.extrabold, 28)).foregroundStyle(Color.gg.text)
+                        Text("\(engine.modeName) 완료").font(.suite(.bold, 14)).foregroundStyle(Color.world.text2)
+                        Text(headline).font(.suite(.extrabold, 28)).foregroundStyle(Color.world.text)
                     }
                     .padding(.top, 24)
                     .accessibilityElement(children: .combine)
@@ -123,10 +123,10 @@ struct ResultView: View {
                     }
                     if commit.goalReached {
                         Text("🎉 오늘의 목표를 달성했어요!")
-                            .font(.suite(.bold, 14)).foregroundStyle(Color.gg.success)
+                            .font(.suite(.bold, 14)).foregroundStyle(Color.world.text)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
-                            .background(Color.gg.success.opacity(0.15), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .worldCard(radius: 18)
                     }
 
                     // 첫 실행이 아니라 한 판을 끝낸 뒤에 묻는다 — iOS 는 권한을 한 번만 물을 수 있다
@@ -148,7 +148,7 @@ struct ResultView: View {
                 .animation(.spring(response: 0.4, dampingFraction: 0.7), value: levelUp)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.gg.bg.ignoresSafeArea())
+        .background(World.skyGradient.ignoresSafeArea())
         .onAppear {
             if accuracy >= 80 || commit.isNewBest { confetti += 1 }
             if commit.leveledUp {
@@ -177,42 +177,56 @@ struct ResultView: View {
     private func scoreHero(_ score: Int) -> some View {
         VStack(spacing: 8) {
             if commit.isNewBest {
-                Pill(bg: Color.gg.warning.opacity(0.15), fg: .gg.warning) {
-                    Image(systemName: "trophy.fill"); Text("신기록!")
+                // 보물 탭 최고 기록과 같은 트로피 그림
+                WorldChip(text: String(localized: "신기록!")) {
+                    WorldArt.iconTrophy.image.frame(width: 22, height: 22)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text("\(score)").font(.suite(.extrabold, 56)).foregroundStyle(Color.gg.text).monospacedDigit()
-                Text("점").font(.suite(.bold, 20)).foregroundStyle(Color.gg.textMuted)
+                Text("\(score)").font(.suite(.extrabold, 56)).foregroundStyle(Color.world.text).monospacedDigit()
+                Text("점").font(.suite(.bold, 20)).foregroundStyle(Color.world.text2)
             }
-            if let best { Text("최고 기록 \(best)점").font(.suite(.bold, 14)).foregroundStyle(Color.gg.textMuted).monospacedDigit() }
+            if let best { Text("최고 기록 \(best)점").font(.suite(.bold, 14)).foregroundStyle(Color.world.text2).monospacedDigit() }
         }
         .frame(maxWidth: .infinity)
-        .padding(24)
-        .ggCard()
+        .padding(44)
+        .worldCard()
     }
 
+    /// 네 칸 — 같은 줄 칸은 높이를 맞추고(TileGrid), 이름이 칸에 안 들면 1열로 바꾼다(글자를 줄이지 않는다, 계획서 3-0).
+    /// 그림은 게임 그림이 있으면 그것(모래시계·불꽃), 없으면 SF 기호(정확도 = ok 체크, XP = 글색 반짝이)
     private var statGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            stat(icon: "checkmark", tint: .gg.success, label: String(localized: "정확도"), value: "\(accuracy)%")
-            stat(icon: "gauge.medium", tint: .gg.accent, label: String(localized: "평균 속도"), value: Seconds.text(Double(avgMs) / 1000))
-            stat(icon: "sparkles", tint: .gg.warning, label: String(localized: "획득 XP"), value: "+\(commit.xpEarned)")
-            stat(icon: "flame.fill", tint: .gg.danger, label: String(localized: "최고 콤보"), value: "\(result.maxCombo)")
+        TileGrid(maxColumns: 2, spacing: 12) {
+            stat(label: String(localized: "정확도"), value: "\(accuracy)%") {
+                Image(systemName: "checkmark").font(.system(size: 14, weight: .heavy)).foregroundStyle(Color.world.ok)
+            }
+            stat(label: String(localized: "평균 속도"), value: Seconds.text(Double(avgMs) / 1000)) {
+                GameArt.image("icon_hourglass").resizable().scaledToFit().frame(width: 18, height: 18)
+            }
+            stat(label: String(localized: "획득 XP"), value: "+\(commit.xpEarned)") {
+                Image(systemName: "sparkles").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.world.text)
+            }
+            stat(label: String(localized: "최고 콤보"), value: "\(result.maxCombo)") {
+                GameArt.image("combo_flame").resizable().scaledToFit().frame(width: 18, height: 18)
+            }
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func stat(icon: String, tint: Color, label: String, value: String) -> some View {
+    private func stat<Icon: View>(label: String, value: String, @ViewBuilder icon: () -> Icon) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 14, weight: .bold)).foregroundStyle(tint)
-                Text(label).font(.suite(.bold, 12)).foregroundStyle(Color.gg.textMuted)
+                icon().accessibilityHidden(true)
+                WordWrappedText(label).font(.suite(.bold, 12)).foregroundStyle(Color.world.text2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Text(value).font(.suite(.extrabold, 22)).foregroundStyle(Color.gg.text).monospacedDigit()
+            Text(value).font(.suite(.extrabold, 22)).foregroundStyle(Color.world.text).monospacedDigit()
+                .fixedSize()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.gg.border, lineWidth: 1))
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .worldCard(radius: 20)
     }
 
     /// 틀린 문제 (같은 식은 한 번만, 처음 틀린 순서대로) — 아이가 쓴 답과 정답을 나란히 보여 준다
@@ -229,13 +243,13 @@ struct ResultView: View {
             HStack(spacing: 6) {
                 Image(systemName: "arrow.uturn.backward.circle.fill")
                     .font(.system(size: 14, weight: .bold)).foregroundStyle(Color.gg.danger)
-                Text("다시 볼 문제").font(.suite(.bold, 14)).foregroundStyle(Color.gg.text)
+                Text("다시 볼 문제").font(.suite(.bold, 14)).foregroundStyle(Color.world.text)
                 Text("\(missedFacts.count)").font(.suite(.extrabold, 13)).foregroundStyle(Color.gg.danger).monospacedDigit()
             }
             ForEach(Array(missedFacts.enumerated()), id: \.offset) { _, a in
                 HStack(alignment: .firstTextBaseline) {
                     Text("\(a.a) × \(a.b) = \(a.a * a.b)")
-                        .font(.suite(.extrabold, 18)).foregroundStyle(Color.gg.text).monospacedDigit()
+                        .font(.suite(.extrabold, 18)).foregroundStyle(Color.world.text).monospacedDigit()
                     Spacer(minLength: 8)
                     if let mine = givenLabel(a) {
                         Text(mine)
@@ -249,7 +263,7 @@ struct ResultView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20).padding(.vertical, 16)
-        .ggCard(padding: 0)
+        .worldCard()
     }
 
     /// 아이가 낸 답 — 빈칸 추리는 빈칸에 쓴 수, OX 는 고른 쪽
@@ -264,16 +278,23 @@ struct ResultView: View {
     private func masteryRow(_ table: Int) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(table)단 마스터리").font(.suite(.bold, 14)).foregroundStyle(Color.gg.text)
+                Text("\(table)단 마스터리").font(.suite(.bold, 14)).foregroundStyle(Color.world.text)
                 if commit.improvedStars {
-                    Text("새 기록 달성!").font(.suite(.bold, 12)).foregroundStyle(Color.gg.accent)
+                    Text("새 기록 달성!").font(.suite(.bold, 12)).foregroundStyle(Color.world.ok)
                 }
             }
             Spacer()
-            StarsView(count: commit.newStars, size: 24)
+            // 섬 시트 머리와 같은 별 그림(못 받은 별은 흐리게)
+            HStack(spacing: 2) {
+                ForEach(0..<3, id: \.self) { i in
+                    GameArt.image("star").resizable().scaledToFit()
+                        .frame(width: 26, height: 26)
+                        .opacity(i < commit.newStars ? 1 : 0.2)
+                }
+            }
         }
         .padding(.horizontal, 20).padding(.vertical, 16)
-        .ggCard(padding: 0)
+        .worldCard()
         .accessibilityElement(children: .combine)
         .accessibilityLabel(commit.improvedStars ? "\(table)단 마스터리 별 \(commit.newStars)개, 새 기록"
                                                   : "\(table)단 마스터리 별 \(commit.newStars)개")
@@ -282,16 +303,15 @@ struct ResultView: View {
     private var actions: some View {
         VStack(spacing: 10) {
             if def.kind == .fixed && done.wrongCount > 0 {
-                GGButton(variant: .surface, size: .lg, action: { engine.restart(retryWrong: true) }) {
-                    Image(systemName: "arrow.counterclockwise")
-                    Text("틀린 문제만 다시 (\(done.wrongCount))")
+                WorldSecondaryButton(title: String(localized: "틀린 문제만 다시 (\(done.wrongCount))")) {
+                    engine.restart(retryWrong: true)
+                } icon: {
+                    Image(systemName: "arrow.counterclockwise").font(.system(size: 15, weight: .heavy)).accessibilityHidden(true)
                 }
             }
-            GGButton(variant: .primary, size: .lg, action: { engine.restart(retryWrong: false) }) {
-                Text("한 판 더")
-            }
-            GGButton(variant: .ghost, size: .md, action: onClose) {
-                Image(systemName: "xmark"); Text("닫기")
+            WorldPrimaryButton(title: String(localized: "한 판 더")) { engine.restart(retryWrong: false) }
+            WorldSecondaryButton(title: String(localized: "닫기"), action: onClose) {
+                Image(systemName: "xmark").font(.system(size: 14, weight: .heavy)).accessibilityHidden(true)
             }
         }
     }

@@ -39,7 +39,7 @@ object Achievements {
         AchievementDef("streak_7", R.string.perfect_week, R.string.practiced_7_days_in_a_row, "CalendarHeart", 7) { it.streak },
         AchievementDef("streak_30", R.string.perfect_month, R.string.practiced_30_days_in_a_row, "Crown", 30) { it.streak },
         AchievementDef("first_master", R.string.first_mastery, R.string.mastered_a_times_table_earned_a_star, "Star", 1) { masteredTables(it) },
-        AchievementDef("master_all", R.string.times_table_champion, R.string.mastered_every_table_from_2_to_9, "GraduationCap", Problems.MAX_TABLE - Problems.MIN_TABLE + 1) { masteredTables(it) },
+        AchievementDef("master_all", R.string.times_table_champion, R.string.mastered_every_table_from_2_to_19, "GraduationCap", Problems.MAX_TABLE - Problems.MIN_TABLE + 1) { masteredTables(it) },
         AchievementDef("stars_12", R.string.star_collector, R.string.collected_12_stars, "Sparkles", 12) { totalStars(it) },
         AchievementDef("stars_24", R.string.all_star, R.string.s_3_stars_on_every_table, "Trophy", (Problems.MAX_TABLE - Problems.MIN_TABLE + 1) * 3) { totalStars(it) },
         AchievementDef("level_5", R.string.level_5, R.string.reached_level_5, "TrendingUp", 5) { Level.info(it.totalXp).level },
@@ -62,4 +62,16 @@ object Achievements {
 
     /** 업적 진행도. 알 수 없는 id 면 null */
     fun progress(id: String, s: GameState): AchievementProgress? = get(id)?.let { progress(it, s) }
+
+    /**
+     * 보물 탭 배지 판에 보여 줄 업적 — 받은 배지 먼저(정의 순서), 모자라면 못 받은 배지(정의 순서).
+     * 받은 배지가 없으면 앞쪽 limit 개가 못 받은 자리로 채워진다 (iOS Achievements.showcase 대응).
+     */
+    fun showcase(unlocked: Set<String>, limit: Int): List<AchievementDef> {
+        require(limit >= 0) { "보여 줄 배지 수는 0 이상이어야 함: $limit" }
+        if (limit == 0) return emptyList()
+        val earned = all.filter { it.id in unlocked }
+        val locked = all.filter { it.id !in unlocked }
+        return (earned + locked).take(limit)
+    }
 }

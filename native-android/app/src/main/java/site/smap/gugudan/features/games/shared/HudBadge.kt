@@ -72,6 +72,8 @@ class HudBadgeState {
     companion object {
         /** 알약 높이(설계 px) — 배지 폭은 이 2배 이상이어야 아이콘 옆 숫자 칸이 남음 */
         const val HEIGHT = 110f
+        /** 숫자 고정 설계 크기(설계 px) — 세 자리(999, 계단·보물·한 판 코인)부터 옷장 잔고(999999)까지 줄이지 않고 들어감 */
+        const val NUMBER_FONT_SIZE = 50f
         const val POP_SEC = 0.28
     }
 }
@@ -98,9 +100,9 @@ fun DrawScope.drawHudBadge(
 ) {
     val h = HudBadgeState.HEIGHT
     val left = -width / 2
-    // 아이콘 오른쪽 ~ 오른쪽 끝 반원 안쪽까지가 숫자(또는 막대) 자리
-    val x0 = left + h + 2
-    val x1 = width / 2 - h * 0.3f
+    // 아이콘 오른쪽(0.9h) ~ 오른쪽 끝 반원 안쪽(0.2h)까지가 숫자(또는 막대) 자리 (iOS HudBadge 와 같은 비율)
+    val x0 = left + h * 0.9f
+    val x1 = width / 2 - h * 0.2f
     val s = state.scale
     val pillScale = if (content == HudBadgeContent.BAR && state.danger) s else 1f
     scale(pillScale, pivot = center) {
@@ -111,12 +113,13 @@ fun DrawScope.drawHudBadge(
     val slotCenter = Offset(center.x + (x0 + x1) / 2 * unit, center.y)
     when (content) {
         HudBadgeContent.NUMBER -> drawGameText(
-            measurer, state.value?.toString().orEmpty(), Offset(slotCenter.x, slotCenter.y - 2 * unit), 66 * unit,
+            measurer, state.value?.toString().orEmpty(), Offset(slotCenter.x, slotCenter.y - 2 * unit),
+            HudBadgeState.NUMBER_FONT_SIZE * unit,
             if (state.danger) GamePalette.wrong else GamePalette.ink,
-            maxWidth = (x1 - x0) * unit, minScale = 34f / 66f, pop = s,   // 세 자리(별 100+)는 칸에 맞게 줄임
+            pop = s,
         )
         HudBadgeContent.BAR -> {
-            val barW = (x1 - x0) * unit
+            val barW = (width - h * 1.3f - 2f) * unit
             val barH = BADGE_BAR_HEIGHT * unit
             val track = Rect(slotCenter.x - barW / 2, slotCenter.y - barH / 2, slotCenter.x + barW / 2, slotCenter.y + barH / 2)
             drawPill(images, track, GamePalette.ink, alpha = 0.22f)

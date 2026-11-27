@@ -52,18 +52,21 @@ class PremiumStore(
 
     var isPremium: Boolean by mutableStateOf(devForcePremium || storeOwned || serverGranted)
         private set
-    var paywallOpen: Boolean by mutableStateOf(false)
+    /** DEBUG 전용 — Play 계정이 없는 에뮬레이터에서 스토어 준비·표시 가격을 주입해 결제 직전 출생연도 확인 흐름을 점검한다(adb shell setprop debug.gugu.store_price ₩4,400) */
+    private val debugStorePrice: String? = DevProps.get("debug.gugu.store_price")
     /** 스토어 표시 가격 — 상품을 불러오기 전에는 null (화면은 가격 자리를 비우거나 로딩 표시, iOS 와 같다).
      *  고정 원화 폴백을 두면 해외에서 상품을 불러오기 전 원화가 보인다 */
-    var price: String? by mutableStateOf(null)
+    var price: String? by mutableStateOf(debugStorePrice)
         private set
     /** 현재 스토어 가격이 ¥500(ワンコイン)인가 — 상품을 받기 전에는 false (기본 문구를 쓴다, iOS 와 같다) */
     var isOneCoinPrice: Boolean by mutableStateOf(false)
         private set
+    /** DEBUG 전용 — 에뮬레이터에서 한국 광고 토글을 확인하려고 결제 국가를 주입한다(adb shell setprop debug.gugu.storefront KR) */
+    private val debugStorefront: String? = DevProps.get("debug.gugu.storefront")
     /** Play 결제 국가(ISO 3166-1 alpha-2, 예: "KR") — 광고 알림 토글 노출 판정(PromoVisibility)에 쓴다. 모르면 null */
-    var billingCountry: String? by mutableStateOf(null)
+    var billingCountry: String? by mutableStateOf(debugStorefront)
         private set
-    var storeReady: Boolean by mutableStateOf(false)
+    var storeReady: Boolean by mutableStateOf(debugStorePrice != null)
         private set
 
     private var productDetails: ProductDetails? = null
@@ -91,7 +94,7 @@ class PremiumStore(
     init {
         premiumSource = if (storeOwned) "local_flag" else if (serverGranted) "server_flag" else "none"
         Log.i(TAG, "시작 판정 isPremium=$isPremium source=$premiumSource")
-        if (!devForcePremium) connect()
+        if (!devForcePremium && debugStorePrice == null) connect()
     }
 
     private fun connect() {
@@ -163,6 +166,7 @@ class PremiumStore(
 
     /** Play 결제 국가 조회 — iOS Storefront.countryCode 대응. 실패하면 null 로 두어 광고 토글을 숨긴다(알 수 없으면 숨김) */
     private fun queryBillingCountry() {
+        if (debugStorefront != null) return
         billing.getBillingConfigAsync(GetBillingConfigParams.newBuilder().build()) { result, config ->
             main.post {
                 if (result.responseCode == BillingClient.BillingResponseCode.OK && config != null) {
@@ -204,7 +208,11 @@ class PremiumStore(
     }
 
     fun purchase(activity: Activity, onResult: (PurchaseResult) -> Unit) {
-        val details = productDetails ?: run { onResult(PurchaseResult.ERROR); return }
+        val details = productDetails ?: run {
+            Log.i(TAG, "purchase() 호출됨 — productDetails 없음 (storeReady=$storeReady, debugStorePrice=$debugStorePrice)")
+            onResult(PurchaseResult.ERROR)
+            return
+        }
         pendingResult = onResult
         val params = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(
@@ -320,17 +328,5 @@ class PremiumStore(
     private fun updatePremium() {
         isPremium = devForcePremium || storeOwned || serverGranted
         premiumSource = if (storeOwned) storeSource else if (serverGranted) "server" else "none"
-    }
-
-    fun openPaywall() { paywallOpen = true }
-    fun closePaywall() { paywallOpen = false }
-
-    fun isPremiumMode(mode: GameMode): Boolean = PremiumConfig.isPremiumMode(mode)
-
-    /** 프리미엄 모드 접근 게이트 — 미보유 시 페이월을 열고 false 반환 */
-    fun gate(mode: GameMode): Boolean {
-        if (!PremiumConfig.isPremiumMode(mode) || isPremium) return true
-        openPaywall()
-        return false
     }
 }

@@ -208,7 +208,7 @@ final class StairsEngineTests: XCTestCase {
         XCTAssertNil(store.rewards.missionLog)   // 오늘의 미션에도 안 쌓임
         XCTAssertGreaterThan(engine.session.stars, 0)
         XCTAssertEqual(PauseLayout.message(starsThisRound: engine.session.stars),
-                       "지금 나가면 이번 판 별 \(engine.session.stars)개와\n기록이 사라져요")
+                       "지금 나가면 이번 판 코인 \(engine.session.stars)개와\n기록이 사라져요")
         XCTAssertEqual(PauseLayout.message(starsThisRound: 0), "지금 나가면 이번 판 기록이 사라져요")
     }
 
@@ -270,5 +270,29 @@ final class StairsEngineTests: XCTestCase {
         XCTAssertEqual(engine.answerRecords.map(\.correct), [true, false])
         XCTAssertEqual(engine.roundDurationMs, Int((engine.session.clock.elapsed * 1000).rounded()))
         XCTAssertGreaterThan(engine.roundDurationMs, 0)
+    }
+
+    // MARK: - 문제 판 최악값 (spec-u13 ①)
+
+    /// 문제 판에 나올 수 있는 문제는 2~19단 × 1~19 — 가장 긴 문제 글은 "19 × 19", 공개 식은 "19 × 19 = 361"
+    func testBoardWorstCaseTexts() {
+        let problems = StairsEngine.boardProblems
+        XCTAssertEqual(problems.count, 18 * 19)
+        let texts = problems.map(StairsEngine.problemText)
+        let reveals = problems.map(StairsEngine.revealText)
+        XCTAssertEqual(texts.map(\.count).max(), "19 × 19".count)
+        XCTAssertEqual(reveals.map(\.count).max(), "19 × 19 = 361".count)
+        XCTAssertTrue(texts.contains("19 × 19") && reveals.contains("19 × 19 = 361"))
+    }
+
+    /// 판 글 칸(885)에 6개 언어 글꼴로 모든 문제(정답 뒤 통통 1.12배까지)·공개 식이 한 줄로 든다 — 줄이지 않는다
+    func testBoardWorstCaseFitsInEveryLanguage() {
+        let problems = StairsEngine.boardProblems
+        for language in AppLanguage.allCases {
+            let problem = CanvasText.widest(problems.map(StairsEngine.problemText), size: StairsBoard.problemFontSize, language: language)
+            XCTAssertLessThanOrEqual(problem.width * (1 + StairsBoard.pulse), StairsBoard.textWidth, "\(language) \(problem.text)")
+            let reveal = CanvasText.widest(problems.map(StairsEngine.revealText), size: StairsBoard.revealFontSize, language: language)
+            XCTAssertLessThanOrEqual(reveal.width, StairsBoard.textWidth, "\(language) \(reveal.text)")
+        }
     }
 }

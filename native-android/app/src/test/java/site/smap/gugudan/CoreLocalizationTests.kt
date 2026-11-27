@@ -2,6 +2,11 @@ package site.smap.gugudan
 
 import org.junit.Test
 import site.smap.gugudan.core.*
+import site.smap.gugudan.core.games.Mission
+import site.smap.gugudan.core.games.MissionKind
+import site.smap.gugudan.core.games.MissionText
+import site.smap.gugudan.core.guardian.ReportHeadline
+import site.smap.gugudan.features.games.shared.PauseLayout
 import site.smap.gugudan.services.GuardianDenial
 import site.smap.gugudan.services.PermissionDenial
 import site.smap.gugudan.services.PushApi
@@ -113,13 +118,62 @@ class CoreLocalizationTests {
         assertEquals("きょうの もくひょうまで あと 3もん！", ja.plural(id, 3, 3))
     }
 
-    @Test fun weeklyParentTipPerLanguage() {
-        val today = "2026-09-29"
-        val missed = WeeklyReport.build(listOf(DayLogEntry(today, correct = 5, wrong = 2, msSum = 1, misses = mapOf("7x8" to 2))), today)
-        assertEquals("자주 헷갈리는 문제는 7 × 8이에요. 7단 표를 소리 내어 함께 외워 보세요.", missed.parentTip(ko))
-        // 한국어 서술격 조사는 붙지 않고 식만
-        assertEquals("The trickiest one this week is 7 × 8. Try saying the 7 times table out loud together.", missed.parentTip(en))
-        assertEquals("よく間違える問題は 7 × 8 です。7の段を声に出して一緒に覚えてみましょう。", missed.parentTip(ja))
+    /** 보호자 리포트 한마디 — 단 숫자가 번역문 안 자리에 맞게 들어간다(약한 단 둘이면 첫째가 권하는 단) */
+    @Test fun guardianHeadlineSentencesPerLanguage() {
+        val hi = TestStrings(AppLanguage.HI)
+        val vi = TestStrings(AppLanguage.VI)
+        val id = TestStrings(AppLanguage.ID)
+        val weakTwo = ReportHeadline.Weak(first = 7, second = 8)
+        assertEquals("7단·8단이 약해요. 오늘은 7단 「표 보고 외우기」부터 권해요.", weakTwo.text(ko))
+        assertEquals("Tables 7 and 8 need work. Today, start table 7 with “Look & learn”.", weakTwo.text(en))
+        assertEquals("7のだんと 8のだんが にがてです。きょうは 7のだん「ひょうを 見て おぼえる」から はじめましょう。", weakTwo.text(ja))
+        assertEquals("7 और 8 के पहाड़े कमज़ोर हैं। आज 7 के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।", weakTwo.text(hi))
+        assertEquals("Bảng nhân 7 và 8 còn yếu. Hôm nay hãy bắt đầu bảng nhân 7 với “Xem bảng và học thuộc”.", weakTwo.text(vi))
+        assertEquals("Perkalian 7 dan 8 masih lemah. Hari ini mulai perkalian 7 dengan “Lihat tabel & hafalkan”.", weakTwo.text(id))
+
+        val keepGoing = ReportHeadline.KeepGoing(next = 5)
+        assertEquals("약한 단은 없어요. 오늘은 5단을 연습해 보세요.", keepGoing.text(ko))
+        assertEquals("No weak tables. Today, practice table 5.", keepGoing.text(en))
+        assertEquals("にがてな だんは ありません。きょうは 5のだんを れんしゅうしましょう。", keepGoing.text(ja))
+        assertEquals("कोई पहाड़ा कमज़ोर नहीं है। आज 5 का पहाड़ा अभ्यास करें।", keepGoing.text(hi))
+        assertEquals("Không có bảng nhân nào còn yếu. Hôm nay hãy luyện bảng nhân 5.", keepGoing.text(vi))
+        assertEquals("Tidak ada perkalian yang lemah. Hari ini latih perkalian 5.", keepGoing.text(id))
+
+        // 나머지 3경우(NoRecord · Weak(1개) · AllStrong)도 ko·en·ja 문장 + 6개 언어 번역 누락·한글 누출 없음을 확인 (6-1 감사)
+        assertEquals("최근 2주 동안 기록이 없어요. 아이와 함께 한 판 해 보세요.", ReportHeadline.NoRecord.text(ko))
+        assertEquals("No records in the last 2 weeks. Try a round together with your child.", ReportHeadline.NoRecord.text(en))
+        assertEquals("さいきん 2週間の きろくが ありません。お子さんと いっしょに 1かい やってみましょう。", ReportHeadline.NoRecord.text(ja))
+
+        val weakOne = ReportHeadline.Weak(first = 7, second = null)
+        assertEquals("7단이 약해요. 오늘은 7단 「표 보고 외우기」부터 권해요.", weakOne.text(ko))
+        assertEquals("Table 7 needs work. Today, start table 7 with “Look & learn”.", weakOne.text(en))
+        assertEquals("7のだんが にがてです。きょうは 7のだん「ひょうを 見て おぼえる」から はじめましょう。", weakOne.text(ja))
+
+        assertEquals("모든 단을 잘해요! 섞어서 60초 챌린지에 도전해 보세요.", ReportHeadline.AllStrong.text(ko))
+        assertEquals("Great at every table! Try the 60-Second Challenge with mixed tables.", ReportHeadline.AllStrong.text(en))
+        assertEquals("どの だんも よく できています！ミックスで 60びょうチャレンジに ちょうせんしてみましょう。", ReportHeadline.AllStrong.text(ja))
+
+        val allFive = listOf(ReportHeadline.NoRecord, weakOne, weakTwo, keepGoing, ReportHeadline.AllStrong)
+        for (headline in allFive) {
+            for ((lang, strings) in listOf(
+                AppLanguage.EN to en, AppLanguage.JA to ja, AppLanguage.HI to hi, AppLanguage.VI to vi, AppLanguage.ID to id,
+            )) {
+                val text = headline.text(strings)
+                assertTrue(text.isNotBlank(), "$lang $headline 비어 있음")
+                assertFalse(hangul.containsMatchIn(text), "$lang $headline 한글 누출: $text")
+            }
+        }
+    }
+
+    /** 테마 이름 — 낮·밤·기기 따라 (저장값 light·dark·system 은 그대로) */
+    @Test fun themeLabelsPerLanguage() {
+        val hi = TestStrings(AppLanguage.HI)
+        val vi = TestStrings(AppLanguage.VI)
+        val id = TestStrings(AppLanguage.ID)
+        val labels = { t: Theme -> listOf(ko, en, ja, hi, vi, id).map { it.get(ThemeStore.labelRes(t)) } }
+        assertEquals(listOf("낮", "Day", "ひる", "दिन", "Ngày", "Siang"), labels(Theme.LIGHT))
+        assertEquals(listOf("밤", "Night", "よる", "रात", "Đêm", "Malam"), labels(Theme.DARK))
+        assertEquals(listOf("기기 따라", "Match device", "端末と おなじ", "डिवाइस के अनुसार", "Theo thiết bị", "Ikuti perangkat"), labels(Theme.SYSTEM))
     }
 
     @Test fun reminderMessagesPerLanguage() {
@@ -177,5 +231,34 @@ class CoreLocalizationTests {
         assertEquals("https://gugu.aiagnt.kr/terms", PremiumConfig.Legal.url("terms", AppLanguage.KO))
         assertEquals("https://gugu.aiagnt.kr/en/privacy", PremiumConfig.Legal.url("privacy", AppLanguage.EN))
         assertEquals("https://gugu.aiagnt.kr/ja/delete-account", PremiumConfig.Legal.url("delete-account", AppLanguage.JA))
+    }
+
+    /** 화폐 문구(재디자인 U10) — 미션 "코인 N개 모으기"와 일시정지 창이 6개 언어의 코인 낱말로 나오고 다듬은 번역이 반영된다 */
+    @Test fun coinMissionAndPauseTextPerLanguage() {
+        val hi = TestStrings(AppLanguage.HI)
+        val vi = TestStrings(AppLanguage.VI)
+        val id = TestStrings(AppLanguage.ID)
+        val mission = Mission(MissionKind.STARS_EARNED, 15)
+        assertEquals("게임에서 코인 15개 모으기", MissionText.title(ko, mission))
+        assertEquals("Collect 15 coins in games", MissionText.title(en, mission))
+        assertEquals("ゲームで コインを 15こ あつめよう", MissionText.title(ja, mission))
+        assertEquals("गेम में 15 सिक्के जमा करें", MissionText.title(hi, mission))
+        assertEquals("Thu 15 xu trong trò chơi", MissionText.title(vi, mission))
+        assertEquals("Kumpulkan 15 koin di permainan", MissionText.title(id, mission))
+
+        assertEquals("지금 나가면 이번 판 코인 1개와\n기록이 사라져요", PauseLayout.message(ko, starsThisRound = 1))
+        assertEquals("Leaving now loses 1 coin\nand this round's record", PauseLayout.message(en, starsThisRound = 1))
+        assertEquals("いま やめると コイン 1こと\nきろくが きえるよ", PauseLayout.message(ja, starsThisRound = 1))
+        assertEquals("अभी छोड़ा तो 1 सिक्का\nऔर रिकॉर्ड मिट जाएगा", PauseLayout.message(hi, starsThisRound = 1))
+        assertEquals("Thoát bây giờ sẽ mất 1 xu\nvà kết quả ván này", PauseLayout.message(vi, starsThisRound = 1))
+        assertEquals("Keluar sekarang, 1 koin\ndan catatan ronde ini hilang", PauseLayout.message(id, starsThisRound = 1))
+
+        // U10 에서 다듬은 번역 확인 (en Look & learn / Clear the clouds / Here today!, ja, vi, hi)
+        assertEquals("Look & learn", en.get(R.string.table_listen))
+        assertEquals("Clear the clouds", en.get(R.string.chase_the_clouds))
+        assertEquals("Here today!", en.get(R.string.today_here))
+        assertEquals("きょうは ここ！", ja.get(R.string.today_here))
+        assertEquals("Trộn bảng, ôn đều mọi bảng", vi.get(R.string.mixed_all_tables_evenly))
+        assertEquals("अभिभावक को बुलाने के लिए दबाएँ", hi.get(R.string.tap_to_call_a_grown_up))
     }
 }

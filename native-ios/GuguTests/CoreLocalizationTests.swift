@@ -76,4 +76,79 @@ final class CoreLocalizationTests: XCTestCase {
         let tip = String(localized: "\(7)씩 \(3)번 더해 봐요")
         XCTAssertEqual(tip, expected(ko: "7씩 3번 더해 봐요", en: "Try adding 7, 3 times", ja: "7を 3回 たしてみよう", hi: "7 को 3 बार जोड़कर देखें", vi: "Thử cộng 7, 3 lần nhé", id: "Coba tambahkan 7 sebanyak 3 kali"))
     }
+
+    /// 보호자 리포트 한마디 — 단 숫자가 번역문 안 자리에 맞게 들어간다(약한 단 둘이면 첫째가 권하는 단)
+    func testGuardianHeadlineSentences() {
+        XCTAssertEqual(ReportHeadline.weak(first: 7, second: 8).text, expected(
+            ko: "7단·8단이 약해요. 오늘은 7단 「표 보고 외우기」부터 권해요.",
+            en: "Tables 7 and 8 need work. Today, start table 7 with “Look & learn”.",
+            ja: "7のだんと 8のだんが にがてです。きょうは 7のだん「ひょうを 見て おぼえる」から はじめましょう。",
+            hi: "7 और 8 के पहाड़े कमज़ोर हैं। आज 7 के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।",
+            vi: "Bảng nhân 7 và 8 còn yếu. Hôm nay hãy bắt đầu bảng nhân 7 với “Xem bảng và học thuộc”.",
+            id: "Perkalian 7 dan 8 masih lemah. Hari ini mulai perkalian 7 dengan “Lihat tabel & hafalkan”."))
+        XCTAssertEqual(ReportHeadline.keepGoing(next: 5).text, expected(
+            ko: "약한 단은 없어요. 오늘은 5단을 연습해 보세요.",
+            en: "No weak tables. Today, practice table 5.",
+            ja: "にがてな だんは ありません。きょうは 5のだんを れんしゅうしましょう。",
+            hi: "कोई पहाड़ा कमज़ोर नहीं है। आज 5 का पहाड़ा अभ्यास करें।",
+            vi: "Không có bảng nhân nào còn yếu. Hôm nay hãy luyện bảng nhân 5.",
+            id: "Tidak ada perkalian yang lemah. Hari ini latih perkalian 5."))
+    }
+
+    /// 한마디 나머지 3경우(기록 없음·약한 단 하나·모두 잘함) — 위와 합쳐 5경우 모두 언어마다 확인한다(계획서 6-1)
+    func testGuardianHeadlineRemainingCases() {
+        XCTAssertEqual(ReportHeadline.noRecord.text, expected(
+            ko: "최근 2주 동안 기록이 없어요. 아이와 함께 한 판 해 보세요.",
+            en: "No records in the last 2 weeks. Try a round together with your child.",
+            ja: "さいきん 2週間の きろくが ありません。お子さんと いっしょに 1かい やってみましょう。",
+            hi: "पिछले 2 हफ़्तों में कोई रिकॉर्ड नहीं है। बच्चे के साथ एक राउंड खेलकर देखें।",
+            vi: "Chưa có kết quả trong 2 tuần gần đây. Hãy cùng bé chơi một lượt nhé.",
+            id: "Belum ada catatan dalam 2 minggu terakhir. Coba main satu ronde bersama anak."))
+        XCTAssertEqual(ReportHeadline.weak(first: 6, second: nil).text, expected(
+            ko: "6단이 약해요. 오늘은 6단 「표 보고 외우기」부터 권해요.",
+            en: "Table 6 needs work. Today, start table 6 with “Look & learn”.",
+            ja: "6のだんが にがてです。きょうは 6のだん「ひょうを 見て おぼえる」から はじめましょう。",
+            hi: "6 का पहाड़ा कमज़ोर है। आज 6 के पहाड़े से “पहाड़ा देखकर याद करें” शुरू करें।",
+            vi: "Bảng nhân 6 còn yếu. Hôm nay hãy bắt đầu bảng nhân 6 với “Xem bảng và học thuộc”.",
+            id: "Perkalian 6 masih lemah. Hari ini mulai perkalian 6 dengan “Lihat tabel & hafalkan”."))
+        XCTAssertEqual(ReportHeadline.allStrong.text, expected(
+            ko: "모든 단을 잘해요! 섞어서 60초 챌린지에 도전해 보세요.",
+            en: "Great at every table! Try the 60-Second Challenge with mixed tables.",
+            ja: "どの だんも よく できています！ミックスで 60びょうチャレンジに ちょうせんしてみましょう。",
+            hi: "सभी पहाड़े बढ़िया! मिलाकर 60 सेकंड की चुनौती आज़माएँ।",
+            vi: "Giỏi tất cả các bảng nhân! Hãy thử Thử thách 60 giây với bảng trộn.",
+            id: "Semua perkalian sudah bagus! Coba Tantangan 60 Detik dengan campuran."))
+    }
+
+    /// 화폐 문구(재디자인 U10) — 미션 "코인 N개 모으기"와 일시정지 창이 앱 언어의 코인 낱말로 나온다
+    func testCoinMissionAndPauseText() {
+        XCTAssertEqual(Mission(kind: .starsEarned, target: 15).title, expected(
+            ko: "게임에서 코인 15개 모으기", en: "Collect 15 coins in games", ja: "ゲームで コインを 15こ あつめよう",
+            hi: "गेम में 15 सिक्के जमा करें", vi: "Thu 15 xu trong trò chơi", id: "Kumpulkan 15 koin di permainan"))
+        XCTAssertEqual(PauseLayout.message(starsThisRound: 1), expected(
+            ko: "지금 나가면 이번 판 코인 1개와\n기록이 사라져요", en: "Leaving now loses 1 coin\nand this round's record",
+            ja: "いま やめると コイン 1こと\nきろくが きえるよ", hi: "अभी छोड़ा तो 1 सिक्का\nऔर रिकॉर्ड मिट जाएगा",
+            vi: "Thoát bây giờ sẽ mất 1 xu\nvà kết quả ván này", id: "Keluar sekarang, 1 koin\ndan catatan ronde ini hilang"))
+    }
+
+    /// 테마 이름 — 낮·밤·기기 따라 (저장값 light·dark·system 은 그대로)
+    func testThemeLabels() {
+        XCTAssertEqual(ThemeStore.label(.light), expected(ko: "낮", en: "Day", ja: "ひる", hi: "दिन", vi: "Ngày", id: "Siang"))
+        XCTAssertEqual(ThemeStore.label(.dark), expected(ko: "밤", en: "Night", ja: "よる", hi: "रात", vi: "Đêm", id: "Malam"))
+        XCTAssertEqual(ThemeStore.label(.system), expected(ko: "기기 따라", en: "Match device", ja: "端末と おなじ", hi: "डिवाइस के अनुसार", vi: "Theo thiết bị", id: "Ikuti perangkat"))
+    }
+
+    /// 잠김 카드 둘째 줄 — 한국어는 모드 이름에 은/는을 붙이고(계획서 6-1), 다른 언어는 이름을 그대로 넣는다
+    func testKidLockedLine() {
+        XCTAssertEqual(KidLockedCard.lockedLine(.missing), expected(ko: "빈칸 추리는 잠겨 있어요.", en: "Missing Number is locked.",
+                                                                    ja: "\(Modes.def(.missing).name)は ロックされて いるよ。",
+                                                                    hi: "\(Modes.def(.missing).name) बंद है।",
+                                                                    vi: "\(Modes.def(.missing).name) đang bị khóa.",
+                                                                    id: "\(Modes.def(.missing).name) sedang terkunci."))
+        if AppLanguage.current == .ko {
+            XCTAssertEqual(KidLockedCard.lockedLine(.truefalse), "OX 퀴즈는 잠겨 있어요.")
+            XCTAssertEqual(KidLockedCard.lockedLine(.challenge), "60초 챌린지는 잠겨 있어요.")
+            XCTAssertEqual(KidLockedCard.lockedLine(.survival), "서바이벌은 잠겨 있어요.")
+        }
+    }
 }

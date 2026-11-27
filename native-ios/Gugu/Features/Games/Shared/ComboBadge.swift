@@ -76,7 +76,7 @@ struct ComboBadgeView: View {
                     .scaledToFit()
                     .frame(width: s, height: s)
                 Text(verbatim: "×\(state.streak)")
-                    .font(.suiteNum(.extrabold, 62 * unit))
+                    .font(.board(.extrabold, 62 * unit))   // 불꽃 원 안 글 — 판 그림처럼 설계 크기
                     .foregroundStyle(GamePalette.ink)
                     .offset(y: -Self.circleCenterY * s)
             }

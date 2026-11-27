@@ -16,14 +16,6 @@ struct CoachHint: Equatable {
 enum Hints {
     static let roadmapTables = [2, 5, 3, 4, 6, 9, 7, 8] + Array(10...Problems.maxTable)
 
-    /// 다음에 배울 단 — 로드맵 순서에서 아직 별이 없는 첫 단.
-    /// 모든 단에 별이 있으면 별이 가장 적은 단(동률이면 로드맵 순), 전부 3개면 nil.
-    static func nextRoadmapTable(_ mastery: [Int: TableMastery]) -> Int? {
-        let stars = roadmapTables.map { mastery[$0]?.stars ?? 0 }
-        guard let fewest = stars.min(), fewest < 3 else { return nil }
-        return roadmapTables[stars.firstIndex(of: fewest)!]
-    }
-
     /// a × b 에 맞는 암산 전략.
     /// 1·2를 곱하는 문제는 단과 상관없이 더 쉬운 방법(그대로/순서 바꿔 두 번 더하기)을 먼저 쓴다.
     static func coach(a: Int, b: Int) -> CoachHint {

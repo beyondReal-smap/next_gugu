@@ -76,6 +76,77 @@ final class PushTests: XCTestCase {
         XCTAssertEqual(PushRoute.allCases.count, 6, "이동을 더하면 이 표에도 더할 것")
     }
 
+    /// 알림 이동을 Router 에 적용한 결과 — 아이 화면에서 받으면 탭으로 가거나 3초 문이 뜨고,
+    /// 보호자 화면이 열려 있으면 탭 이동은 덮개를 닫고, 보호자 이동은 다시 묻지 않고 그 쪽으로 바꾼다
+    @MainActor
+    func testFollowRouteFromKidScreenAndOpenGuardian() {
+        func router(tab: AppTab, guardianOpen: Bool) -> Router {
+            let r = Router()
+            r.tab = tab
+            if guardianOpen {
+                r.send(.tapKey)
+                r.send(.holdCompleted)
+                XCTAssertEqual(r.guardian, .open(.report))
+            }
+            return r
+        }
+
+        let kid: [(PushRoute, Bool, AppTab, GuardianStep)] = [
+            (.home, false, .home, .idle),
+            (.learn, false, .map, .idle),
+            (.profile, false, .treasure, .holding(.report)),
+            (.profileReport, false, .treasure, .holding(.report)),
+            (.settingsNotifications, false, .treasure, .holding(.settings(focus: .notifications))),
+            (.paywall, false, .treasure, .holding(.paywall)),
+            (.paywall, true, .home, .idle),
+        ]
+        for (route, premium, tab, step) in kid {
+            let r = router(tab: .treasure, guardianOpen: false)
+            r.follow(route, isPremium: premium)
+            XCTAssertEqual(r.tab, tab, "\(route) premium=\(premium)")
+            XCTAssertEqual(r.guardian, step, "\(route) premium=\(premium)")
+        }
+
+        let open: [(PushRoute, AppTab, GuardianStep)] = [
+            (.home, .home, .idle),
+            (.learn, .map, .idle),
+            (.profileReport, .treasure, .open(.report)),
+            (.settingsNotifications, .treasure, .open(.settings(focus: .notifications))),
+            (.paywall, .treasure, .open(.paywall)),
+        ]
+        for (route, tab, step) in open {
+            let r = router(tab: .treasure, guardianOpen: true)
+            r.follow(route, isPremium: false)
+            XCTAssertEqual(r.tab, tab, "\(route)")
+            XCTAssertEqual(r.guardian, step, "\(route)")
+        }
+    }
+
+    /// 섬 시트는 지도 탭에서 열리고, 알림 이동은 떠 있는 섬 시트를 먼저 닫는다(계획서 2-9 — 시트 위에는 루트의 문 카드가 보이지 않는다)
+    func testFollowRouteClosesIslandSheet() {
+        let r = Router()
+        r.openIsland(.table(7))
+        XCTAssertEqual(r.tab, .map)
+        XCTAssertEqual(r.islandSheet, .table(7))
+
+        r.follow(.profileReport, isPremium: false)
+        XCTAssertNil(r.islandSheet)
+        XCTAssertEqual(r.tab, .map, "보호자 대상은 탭을 바꾸지 않는다")
+        XCTAssertEqual(r.guardian, .holding(.report))
+
+        r.send(.dismiss)
+        r.openIsland(.table(15))
+        r.follow(.home, isPremium: true)
+        XCTAssertNil(r.islandSheet)
+        XCTAssertEqual(r.tab, .home)
+        XCTAssertEqual(r.guardian, .idle)
+
+        r.openIsland(.mixed)
+        r.follow(.paywall, isPremium: false)
+        XCTAssertNil(r.islandSheet)
+        XCTAssertEqual(r.guardian, .holding(.paywall))
+    }
+
     func testRouteParseUnknownGoesHome() {
         XCTAssertEqual(PushRoute.parse(nil), .home)
         XCTAssertEqual(PushRoute.parse(""), .home)

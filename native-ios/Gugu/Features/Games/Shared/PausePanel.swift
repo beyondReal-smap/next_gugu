@@ -18,10 +18,10 @@ enum PauseLayout {
         viewport.rect(center: viewport.safeTop(x: buttonX, y: hudRowY), designSize: CGSize(width: buttonSize, height: buttonSize))
     }
 
-    /// 창 문구 — 이번 판에 받은 별이 있으면 별 수도
+    /// 창 문구 — 이번 판에 받은 코인이 있으면 코인 수도
     static func message(starsThisRound stars: Int) -> String {
         stars > 0
-            ? String(localized: "지금 나가면 이번 판 별 \(stars)개와\n기록이 사라져요")
+            ? String(localized: "지금 나가면 이번 판 코인 \(stars)개와\n기록이 사라져요")
             : String(localized: "지금 나가면 이번 판 기록이 사라져요")
     }
 }
@@ -65,41 +65,38 @@ struct PausePanelView: View {
 
     var body: some View {
         let u = viewport.unit
-        let cardCenter = viewport.screenCenter(x: 0, y: 60)
         ZStack {
             Color.black.opacity(0.6)
                 .contentShape(Rectangle())
                 .onTapGesture {}   // 뒤 게임 입력 막기
-            ZStack {
-                // 아래 입술(72px)에 [메뉴로 나가기]가 걸리지 않게 860 높이
-                JellyBackground(color: GamePalette.card, pointsPerPixel: u)
-                Text("잠깐 쉬는 중")
-                    .font(.suite(.extrabold, 88 * u))
+            // 아래 입술(72px)에 [메뉴로 나가기]가 걸리지 않게 860 높이. 글이 감기면(ja 제목 등) 창이 길어진다
+            DesignColumn(size: viewport.px(CGSize(width: 880, height: 860))) {
+                WordWrappedText(String(localized: "잠깐 쉬는 중"))
+                    .font(.board(.extrabold, 88 * u))
                     .foregroundStyle(GamePalette.text)
-                    .offset(y: -300 * u)
-                Text(PauseLayout.message(starsThisRound: starsThisRound))
-                    .font(.suite(.extrabold, 46 * u))
+                    .multilineTextAlignment(.center)
+                    .designSlot(y: 300 * u, width: 760 * u)
+                WordWrappedText(PauseLayout.message(starsThisRound: starsThisRound))
+                    .font(.board(.extrabold, 46 * u))
                     .foregroundStyle(GamePalette.gold)
                     .multilineTextAlignment(.center)
-                    .frame(width: 820 * u, height: 140 * u)
-                    .offset(y: -155 * u)
+                    .designSlot(y: 155 * u, width: 820 * u)
                 JellyButton(title: String(localized: "계속 하기"), color: GamePalette.correct, textColor: GamePalette.background,
-                            fontSize: 84, jellyScale: 0.9, unit: u, action: onResume)
-                    .frame(width: 760 * u, height: 200 * u)
-                    .offset(y: 50 * u)
+                            fontSize: 84, jellyScale: 0.9, minHeight: 200, unit: u, action: onResume)
+                    .designSlot(y: -50 * u, width: 760 * u)
                 JellyButton(title: String(localized: "메뉴로 나가기"), color: GamePalette.quit, textColor: GamePalette.ink,
-                            fontSize: 56, jellyScale: 0.7, unit: u, action: onQuit)
-                    .frame(width: 760 * u, height: 150 * u)
-                    .offset(y: 280 * u)
+                            fontSize: 56, jellyScale: 0.7, minHeight: 150, unit: u, action: onQuit)
+                    .designSlot(y: -280 * u, width: 760 * u)
             }
-            .frame(width: 880 * u, height: 860 * u)
-            .position(cardCenter)
+            .background { JellyBackground(color: GamePalette.card, pointsPerPixel: u) }
+            .position(viewport.screenCenter(x: 0, y: 60))
         }
         .frame(width: viewport.size.width, height: viewport.size.height)
     }
 }
 
-/// 둥근 젤리 버튼(Unity JellyUi.MakeButton): 젤리 판 + 가운데 글자(입술만큼 위로)
+/// 둥근 젤리 버튼(Unity JellyUi.MakeButton): 젤리 판 + 가운데 글자(입술만큼 위로).
+/// 글이 한 줄에 안 들어가면 낱말 경계에서 감기고 버튼이 그만큼 높아진다(계획서 3-0) — 폭은 부르는 쪽이 정한다
 struct JellyButton: View {
     let title: String
     let color: Color
@@ -108,27 +105,35 @@ struct JellyButton: View {
     let fontSize: CGFloat
     /// 모서리·외곽선·입술 배율(Unity JellyUi scale)
     let jellyScale: CGFloat
+    /// 한 줄일 때 높이(설계 px)
+    let minHeight: CGFloat
     let unit: CGFloat
     var enabled = true
     let action: () -> Void
 
+    /// 글 둘레 여백(원본 px × 배율) — 위·아래 차이(2 × labelLift)만큼 글이 판 가운데보다 위에 선다(입술 위 앞면 가운데)
+    private static let sideInset: CGFloat = 60
+    private static let topInset: CGFloat = 10
+
     var body: some View {
+        let k = jellyScale * unit
         Button {
             Haptics.impact(.light)
             action()
         } label: {
-            ZStack {
-                JellyBackground(color: color, pointsPerPixel: jellyScale * unit)
-                Text(title)
-                    .font(.suite(.extrabold, fontSize * unit))
-                    .foregroundStyle(textColor)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .offset(y: -JellyBackground.labelLift * jellyScale * unit)
-            }
-            .contentShape(Rectangle())
-            // 아직 누를 수 없을 때(결과 창 0.6초) Unity 버튼처럼 흐리게
-            .opacity(enabled ? 1 : 0.55)
+            WordWrappedText(title)
+                .font(.board(.extrabold, fontSize * unit))
+                .foregroundStyle(textColor)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Self.sideInset * k)
+                .padding(.top, Self.topInset * k)
+                .padding(.bottom, (Self.topInset + 2 * JellyBackground.labelLift) * k)
+                .frame(maxWidth: .infinity, minHeight: minHeight * unit)
+                .background { JellyBackground(color: color, pointsPerPixel: k) }
+                .contentShape(Rectangle())
+                // 아직 누를 수 없을 때(결과 창 0.6초) Unity 버튼처럼 흐리게
+                .opacity(enabled ? 1 : 0.55)
         }
         .buttonStyle(.plain)
         .disabled(!enabled)

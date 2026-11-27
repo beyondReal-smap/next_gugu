@@ -22,8 +22,13 @@ class TestStrings(private val language: AppLanguage = AppLanguage.KO) : Strings 
     override fun plural(id: Int, count: Int, vararg args: Any): String {
         val name = names(R.plurals::class.java)[id] ?: error("R.plurals 에 없는 ID: $id")
         val forms = (table(language).plurals[name] ?: table(null).plurals[name]) ?: error("복수형 없음: $name")
-        // 영어만 one/other, 한국어·일본어는 other 하나
-        val quantity = if (language == AppLanguage.EN && count == 1 && "one" in forms) "one" else "other"
+        // 영어(1)·힌디어(0·1)는 one/other, 나머지(ko·ja·vi·id)는 other 하나 (CLDR 복수형 규칙)
+        val isOne = when (language) {
+            AppLanguage.EN -> count == 1
+            AppLanguage.HI -> count == 0 || count == 1
+            else -> false
+        }
+        val quantity = if (isOne && "one" in forms) "one" else "other"
         return String.format(locale, forms.getValue(quantity), *args)
     }
 

@@ -394,4 +394,26 @@ final class MonsterEngineTests: XCTestCase {
         XCTAssertEqual(engine.roundDurationMs, Int((engine.session.clock.elapsed * 1000).rounded()))
         XCTAssertGreaterThan(engine.roundDurationMs, 0)
     }
+
+    // MARK: - 문제 판 최악값 (spec-u13 ①)
+
+    /// 문제 판 글 — 목표 최댓값 81, 가장 긴 문제는 "9 × ? = 81" 꼴, 공개·고른 식은 "9 × 9 = 81" 꼴(카드 1~9 라 곱은 두 자리까지)
+    func testBoardWorstCaseTexts() {
+        let texts = MonsterEngine.boardTexts
+        XCTAssertEqual(texts.problems.map(\.count).max(), "9 × ? = 81".count)
+        XCTAssertEqual(texts.equations.map(\.count).max(), "9 × 9 = 81".count)
+        XCTAssertTrue(texts.problems.contains("9 × ? = 81") && texts.problems.contains("? × ? = 81"))
+        XCTAssertTrue(texts.equations.contains("9 × 9 = 81"))
+    }
+
+    /// 판 글 칸(765)에 6개 언어 글꼴로 모든 문제·식이 든다 — 윗줄(132, 통통 1.12배까지)·아랫줄(54). 줄이지 않는다
+    func testBoardWorstCaseFitsInEveryLanguage() {
+        let texts = MonsterEngine.boardTexts
+        for language in AppLanguage.allCases {
+            let top = CanvasText.widest(texts.problems + texts.equations, size: MonsterBoard.problemFontSize, language: language)
+            XCTAssertLessThanOrEqual(top.width * (1 + MonsterBoard.pulse), MonsterBoard.textWidth, "\(language) \(top.text)")
+            let sub = CanvasText.widest(texts.equations, size: MonsterBoard.subFontSize, language: language)
+            XCTAssertLessThanOrEqual(sub.width, MonsterBoard.textWidth, "\(language) \(sub.text)")
+        }
+    }
 }

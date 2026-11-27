@@ -35,6 +35,8 @@ final class StairsEngine {
         static let cloud = (x: CGFloat(-56), width: CGFloat(224))
         static let chest = (x: CGFloat(182), width: CGFloat(220))
         static let coin = (x: CGFloat(416), width: CGFloat(220))
+        /// 배지 사이(설계 px) — 위 자리들의 간격(14~16)과 같게, 배지 줄(HudBadgeRow)이 이 간격으로 놓는다
+        static let gap: CGFloat = 14
     }
 
     /// 단마다 발판 색을 바꿔 "새 단에 올라왔다"를 눈으로 알게 한다(2단부터 8색 반복)
@@ -153,10 +155,17 @@ final class StairsEngine {
     /// 문제 판 글자 — 오답 공개 중이면 정답 식
     var problemText: String {
         if session.clock.isRevealing, let wrong = lastWrong {
-            return "\(wrong.problem.a) × \(wrong.problem.b) = \(wrong.problem.a * wrong.problem.b)"
+            return Self.revealText(wrong.problem)
         }
-        let p = session.current.problem
-        return "\(p.a) × \(p.b)"
+        return Self.problemText(session.current.problem)
+    }
+
+    static func problemText(_ p: Problem) -> String { "\(p.a) × \(p.b)" }
+    static func revealText(_ p: Problem) -> String { "\(p.a) × \(p.b) = \(p.a * p.b)" }
+
+    /// 문제 판에 나올 수 있는 모든 문제 — 시작 단 2~19 × 꼭대기 칸(「곱하는 수」 최대 19)까지. 판 글자 최악값 후보(spec-u13 ①)
+    static var boardProblems: [Problem] {
+        StairsSession.firstTables.flatMap { a in (Problems.minB...Problems.supportedMaxB).map { Problem(a: a, b: $0) } }
     }
 
     var problemRevealing: Bool { session.clock.isRevealing && lastWrong != nil }
@@ -172,9 +181,6 @@ final class StairsEngine {
     func setViewport(_ viewport: GameViewport) {
         guard self.viewport != viewport else { return }
         self.viewport = viewport
-        #if DEBUG
-        if autoplayLeft > 0 && phase == .ready { start(trial: nil) }
-        #endif
     }
 
     /// 동작 줄이기(손쉬운 사용) — 켜면 구구 숨쉬기·점프 늘어남·기울기를 끈다. 화면이 뜰 때와 설정이 바뀔 때 알려 준다
@@ -450,9 +456,14 @@ final class StairsEngine {
         altimeter.update(dt, climbed: session.climbed, best: bestAtStart)
     }
 
-    /// 별 배지 아이콘 가운데(화면 pt) — 코인이 날아가 닿는 곳
+    /// 화면이 잰 별 배지 아이콘 자리 — 큰 글꼴로 배지가 커지거나 다음 줄로 가면 고정 자리와 달라진다(HudBadgeRow)
+    @ObservationIgnored private var measuredCoinIcon: CGPoint?
+
+    func setCoinBadgeIcon(_ point: CGPoint) { measuredCoinIcon = point }
+
+    /// 별 배지 아이콘 가운데(화면 pt) — 코인이 날아가 닿는 곳. 화면이 재기 전(첫 그리기 전·테스트)에는 기본 글꼴의 고정 자리
     private func coinBadgeIcon(_ viewport: GameViewport) -> CGPoint {
-        viewport.safeTop(x: Hud.coin.x - Hud.coin.width / 2 + HudBadgeState.height / 2, y: PauseLayout.hudRowY)
+        measuredCoinIcon ?? viewport.safeTop(x: Hud.coin.x - Hud.coin.width / 2 + HudBadgeState.height / 2, y: PauseLayout.hudRowY)
     }
 
     /// 최고 기록 깃발 가운데(월드)
@@ -499,6 +510,13 @@ final class StairsEngine {
     }
 
     #if DEBUG
+    /// 자동 정답이 켜져 있으면 시작 패널을 건너뛴다 — 화면이 이용권 여부에 맞춘 체험 수를 넘긴다(무료면 MinigameTrial.questions 칸에서 체험 끝).
+    /// 예전에는 체험 없이(nil) 시작해 무료 사용자의 체험 끝 창을 자동으로 띄울 수 없었다(MonsterEngine.debugAutoStart 와 같게 맞춤)
+    func debugAutoStart(trial: Int?) {
+        guard autoplayLeft > 0, phase == .ready, viewport != nil else { return }
+        start(trial: trial)
+    }
+
     /// GUGU_STAIRS_AUTOPLAY 값(없으면 0). 잘못된 값은 조용히 넘기지 않고 멈춘다
     private static func debugAutoplayCount() -> Int {
         guard let raw = ProcessInfo.processInfo.environment["GUGU_STAIRS_AUTOPLAY"] else { return 0 }

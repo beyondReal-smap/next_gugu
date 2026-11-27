@@ -128,23 +128,6 @@ class UxCoreTests {
         }
     }
 
-    @Test fun nextRoadmapTable() {
-        assertEquals(2, Hints.nextRoadmapTable(emptyMap()))
-        val m1 = TableMastery(stars = 1, bestAccuracy = 0.8, bestAvgMs = 3000, plays = 1)
-        assertEquals(5, Hints.nextRoadmapTable(mapOf(2 to m1)))
-
-        // 7단만 별이 없다 → 7
-        assertEquals(7, Hints.nextRoadmapTable(listOf(2, 3, 4, 5, 6, 8, 9).associateWith { m1 }))
-
-        // 전부 별이 있으면 가장 적은 단(로드맵 순) — 3단·4단이 1개 → 로드맵상 3이 먼저
-        fun m(s: Int) = TableMastery(stars = s, bestAccuracy = 1.0, bestAvgMs = 1000, plays = 1)
-        val mixed = (10..19).associateWith { m(3) } + mapOf(2 to m(3), 5 to m(2), 3 to m(1), 4 to m(1), 6 to m(3), 9 to m(3), 7 to m(3), 8 to m(3))
-        assertEquals(10, Hints.nextRoadmapTable((2..9).associateWith { m(3) }))
-        assertEquals(3, Hints.nextRoadmapTable(mixed))
-
-        assertNull(Hints.nextRoadmapTable(Hints.ROADMAP_TABLES.associateWith { m(3) }))
-    }
-
     // MARK: TodayIsland / IslandPlan / tablesWithWrong
 
     @Test fun todayIslandKeepsRoadmapOrderAndPrioritizesWeakAndSkipsStrong() {
@@ -303,7 +286,6 @@ class UxCoreTests {
         assertEquals(83, r.accuracy)   // 15/18 = 83.3%
         assertEquals(11, r.prevCorrect)   // 지난주 월(4) + 화(7)
         assertEquals(4, r.correctDelta)
-        assertEquals(listOf(MissCount("7x8", 3), MissCount("6x9", 1)), r.topMisses)
     }
 
     /** 이번 주 경계 — 월요일·일요일 각각 월~일 7일, 미래 0, 지난주 같은 요일까지 비교 */
@@ -345,29 +327,11 @@ class UxCoreTests {
         val r = WeeklyReport.build(dup, "2026-09-29")
         assertEquals(5, r.correct)
         assertEquals(2, r.wrong)
-        assertEquals(listOf(MissCount("3x4", 2)), r.topMisses)
 
         val empty = WeeklyReport.build(emptyList(), "2026-09-29")
         assertEquals(7, empty.days.size)
         assertNull(empty.accuracy)
         assertEquals(0, empty.activeDays)
-        assertTrue(empty.topMisses.isEmpty())
-    }
-
-    @Test fun weeklyParentTip() {
-        val today = "2026-09-30"   // 수요일 — 월·화·수 사흘이 같은 주 안에 들어간다
-        assertEquals("이번 주는 아직 기록이 없어요. 하루 5분, 한 판부터 함께 시작해 보세요.",
-            WeeklyReport.build(emptyList(), today).parentTip(ko))
-        // 같은 문제를 2번 이상 틀렸으면 그 단 외우기를 권한다 (8=팔 → "8이에요")
-        val missed = listOf(DayLogEntry(today, correct = 5, wrong = 2, msSum = 1, misses = mapOf("7x8" to 2)))
-        assertEquals("자주 헷갈리는 문제는 7 × 8이에요. 7단 표를 소리 내어 함께 외워 보세요.",
-            WeeklyReport.build(missed, today).parentTip(ko))
-        // 하루만 했으면 습관을 권한다
-        val once = listOf(DayLogEntry(today, correct = 9, wrong = 1, msSum = 1, misses = mapOf("6x9" to 1)))
-        assertTrue(WeeklyReport.build(once, today).parentTip(ko).startsWith("짧게라도 매일"))
-        // 사흘 이상 + 정확도 90% 이상이면 속도 도전을 권한다
-        val steady = listOf("2026-09-28", "2026-09-29", "2026-09-30").map { DayLogEntry(it, correct = 10, msSum = 1) }
-        assertTrue(WeeklyReport.build(steady, today).parentTip(ko).startsWith("정확도가 아주 좋아요"))
     }
 
     // MARK: Commit — 빈 판

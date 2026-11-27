@@ -1,554 +1,762 @@
 package site.smap.gugudan.features.home
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
-import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.SportsEsports
-import androidx.compose.material.icons.filled.Stairs
-import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Scale
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.TrackChanges
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.outlined.LocalFireDepartment
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import site.smap.gugudan.R
-import site.smap.gugudan.core.Commit
-import site.smap.gugudan.features.settings.DAILY_GOAL_OPTIONS
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import site.smap.gugudan.core.GameMode
-import site.smap.gugudan.core.Level
-import site.smap.gugudan.core.ModeKind
-import site.smap.gugudan.core.Modes
-import site.smap.gugudan.core.Strings
-import site.smap.gugudan.designsystem.*
-import site.smap.gugudan.designsystem.rememberMotionSeconds
-import site.smap.gugudan.designsystem.rememberReduceMotion
+import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import site.smap.gugudan.R
+import site.smap.gugudan.core.AppLanguage
+import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.designsystem.HorizontalFitChoice
+import site.smap.gugudan.designsystem.HorizontalViewThatFits
+import site.smap.gugudan.designsystem.LocalWorld
+import site.smap.gugudan.designsystem.drawWorldHill
+import site.smap.gugudan.designsystem.PressableCard
+import site.smap.gugudan.designsystem.WorldArt
+import site.smap.gugudan.designsystem.WorldChip
+import site.smap.gugudan.designsystem.suite
 import site.smap.gugudan.features.games.Minigames
-import site.smap.gugudan.features.games.shared.Motion
-import site.smap.gugudan.features.learn.RecommendCard
-import site.smap.gugudan.services.rememberStrings
-import site.smap.gugudan.store.*
+import site.smap.gugudan.features.games.shared.GameArt
+import site.smap.gugudan.features.games.wardrobe.DressedGugu
+import site.smap.gugudan.features.shell.GuardianKeyButton
+import site.smap.gugudan.store.AppTab
+import site.smap.gugudan.store.LocalGame
+import site.smap.gugudan.store.LocalPlayRewards
+import site.smap.gugudan.store.LocalPremium
+import site.smap.gugudan.store.LocalRouter
+import site.smap.gugudan.store.LocalSession
+import site.smap.gugudan.store.Minigame
+import java.text.NumberFormat
+import java.time.LocalDate
 
-// 홈 (iOS HomeView 이식)
+// 홈 「구구네 마당」 (계획서 redesign-v1 3-2, V1 shots/01-home.png·01-home-night.png·01-home-vi.png, iOS HomeView.swift 대응).
+// 블록: 머리 줄(연속 칩 · 코인 칩 · 보호자 열쇠) → 마당 장면(하늘·구름·새·무지개·집·언덕, 옷 입은 구구 + Lv 딱지 + 옷걸이, 오늘의 섬 말풍선)
+// → 미션 판(구슬 3개 + 보물상자 + 이번 주 도장) → 게임 문 두 장 → (탭 바는 MainTabs).
+// 누르는 곳: 말풍선 → 지도 탭 + 섬 시트, 구슬 → 그 게임, 보물상자(준비됐을 때만), 게임 문 → 게임, 옷걸이 → 옷장. 칩·Lv 딱지는 단추가 아니다.
+// 일반 폰 기본 글꼴은 스크롤 없이 들어가고, 작은 화면·큰 글꼴은 세로 스크롤로 넘친다(장면을 줄여 맞추지 않는다).
+// 넘침 규칙(3-0): 같은 줄의 칩·구슬·문은 높이를 맞추고, 안 들어가면 줄을 바꾼다(글자를 줄이거나 자르지 않는다).
 
-// 기록 도전 묶음 — 원래 단 없이 시작하는 모드라 전체 랜덤으로 바로 시작한다
-private val RECORD_MODES = listOf(GameMode.TIME_ATTACK, GameMode.CHALLENGE, GameMode.SURVIVAL)
+/** 언덕 꼭대기가 장면 아래 끝보다 위로 올라오는 높이(V1: 장면 아래 312, 언덕 262) */
+private val HILL_RISE = 52.dp
 
-fun modeIcon(mode: GameMode): ImageVector = when (mode) {
-    GameMode.PRACTICE -> Icons.AutoMirrored.Filled.MenuBook
-    GameMode.TIME_ATTACK -> Icons.Filled.Timer
-    GameMode.CHALLENGE -> Icons.Filled.Bolt
-    GameMode.SURVIVAL -> Icons.Filled.Favorite
-    GameMode.MISSING -> Icons.Filled.Extension
-    GameMode.TRUEFALSE -> Icons.Filled.Scale
-    GameMode.ADVENTURE -> Icons.Filled.Shield
-    GameMode.STAIRS -> Icons.Filled.Stairs
-    GameMode.MONSTER -> Icons.Filled.Pets
-}
+/** 키 큰 화면 홈 블록 간격 상한(대표님 결정 2026-11-25) — 넘는 높이는 마당 장면 위 하늘에 더한다 */
+private val HOME_FILL_MAX_GAP = 48.dp
+
+/** 연속 0일 불꽃 흑백 필터 */
+private val STREAK_OFF_FILTER = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+
+/** 접근성 큰 글꼴 기준(iOS typeSize.isAccessibilitySize 대응) — 말풍선·Lv/옷걸이·게임 문 세로 전환 */
+private const val LARGE_FONT_THRESHOLD = 1.5f
 
 @Composable
 fun HomeScreen() {
-    val gg = LocalGG.current
+    val world = LocalWorld.current
     val game = LocalGame.current
     val session = LocalSession.current
+    val rewards = LocalPlayRewards.current
     val premium = LocalPremium.current
     val router = LocalRouter.current
 
-    val state = game.state
-    val level = game.levelInfo
-    val goalPct = if (state.dailyGoal > 0) state.dailyCorrect.toDouble() / state.dailyGoal else 0.0
-    val weakCount = state.wrongPool.size
+    // 앱으로 돌아올 때마다 오늘 날짜를 다시 읽는다 — 그사이 날이 바뀌었으면 새 미션·연속 기록을 반영
+    var today by remember { mutableStateOf(LocalDate.now()) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) today = LocalDate.now()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
-    var showGoalSheet by remember { mutableStateOf(false) }
+    val yard = HomeYard.from(
+        state = game.state,
+        rewards = rewards.rewards,
+        isPremium = premium.isPremium,
+        now = today,
+    )
+    // 게임·세션·옷장이 홈을 덮거나 다른 탭이 보이는 동안은 문 그림 숨쉬기를 쉰다
+    val covered = router.minigame != null || router.wardrobeOpen || session.active != null || router.tab != AppTab.HOME
+    val largeFont = LocalDensity.current.fontScale >= LARGE_FONT_THRESHOLD
+    val doorMinWidthPx = rememberGameDoorMinWidthPx(yard.doors)
+    val hillRisePx = with(LocalDensity.current) { HILL_RISE.toPx() }
 
-    Column(
-        Modifier.fillMaxSize().background(gg.bg)
-            // 상태바 영역은 스크롤 밖에 둔다 — 스크롤한 내용이 시계·배터리 밑으로 비치지 않게
-            .statusBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .readableWidth()
-            .padding(horizontal = 20.dp)
-            .padding(top = 12.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        // 헤더
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.hi_there), style = suite(FontWeight.Bold, 14), color = gg.textMuted)
-                Text(stringResource(R.string.a_round_of_times_tables_today), style = suite(FontWeight.ExtraBold, 20), color = gg.text)
-            }
-            // 끊긴 연속 기록은 0으로 — 불이 꺼진 모습으로 오늘 다시 시작하게 한다
-            val streak = Commit.activeStreak(state)
-            val streakTint = if (streak > 0) gg.danger else gg.textMuted
-            val streakLabel = if (streak > 0) pluralStringResource(R.plurals.practiced_days_in_a_row, streak, streak)
-                else stringResource(R.string.no_streak_yet_let_s_start_today)
-            Box(Modifier.clearAndSetSemantics {
-                contentDescription = streakLabel
-            }) {
-                Pill(bg = streakTint.copy(alpha = 0.12f), fg = streakTint) {
-                    Icon(
-                        if (streak > 0) Icons.Filled.LocalFireDepartment else Icons.Outlined.LocalFireDepartment,
-                        null, Modifier.size(14.dp),
+    Column(Modifier.fillMaxSize().background(world.grass2)) {
+        // 스크롤한 내용이 상태 표시줄 글자 밑으로 비치지 않게 그 자리를 하늘 윗색으로 덮는다
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .background(world.sky1)
+                .windowInsetsPadding(WindowInsets.statusBars),
+        )
+
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val viewportHeightPx = constraints.maxHeight
+
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                // 단일 패스 SubcomposeLayout — 보이는 높이와 각 블록 자연 높이를 첫 프레임에 바로 계산해
+                // 출렁임 없이 게임 문 그림 칸(138→164dp)과 4개 간격을 채우고, 언덕 높이도 동시에 맞춘다
+                SubcomposeLayout(Modifier.fillMaxWidth()) { scConstraints ->
+                    val maxW = scConstraints.maxWidth
+                    val horizontalPadPx = 16.dp.roundToPx()
+                    val readableMaxPx = 640.dp.roundToPx()
+                    val contentW = (minOf(maxW, readableMaxPx) - horizontalPadPx * 2).coerceAtLeast(1)
+                    val contentX = (maxW - contentW) / 2
+                    val contentConstraints = Constraints.fixedWidth(contentW)
+
+                    val topPadPx = 8.dp.roundToPx()   // 지도·보물 머리와 같은 위 여백 — 탭을 바꿔도 보호자 열쇠가 같은 자리에 있다
+                    val baseGapPx = 10.dp.roundToPx()
+                    val baseBottomPadPx = 16.dp.roundToPx()
+                    val maxGapPx = HOME_FILL_MAX_GAP.roundToPx()
+                    val baseArtPx = GAME_DOOR_ART_HEIGHT.roundToPx()
+                    val maxArtPx = GAME_DOOR_MAX_ART_HEIGHT.roundToPx()
+                    // 두 장을 나란히 둘 때 이름판·체험 칩의 가장 긴 낱말이 안 들어가면 1열 세로로 내린다(TodayBubble 과 같은 규칙)
+                    val sideDoorGapPx = 14.dp.roundToPx()
+                    val stackDoors = largeFont || (doorMinWidthPx * 2 + sideDoorGapPx > contentW)
+                    val doorGapPx = if (stackDoors) 16.dp.roundToPx() else sideDoorGapPx
+                    val doorColW = if (stackDoors) contentW else ((contentW - doorGapPx) / 2).coerceAtLeast(1)
+
+                    val headerP = subcompose("header") {
+                        YardHeader(streak = yard.streak, coins = yard.coins)
+                    }.map { it.measure(contentConstraints) }
+
+                    val sceneP = subcompose("scene") {
+                        YardScene(
+                            yard = yard,
+                            wearing = rewards.equipped,
+                            largeFont = largeFont,
+                            onBubble = { router.openIsland(yard.bubble) },
+                            onWardrobe = router::openWardrobe,
+                        )
+                    }.map { it.measure(contentConstraints) }
+
+                    val missionsP = subcompose("missions") {
+                        DailyMissionsCard(
+                            yard = yard,
+                            today = today,
+                            onOrb = { router.openMinigame(it) },
+                        )
+                    }.map { it.measure(contentConstraints) }
+
+                    val plateHeights = subcompose("doorPlates") {
+                        yard.doors.forEach { door ->
+                            DoorNamePlate(title = stringResource(Minigames.nameRes(door.game)))
+                        }
+                    }.map { it.measure(Constraints.fixedWidth(doorColW)).height }
+
+                    val h0 = headerP.sumOf { it.height }
+                    val h1 = sceneP.sumOf { it.height }
+                    val h2 = missionsP.sumOf { it.height }
+                    val doorsBaseH = if (stackDoors) {
+                        plateHeights.sumOf { baseArtPx + it } + doorGapPx * (plateHeights.size - 1).coerceAtLeast(0)
+                    } else {
+                        baseArtPx + (plateHeights.maxOrNull() ?: 50.dp.roundToPx())
+                    }
+
+                    val fill = HomeFill.compute(
+                        viewportHeightPx = viewportHeightPx,
+                        topPaddingPx = topPadPx,
+                        headerHeightPx = h0,
+                        sceneHeightPx = h1,
+                        missionsHeightPx = h2,
+                        doorsBaseHeightPx = doorsBaseH,
+                        baseArtPx = baseArtPx,
+                        maxArtPx = maxArtPx,
+                        doorRows = if (stackDoors) yard.doors.size.coerceAtLeast(1) else 1,
+                        baseGapPx = baseGapPx,
+                        baseBottomPaddingPx = baseBottomPadPx,
+                        maxGapPx = maxGapPx,
                     )
-                    Text(pluralStringResource(R.plurals.days, streak, streak))
-                }
-            }
-        }
 
-        // 오늘의 미션 — 날마다 바뀌는 미션 3개 + 보물상자 + 이번 주 도장. 매일 열 이유가 되게 헤더 바로 아래·게임 카드 위 (iOS HomeView 와 같은 순서)
-        DailyMissionsCard()
+                    val doorArtDp = fill.doorArtPx.toDp()
+                    val doorsP = subcompose("doors") {
+                        YardDoors(
+                            doors = yard.doors,
+                            paused = covered,
+                            stacked = stackDoors,
+                            artHeight = doorArtDp,
+                            onOpen = { router.openMinigame(it) },
+                        )
+                    }.map { it.measure(contentConstraints) }
 
-        // 게임 — 구구 계단·구구 몬스터 + 구구 꾸미기(옷장). 순서·문구는 Minigames(features/games/GameStyle.kt) 정의 하나를 학습 탭 단 시트와 같이 쓴다.
-        // 아이가 첫 화면에서 바로 누를 수 있게 헤더 바로 아래에 둔다 (2.9.0 — 예전엔 목록 맨 아래라 스크롤해야 보였다, iOS HomeView 와 같은 순서)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            GroupHeader(Icons.Filled.SportsEsports, stringResource(R.string.games_group_title),
-                stringResource(R.string.games_group_desc), GGColors.emerald)
-            // 큰 카드 두 장을 같은 폭·같은 키로 나란히 — 이름이 자동 축소돼도 두 카드 높이가 어긋나지 않게
-            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Minigame.entries.forEach { g ->
-                    GameCard(g, isPremium = premium.isPremium, Modifier.weight(1f).fillMaxHeight()) { router.openMinigame(g) }
-                }
-            }
-            WardrobeCard { router.openWardrobe() }
-        }
+                    val h3 = doorsP.sumOf { it.height }
+                    val y0 = topPadPx
+                    val y1 = y0 + h0 + fill.headerToScenePx
+                    val sceneTotalH = h1 + fill.sceneExtraPx
+                    val y2 = y1 + sceneTotalH + fill.sceneToMissionsPx
+                    val y3 = y2 + h2 + fill.missionsToDoorsPx
+                    val totalH = maxOf(viewportHeightPx, y3 + h3 + fill.bottomPaddingPx)
+                    val hillTopPx = (y1 + sceneTotalH - hillRisePx).coerceAtLeast(0f)
 
-        // 데일리 골 — 누르면 목표를 바꾼다. 낭독은 라벨 + TalkBack 동작 이름("두 번 탭하여 목표 바꾸기") —
-        // 두 문장을 ". " 로 이어 붙이면 일본어에서 문장부호가 어긋나므로 힌트는 동작 이름으로 넘긴다
-        val goalLabel = stringResource(R.string.today_s_goal_of_correct, state.dailyGoal, state.dailyCorrect)
-        PressableCard(
-            modifier = Modifier.clearAndSetSemantics {
-                contentDescription = goalLabel
-            },
-            onClickLabel = stringResource(R.string.change_goal),
-            onClick = { showGoalSheet = true },
-        ) {
-        Row(
-            Modifier.fillMaxWidth().ggCard().padding(20.dp),
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ProgressRing(goalPct, size = 104.dp, stroke = 11.dp) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("${state.dailyCorrect}", style = suite(FontWeight.ExtraBold, 24), color = gg.text)
-                    Text("/ ${state.dailyGoal}", style = suite(FontWeight.Bold, 11), color = gg.textMuted)
-                }
-            }
-            Column {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.TrackChanges, null, tint = gg.accent, modifier = Modifier.size(16.dp))
-                    Text(stringResource(R.string.today_s_goal), style = suite(FontWeight.Bold, 14), color = gg.text)
-                }
-                val remaining = maxOf(0, state.dailyGoal - state.dailyCorrect)
-                Text(
-                    if (goalPct >= 1) stringResource(R.string.goal_reached_awesome)
-                    else pluralStringResource(R.plurals.more_correct_answers_to_go, remaining, remaining),
-                    style = suite(FontWeight.Medium, 14), color = gg.textMuted,
-                )
-                Text(stringResource(R.string.change_goal), style = suite(FontWeight.Bold, 12), color = gg.accent,
-                    modifier = Modifier.padding(top = 2.dp))
-            }
-        }
-        }
+                    // 하늘·언덕은 읽기 폭(640dp) 밖 화면 끝까지
+                    val backdropP = subcompose("backdrop") {
+                        YardBackdrop(hillTopPx = hillTopPx, modifier = Modifier.fillMaxSize())
+                    }.map { it.measure(Constraints.fixed(maxW, totalH)) }
 
-        // 레벨/XP
-        Column(Modifier.fillMaxWidth().ggCard().padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(gg.accent),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("${level.level}", style = suite(FontWeight.ExtraBold, 14), color = gg.accentFg)
-                }
-                Spacer(Modifier.width(8.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Lv.${level.level}", style = suite(FontWeight.ExtraBold, 14), color = gg.text)
-                    Text(stringResource(Level.titleRes(level.level)), style = suite(FontWeight.Bold, 12), color = gg.textMuted)
-                }
-                Text("${level.currentLevelXp}/${level.xpForNextLevel} XP", style = suite(FontWeight.Bold, 12), color = gg.textMuted)
-            }
-            GaugeBar(level.progress)
-        }
-
-        // 빠른 학습 시작
-        GGButton(variant = GGButtonVariant.PRIMARY, size = GGButtonSize.LG,
-            onClick = { session.start(GameMode.PRACTICE, null) }) {
-            Icon(Icons.Filled.PlayArrow, null, Modifier.size(22.dp))
-            Text(stringResource(R.string.quick_start))
-        }
-
-        // 취약 문제 복습
-        if (weakCount > 0) {
-            PressableCard(onClick = { session.startReview() }) {
-                Row(
-                    Modifier.fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(gg.danger.copy(alpha = 0.1f))
-                        .padding(horizontal = 20.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(gg.danger.copy(alpha = 0.15f)),
-                        contentAlignment = Alignment.Center) {
-                        Icon(Icons.AutoMirrored.Filled.MenuBook, null, tint = gg.danger, modifier = Modifier.size(20.dp))
+                    layout(maxW, totalH) {
+                        backdropP.forEach { it.place(0, 0) }
+                        var curY = y0
+                        headerP.forEach { it.place(contentX, curY); curY += it.height }
+                        // 간격 상한(48dp) 때문에 남은 높이는 장면 위 하늘로 더하고, 구구·집·말풍선·언덕은 장면 아래쪽에 붙인다
+                        curY = y1 + fill.sceneExtraPx
+                        sceneP.forEach { it.place(contentX, curY); curY += it.height }
+                        curY = y2
+                        missionsP.forEach { it.place(contentX, curY); curY += it.height }
+                        curY = y3
+                        doorsP.forEach { it.place(contentX, curY); curY += it.height }
                     }
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.review_weak_spots), style = suite(FontWeight.Bold, 15), color = gg.text)
-                        Text(pluralStringResource(R.plurals.retry_the_problems_you_found_tricky, weakCount, weakCount), style = suite(FontWeight.Normal, 13), color = gg.textMuted)
-                    }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = gg.textMuted)
                 }
-            }
-        }
-
-        // 어떻게 놀아볼까요? — 놀이 방식별 묶음
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(R.string.how_do_you_want_to_play), style = suite(FontWeight.ExtraBold, 17), color = gg.text)
-            Text(
-                stringResource(R.string.from_learning_to_games_it_s_all_times),
-                style = suite(FontWeight.Medium, 12), color = gg.textMuted,
-            )
-        }
-
-        // 오늘 추천 단 — 예전 '차근차근 배우기' 묶음(학습/빈칸/OX)을 대신한다. 단별 연습 방식은 학습 탭 단 시트에서 고른다
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            GroupHeader(Icons.Filled.Star, stringResource(R.string.today_s_table),
-                stringResource(R.string.one_table_at_a_time_in_roadmap_order), gg.accent)
-            RecommendCard()
-        }
-
-        // 기록 도전
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            GroupHeader(Icons.Filled.EmojiEvents, stringResource(R.string.beat_your_best),
-                stringResource(R.string.beat_your_best_with_speed_and_focus), gg.warning)
-            RECORD_MODES.forEach { mode ->
-                SessionModeRow(mode) { if (premium.gate(mode)) session.start(mode, null) }
             }
         }
     }
-
-    if (showGoalSheet) DailyGoalSheet(onDismiss = { showGoalSheet = false })
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+// MARK: 머리 줄
+
+/** 한 줄에 다 들어가면 [연속 코인 … 열쇠], 아니면 칩 줄 아래 열쇠, 그래도 넘치면 하나씩. 같은 줄이면 키를 맞춘다(3-0) */
 @Composable
-private fun DailyGoalSheet(onDismiss: () -> Unit) {
-    val gg = LocalGG.current
-    val game = LocalGame.current
-    val reminder = LocalReminder.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val goal = game.state.dailyGoal
-    val strings = rememberStrings()
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = gg.bg) {
-        Column(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(stringResource(R.string.daily_goal), style = suite(FontWeight.ExtraBold, 22), color = gg.text)
-                Text(stringResource(R.string.choose_how_many_correct_answers_to_aim),
-                    style = suite(FontWeight.Medium, 14), color = gg.textMuted)
-            }
-            ChoiceChips(DAILY_GOAL_OPTIONS, goal, { strings.plural(R.plurals.answers, it, it) }) {
-                game.setDailyGoal(it)
-                reminder.reschedule(game.state)
-            }
-            Text(
-                when {
-                    goal < 15 -> stringResource(R.string.easy_one_round_10_problems_almost_does)
-                    goal < 25 -> stringResource(R.string.normal_about_two_rounds_to_reach_it)
-                    goal < 40 -> stringResource(R.string.hard_about_three_rounds_to_reach_it)
-                    else -> stringResource(R.string.challenge_about_five_rounds_to_reach_it)
+private fun YardHeader(streak: Int, coins: Int) {
+    HorizontalViewThatFits(
+        modifier = Modifier.fillMaxWidth(),
+        choices = listOf(
+            HorizontalFitChoice(
+                probe = {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        StreakChip(streak, fillHeight = false)
+                        CoinChip(coins, fillHeight = false)
+                        GuardianKeyButton(fillHeight = false)
+                    }
                 },
-                style = suite(FontWeight.Bold, 13), color = gg.accent,
-            )
-            GGButton(variant = GGButtonVariant.PRIMARY, size = GGButtonSize.LG, onClick = onDismiss) { Text(stringResource(R.string.ok)) }
-        }
-    }
+                content = {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        StreakChip(streak, fillHeight = true)
+                        CoinChip(coins, fillHeight = true)
+                        Spacer(Modifier.weight(1f))
+                        GuardianKeyButton(fillHeight = true)
+                    }
+                },
+            ),
+            HorizontalFitChoice(
+                probe = {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        StreakChip(streak, fillHeight = false)
+                        CoinChip(coins, fillHeight = false)
+                    }
+                },
+                content = {
+                    Column(
+                        Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.Start,
+                    ) {
+                        Row(
+                            Modifier.height(IntrinsicSize.Max),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            StreakChip(streak, fillHeight = true)
+                            CoinChip(coins, fillHeight = true)
+                        }
+                        GuardianKeyButton()
+                    }
+                },
+            ),
+            HorizontalFitChoice(
+                probe = {},
+                content = {
+                    Column(
+                        Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.Start,
+                    ) {
+                        StreakChip(streak, fillHeight = false)
+                        CoinChip(coins, fillHeight = false)
+                        GuardianKeyButton()
+                    }
+                },
+            ),
+        ),
+    )
 }
 
+/** 끊긴 연속 기록은 0일째 + 불 꺼진 그림 — 오늘 다시 시작하게 한다 */
 @Composable
-private fun GroupHeader(icon: ImageVector, title: String, desc: String, tint: Color) {
-    val gg = LocalGG.current
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(14.dp))
-        Text(title, style = suite(FontWeight.Bold, 13), color = gg.textMuted)
-        Text(desc, style = suite(FontWeight.Medium, 11), color = gg.textMuted.copy(alpha = 0.75f), maxLines = 1)
+private fun StreakChip(streak: Int, fillHeight: Boolean) {
+    val label = if (streak > 0) {
+        pluralStringResource(R.plurals.practiced_days_in_a_row, streak, streak)
+    } else {
+        stringResource(R.string.no_streak_yet_let_s_start_today)
     }
-}
-
-/**
- * 게임 진입 카드 — 두 장을 나란히 놓는 큰 카드 (iOS gameCard). 글을 못 읽어도 고를 수 있게 게임 그림을 크게 두고,
- * 이름·배지(무료 "N문제 체험", 이용권 "새 게임")만 얹는다. 한 줄 소개는 화면에서 빼고 TalkBack 낭독으로 남긴다
- */
-@Composable
-private fun GameCard(game: Minigame, isPremium: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val gg = LocalGG.current
-    val tint = Minigames.tint(game)
-    val name = stringResource(Minigames.nameRes(game))
-    val badge = Minigames.badge(rememberStrings(), isPremium)
-    val desc = stringResource(Minigames.descRes(game))
-    val label = "$name, $badge"
-    val shape = RoundedCornerShape(22.dp)
-    // 낭독 "이름, 배지" + 동작 이름(한 줄 소개) — iOS accessibilityLabel·Hint 와 같은 구성.
-    // 두 문장을 ". " 로 이어 붙이지 않는다(일본어 문장부호가 어긋난다) — 데일리 골·구구 꾸미기 카드와 같은 방식
-    PressableCard(
-        modifier = modifier.clearAndSetSemantics {
-            contentDescription = label
-            role = Role.Button
-            onClick(label = desc) { onClick(); true }
-        },
-        onClick = onClick,
-    ) {
-        Column(
-            Modifier.fillMaxSize()
-                .clip(shape)
-                .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.16f), tint.copy(alpha = 0.05f))))
-                .border(1.5.dp, tint.copy(alpha = 0.35f), shape)
-                .padding(horizontal = 10.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            // 그림이 천천히 숨 쉬듯 위아래·크기(두 카드 위상을 달리해 같이 움직이지 않게)
-            GameThumbnail(
-                Minigames.thumbnail(game), Minigames.iconBg(game), inset = 8.dp, size = 96.dp, radius = 24.dp,
-                breathPhase = game.ordinal * Motion.CARD_BREATH_PHASE_STEP,
-            )
-            FitText(name, suite(FontWeight.ExtraBold, 17), gg.text, minScale = 0.6f)
-            FitText(
-                badge, suite(FontWeight.ExtraBold, 11), tint, minScale = 0.7f,
-                Modifier.clip(CircleShape).background(tint.copy(alpha = 0.14f)).padding(horizontal = 10.dp, vertical = 4.dp),
-            )
-        }
-    }
-}
-
-/** 구구 꾸미기 — 게임에서 모은 별로 장신구를 사서 씌운다(무료 사용자에게도 열림, 대표님 결정 Q5) */
-@Composable
-private fun WardrobeCard(onClick: () -> Unit) {
-    val gg = LocalGG.current
-    val stars = LocalPlayRewards.current.stars
-    val tint = gg.warning
-    val label = pluralStringResource(R.plurals.wardrobe_card_label, stars, stars)
-    val openLabel = stringResource(R.string.wardrobe_card_open)
-    // 낭독 "구구 꾸미기, 모은 별 N개" + 동작 이름 "옷장 열기" (iOS accessibilityLabel·Hint 와 같은 구성)
-    PressableCard(
-        modifier = Modifier.clearAndSetSemantics {
-            contentDescription = label
-            role = Role.Button
-            onClick(label = openLabel) { onClick(); true }
-        },
-        onClick = onClick,
-    ) {
-        Row(
-            Modifier.fillMaxWidth().ggCard(18.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            GameThumbnail(R.drawable.game_icon_hanger, tint.copy(alpha = 0.15f), inset = 10.dp)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.wardrobe_title), style = suite(FontWeight.ExtraBold, 17), color = gg.text)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Image(painterResource(R.drawable.game_icon_coin), null, Modifier.size(16.dp), contentScale = ContentScale.Fit)
-                    Text(pluralStringResource(R.plurals.wardrobe_card_stars, stars, stars),
-                        style = suite(FontWeight.Bold, 13), color = gg.textMuted)
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.wardrobe_card_open), style = suite(FontWeight.ExtraBold, 13), color = tint,
-                    maxLines = 1, softWrap = false)
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = tint, modifier = Modifier.size(16.dp))
-            }
-        }
-    }
-}
-
-/**
- * 게임 그림 썸네일 — 둥근 받침 위에 그림을 맞춰 얹는다 (게임 큰 카드 96dp, 구구 꾸미기 60dp).
- * breathPhase 가 있으면 받침은 두고 그림만 숨 쉬듯 움직인다(Motion.cardBreath, 동작 줄이기면 멈춤)
- */
-@Composable
-private fun GameThumbnail(
-    @DrawableRes res: Int,
-    bg: Color,
-    inset: Dp = 4.dp,
-    size: Dp = 60.dp,
-    radius: Dp = 16.dp,
-    breathPhase: Double? = null,
-) {
-    val reduceMotion = rememberReduceMotion()
-    val breathing = breathPhase != null && !reduceMotion
-    val time = rememberMotionSeconds(running = breathing)
-    Box(
-        Modifier.size(size).clip(RoundedCornerShape(radius)).background(bg).padding(inset),
-        contentAlignment = Alignment.Center,
+    WorldChip(
+        text = pluralStringResource(R.plurals.days_2, streak, streak),
+        fillHeight = fillHeight,
+        modifier = Modifier.clearAndSetSemantics { contentDescription = label },
     ) {
         Image(
-            painterResource(res), null,
-            Modifier.fillMaxSize().graphicsLayer {
-                if (!breathing) return@graphicsLayer
-                val b = Motion.cardBreath(time.value, breathPhase)
-                translationY = (-b.lift).toFloat().dp.toPx()
-                scaleX = b.scale.toFloat()
-                scaleY = b.scale.toFloat()
-            },
+            painter = painterResource(R.drawable.game_combo_flame),
+            contentDescription = null,
             contentScale = ContentScale.Fit,
+            colorFilter = if (streak > 0) null else STREAK_OFF_FILTER,
+            modifier = Modifier
+                .size(22.dp)
+                .alpha(if (streak > 0) 1f else 0.45f),
         )
     }
 }
 
-/** 세션 모드 한 줄 카드 (웹 모바일의 목록형과 동일) */
 @Composable
-private fun SessionModeRow(mode: GameMode, onClick: () -> Unit) {
-    val game = LocalGame.current
-    val premium = LocalPremium.current
-    val def = Modes.def(mode)
-    val best = if (def.scored) game.state.bestScores[mode] ?: 0 else 0
-    val rule = modeMeta(rememberStrings(), mode)
-    val meta = if (best > 0) pluralStringResource(R.plurals.best_pts, best, best, rule)
-        else stringResource(R.string.random_mix, rule)
-
-    ModeRow(
-        icon = modeIcon(mode), tint = ModeStyle.tint(mode), name = stringResource(def.nameRes), tagline = stringResource(def.taglineRes),
-        meta = meta, locked = !premium.isPremium && premium.isPremiumMode(mode), onClick = onClick,
-    )
+private fun CoinChip(coins: Int, fillHeight: Boolean) {
+    val formatted = remember(coins, AppLanguage.formatLocale) {
+        NumberFormat.getIntegerInstance(AppLanguage.formatLocale).format(coins)
+    }
+    val label = pluralStringResource(R.plurals.coins, coins, coins)
+    WorldChip(
+        text = formatted,
+        fillHeight = fillHeight,
+        modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+    ) {
+        Image(
+            painter = painterResource(R.drawable.game_icon_coin),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(22.dp),
+        )
+    }
 }
 
+// MARK: 마당 장면
+
+/**
+ * 왼쪽 구구(+ Lv 딱지·옷걸이), 오른쪽 말풍선 + 집.
+ * 구구 옆 칸에 말풍선 글의 가장 긴 낱말이 안 들어가면 말풍선을 위 한 줄 전체로 올린다 — 좁은 칸에서 낱말이 가운데서 잘리지 않게.
+ * 접근성 큰 글꼴은 늘 위로 올리고, Lv 딱지·옷걸이도 구구 아래 줄로 내린다.
+ */
 @Composable
-private fun ModeRow(
-    icon: ImageVector,
-    tint: Color,
-    name: String,
-    tagline: String,
-    meta: String,
-    locked: Boolean,
-    onClick: () -> Unit,
+private fun YardScene(
+    yard: HomeYard,
+    wearing: Accessory?,
+    largeFont: Boolean,
+    onBubble: () -> Unit,
+    onWardrobe: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val gg = LocalGG.current
-    PressableCard(onClick = onClick) {
+    val bubbleMinWidthPx = rememberTodayBubbleMinWidthPx(yard.today)
+
+    Box(modifier.fillMaxWidth()) {
+        // 하늘·풀밭 장식 — 장면 크기 계산에 영향을 주지 않고 뒤에 깔린다
+        Box(Modifier.matchParentSize()) {
+            Image(
+                painter = painterResource(R.drawable.game_sky_cloud_puff),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .wrapContentSize(Alignment.TopStart, unbounded = true)
+                    .width(120.dp)
+                    .offset(x = (-46).dp, y = 4.dp)
+                    .alpha(0.9f),
+            )
+            Image(
+                painter = painterResource(R.drawable.game_sky_bird),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .wrapContentSize(Alignment.TopStart, unbounded = true)
+                    .width(34.dp)
+                    .offset(x = 102.dp, y = 16.dp),
+            )
+            Image(
+                painter = painterResource(R.drawable.game_grass_hill),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .wrapContentSize(Alignment.BottomStart, unbounded = true)
+                    .width(120.dp)
+                    .offset(x = (-36).dp, y = 34.dp),
+            )
+        }
+
+        if (largeFont) {
+            StackedScene(
+                yard = yard,
+                wearing = wearing,
+                largeFont = true,
+                onBubble = onBubble,
+                onWardrobe = onWardrobe,
+            )
+        } else {
+            SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
+                val maxW = constraints.maxWidth
+                // 구구 칸 폭(138dp + 오른쪽 여유 4dp)을 뺀 자리에 말풍선의 가장 긴 낱말이 들어가면 옆, 아니면 위 한 줄
+                val guguColumnW = 142.dp.roundToPx()
+                val sideBySide = guguColumnW + bubbleMinWidthPx <= maxW
+                if (sideBySide) {
+                    val rightW = (maxW - guguColumnW).coerceAtLeast(1)
+                    // 옷걸이 단추(구구 오른쪽으로 26dp 내밈) 전체가 터치되도록 구구 칸은 164dp 폭으로 배치하고,
+                    // 말풍선+집은 x=142dp 부터 겹치지 않는 위·오른쪽 자리에 놓는다
+                    val guguPlaceables = subcompose("gugu") {
+                        GuguColumn(
+                            level = yard.level,
+                            wearing = wearing,
+                            largeFont = false,
+                            onWardrobe = onWardrobe,
+                        )
+                    }.map { it.measure(Constraints(minWidth = 0, maxWidth = maxW, minHeight = 0, maxHeight = Constraints.Infinity)) }
+                    val rightPlaceables = subcompose("right") {
+                        Column(
+                            Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.spacedBy((-24).dp),
+                        ) {
+                            TodayBubble(
+                                today = yard.today,
+                                onClick = onBubble,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .zIndex(1f),
+                            )
+                            YardHouse()
+                        }
+                    }.map { it.measure(Constraints.fixedWidth(rightW)) }
+
+                    val guguH = guguPlaceables.maxOfOrNull { it.height } ?: 0
+                    val rightH = rightPlaceables.maxOfOrNull { it.height } ?: 0
+                    val h = maxOf(guguH, rightH)
+                    layout(maxW, h) {
+                        rightPlaceables.forEach { it.place(x = guguColumnW, y = h - it.height) }
+                        guguPlaceables.forEach { it.place(x = 0, y = h - it.height) }
+                    }
+                } else {
+                    val stacked = subcompose("stacked") {
+                        StackedScene(
+                            yard = yard,
+                            wearing = wearing,
+                            largeFont = false,
+                            onBubble = onBubble,
+                            onWardrobe = onWardrobe,
+                        )
+                    }.map { it.measure(Constraints.fixedWidth(maxW)) }
+                    val h = stacked.sumOf { it.height }
+                    layout(maxW, h) {
+                        var y = 0
+                        stacked.forEach { it.place(0, y); y += it.height }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StackedScene(
+    yard: HomeYard,
+    wearing: Accessory?,
+    largeFont: Boolean,
+    onBubble: () -> Unit,
+    onWardrobe: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        TodayBubble(
+            today = yard.today,
+            onClick = onBubble,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Row(
-            Modifier.fillMaxWidth().ggCard(16.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom,
         ) {
-            Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(tint.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
+            GuguColumn(
+                level = yard.level,
+                wearing = wearing,
+                largeFont = largeFont,
+                onWardrobe = onWardrobe,
+            )
+            Spacer(Modifier.weight(1f))
+            YardHouse()
+        }
+    }
+}
+
+/**
+ * 옷 입은 구구 + 발밑 Lv 딱지 + 옆 옷걸이 단추.
+ * 접근성 큰 글꼴에서는 Lv 딱지가 길어져 옷걸이에 가리므로 둘을 구구 아래 한 줄로 내린다.
+ * 기본 크기에서는 옷걸이가 구구 오른쪽으로 26dp 내밀므로 터치 영역이 잘리지 않게 바깥 상자 폭을 164dp 로 잡는다.
+ */
+@Composable
+private fun GuguColumn(
+    level: Int,
+    wearing: Accessory?,
+    largeFont: Boolean,
+    onWardrobe: () -> Unit,
+) {
+    if (largeFont) {
+        Column(
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            DressedGugu(
+                pose = GameArt.GuguPose.HAPPY,
+                wearing = wearing,
+                size = 138.dp,
+                modifier = Modifier.padding(top = 22.dp),
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
+                LevelBadge(level)
+                HangerButton(onClick = onWardrobe)
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(name, style = suite(FontWeight.ExtraBold, 16), color = gg.text)
-                Text(tagline, style = suite(FontWeight.Medium, 13), color = gg.textMuted, maxLines = 1)
-                Text(meta, style = suite(FontWeight.Bold, 12), color = gg.textMuted.copy(alpha = 0.8f))
-            }
-            if (locked) {
-                Icon(Icons.Filled.Lock, null, tint = gg.accent, modifier = Modifier.size(14.dp))
-            }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = gg.textMuted, modifier = Modifier.size(16.dp))
+        }
+    } else {
+        // 폭 138 + 26 = 164dp, 아래 4dp 여유 — Lv 딱지와 옷걸이 단추 전체가 부모 경계 안에 들어 터치가 잘리지 않는다
+        Box(Modifier.width(164.dp).padding(bottom = 4.dp)) {
+            DressedGugu(
+                pose = GameArt.GuguPose.HAPPY,
+                wearing = wearing,
+                size = 138.dp,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(top = 22.dp),
+            )
+            LevelBadge(
+                level = level,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .offset(x = 6.dp, y = 4.dp),
+            )
+            HangerButton(
+                onClick = onWardrobe,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .offset(y = (-16).dp),
+            )
         }
     }
 }
 
-/** 카드에 적는 규칙 요약 (문제 수 / 제한 시간 / 하트) — 학습 탭 단 시트 행 낭독에도 쓴다 */
-fun modeMeta(strings: Strings, mode: GameMode): String {
-    val def = Modes.def(mode)
-    def.timeLimitMs?.let { if (def.kind == ModeKind.TIMED) return strings.plural(R.plurals.sec_limit, it / 1000, it / 1000) }
-    def.lives?.let { if (def.kind == ModeKind.LIVES) return strings.plural(R.plurals.hearts, it, it) }
-    return strings.plural(R.plurals.problems, def.total, def.total)
-}
-
 @Composable
-fun GaugeBar(progress: Double, height: androidx.compose.ui.unit.Dp = 10.dp, color: Color? = null) {
-    val gg = LocalGG.current
-    val p by animateFloatAsState(progress.coerceIn(0.0, 1.0).toFloat(), spring(stiffness = 120f), label = "gauge")
-    Box(Modifier.fillMaxWidth().height(height).clip(CircleShape).background(gg.surface2)) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(p).clip(CircleShape).background(color ?: gg.accent))
+private fun LevelBadge(level: Int, modifier: Modifier = Modifier) {
+    val world = LocalWorld.current
+    val a11yLabel = stringResource(R.string.level, level)
+    Box(
+        modifier
+            .clip(CircleShape)
+            .background(world.lav)
+            .border(2.5.dp, world.line, CircleShape)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .clearAndSetSemantics { contentDescription = a11yLabel },
+    ) {
+        Text(
+            "Lv.$level",
+            style = suite(FontWeight.Black, 14),
+            color = world.ink,
+        )
     }
 }
 
 @Composable
-private fun ModeCard(mode: GameMode, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val gg = LocalGG.current
-    val game = LocalGame.current
-    val premium = LocalPremium.current
-    val def = Modes.def(mode)
-    val tint = ModeStyle.tint(mode)
-    val best = if (def.scored) game.state.bestScores[mode] ?: 0 else 0
-
-    PressableCard(modifier = modifier, onClick = onClick) {
-        Box(Modifier.fillMaxWidth().ggCard(16.dp).padding(14.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.15f)),
-                    contentAlignment = Alignment.Center) {
-                    Icon(modeIcon(mode), null, tint = tint, modifier = Modifier.size(20.dp))
-                }
-                Column {
-                    Text(stringResource(def.nameRes), style = suite(FontWeight.ExtraBold, 14), color = gg.text)
-                    Text(stringResource(def.taglineRes), style = suite(FontWeight.Normal, 12), color = gg.textMuted, maxLines = 1)
-                }
+private fun HangerButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val world = LocalWorld.current
+    val label = stringResource(R.string.wardrobe_card_open)
+    PressableCard(
+        modifier = modifier.clearAndSetSemantics {
+            contentDescription = label
+            role = Role.Button
+            onClick(label = label) {
+                onClick()
+                true
             }
-            if (!premium.isPremium) {
-                Box(Modifier.align(Alignment.TopEnd).size(20.dp).clip(CircleShape)
-                    .background(gg.accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.Lock, null, tint = gg.accent, modifier = Modifier.size(11.dp))
+        },
+        onClickLabel = label,
+        onClick = onClick,
+    ) {
+        Box(
+            Modifier
+                .size(50.dp)
+                .drawBehind {
+                    drawCircle(
+                        color = world.line,
+                        center = Offset(center.x, center.y + 4.dp.toPx()),
+                    )
                 }
-            } else if (def.scored && best > 0) {
-                Box(Modifier.align(Alignment.TopEnd).clip(CircleShape)
-                    .background(gg.warning.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 2.dp)) {
-                    Text(stringResource(R.string.best, best), style = suite(FontWeight.ExtraBold, 10), color = gg.warning)
-                }
+                .clip(CircleShape)
+                .background(world.paper)
+                .border(3.dp, world.line, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.game_icon_hanger),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(30.dp),
+            )
+        }
+    }
+}
+
+/** 구구네 집 + 뒤 무지개 */
+@Composable
+private fun YardHouse(modifier: Modifier = Modifier) {
+    Box(modifier.offset(y = 8.dp)) {
+        Box(Modifier.matchParentSize()) {
+            Image(
+                painter = painterResource(R.drawable.game_sky_rainbow),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .wrapContentSize(Alignment.TopEnd, unbounded = true)
+                    .width(150.dp)
+                    .offset(x = 38.dp, y = (-12).dp)
+                    .alpha(0.75f),
+            )
+        }
+        Image(
+            painter = WorldArt.image("house_gugu"),
+            contentDescription = null,
+            contentScale = ContentScale.FillWidth,
+            modifier = Modifier.width(116.dp),
+        )
+    }
+}
+
+// MARK: 게임 문
+
+/** 두 장 나란히(같은 높이). 큰 글꼴이거나 이름판·칩의 가장 긴 낱말이 안 들어가면 한 장씩 세로로 */
+@Composable
+private fun YardDoors(
+    doors: List<HomeYard.Door>,
+    paused: Boolean,
+    stacked: Boolean,
+    artHeight: Dp,
+    onOpen: (Minigame) -> Unit,
+) {
+    if (stacked) {
+        Column(
+            Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            doors.forEach { door ->
+                GameDoor(
+                    door = door,
+                    paused = paused,
+                    onClick = { onOpen(door.game) },
+                    modifier = Modifier.fillMaxWidth(),
+                    fillHeight = false,
+                    artHeight = artHeight,
+                )
             }
         }
+    } else {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            doors.forEach { door ->
+                GameDoor(
+                    door = door,
+                    paused = paused,
+                    onClick = { onOpen(door.game) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    artHeight = artHeight,
+                )
+            }
+        }
+    }
+}
+
+// MARK: 하늘·언덕 바탕
+
+/** 마당 바탕 — 하늘 그라데이션 위에 hillTopPx 부터 둥근 언덕(grass → grass2, 위 테두리 line). 폭은 화면 끝까지 */
+@Composable
+private fun YardBackdrop(hillTopPx: Float, modifier: Modifier = Modifier) {
+    val world = LocalWorld.current
+    Canvas(modifier.clipToBounds()) {
+        drawRect(brush = world.skyGradient)
+        if (hillTopPx <= 0f) return@Canvas
+        drawWorldHill(world = world, topPx = hillTopPx, dropPx = 90.dp.toPx())
     }
 }

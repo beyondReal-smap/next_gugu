@@ -1,6 +1,6 @@
 import SwiftUI
 
-// 앱 셸 (AppShell.tsx 이식) — 온보딩 게이트 + TabView + 세션/게임/옷장/페이월 오버레이
+// 앱 셸 (AppShell.tsx 이식) — 온보딩 게이트 + 탭 틀(Features/Shell/MainTabView) + 보호자 흐름(결제 화면 포함)·세션/게임/옷장 오버레이
 
 struct RootView: View {
     @State private var game = GameStore()
@@ -17,13 +17,20 @@ struct RootView: View {
     @State private var gameOrders = GameOrderStore()
     #if DEBUG
     /// DEBUG 전용 — SIMCTL_CHILD_GUGU_GAME=stairs|monster|wardrobe 이면 앱 시작 때 구구 계단·구구 몬스터·옷장을
-    /// 전체 화면으로 바로 띄운다(온보딩 전이어도)
+    /// 전체 화면으로 바로 띄운다(온보딩 전이어도). stairs:N·monster:N 은 단 시트에서 N단을 고른 것처럼(넘침 캡처 — 19단 문제)
     @State private var debugGame: String? = RootView.debugGameFromEnvironment()
 
     private static func debugGameFromEnvironment() -> String? {
         guard let name = ProcessInfo.processInfo.environment["GUGU_GAME"] else { return nil }
-        precondition(["stairs", "monster", "wardrobe"].contains(name), "GUGU_GAME 은 stairs·monster·wardrobe 만 지원: \(name)")
+        let parts = name.split(separator: ":").map(String.init)
+        let valid = ["stairs", "monster", "wardrobe"].contains(parts[0])
+            && (parts.count == 1 || (parts.count == 2 && parts[0] != "wardrobe" && Int(parts[1]) != nil))
+        precondition(valid, "GUGU_GAME 은 stairs·monster·wardrobe·stairs:N·monster:N 만 지원: \(name)")
         return name
+    }
+
+    private static func debugStart(_ name: String) -> MinigameStart {
+        name.split(separator: ":").dropFirst().first.map { .table(Int($0)!) } ?? .standard
     }
     #endif
     /// AppDelegate 가 남긴 알림 탭·토큰 갱신 (GuguApp 이 주입)
@@ -45,7 +52,8 @@ struct RootView: View {
             .environment(playRewards)
             .environment(gameOrders)
             .preferredColorScheme(theme.colorScheme)
-            .tint(.gg.accent)
+            // 시스템 부품(알림창 단추·입력 커서·탐색 막대 뒤로 단추)의 강조색 — 옛 보라 대신 월드 글색(낮 남색·밤 흰색)
+            .tint(Color.world.text)
             // 첫 실행 시 조용히 익명 계정을 만든다 — 화면을 막지 않고 실패해도 앱은 그대로 동작
             .task {
                 // 로그인한 계정의 서버 기록(문제별 통계)은 약한 문제로 반영한다
@@ -69,6 +77,7 @@ struct RootView: View {
             // 학습해서 오늘 진척이 바뀔 때. 오늘 목표를 채웠다면 이때 오늘 알림이 빠진다.
             .task { await reminder.reschedule(state: game.state) }
             .onChange(of: scenePhase) { _, phase in
+                // 보호자 흐름의 5분 재잠금은 흐름 값을 든 곳마다 GuardianPresenter 가 맡는다
                 guard phase == .active else { return }
                 Task { await reminder.reschedule(state: game.state) }
                 // 앱으로 돌아올 때마다 서버 부여 프리미엄을 다시 확인한다 — DB 변경이 재설치 없이 반영된다
@@ -116,47 +125,19 @@ struct RootView: View {
         session.active != nil || router.minigame != nil
     }
 
-    /// 보관한 알림 이동을 지금 적용해도 되는지 — 온보딩 전·진행 중·옷장·페이월이 떠 있으면 기다린다
-    /// (옷장은 놀이 중이 아니라 알림 배너는 그대로 보이지만, 전체화면 뒤에서 탭이 바뀌거나 결제 시트가 무시되지 않게 닫힐 때까지 미룬다)
+    /// 보관한 알림 이동을 지금 적용해도 되는지 — 온보딩 전·진행 중·옷장이 떠 있으면 기다린다
+    /// (옷장은 놀이 중이 아니라 알림 배너는 그대로 보이지만, 전체화면 뒤에서 탭이 바뀌거나 결제 시트가 무시되지 않게 닫힐 때까지 미룬다).
+    /// 결제 화면은 보호자 흐름 안(open(.paywall))이라 기다리지 않는다 — 열린 채 알림이 오면 흐름 표대로 그 보호자 화면으로 바뀐다(GuardianFlow)
     private var canApplyRoute: Bool {
-        router.pendingRoute != nil && game.state.onboarded && !isImmersive && !router.wardrobeOpen && !premium.paywallOpen
+        router.pendingRoute != nil && game.state.onboarded && !isImmersive && !router.wardrobeOpen
     }
 
-    /// 허용 목록 딥링크를 화면 이동으로 바꾼다. 설정 시트가 떠 있으면 닫고 이동한다
+    /// 보관한 알림 이동을 적용한다 — 갈 곳은 Router.follow(NavTarget, 계획서 redesign-v1 2-9)가 정한다
     private func applyPendingRoute() {
         guard let route = router.pendingRoute else { return }
         router.pendingRoute = nil
-        let settingsWasOpen = router.settingsOpen
         print("[Push] 알림 이동:", route.rawValue)
-        switch route {
-        case .home:
-            router.settingsOpen = false
-            router.tab = .home
-        case .learn:
-            router.settingsOpen = false
-            router.tab = .map
-        case .profile, .profileReport:
-            // 주간 리포트 카드는 프로필 상단에 있다
-            router.settingsOpen = false
-            router.tab = .treasure
-        case .settingsNotifications:
-            router.tab = .treasure
-            router.settingsFocusNotifications = true
-            router.settingsOpen = true
-        case .paywall:
-            router.settingsOpen = false
-            guard !premium.isPremium else {
-                // 이미 이용권이 있다 — 결제 화면 대신 홈으로
-                print("[Push] 이미 프리미엄 — paywall 대신 홈으로")
-                router.tab = .home
-                return
-            }
-            Task {
-                // 설정 시트가 닫히는 중에 다른 시트를 띄우면 무시된다 — 닫힘을 기다린다
-                if settingsWasOpen { try? await Task.sleep(for: .milliseconds(600)) }
-                premium.paywallOpen = true
-            }
-        }
+        router.follow(route, isPremium: premium.isPremium)
     }
 
     /// 현재 계정 기준으로 이용권·기록 보관을 맞춘다. 순서가 중요하다 —
@@ -179,10 +160,10 @@ struct RootView: View {
         #if DEBUG
         if let name = debugGame {
             // 디버그 훅 게임 — 나가면 평소 화면(온보딩 또는 탭)으로
-            switch name {
-            case "monster": MonsterView(start: .standard) { debugGame = nil }
+            switch name.split(separator: ":")[0] {
+            case "monster": MonsterView(start: Self.debugStart(name)) { debugGame = nil }
             case "wardrobe": WardrobeView { debugGame = nil }
-            default: StairsView(start: .standard) { debugGame = nil }
+            default: StairsView(start: Self.debugStart(name)) { debugGame = nil }
             }
         } else {
             appContent
@@ -199,6 +180,8 @@ struct RootView: View {
                 .transition(.opacity)
         } else {
             MainTabView()
+                // 보호자 문 카드·보호자 화면·결제 화면(흐름 값 하나) — 세션·게임·옷장 전체 화면은 그 위
+                .guardianPresenter(router.guardian, gateProgress: debugGateProgress) { router.send($0) }
                 // 세션 오버레이
                 .fullScreenCover(item: Binding(
                     get: { session.active },
@@ -223,14 +206,18 @@ struct RootView: View {
                 )) {
                     WardrobeView { router.wardrobeOpen = false }
                 }
-                // 페이월 오버레이
-                .sheet(isPresented: Binding(
-                    get: { premium.paywallOpen },
-                    set: { premium.paywallOpen = $0 }
-                )) {
-                    PaywallView()
-                }
         }
+    }
+}
+
+extension RootView {
+    /// 캡처용 문 카드 고리 진행률(GUGU_SCREEN=gate:62) — 출시 빌드는 늘 0
+    fileprivate var debugGateProgress: Double {
+        #if DEBUG
+        router.debugGateProgress ?? 0
+        #else
+        0
+        #endif
     }
 }
 
@@ -243,35 +230,6 @@ extension RootView {
         switch launch.game {
         case .stairs: StairsView(start: launch.start, onExit: exit)
         case .monster: MonsterView(start: launch.start, onExit: exit)
-        }
-    }
-}
-
-// MARK: - 하단 탭 (TabBar.tsx → 네이티브 TabView)
-
-struct MainTabView: View {
-    @Environment(Router.self) private var router
-
-    var body: some View {
-        // 시스템 탭 바는 진동이 없어 다른 버튼과 느낌이 달랐다 — 탭 바를 누를 때마다 가볍게 울린다
-        // (이미 선택된 탭을 다시 눌러도 setter 가 불려 울리는데, Android 의 PressableCard 도 같다).
-        // 코드로 탭을 바꾸는 경로(HomeView 의 "학습" 카드)는 이 setter 를 거치지 않아 중복으로 울리지 않는다 — 시뮬레이터에서 확인
-        TabView(selection: Binding(
-            get: { router.tab },
-            set: { newTab in
-                router.tab = newTab
-                Haptics.impact(.light)
-            }
-        )) {
-            HomeView()
-                .tabItem { Label("홈", systemImage: "house.fill") }
-                .tag(AppTab.home)
-            LearnView()
-                .tabItem { Label("학습", systemImage: "graduationcap.fill") }
-                .tag(AppTab.map)
-            ProfileView()
-                .tabItem { Label("프로필", systemImage: "person.fill") }
-                .tag(AppTab.treasure)
         }
     }
 }

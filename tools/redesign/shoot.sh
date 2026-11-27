@@ -7,7 +7,9 @@
 #   --lang ko|en|ja|vi|hi|id   앱 언어(iOS -AppleLanguages, Android 앱별 언어)
 #   --seed v1|max              GUGU_SEED + 같이 넣을 옷장·도감·미션 값(v1: 코인 97·도감 5/8·미션 half,
 #                              max: 코인 99999·도감 8/8·계단 999·미션 opened + 설정 키 gugu.maxMultiplier=19)
-#   --screen <값>              GUGU_SCREEN (지금 home|map|treasure, 나머지는 그 화면 단위에서 더한다)
+#                              empty: 첫 실행 빈 상태(온보딩만 마침) + 옷장·미션·최고 기록 비움(U8)
+#   --screen <값>              GUGU_SCREEN (지금 home|map|treasure|gate|gate:<0~100>|report|settings|island:<2~19>|island:mixed|locked:<모드>,
+#                              나머지는 그 화면 단위에서 더한다 — locked 는 5단 섬 시트 위 잠김 카드, GUGU_PREMIUM=0 과 같이 쓴다)
 #   --device <udid|serial>     기본 iOS FAA29B9B-…(iPhone 17e) / Android 연결된 첫 기기
 #   --wait <초>                실행 뒤 찍기까지 기다림(기본 3)
 # 짝 전부: tools/redesign/shoot.sh <ios|android> <저장 폴더> pairs   — 6-3 비교 표의 조건 그대로 찍는다(compare.py 가 쓰는 이름)
@@ -21,9 +23,9 @@ set -euo pipefail
 BUNDLE=site.smap.gugudan
 IOS_DEFAULT=FAA29B9B-2A44-4219-BF47-EDF1E249E5EE
 ADB="${ADB:-$(command -v adb || echo "$HOME/Library/Android/sdk/platform-tools/adb")}"
-HOOKS=(GUGU_SEED GUGU_SCREEN GUGU_PREMIUM GUGU_PLAY_STARS GUGU_PLAY_DEX GUGU_PLAY_STAIRS_BEST GUGU_PLAY_MISSIONS GUGU_PLAY_EQUIP)
+HOOKS=(GUGU_SEED GUGU_SCREEN GUGU_PREMIUM GUGU_PLAY_STARS GUGU_PLAY_DEX GUGU_PLAY_STAIRS_BEST GUGU_PLAY_MISSIONS GUGU_PLAY_EQUIP GUGU_PLAY_FRESH)
 
-usage() { sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 [[ $# -ge 3 ]] || usage
 PLATFORM="$1"; OUT="$2"; NAME="$3"; shift 3
 [[ "$PLATFORM" == ios || "$PLATFORM" == android ]] || usage
@@ -45,7 +47,8 @@ shoot_one() {   # shoot_one <이름> [옵션…]
           v1) env+=("GUGU_SEED=v1" "GUGU_PLAY_STARS=97" "GUGU_PLAY_DEX=10" "GUGU_PLAY_MISSIONS=half") ;;
           max) env+=("GUGU_SEED=max" "GUGU_PLAY_STARS=99999" "GUGU_PLAY_DEX=70" "GUGU_PLAY_STAIRS_BEST=999" "GUGU_PLAY_MISSIONS=opened")
                prefs+=("gugu.maxMultiplier=19") ;;
-          *) echo "--seed 는 v1|max: $2" >&2; exit 2 ;;
+          empty) env+=("GUGU_SEED=empty" "GUGU_PLAY_FRESH=1") ;;
+          *) echo "--seed 는 v1|max|empty: $2" >&2; exit 2 ;;
         esac
         shift 2 ;;
       GUGU_*=*) env+=("$1"); shift ;;

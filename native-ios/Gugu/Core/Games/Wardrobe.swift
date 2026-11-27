@@ -36,6 +36,11 @@ enum WardrobeError: Error, Equatable {
     case notEnoughStars(Accessory, lack: Int)
 }
 
+/// 보물 탭 옷장 칸 — 쓰는 중(ok 바탕 ✓) / 가짐(흰 칸) / 살 수 있음(sun 바탕 + 값) / 못 삼(회색 + 값)
+enum WardrobeSlot: Equatable {
+    case wearing, owned, affordable, tooPricey
+}
+
 enum Wardrobe {
     static let count = Accessory.allCases.count
 
@@ -47,6 +52,13 @@ enum Wardrobe {
     static func shortfall(_ item: Accessory, balance: Int) -> Int {
         precondition(balance >= 0, "잔고는 0 이상이어야 함: \(balance)")
         return max(0, item.price - balance)
+    }
+
+    /// 보물 탭 옷장 칸 한 개의 모습(계획서 redesign-v1 3-5) — 사기·쓰기는 옷장 화면에서만 하고 여기서는 보여 주기만 한다
+    static func slot(_ item: Accessory, ownedMask: Int, equipped: Accessory?, balance: Int) -> WardrobeSlot {
+        if equipped == item { return .wearing }
+        if owns(item, ownedMask: ownedMask) { return .owned }
+        return shortfall(item, balance: balance) == 0 ? .affordable : .tooPricey
     }
 
     /// 사기: 새 잔고와 가진 목록. 이미 가졌거나 별이 모자라면 WardrobeError

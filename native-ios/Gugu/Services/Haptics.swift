@@ -2,7 +2,7 @@ import UIKit
 
 // 햅틱 — @capacitor/haptics + AppShell 전역 탭 피드백 이식.
 // 웹은 모든 인터랙티브 요소 탭에 IMPACT_LIGHT를 위임 처리했다.
-// 네이티브에서는 GGButton 등 공통 컴포넌트가 직접 호출한다.
+// 네이티브에서는 월드 단추(WorldPrimaryButton 등) 같은 공통 컴포넌트가 직접 호출한다.
 // 설정의 「진동」을 끄면 모든 호출이 조용히 무시된다 (PrefsStore 가 enabled 를 바꾼다).
 
 enum Haptics {

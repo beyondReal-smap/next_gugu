@@ -4,7 +4,10 @@ import SwiftUI
 
 struct Sparkline: View {
     var data: [Int]
-    var color: Color = .gg.accent
+    /// 선·마지막 점 색
+    var color: Color
+    /// 선 아래 채움 — nil 이면 선 색을 옅게
+    var fill: Color?
     /// 고정 y축 범위. nil 이면 데이터의 min~max 에 맞춘다.
     ///
     /// 정확도처럼 눈금 자체에 의미가 있는 값은 반드시 고정해야 한다. 자동 스케일은
@@ -26,7 +29,7 @@ struct Sparkline: View {
                         p.move(to: CGPoint(x: 0, y: y))
                         p.addLine(to: CGPoint(x: geo.size.width, y: y))
                     }
-                    .stroke(Color.gg.border, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                    .stroke(Color.world.text3, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
                 }
                 if pts.count >= 2 {
                     // 채움 영역
@@ -36,7 +39,7 @@ struct Sparkline: View {
                         p.addLine(to: CGPoint(x: pts.last!.x, y: geo.size.height))
                         p.closeSubpath()
                     }
-                    .fill(color.opacity(0.12))
+                    .fill(fill ?? color.opacity(0.12))
                     // 라인
                     Path { p in
                         p.move(to: pts[0])

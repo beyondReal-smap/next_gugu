@@ -41,6 +41,14 @@ final class GameOrderStore {
         }
     }
 
+    /// 이번 판을 열 순서 — 섬 시트에서 단을 골라(.table(n), 10~19단 포함) 열면 단추 글("5단으로")대로
+    /// 저장된 선택과 상관없이 순서대로(그 단부터). 단을 정하지 않은 길(홈 문·미션 구슬·섞어서)은 마지막 선택.
+    /// 저장값은 바꾸지 않는다 — 시작 창에서 직접 고를 때만 저장한다(spec-u11a-plus A2)
+    func startOrder(_ game: PlayGame, start: MinigameStart) -> ProblemOrder {
+        if overrides[game] == nil, case .table(.some) = start { return .sequential }
+        return order(game)
+    }
+
     /// 시작 창에서 고름 — 바로 저장한다
     func setOrder(_ order: ProblemOrder, for game: PlayGame) {
         switch game {

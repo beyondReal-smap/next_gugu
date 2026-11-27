@@ -63,16 +63,6 @@ final class GameEntryTests: XCTestCase {
         XCTAssertFalse(Minigame.monster.supports(table: 13))
     }
 
-    // MARK: - 카드 배지
-
-    /// 무료는 "3문제 체험", 이용권은 "새 게임"
-    func testCardBadges() {
-        for g in Minigame.allCases {
-            XCTAssertEqual(g.badge(isPremium: false), "\(PremiumConfig.minigameTrialQuestions)문제 체험")
-            XCTAssertEqual(g.badge(isPremium: true), "새 게임")
-        }
-    }
-
     // MARK: - 알림 딥링크
 
     /// 서버 허용 목록에는 게임·어드벤처 경로가 없다 — 옛 이름이 와도 홈으로

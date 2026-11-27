@@ -144,31 +144,9 @@ final class UxCoreTests: XCTestCase {
         }
     }
 
-    func testNextRoadmapTable() {
-        XCTAssertEqual(Hints.nextRoadmapTable([:]), 2)
-        let m1 = TableMastery(stars: 1, bestAccuracy: 0.8, bestAvgMs: 3000, plays: 1)
-        XCTAssertEqual(Hints.nextRoadmapTable([2: m1]), 5)
-
-        // 7단만 별이 없다 → 7
-        var allButSeven: [Int: TableMastery] = [:]
-        for t in (2...19).filter({ $0 != 7 }) { allButSeven[t] = m1 }
-        XCTAssertEqual(Hints.nextRoadmapTable(allButSeven), 7)
-
-        // 전부 별이 있으면 가장 적은 단(로드맵 순) — 3단·4단이 1개 → 로드맵상 3이 먼저
-        func m(_ s: Int) -> TableMastery { TableMastery(stars: s, bestAccuracy: 1, bestAvgMs: 1000, plays: 1) }
-        var mixed: [Int: TableMastery] = [2: m(3), 5: m(2), 3: m(1), 4: m(1), 6: m(3), 9: m(3), 7: m(3), 8: m(3)]
-        XCTAssertEqual(Hints.nextRoadmapTable(mixed), 10)
-        for t in 10...19 { mixed[t] = m(3) }
-        XCTAssertEqual(Hints.nextRoadmapTable(mixed), 3)
-
-        var full: [Int: TableMastery] = [:]
-        for t in Hints.roadmapTables { full[t] = m(3) }
-        XCTAssertNil(Hints.nextRoadmapTable(full))
-    }
-
     // MARK: - 오늘의 섬
 
-    /// 기록이 쌓이기 전에는 예전 규칙(Hints.nextRoadmapTable)과 같은 단이 나온다 — 그 테스트의 기대값 그대로
+    /// 기록이 쌓이기 전에는 예전 규칙(U7 에서 지운 Hints.nextRoadmapTable)과 같은 단이 나온다 — 그 테스트의 기대값 그대로
     func testTodayIslandKeepsRoadmapRuleWithoutRecords() {
         let none = TableSkills.build(nil, today: "2026-11-24")
         func pick(_ mastery: [Int: TableMastery]) -> TodayIsland { TodayIsland.pick(mastery: mastery, skills: none) }
@@ -252,6 +230,27 @@ final class UxCoreTests: XCTestCase {
         XCTAssertEqual(Theme.initial(saved: ""), .light)
     }
 
+    /// 앱 테마 저장소 — 저장값이 없는 첫 실행은 낮으로 시작하고 저장값을 만들지 않는다("고른 적 없음"이 남아야 코드를 되돌리면
+    /// 원래대로 돌아간다, 계획서 2-10). 다크를 고른 저장본은 밤으로 열고, 고를 때만 저장한다
+    func testThemeStoreStartsDayWithoutSavingUntilPicked() {
+        let original = Persistence.string(Persistence.themeKey)
+        addTeardownBlock { Persistence.setString(original, key: Persistence.themeKey) }
+
+        Persistence.setString(nil, key: Persistence.themeKey)
+        let fresh = ThemeStore()
+        XCTAssertEqual(fresh.theme, .light)
+        XCTAssertEqual(fresh.colorScheme, .light)
+        XCTAssertNil(Persistence.string(Persistence.themeKey), "첫값은 저장하지 않는다")
+
+        Persistence.setString("dark", key: Persistence.themeKey)
+        XCTAssertEqual(ThemeStore().colorScheme, .dark)
+
+        fresh.theme = .system
+        XCTAssertEqual(Persistence.string(Persistence.themeKey), "system")
+        XCTAssertEqual(ThemeStore().theme, .system)
+        XCTAssertNil(ThemeStore().colorScheme)
+    }
+
     // MARK: - Problems.reviewQueue
 
     func testParseKey() {
@@ -316,7 +315,6 @@ final class UxCoreTests: XCTestCase {
         XCTAssertEqual(r.accuracy, 87)   // 13/15 = 86.7%
         XCTAssertEqual(r.prevCorrect, 11)
         XCTAssertEqual(r.correctDelta, 2)
-        XCTAssertEqual(r.topMisses, [MissCount(key: "7x8", count: 2)])
     }
 
     /// 월요일이면 이번 주는 오늘 하루와 남은 6일(0), 지난주 비교는 지난 월요일 하루. 일요일이면 둘 다 꽉 찬 7일
@@ -346,31 +344,11 @@ final class UxCoreTests: XCTestCase {
         let r = WeeklyReport.build(dup, today: "2026-09-29")
         XCTAssertEqual(r.correct, 5)
         XCTAssertEqual(r.wrong, 2)
-        XCTAssertEqual(r.topMisses, [MissCount(key: "3x4", count: 2)])
 
         let empty = WeeklyReport.build(nil, today: "2026-09-29")
         XCTAssertEqual(empty.days.count, 7)
         XCTAssertNil(empty.accuracy)
         XCTAssertEqual(empty.activeDays, 0)
-        XCTAssertTrue(empty.topMisses.isEmpty)
-    }
-
-    func testWeeklyParentTip() {
-        let today = "2026-10-01"   // 목 — 이번 주 월(09-28)부터 셈
-        XCTAssertEqual(WeeklyReport.build(nil, today: today).parentTip,
-                       "이번 주는 아직 기록이 없어요. 하루 5분, 한 판부터 함께 시작해 보세요.")
-        // 같은 문제를 2번 이상 틀렸으면 그 단 외우기를 권한다 (8=팔 → "8이에요")
-        let missed = [DayLogEntry(date: today, correct: 5, wrong: 2, msSum: 1, misses: ["7x8": 2])]
-        XCTAssertEqual(WeeklyReport.build(missed, today: today).parentTip,
-                       "자주 헷갈리는 문제는 7 × 8이에요. 7단 표를 소리 내어 함께 외워 보세요.")
-        // 하루만 했으면 습관을 권한다
-        let once = [DayLogEntry(date: today, correct: 9, wrong: 1, msSum: 1, misses: ["6x9": 1])]
-        XCTAssertTrue(WeeklyReport.build(once, today: today).parentTip.hasPrefix("짧게라도 매일"))
-        // 사흘 이상 + 정확도 90% 이상이면 속도 도전을 권한다
-        let steady = ["2026-09-29", "2026-09-30", "2026-10-01"].map {
-            DayLogEntry(date: $0, correct: 10, wrong: 0, msSum: 1, misses: [:])
-        }
-        XCTAssertTrue(WeeklyReport.build(steady, today: today).parentTip.hasPrefix("정확도가 아주 좋아요"))
     }
 
     // MARK: - Commit — 빈 판

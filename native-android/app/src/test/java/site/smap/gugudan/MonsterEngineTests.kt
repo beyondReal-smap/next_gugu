@@ -20,6 +20,7 @@ import site.smap.gugudan.features.games.monster.MonsterEngine
 import site.smap.gugudan.features.games.monster.MonsterStage
 import site.smap.gugudan.features.games.shared.GameInsets
 import site.smap.gugudan.features.games.shared.GameViewport
+import site.smap.gugudan.features.games.shared.HudBadgeState
 import site.smap.gugudan.features.games.shared.PauseLayout
 import site.smap.gugudan.services.Sound
 import site.smap.gugudan.store.MinigameStart
@@ -499,5 +500,43 @@ class MonsterEngineTests {
         run(engine, 5.0)
         assertEquals(2, engine.session.defeated)
         assertEquals(0, engine.session.wrongCount)
+    }
+
+    // MARK: 넘침 방지 최댓값·배지 폭 (U13)
+
+    /** 2~9단 × 1~9 전 구간·카드 1~9 에서 문제·오답 공개 식이 worstProblemText·worstRevealText 를 넘지 않는다 */
+    @Test fun worstCaseProblemAndRevealCoverAllTargets() {
+        val worstProblem = MonsterEngine.worstProblemText()
+        val worstReveal = MonsterEngine.worstRevealText()
+        assertEquals("9 × ? = 81", worstProblem)
+        assertEquals("9 × 9 = 81", worstReveal)
+
+        for (a in MonsterSession.TABLES) {
+            for (b in MonsterSession.MULTIPLIERS) {
+                val hp = a * b
+                assertTrue("? × ? = $hp".length <= worstProblem.length)
+                assertTrue("$a × $b = $hp".length <= worstReveal.length)
+                for (c in MonsterSession.CARD_VALUES) {
+                    assertTrue("$c × ? = $hp".length <= worstProblem.length)
+                }
+            }
+        }
+    }
+
+    /** 몬스터 위쪽 배지 3개가 [⏸] 와 서로 겹치지 않고 네 자리 숫자까지 줄임 없이 들어갈 폭을 가진다 */
+    @Test fun hudSlotsFitWithoutOverlap() {
+        val slots = listOf(MonsterEngine.HUD_MONSTER, MonsterEngine.HUD_TIME, MonsterEngine.HUD_COIN)
+        val pauseRight = PauseLayout.BUTTON_X + PauseLayout.BUTTON_SIZE / 2f
+        assertTrue(slots.first().x - slots.first().width / 2f > pauseRight, "[⏸] 와 몬스터 배지 겹침")
+        for (i in 0 until slots.lastIndex) {
+            val rightEdge = slots[i].x + slots[i].width / 2f
+            val nextLeftEdge = slots[i + 1].x - slots[i + 1].width / 2f
+            assertTrue(rightEdge < nextLeftEdge, "배지 $i 와 ${i + 1} 겹침: $rightEdge >= $nextLeftEdge")
+        }
+        assertTrue(slots.last().x + slots.last().width / 2f <= 540f, "오른쪽 끝 540 초과")
+        for (slot in slots) {
+            val numberSlotWidth = slot.width - HudBadgeState.HEIGHT * 1.1f
+            assertTrue(numberSlotWidth >= HudBadgeState.NUMBER_FONT_SIZE * 3.0f, "숫자 칸 부족: $slot -> $numberSlotWidth")
+        }
     }
 }

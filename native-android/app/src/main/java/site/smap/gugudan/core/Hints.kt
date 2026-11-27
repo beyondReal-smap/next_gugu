@@ -18,15 +18,6 @@ data class CoachHint(
 object Hints {
     val ROADMAP_TABLES = listOf(2, 5, 3, 4, 6, 9, 7, 8) + (10..Problems.MAX_TABLE)
 
-    /** 다음에 배울 단 — 로드맵 순서에서 아직 별이 없는 첫 단.
-     *  모든 단에 별이 있으면 별이 가장 적은 단(동률이면 로드맵 순), 전부 3개면 null. */
-    fun nextRoadmapTable(mastery: Map<Int, TableMastery>): Int? {
-        val stars = ROADMAP_TABLES.map { mastery[it]?.stars ?: 0 }
-        val fewest = stars.minOrNull() ?: return null
-        if (fewest >= 3) return null
-        return ROADMAP_TABLES[stars.indexOf(fewest)]
-    }
-
     /** a × b 에 맞는 암산 전략. 전략 이름·말 풀이는 [strings] 언어로, 식은 언어와 무관하게 같다.
      *  1·2를 곱하는 문제는 단과 상관없이 더 쉬운 방법(그대로/순서 바꿔 두 번 더하기)을 먼저 쓴다. */
     fun coach(strings: Strings, a: Int, b: Int): CoachHint {

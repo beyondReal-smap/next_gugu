@@ -1,6 +1,12 @@
 import SwiftUI
 
-// 홈 (Home.tsx 이식)
+// 홈 「구구네 마당」 (계획서 redesign-v1 3-2, V1 shots/01-home.png·01-home-night.png·01-home-vi.png).
+// 블록: 머리 줄(연속 칩 · 코인 칩 · 보호자 열쇠) → 마당 장면(하늘·구름·새·무지개·집·언덕, 옷 입은 구구 + Lv 딱지 + 옷걸이, 오늘의 섬 말풍선)
+// → 미션 판(구슬 3개 + 보물상자 + 이번 주 도장) → 게임 문 두 장 → (탭 바는 MainTabView).
+// 누르는 곳: 말풍선 → 지도 탭 + 섬 시트, 구슬 → 그 게임, 보물상자(준비됐을 때만), 게임 문 → 게임, 옷걸이 → 옷장. 칩·Lv 딱지는 단추가 아니다.
+// 390×844 기본 글꼴은 스크롤 없이 들어가고, SE·큰 글꼴은 세로 스크롤로 넘친다(장면을 줄여 맞추지 않는다).
+// 더 긴 화면(Pro Max·iPad 세로)은 남는 높이를 문 그림 칸 → 블록 사이 간격 순으로 나눠 아래가 비지 않게 한다(HomeFill).
+// 넘침 규칙(3-0): 같은 줄의 칩·구슬·문은 높이를 맞추고, 안 들어가면 줄을 바꾼다(글자를 줄이거나 자르지 않는다).
 
 struct HomeView: View {
     @Environment(GameStore.self) private var game
@@ -8,351 +14,347 @@ struct HomeView: View {
     @Environment(PlayRewardsStore.self) private var playRewards
     @Environment(PremiumStore.self) private var premium
     @Environment(Router.self) private var router
-    @State private var showGoalSheet = false
+    /// 앱으로 돌아올 때마다 다시 그린다 — 그사이 날짜가 바뀌었으면 새 미션·연속 기록을 읽는다(HomeYard 는 그리는 순간의 오늘 기준)
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    // 놀이 방식별 묶음 — 기록 도전 모드는 전체 랜덤으로 바로 시작한다.
-    // 단을 고르는 모드(차근차근·빈칸·OX)는 학습 탭 단 시트로 모으고, 홈에는 오늘 추천 단 카드만 둔다 (2.7.0)
-    private let recordModes: [GameMode] = [.timeAttack, .challenge, .survival]
+    /// 언덕 꼭대기 y(마당 좌표) — 장면 아래쪽에서 잰다. 장면이 커지면(큰 글꼴) 언덕도 따라 내려간다
+    @State private var hillTop: CGFloat = 0
 
-    private var goalPct: Double {
-        game.state.dailyGoal > 0 ? Double(game.state.dailyCorrect) / Double(game.state.dailyGoal) : 0
-    }
-    private var weakCount: Int { game.state.wrongPool.count }
+    /// 언덕 꼭대기가 장면 아래 끝보다 위로 올라오는 높이(V1: 장면 아래 312, 언덕 262)
+    private static let hillRise: CGFloat = 52
+
+    /// 스크롤 칸의 보이는 높이와 늘리기 전 내용 높이(잰 높이 − 지금 늘린 양). 재기 전에는 nil 이라 늘리지 않는다
+    @State private var room: HomeFill.Room?
+    /// 게임 문 줄 수 — 나란히 1, 낱말이 한 장 폭에 안 들어가 세로로 쌓이면 2(doors 가 잰 값)
+    @State private var doorRows = 1
 
     var body: some View {
+        let yard = HomeYard(state: game.state, rewards: playRewards.rewards, isPremium: premium.isPremium, now: Date())
+        // 문이 세로 두 줄이면 그림 칸을 늘린 만큼 내용이 두 배로 길어진다
+        let fill = HomeFill(room: room, doorRows: doorRows)
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                // 날마다 바뀌는 미션 3개 → 보물상자 → 이번 주 도장: 매일 앱을 열 이유 (2.9.0)
-                DailyMissionsCard()
-                // 게임은 아이가 첫 화면에서 바로 누를 수 있게 맨 위에 둔다 (2.9.0 — 예전엔 목록 맨 아래라 스크롤해야 보였다)
-                gamesGroup
-                dailyGoalCard
-                levelCard
-                quickStartButton
-                if weakCount > 0 { weakReview }
-                modesHeader
-                recommendGroup
-                recordGroup
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            .padding(.bottom, 24)
-            .readableWidth()
-        }
-        .background(Color.gg.bg.ignoresSafeArea())
-        .scrollIndicators(.hidden)
-        .statusBarBackdrop()
-        .sheet(isPresented: $showGoalSheet) { DailyGoalSheet() }
-    }
-
-    // MARK: 헤더
-    private var header: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("안녕하세요 👋").font(.suite(.bold, 14)).foregroundStyle(Color.gg.textMuted)
-                Text("오늘도 구구단 한 판!").font(.suite(.extrabold, 20)).foregroundStyle(Color.gg.text)
-            }
-            Spacer()
-            // 끊긴 연속 기록은 0으로 — 불이 꺼진 모습으로 오늘 다시 시작하게 한다
-            let streak = Commit.activeStreak(game.state)
-            Pill(bg: (streak > 0 ? Color.gg.danger : Color.gg.textMuted).opacity(0.12),
-                 fg: streak > 0 ? .gg.danger : .gg.textMuted) {
-                Image(systemName: streak > 0 ? "flame.fill" : "flame")
-                Text("\(streak)일").monospacedDigit()
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(streak > 0 ? "\(streak)일 연속 학습 중" : "연속 학습 기록 없음, 오늘 시작해요")
-        }
-    }
-
-    // MARK: 데일리 골 — 누르면 목표를 바꾼다
-    private var dailyGoalCard: some View {
-        Button {
-            Haptics.impact(.light)
-            showGoalSheet = true
-        } label: {
-            dailyGoalContent
-        }
-        .buttonStyle(PressScaleStyle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("오늘의 목표, 정답 \(game.state.dailyGoal)개 중 \(game.state.dailyCorrect)개")
-        .accessibilityHint("눌러서 하루 목표 바꾸기")
-    }
-
-    private var dailyGoalContent: some View {
-        HStack(spacing: 20) {
-            ProgressRing(value: goalPct, size: 104, stroke: 11) {
-                VStack(spacing: 0) {
-                    Text("\(game.state.dailyCorrect)")
-                        .font(.suite(.extrabold, 24)).foregroundStyle(Color.gg.text).monospacedDigit()
-                    Text("/ \(game.state.dailyGoal)")
-                        .font(.suite(.bold, 11)).foregroundStyle(Color.gg.textMuted)
-                }
-            }
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Image(systemName: "target").foregroundStyle(Color.gg.accent)
-                    Text("오늘의 목표").font(.suite(.bold, 14)).foregroundStyle(Color.gg.text)
-                }
-                Text(goalPct >= 1 ? "목표 달성! 멋져요 🎉" : "정답 \(max(0, game.state.dailyGoal - game.state.dailyCorrect))개 더 풀면 달성!")
-                    .font(.suite(.medium, 14)).foregroundStyle(Color.gg.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("목표 바꾸기").font(.suite(.bold, 12)).foregroundStyle(Color.gg.accent)
-                    .padding(.top, 2)
-            }
-            Spacer()
-        }
-        .ggCard()
-    }
-
-    // MARK: 레벨/XP
-    private var levelCard: some View {
-        VStack(spacing: 8) {
-            HStack {
-                HStack(spacing: 8) {
-                    Text("\(game.levelInfo.level)")
-                        .font(.suite(.extrabold, 14)).foregroundStyle(Color.gg.accentFg)
-                        .frame(width: 36, height: 36)
-                        .background(Color.gg.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .monospacedDigit()
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Lv.\(game.levelInfo.level)").font(.suite(.extrabold, 14)).foregroundStyle(Color.gg.text)
-                        Text(Level.title(game.levelInfo.level)).font(.suite(.bold, 12)).foregroundStyle(Color.gg.textMuted)
+            VStack(spacing: HomeFill.blockSpacing + fill.gap) {
+                header(yard)
+                scene(yard)
+                    .padding(.top, fill.scene)   // 간격 상한을 넘는 높이 — 장면 위 하늘이 늘고 구구·집·언덕은 아래에 붙어 있다
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.space)).maxY } action: {
+                        hillTop = $0 - Self.hillRise
                     }
+                DailyMissionsCard(yard: yard) { router.open($0) }
+                doors(yard, artGrowth: fill.art)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)   // 지도·보물 머리와 같은 위 여백 — 탭을 바꿔도 보호자 열쇠가 같은 자리에 있다
+            .padding(.bottom, HomeFill.bottomPadding + fill.bottom)
+            .readableWidth()
+            // 하늘·언덕은 읽기 폭(640) 밖 화면 끝까지
+            .background(alignment: .top) { YardBackdrop(hillTop: hillTop) }
+            .coordinateSpace(.named(Self.space))
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        // 보이는 높이와 내용 높이를 한 번에 잰다. containerSize 는 이미 상태 표시줄·탭 바 안쪽 높이다(contentInsets 를 또 빼지 않는다).
+        // 늘린 양을 빼서 자연 높이로 되돌려 두므로 늘린 뒤 다시 재도 같은 값이 나와 멈춘다(1pt 안쪽 반올림 차이는 무시)
+        .onScrollGeometryChange(for: HomeFill.Room.self) { geo in
+            HomeFill.Room(viewport: geo.containerSize.height,
+                          natural: geo.contentSize.height - fill.total(doorRows: doorRows))
+        } action: { _, measured in
+            if let room, room.isClose(to: measured) { return }
+            room = measured
+        }
+        // 내용 위·아래로 당겨도 하늘·풀밭이 이어지게
+        .background {
+            VStack(spacing: 0) {
+                Color.world.sky1
+                Color.world.grass2
+            }
+            .ignoresSafeArea()
+        }
+        // 스크롤한 내용이 상태 표시줄 글자 밑으로 비치지 않게 그 자리를 하늘 윗색으로 덮는다
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0)
+                .background(Color.world.sky1.ignoresSafeArea(edges: .top))
+        }
+    }
+
+    private static let space = "yard"
+
+    /// 게임·세션·옷장이 홈을 덮거나 다른 탭이 보이는 동안은 문 그림 숨쉬기를 쉰다
+    private var covered: Bool {
+        router.minigame != nil || router.wardrobeOpen || session.active != nil || router.tab != .home
+    }
+
+    // MARK: - 머리 줄
+
+    /// 한 줄에 다 들어가면 [연속 코인 … 열쇠], 아니면 칩 줄 아래 열쇠, 그래도 넘치면 하나씩. 같은 줄이면 키를 맞춘다(3-0)
+    private func header(_ yard: HomeYard) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                streakChip(yard.streak)
+                coinChip(yard.coins)
+                Spacer(minLength: 8)
+                GuardianKeyButton()
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    streakChip(yard.streak)
+                    coinChip(yard.coins)
                 }
-                Spacer()
-                Text("\(game.levelInfo.currentLevelXp)/\(game.levelInfo.xpForNextLevel) XP")
-                    .font(.suite(.bold, 12)).foregroundStyle(Color.gg.textMuted).monospacedDigit()
+                .fixedSize(horizontal: false, vertical: true)
+                GuardianKeyButton()
             }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color.gg.surface2)
-                    Capsule().fill(Color.gg.accent)
-                        .frame(width: geo.size.width * game.levelInfo.progress)
-                        .animation(.spring(response: 0.5, dampingFraction: 0.8), value: game.levelInfo.progress)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 10) {
+                streakChip(yard.streak)
+                coinChip(yard.coins)
+                GuardianKeyButton()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// 끊긴 연속 기록은 0일째 + 불 꺼진 그림 — 오늘 다시 시작하게 한다
+    private func streakChip(_ streak: Int) -> some View {
+        WorldChip(text: String(localized: "\(streak)일째", comment: "홈 연속 칩 — 연속 학습 일수")) {
+            GameArt.image("combo_flame").resizable().scaledToFit()
+                .frame(width: 22, height: 22)
+                .grayscale(streak > 0 ? 0 : 1)
+                .opacity(streak > 0 ? 1 : 0.45)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(streak > 0 ? Text("\(streak)일 연속 학습 중") : Text("연속 학습 기록 없음, 오늘 시작해요"))
+        .accessibilityIdentifier("home.streak")
+    }
+
+    private func coinChip(_ coins: Int) -> some View {
+        WorldChip(text: coins.formatted()) {
+            GameArt.image("icon_coin").resizable().scaledToFit().frame(width: 22, height: 22)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("코인 \(coins)개", comment: "홈 코인 칩 낭독 — 옷장 화폐 잔고"))
+        .accessibilityIdentifier("home.coins")
+    }
+
+    // MARK: - 마당 장면
+
+    /// 왼쪽 구구(+ Lv 딱지·옷걸이), 오른쪽 말풍선 + 집. 구구 옆 칸에 말풍선 글의 가장 긴 낱말이 안 들어가면
+    /// 말풍선을 위 한 줄 전체로 올린다 — 좁은 칸에서는 낱말이 가운데서 잘려 감겼다(id "perkalia/n 7!" SE 기본 글꼴·xLarge).
+    /// 접근성 큰 글꼴은 늘 위로 올린다(Lv 딱지·옷걸이가 구구 아래 줄로 내려가 구구 칸이 넓다)
+    @ViewBuilder
+    private func scene(_ yard: HomeYard) -> some View {
+        let bubble = TodayBubble(today: yard.today) { router.openIsland(yard.bubble) }
+        let stacked = VStack(alignment: .trailing, spacing: 4) {
+            bubble
+            HStack(alignment: .bottom, spacing: 0) {
+                guguColumn(level: yard.level)
+                Spacer(minLength: 0)
+                house
+            }
+        }
+        Group {
+            if typeSize.isAccessibilitySize {
+                stacked
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .bottom, spacing: 0) {
+                        guguColumn(level: yard.level)
+                        VStack(alignment: .trailing, spacing: -24) {   // 집 지붕이 말풍선 밑으로 살짝 들어간다(말풍선이 위)
+                            bubble.zIndex(1)
+                            house
+                        }
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                    stacked
                 }
             }
-            .frame(height: 10)
         }
-        .ggCard()
-    }
-
-    // MARK: 빠른 시작
-    private var quickStartButton: some View {
-        GGButton(variant: .primary, size: .lg, action: { session.start(.practice, table: nil) }) {
-            Image(systemName: "play.fill")
-            Text("빠른 학습 시작")
+        .background(alignment: .topLeading) {
+            // 하늘 장식 — 장면 왼쪽 위 기준(묶음 안에서도 왼쪽 위 기준이어야 새가 구름 가운데로 끌려가지 않는다)
+            ZStack(alignment: .topLeading) {
+                GameArt.image("sky_cloud_puff").resizable().scaledToFit()
+                    .frame(width: 120).opacity(0.9)
+                    .offset(x: -46, y: 4)
+                GameArt.image("sky_bird").resizable().scaledToFit()
+                    .frame(width: 34)
+                    .offset(x: 102, y: 16)
+            }
+            .accessibilityHidden(true)
         }
-    }
-
-    // MARK: 놀이 방식별 묶음
-
-    private var modesHeader: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("어떻게 놀아볼까요?").font(.suite(.extrabold, 17)).foregroundStyle(Color.gg.text)
-            Text("배우기부터 게임까지, 모두 구구단 연습이 돼요.")
-                .font(.suite(.medium, 12)).foregroundStyle(Color.gg.textMuted)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 8)
-    }
-
-    private func groupHeader(_ icon: String, _ title: String, _ desc: String, _ tint: Color) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Image(systemName: icon).font(.system(size: 12, weight: .bold)).foregroundStyle(tint)
-            Text(title).font(.suite(.bold, 13)).foregroundStyle(Color.gg.textMuted)
-            Text(desc).font(.suite(.medium, 11)).foregroundStyle(Color.gg.textMuted.opacity(0.75)).lineLimit(1)
-            Spacer(minLength: 0)
+        .background(alignment: .bottomLeading) {
+            // 구구 발밑 꽃 덤불 — 언덕 위
+            GameArt.image("grass_hill").resizable().scaledToFit()
+                .frame(width: 120)
+                .offset(x: -36, y: 34)
+                .accessibilityHidden(true)
         }
     }
 
-    // 오늘 추천 단 — 학습 탭 맨 위와 같은 카드 (누르면 그 단 차근차근 바로 시작)
-    private var recommendGroup: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            groupHeader("star.fill", String(localized: "오늘 추천 단"), String(localized: "로드맵 순서대로 한 단씩"), .gg.accent)
-            RecommendCard()
-        }
-    }
-
-    // 기록 도전 — 속도와 집중력
-    private var recordGroup: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            groupHeader("trophy.fill", String(localized: "기록 도전"), String(localized: "속도와 집중력으로 최고 기록"), .gg.warning)
-            ForEach(recordModes, id: \.self) { sessionModeRow($0) }
-        }
-    }
-
-    // 게임 — 구구 계단·구구 몬스터 + 구구 꾸미기(옷장). 순서·문구는 Minigame 정의 하나를 학습 탭 단 시트와 같이 쓴다
-    private var gamesGroup: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            groupHeader("gamecontroller.fill", String(localized: "게임"), String(localized: "오르고, 물리치며 구구단 연습"), .gg.emerald)
-            HStack(spacing: 12) {
-                ForEach(Minigame.allCases) { g in
-                    gameCard(g) { router.open(g) }
+    /// 옷 입은 구구 + 발밑 Lv 딱지 + 옆 옷걸이 단추.
+    /// 접근성 큰 글꼴에서는 Lv 딱지가 길어져 옷걸이에 가리므로(vi "Cấp 8" AX5) 둘을 구구 아래 한 줄로 내린다
+    @ViewBuilder
+    private func guguColumn(level: Int) -> some View {
+        let gugu = DressedGugu(pose: .happy, wearing: playRewards.equipped, size: 138)
+            .padding(.top, 22)   // 모자가 머리 줄에 닿지 않게
+            .accessibilityHidden(true)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 6) {
+                gugu
+                HStack(spacing: 8) {
+                    levelBadge(level)
+                    hangerButton
                 }
             }
-            wardrobeCard
+        } else {
+            gugu
+                .overlay(alignment: .bottomLeading) {
+                    levelBadge(level).offset(x: 6, y: 4)
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    hangerButton.offset(x: 26, y: -16)
+                }
+                .padding(.trailing, 4)
         }
     }
 
-    /// 게임 진입 카드 — 두 장을 나란히 놓는 큰 카드. 글을 못 읽어도 고를 수 있게 게임 그림을 크게 두고,
-    /// 이름·배지(무료 "N문제 체험", 이용권 "새 게임")만 얹는다. 한 줄 소개는 화면 읽기 도움말로 남긴다.
-    /// 그림은 천천히 숨쉰다(두 카드 위상 반대) — 게임·세션·옷장이 홈을 덮는 동안은 멈춤
-    private func gameCard(_ g: Minigame, action: @escaping () -> Void) -> some View {
-        let badge = g.badge(isPremium: premium.isPremium)
-        let phase = Double(Minigame.allCases.firstIndex(of: g)!) * Motion.cardBreathPhaseStep
-        let covered = router.minigame != nil || router.wardrobeOpen || session.active != nil
-        return Button {
-            Haptics.impact(.light)
-            action()
-        } label: {
-            VStack(spacing: 8) {
-                GameArt.image(g.thumbnail)
-                    .resizable()
-                    .scaledToFit()
-                    .cardBreathing(phase: phase, paused: covered)
-                    .padding(8)
-                    .frame(width: 96, height: 96)
-                    .background(g.iconBg, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                    .accessibilityHidden(true)
-                Text(g.title)
-                    .font(.suite(.extrabold, 17)).foregroundStyle(Color.gg.text)
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                Text(badge)
-                    .font(.suite(.extrabold, 11)).foregroundStyle(g.tint)
-                    .lineLimit(1).minimumScaleFactor(0.7)
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    .background(g.tint.opacity(0.14), in: Capsule())
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 16)
-            .frame(maxWidth: .infinity)
-            .background(
-                LinearGradient(colors: [g.tint.opacity(0.16), g.tint.opacity(0.05)], startPoint: .top, endPoint: .bottom),
-                in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(g.tint.opacity(0.35), lineWidth: 1.5))
-        }
-        .buttonStyle(PressScaleStyle())
-        .accessibilityLabel("\(g.title), \(badge)")
-        .accessibilityHint(g.desc)
+    private func levelBadge(_ level: Int) -> some View {
+        Text("Lv.\(level)")
+            .font(.suite(.heavy, 14))
+            .foregroundStyle(World.ink)
+            .monospacedDigit()
+            .fixedSize()
+            .padding(.horizontal, 10).padding(.vertical, 4)
+            .background(Capsule().fill(Color.world.lav))
+            .overlay(Capsule().strokeBorder(Color.world.line, lineWidth: 2.5))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("레벨 \(level)", comment: "홈 구구 발밑 레벨 딱지 낭독"))
     }
 
-    /// 구구 꾸미기 — 게임에서 모은 별로 장신구를 사서 씌운다(무료 사용자에게도 열림, 대표님 결정 Q5)
-    private var wardrobeCard: some View {
-        let stars = playRewards.stars
-        let tint = Color.gg.warning
-        return Button {
+    private var hangerButton: some View {
+        Button {
             Haptics.impact(.light)
             router.openWardrobe()
         } label: {
-            HStack(spacing: 14) {
-                gameThumbnail("icon_hanger", bg: tint.opacity(0.15), inset: 10)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("구구 꾸미기").font(.suite(.extrabold, 17)).foregroundStyle(Color.gg.text)
-                    HStack(spacing: 4) {
-                        GameArt.image("icon_coin").resizable().scaledToFit().frame(width: 16, height: 16)
-                        Text("모은 별 \(stars)개").monospacedDigit()
+            GameArt.image("icon_hanger").resizable().scaledToFit()
+                .frame(width: 30, height: 30)
+                .frame(width: 50, height: 50)
+                .background {
+                    Circle().fill(Color.world.line).offset(y: 4)
+                    Circle().fill(Color.world.paper)
+                    Circle().strokeBorder(Color.world.line, lineWidth: 3)
+                }
+                .contentShape(Circle())
+        }
+        .buttonStyle(PressScaleStyle())
+        .accessibilityLabel(Text("옷장 열기"))
+        .accessibilityIdentifier("home.hanger")
+    }
+
+    /// 구구네 집 + 뒤 무지개
+    private var house: some View {
+        WorldArt.houseGugu.image
+            .frame(width: 116)
+            .background(alignment: .topTrailing) {
+                GameArt.image("sky_rainbow").resizable().scaledToFit()
+                    .frame(width: 150).opacity(0.75)
+                    .offset(x: 38, y: -12)
+                    .accessibilityHidden(true)
+            }
+            .offset(y: 8)
+    }
+
+    // MARK: - 게임 문
+
+    /// 두 장 나란히(같은 높이). 이름판·칩의 가장 긴 낱말(일본어는 덩어리)이 한 장 폭에 안 들어가면 한 장씩 세로로 —
+    /// 말풍선(TodayBubble)과 같은 "가장 긴 낱말 폭이 들어가는가" 규칙이라 낱말 중간에서 끊기지 않는다(3-0, spec-u11a 1)
+    private func doors(_ yard: HomeYard, artGrowth: CGFloat) -> some View {
+        TileGrid(maxColumns: 2, spacing: 14) {
+            ForEach(yard.doors, id: \.game) { door in
+                GameDoor(door: door, paused: covered, artGrowth: artGrowth) { router.open(door.game) }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // 마지막 문이 첫 줄보다 아래에 있으면 세로로 쌓인 것 — 키 큰 화면 채우기(HomeFill)가 줄 수를 쓴다
+                    .onGeometryChange(for: Bool.self) { $0.frame(in: .named(Self.doorsSpace)).minY > 1 } action: { below in
+                        if door.game == yard.doors.last?.game { doorRows = below ? 2 : 1 }
                     }
-                    .font(.suite(.bold, 13)).foregroundStyle(Color.gg.textMuted)
-                }
-                Spacer(minLength: 4)
-                HStack(spacing: 4) {
-                    Text("옷장 열기").font(.suite(.extrabold, 13)).lineLimit(1).fixedSize()
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold))
-                }
-                .foregroundStyle(tint)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.gg.border, lineWidth: 1))
         }
-        .buttonStyle(PressScaleStyle())
-        .accessibilityLabel(String(localized: "구구 꾸미기, 모은 별 \(stars)개"))
-        .accessibilityHint(String(localized: "눌러서 옷장 열기"))
+        .coordinateSpace(.named(Self.doorsSpace))
     }
 
-    /// 게임 그림 썸네일 — 둥근 받침 위에 그림을 맞춰 얹는다
-    private func gameThumbnail(_ file: String, bg: Color, inset: CGFloat = 4) -> some View {
-        GameArt.image(file)
-            .resizable()
-            .scaledToFit()
-            .padding(inset)
-            .frame(width: 60, height: 60)
-            .background(bg, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .accessibilityHidden(true)
+    private static let doorsSpace = "doors"
+}
+
+// MARK: - 키 큰 화면 채우기
+
+/// 내용이 보이는 높이보다 짧을 때 남는 높이를 나눠 주는 양(대표님 지시 A, 2026-11-24).
+/// 남는 높이는 먼저 게임 문 그림 칸에(138 → 시안 164, 두 문 같은 높이), 그래도 남으면 블록 사이 간격 넷
+/// (머리 줄↔마당↔미션 판↔게임 문↔탭 바)에 고르게 준다. 간격 하나의 실제 크기는 48 을 넘지 않고(대표님 결정 2026-11-25,
+/// iPad 에서 92pt 까지 벌어져 휑했다), 그 상한 때문에 남는 높이는 마당 장면 위 하늘에 더한다.
+/// 내용이 더 길면(SE·큰 글꼴) 0 — 지금처럼 스크롤한다.
+struct HomeFill: Equatable {
+    /// 잰 값 — 보이는 높이와 늘리기 전 내용 높이
+    struct Room: Equatable {
+        var viewport: CGFloat
+        var natural: CGFloat
+
+        /// 1pt 안쪽 차이는 같은 값으로 본다 — 픽셀 반올림으로 늘림 ↔ 재기가 서로 흔들지 않게
+        func isClose(to other: Room) -> Bool {
+            abs(viewport - other.viewport) < 1 && abs(natural - other.natural) < 1
+        }
     }
 
-    /// 세션 모드 한 줄 카드 (웹 모바일의 목록형과 동일)
-    private func sessionModeRow(_ id: GameMode) -> some View {
-        let m = Modes.def(id)
-        let best = m.scored ? (game.state.bestScores[id] ?? 0) : 0
-        let locked = !premium.isPremium && premium.isPremiumMode(id)
-        return Button {
-            Haptics.impact(.light)
-            if premium.gate(id) { session.start(id, table: nil) }
-        } label: {
-            modeRowLabel(
-                icon: ModeStyle.icon(id), tint: ModeStyle.tint(id), name: m.name, tagline: m.tagline,
-                meta: best > 0 ? String(localized: "최고 \(best)점 · \(ModeStyle.meta(id))") : String(localized: "\(ModeStyle.meta(id)) · 전체 랜덤"),
-                locked: locked
-            )
-        }
-        .buttonStyle(PressScaleStyle())
+    /// 문 그림 칸 하나에 더하는 높이
+    private(set) var art: CGFloat = 0
+    /// 블록 사이 간격 셋(머리↔마당↔미션 판↔문) 하나에 더하는 높이
+    private(set) var gap: CGFloat = 0
+    /// 문 ↔ 탭 바 아래 여백에 더하는 높이
+    private(set) var bottom: CGFloat = 0
+    /// 간격 상한 때문에 남아 마당 장면(위 하늘)에 더하는 높이
+    private(set) var scene: CGFloat = 0
+
+    static let gapCount: CGFloat = 4
+    /// 블록 사이 기본 간격(VStack spacing)과 내용 아래 기본 안쪽 여백
+    static let blockSpacing: CGFloat = 10
+    static let bottomPadding: CGFloat = 16
+    /// 간격 하나의 실제 크기 상한. 아래 여백은 안쪽 여백 + restingSlack(내용 아래 남겨 두는 빈칸)까지가 실제 간격이다
+    static let maxGap: CGFloat = 48
+    /// 기준 화면(390×844 기본 글꼴)에 이미 남는 아래 여백(ko 에서 잰 23⅓ 을 올림) — 이만큼은 채우지 않아
+    /// 그 화면은 시안 비교 캡처(compare/ios/01-home.png)와 같다. 더 긴 화면에서도 이 여백은 아래에 그대로 남는다
+    static let restingSlack: CGFloat = 24
+
+    /// - doorRows: 문 줄 수(나란히 1, 낱말이 안 들어가 세로로 쌓이면 2) — 그림 칸이 늘면 내용이 줄 수만큼 길어진다
+    init(room: Room?, doorRows: Int) {
+        guard let room else { return }
+        let spare = room.viewport - room.natural - Self.restingSlack
+        guard spare > 0 else { return }
+        let rows = CGFloat(doorRows)
+        art = min(spare / rows, GameDoor.artMaxHeight - GameDoor.artHeight)
+        let share = (spare - art * rows) / Self.gapCount
+        gap = min(share, max(0, Self.maxGap - Self.blockSpacing))
+        bottom = min(share, max(0, Self.maxGap - Self.bottomPadding - Self.restingSlack))
+        scene = spare - art * rows - gap * (Self.gapCount - 1) - bottom
     }
 
-    private func modeRowLabel(icon: String, tint: Color, name: String, tagline: String, meta: String, locked: Bool) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 20, weight: .bold)).foregroundStyle(tint)
-                .frame(width: 44, height: 44)
-                .background(tint.opacity(0.15), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(name).font(.suite(.extrabold, 16)).foregroundStyle(Color.gg.text)
-                Text(tagline)
-                    .font(.suite(.medium, 13)).foregroundStyle(Color.gg.textMuted)
-                    .lineLimit(1)
-                Text(meta)
-                    .font(.suite(.bold, 12)).foregroundStyle(Color.gg.textMuted.opacity(0.8))
-                    .monospacedDigit()
-            }
-            Spacer(minLength: 4)
-            if locked {
-                Image(systemName: "lock.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.gg.accent)
-            }
-            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.gg.textMuted)
-        }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.gg.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.gg.border, lineWidth: 1))
-    }
+    /// 늘린 양의 합 — 잰 내용 높이에서 빼면 자연 높이
+    func total(doorRows: Int) -> CGFloat { art * CGFloat(doorRows) + gap * (Self.gapCount - 1) + bottom + scene }
+}
 
-    // MARK: 취약 문제 복습
-    private var weakReview: some View {
-        Button {
-            Haptics.impact(.light)
-            session.startReview()
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "book.closed.fill")
-                    .foregroundStyle(Color.gg.danger)
-                    .frame(width: 40, height: 40)
-                    .background(Color.gg.danger.opacity(0.15), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("취약 문제 복습").font(.suite(.bold, 15)).foregroundStyle(Color.gg.text)
-                    Text("헷갈렸던 문제 \(weakCount)개를 모아 다시 풀어요").font(.suite(.regular, 13)).foregroundStyle(Color.gg.textMuted)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Color.gg.textMuted)
-            }
-            .padding(.horizontal, 20).padding(.vertical, 16)
-            .background(Color.gg.danger.opacity(0.1), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.gg.danger.opacity(0.25), lineWidth: 1))
+// MARK: - 하늘·언덕 바탕
+
+/// 마당 바탕 — 하늘 그라데이션 위에 hillTop 부터 둥근 언덕(grass → grass2, 위 테두리 line). 폭은 화면 끝까지
+private struct YardBackdrop: View {
+    let hillTop: CGFloat
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            World.skyGradient
+            WorldHill()
+                .fill(LinearGradient(colors: [Color.world.grass, Color.world.grass2],
+                                     startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.35)))
+                .overlay(WorldHill(edgeOnly: true).stroke(Color.world.line, lineWidth: 3))
+                .padding(.top, hillTop)
         }
-        .buttonStyle(PressScaleStyle())
+        .accessibilityHidden(true)
     }
 }

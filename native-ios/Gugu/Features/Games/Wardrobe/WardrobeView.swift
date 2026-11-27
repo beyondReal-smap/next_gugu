@@ -58,20 +58,26 @@ private struct WardrobeContent: View {
     /// 제목 아래~카드 위 사이를 늘어나는 칸으로 잡고 그 가운데에 둔다(1920 높이에서는 위에서 650)
     private static let stageTop: CGFloat = 230
     private static let stageBottom: CGFloat = 850
+    /// [메뉴로] 왼쪽 끝·모은 코인 배지 오른쪽 끝(안전 영역 가운데 기준 설계 px) — 글이 길면 안쪽으로 자란다
+    private static let menuLeft: CGFloat = -500
+    private static let coinRight: CGFloat = 510
+    /// 아래 큰 버튼: 아래 끝(안전 영역 아래에서 위로 60)·한 줄 높이 160 — 글이 감겨 높아지면 카드·미리 보기를 그만큼 올린다
+    private static let actionBottom: CGFloat = 60
+    private static let actionHeight: CGFloat = 160
+    /// 제목: 한 줄 칸 높이 120·가운데(안전 영역 위에서 아래로 210)
+    private static let titleHeight: CGFloat = 120
+    private static let titleCenter: CGFloat = 210
     /// 카드 색(무채색 젤리에 곱함) — 장신구 순서
     private static let cardColors: [Color] = ["#FFC2CC", "#D9F5C5", "#CDEBFF", "#D6D3E6", "#E3D6FF", "#FFF0B3"].map { Color(hex: $0) }
+
+    /// 제목이 두 줄 이상으로 감겨 늘어난 높이·아래 버튼이 감겨 늘어난 높이(pt) — 미리 보기·카드를 그만큼 비킨다
+    @State private var titleGrow: CGFloat = 0
+    @State private var actionGrow: CGFloat = 0
 
     var body: some View {
         let u = viewport.unit
         ZStack {
             topRow(u)
-            Text("구구 꾸미기")
-                .font(.suite(.extrabold, 84 * u))
-                .foregroundStyle(GamePalette.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .placed(at: viewport.safeTop(x: 0, y: -210), size: viewport.px(CGSize(width: 1000, height: 120)))
-                .accessibilityAddTraits(.isHeader)
             preview(u)
                 .position(stageCenter)
             // 카드 모습은 body 에서 값으로 만들어 넘긴다(ForEach 안에서 모델을 읽으면 갱신이 빠질 수 있음 — MonsterView 참고)
@@ -79,17 +85,36 @@ private struct WardrobeContent: View {
                 card(face, u)
                     .position(viewport.safeBottom(x: CGFloat(face.id.rawValue % 3 - 1) * Self.cardGapX,
                                                   y: Self.rowY[face.id.rawValue / 3]))
+                    .offset(y: -actionGrow)
             }
-            actionButton(u)
         }
         .frame(width: viewport.size.width, height: viewport.size.height)
+        // 제목·아래 버튼은 글 높이만큼 자라므로 .position 대신 화면 위·아래 끝에 붙인 덧그림으로 —
+        // 크기가 정해지지 않은 자식을 .position 으로 놓으면 ZStack 이 화면보다 커져 내용 전체가 위로 밀렸다
+        .overlay(alignment: .top) { title(u) }
+        .overlay(alignment: .bottom) { actionButton(u) }
     }
 
-    /// 미리 보기 칸 가운데(화면 pt)
+    /// 제목: 한 줄이면 예전 120 칸(가운데 -210) 자리, 감기면 위 끝(-150)에 붙여 아래로 자란다
+    private func title(_ u: CGFloat) -> some View {
+        WordWrappedText(String(localized: "구구 꾸미기"))
+            .font(.board(.extrabold, 84 * u))
+            .foregroundStyle(GamePalette.ink)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(width: 1000 * u)
+            .frame(minHeight: Self.titleHeight * u)
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { max(0, $0.size.height - Self.titleHeight * u) } action: { titleGrow = $0 }
+            .padding(.top, viewport.safeArea.top + (Self.titleCenter - Self.titleHeight / 2) * u)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// 미리 보기 칸 가운데(화면 pt) — 제목·아래 버튼이 늘어나면 그만큼 좁아진 칸의 가운데
     private var stageCenter: CGPoint {
         let safe = viewport.safeRect
-        let top = safe.minY + Self.stageTop * viewport.unit
-        let bottom = safe.maxY - Self.stageBottom * viewport.unit
+        let top = safe.minY + Self.stageTop * viewport.unit + titleGrow
+        let bottom = safe.maxY - Self.stageBottom * viewport.unit - actionGrow
         return CGPoint(x: safe.midX, y: (top + bottom) / 2)
     }
 
@@ -101,24 +126,25 @@ private struct WardrobeContent: View {
                 Haptics.impact(.light)
                 onClose()
             } label: {
-                ZStack {
-                    PillBackground()
-                    // 글꼴(SUITE)에 화살표 기호가 없을 수 있어 글자만
-                    Text("메뉴로")
-                        .font(.suite(.extrabold, 50 * u))
-                        .foregroundStyle(GamePalette.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                }
-                .frame(width: 260 * u, height: HudBadgeState.height * u)
-                .contentShape(Rectangle())
+                // 글꼴(SUITE)에 화살표 기호가 없을 수 있어 글자만. 글이 넓으면 알약이 오른쪽으로 길어진다
+                Text("메뉴로")
+                    .font(.board(.extrabold, 50 * u))
+                    .foregroundStyle(GamePalette.ink)
+                    .fixedSize()
+                    .padding(.horizontal, 30 * u)
+                    .frame(minWidth: 260 * u, minHeight: HudBadgeState.height * u)
+                    .background { PillBackground() }
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .position(viewport.safeTop(x: -370, y: PauseLayout.hudRowY))
+            .frame(width: 520 * u, alignment: .leading)
+            .position(viewport.safeTop(x: Self.menuLeft + 260, y: PauseLayout.hudRowY))
+            // 모은 코인 배지 — 자리 수가 늘면 왼쪽으로 길어진다(오른쪽 끝 고정)
             HudBadgeView(state: model.starsBadge, icon: "icon_coin", width: 280, unit: u)
-                .position(viewport.safeTop(x: 370, y: PauseLayout.hudRowY))
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text("모은 별 \(model.stars)개"))
+                .accessibilityLabel(Text("모은 코인 \(model.stars)개"))
+                .frame(width: 520 * u, alignment: .trailing)
+                .position(viewport.safeTop(x: Self.coinRight - 260, y: PauseLayout.hudRowY))
         }
     }
 
@@ -131,20 +157,7 @@ private struct WardrobeContent: View {
                 .fill(Color.white.opacity(0.6))
                 .frame(width: size + 60 * u, height: size + 60 * u)
                 .offset(y: -10 * u)
-            ZStack {
-                GameArt.image(GameArt.GuguPose.happy.file)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: size, height: size)
-                if let item = model.previewWearing {
-                    let place = GameArt.accessoryPlacement(item, pose: .happy)
-                    GameArt.image(GameArt.file(item))
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: place.size.width * size, height: place.size.height * size)
-                        .offset(x: place.center.x * size, y: -place.center.y * size)
-                }
-            }
+            DressedGugu(pose: .happy, wearing: model.previewWearing, size: size)
             // 홈 게임 카드와 같은 숨쉬기(장신구도 함께) — 고를 때 통통은 그 위에 곱해진다
             .cardBreathing(phase: 0)
             .scaleEffect(model.previewScale)
@@ -204,12 +217,12 @@ private struct WardrobeContent: View {
                     .frame(width: 190 * u, height: 120 * u)
                     .offset(y: -34 * u)
                 if owned {
-                    Text(face.priceText)
-                        .font(.suite(.extrabold, 50 * u))
+                    WordWrappedText(face.priceText)
+                        .font(.board(.extrabold, WardrobeCard.fontSize * u))
                         .foregroundStyle(GamePalette.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .frame(width: 280 * u, height: 70 * u)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(width: WardrobeCard.ownedTextWidth * u)
                         .offset(y: 64 * u)
                 } else {
                     GameArt.image("icon_coin")
@@ -218,10 +231,10 @@ private struct WardrobeContent: View {
                         .frame(width: 52 * u, height: 52 * u)
                         .offset(x: -50 * u, y: 66 * u)
                     Text(face.priceText)
-                        .font(.suiteNum(.extrabold, 50 * u))
+                        .font(.board(.extrabold, WardrobeCard.fontSize * u))
                         .foregroundStyle(face.cannotAfford ? GamePalette.wrong : GamePalette.ink)
-                        .lineLimit(1)
-                        .frame(width: 140 * u, height: 70 * u, alignment: .leading)
+                        .fixedSize()
+                        .frame(width: WardrobeCard.priceTextWidth * u, height: 70 * u, alignment: .leading)
                         .offset(x: 50 * u, y: 64 * u)
                 }
             }
@@ -245,10 +258,13 @@ private struct WardrobeContent: View {
 
     private func actionButton(_ u: CGFloat) -> some View {
         JellyButton(title: model.actionTitle, color: actionColor, textColor: GamePalette.ink,
-                    fontSize: 60, jellyScale: 0.75, unit: u, action: model.pressAction)
-            .frame(width: 860 * u, height: 160 * u)
+                    fontSize: 60, jellyScale: 0.75, minHeight: Self.actionHeight, unit: u, action: model.pressAction)
+            .frame(width: 860 * u)
+            .fixedSize(horizontal: false, vertical: true)   // 남는 세로 공간을 받지 않고 글 높이만큼(최소 160)
+            .onGeometryChange(for: CGFloat.self) { max(0, $0.size.height - Self.actionHeight * u) } action: { actionGrow = $0 }
             .offset(x: CGFloat(model.actionShakeX) * u)
-            .position(viewport.safeBottom(x: 0, y: 140))
+            // 아래 끝(안전 영역 아래에서 60)에 붙여 위로 자란다(한 줄이면 가운데 140 — 예전 자리)
+            .padding(.bottom, viewport.safeArea.bottom + Self.actionBottom * u)
             .accessibilityIdentifier("wardrobe.action")
     }
 
@@ -272,4 +288,11 @@ private struct WardrobeContent: View {
         case .crown: return String(localized: "황금 왕관")
         }
     }
+}
+
+/// 장신구 카드 글(설계 px) — 가장 긴 "쓰는 중·가짐"·값이 칸에 한 줄로 드는지는 CanvasTextFitTests 가 잰다
+enum WardrobeCard {
+    static let fontSize: CGFloat = 50
+    static let ownedTextWidth: CGFloat = 280
+    static let priceTextWidth: CGFloat = 140
 }

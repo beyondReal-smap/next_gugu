@@ -14,18 +14,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextMeasurer
 import site.smap.gugudan.R
 import site.smap.gugudan.core.Problem
 import site.smap.gugudan.core.Strings
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.store.PlayRoundRecord
+import kotlin.math.max
 
 // 판이 끝난 뒤 결과 창 (Unity 시험판 ResultPanel.cs 이식, iOS GameResultPanel.swift 대응): 젤리 카드 — 메모·오늘의 미션 한 줄 / 주 점수 /
 // 보조 점수·받은 별(좌우 두 칸)·받은 XP·모은 별 / 다시 볼 식 하나 / [다시 하기](0.6초 뒤 활성 — 화면을 끌던 손가락이 바로 누르지 않게) /
@@ -79,79 +79,229 @@ fun GameResultPanel(
 ) {
     val images = LocalGameImages.current
     val measurer = rememberGameTextMeasurer()
+    val density = LocalDensity.current
     val u = viewport.unit
-    val card = viewport.screenCenter(0f, 60f)
-    val starsEarned = stringResource(R.string.game_result_stars_earned)
-    val starTotal = stringResource(R.string.game_result_star_total, content.starTotal)
+    val starsEarned = stringResource(R.string.coins_earned)
+    val starTotal = stringResource(R.string.total_coins, content.starTotal)
     val review = stringResource(R.string.game_result_review)
     val missText = content.miss?.let { "${it.a} × ${it.b} = ${it.a * it.b}" }
     val picked = content.missGiven
     val noMiss = stringResource(R.string.game_result_no_miss)
+    val playAgain = stringResource(R.string.game_play_again)
+    val exit = stringResource(R.string.exit)
     // 숫자와 XP 단위는 번역하지 않는다(iOS 결과 창 "+N XP" 와 같음)
     val xpText = content.xpEarned?.let { "+$it XP" }
     val summary = listOfNotNull(
         content.note.ifEmpty { null }, content.missionNote.ifEmpty { null }, "${content.mainLabel} ${content.mainValue}", "${content.subLabel} ${content.subValue}",
         "$starsEarned +${content.stars}", starTotal, xpText, review, missText ?: noMiss, picked,
     ).joinToString(". ")
+
+    val cardW = 920f * u
+    val fullMaxW = 820f * u
+    val colMaxW = 400f * u
+    val btnW = 760f * u
+
+    // 모든 글자를 축소 없이 낱말 단위로 미리 잰다 — 줄이 늘면 카드 높이를 키워 아래 요소를 민다
+    val noteLayout = measureGameTextBlock(measurer, content.note, 48f * u, GamePalette.gold, density, maxWidth = fullMaxW)
+    val missionLayout = if (content.missionNote.isNotEmpty()) {
+        measureGameTextBlock(measurer, content.missionNote, 40f * u, GamePalette.correct, density, maxWidth = fullMaxW)
+    } else null
+    val mainLabelLayout = measureGameTextBlock(measurer, content.mainLabel, 56f * u, GamePalette.textDim, density, maxWidth = fullMaxW)
+    val mainValueLayout = measureGameTextBlock(measurer, "${content.mainValue}", 190f * u, GamePalette.text, density)
+    val subLabelLayout = measureGameTextBlock(measurer, content.subLabel, 48f * u, GamePalette.textDim, density, maxWidth = colMaxW)
+    val starsEarnedLayout = measureGameTextBlock(measurer, starsEarned, 48f * u, GamePalette.textDim, density, maxWidth = colMaxW)
+    val subValueLayout = measureGameTextBlock(measurer, "${content.subValue}", 96f * u, GamePalette.gold, density)
+    // 오른쪽 칸 코인(+N): 아이콘(88u) + 간격(10u) + "+N"(96u 고정) 묶음을 오른쪽 칸 가운데에 둔다(+9999 까지 여유)
+    val starsPlusLayout = measureGameTextBlock(measurer, "+${content.stars}", 96f * u, GamePalette.gold, density)
+    val starTotalLayout = measureGameTextBlock(measurer, starTotal, 38f * u, GamePalette.textDim, density, maxWidth = colMaxW)
+    val xpLayout = xpText?.let { measureGameTextBlock(measurer, it, 38f * u, GamePalette.textDim, density, maxWidth = colMaxW) }
+    val reviewLayout = measureGameTextBlock(measurer, review, 44f * u, GamePalette.textDim, density, maxWidth = fullMaxW)
+    val missLayout = missText?.let { measureGameTextBlock(measurer, it, 92f * u, GamePalette.correct, density) }
+    val pickedLayout = if (missText != null && picked != null) {
+        measureGameTextBlock(measurer, picked, 44f * u, GamePalette.wrong, density, maxWidth = fullMaxW)
+    } else null
+    val noMissLayout = if (missText == null) {
+        measureGameTextBlock(measurer, noMiss, 92f * u, GamePalette.correct, density, maxWidth = fullMaxW)
+    } else null
+
+    val againH = jellyButtonHeight(measurer, playAgain, btnW, 200f * u, 84f * u, 0.9f, u, density)
+    val exitLayout = measureGameTextBlock(measurer, exit, 46f * u, GamePalette.text, density, maxWidth = 420f * u)
+    val exitW = max(420f * u, exitLayout.width + 80f * u)
+    val exitH = max(110f * u, exitLayout.height + 44f * u)
+
+    val fitsOriginal = noteLayout.lineCount <= 1 &&
+        (missionLayout == null || missionLayout.lineCount <= 1) &&
+        mainLabelLayout.lineCount <= 1 &&
+        subLabelLayout.lineCount <= 1 &&
+        starsEarnedLayout.lineCount <= 1 &&
+        starTotalLayout.lineCount <= 1 &&
+        (xpLayout == null || xpLayout.lineCount <= 1) &&
+        reviewLayout.lineCount <= 1 &&
+        (pickedLayout == null || pickedLayout.lineCount <= 1) &&
+        (noMissLayout == null || noMissLayout.lineCount <= 1) &&
+        againH <= 200f * u + 1f
+
+    val cardH: Float
+    val noteY: Float
+    val missionY: Float
+    val mainLabelY: Float
+    val mainValueY: Float
+    val colHeaderY: Float
+    val colValueY: Float
+    val colFooterY: Float
+    val dividerY: Float
+    val reviewY: Float
+    val missOrNoMissY: Float
+    val pickedY: Float
+    val againYFromTop: Float
+    val cardCenter: Offset
+    val exitCenter: Offset
+
+    if (fitsOriginal) {
+        cardH = 1260f * u
+        val cy = cardH / 2f
+        if (missionLayout == null) {
+            noteY = cy - 545f * u
+            missionY = 0f
+            mainLabelY = cy - 450f * u
+        } else {
+            noteY = cy - 570f * u
+            missionY = cy - 512f * u
+            mainLabelY = cy - 445f * u
+        }
+        mainValueY = cy - 310f * u
+        colHeaderY = cy - 175f * u
+        colValueY = cy - 80f * u
+        colFooterY = cy - 5f * u
+        dividerY = cy + 50f * u
+        reviewY = cy + 120f * u
+        missOrNoMissY = cy + 215f * u
+        pickedY = cy + 300f * u
+        againYFromTop = cy + 455f * u
+        cardCenter = viewport.screenCenter(0f, 60f)
+        exitCenter = viewport.screenCenter(0f, -640f)
+    } else {
+        var cur = 56f * u
+        if (noteLayout.lineCount > 0) {
+            noteY = cur + noteLayout.height / 2f
+            cur += noteLayout.height + 12f * u
+        } else {
+            noteY = cur
+        }
+        if (missionLayout != null) {
+            missionY = cur + missionLayout.height / 2f
+            cur += missionLayout.height + 14f * u
+        } else {
+            missionY = cur
+        }
+        mainLabelY = cur + mainLabelLayout.height / 2f
+        cur += mainLabelLayout.height + 6f * u
+        mainValueY = cur + mainValueLayout.height / 2f
+        cur += mainValueLayout.height + 14f * u
+
+        val colHeaderH = max(subLabelLayout.height, starsEarnedLayout.height)
+        colHeaderY = cur + colHeaderH / 2f
+        cur += colHeaderH + 12f * u
+
+        val colValueH = max(max(subValueLayout.height, starsPlusLayout.height), 88f * u)
+        colValueY = cur + colValueH / 2f
+        cur += colValueH + 10f * u
+
+        val colFooterH = max(starTotalLayout.height, xpLayout?.height ?: 0f)
+        colFooterY = cur + colFooterH / 2f
+        cur += colFooterH + 22f * u
+
+        dividerY = cur
+        cur += 28f * u
+
+        reviewY = cur + reviewLayout.height / 2f
+        cur += reviewLayout.height + 14f * u
+
+        val centerBlockH = missLayout?.height ?: noMissLayout!!.height
+        missOrNoMissY = cur + centerBlockH / 2f
+        cur += centerBlockH + 12f * u
+
+        if (pickedLayout != null) {
+            pickedY = cur + pickedLayout.height / 2f
+            cur += pickedLayout.height + 24f * u
+        } else {
+            pickedY = cur
+            cur += 16f * u
+        }
+
+        againYFromTop = cur + againH / 2f
+        cur += againH + 80f * u   // 아래 입술(72u)에 걸리지 않게
+        cardH = max(1260f * u, cur)
+
+        val exitGap = 24f * u
+        val groupH = cardH + exitGap + exitH
+        val safe = viewport.safeRect
+        val groupTop = (safe.center.y - groupH / 2f).coerceIn(safe.top + 8f * u, max(safe.top + 8f * u, safe.bottom - groupH - 8f * u))
+        cardCenter = Offset(viewport.size.width / 2f, groupTop + cardH / 2f)
+        exitCenter = Offset(viewport.size.width / 2f, groupTop + cardH + exitGap + exitH / 2f)
+    }
+
+    val cardTop = cardCenter.y - cardH / 2f
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.72f)).blockTouches())
         Box(
             Modifier
-                .placed(card, viewport.px(920f, 1260f))
+                .placed(cardCenter, Size(cardW, cardH))
                 .semantics { contentDescription = summary }
                 .drawBehind {
-                    // 아래 입술(72px)이 [다시 하기]에 걸리지 않게 1260 높이
                     drawJelly(images, Rect(Offset.Zero, size), GamePalette.card, u)
-                    val c = Offset(size.width / 2, size.height / 2)
-                    // 카드 가운데 기준 설계 좌표(위가 +)에 한 줄 글자 — 칸 폭(가운데 860·좌우 420)을 넘으면 절반까지 줄임
-                    fun label(text: String, px: Float, color: Color, x: Float = 0f, y: Float) = drawGameText(
-                        measurer, text, Offset(c.x + x * u, c.y - y * u), px * u, color,
-                        maxWidth = (if (x == 0f) 860f else 420f) * u, minScale = 0.5f,
+                    val cx = size.width / 2f
+                    val leftColX = cx - 220f * u
+                    val rightColX = cx + 220f * u
+
+                    drawGameText(noteLayout, Offset(cx, noteY))
+                    if (missionLayout != null) drawGameText(missionLayout, Offset(cx, missionY))
+                    drawGameText(mainLabelLayout, Offset(cx, mainLabelY))
+                    drawGameText(mainValueLayout, Offset(cx, mainValueY))
+
+                    // 왼쪽 칸: 보조 점수 / 오른쪽 칸: 받은 코인(아이콘 + "+N")과 모은 코인
+                    drawGameText(subLabelLayout, Offset(leftColX, colHeaderY))
+                    drawGameText(subValueLayout, Offset(leftColX, colValueY))
+                    drawGameText(starsEarnedLayout, Offset(rightColX, colHeaderY))
+
+                    val coinSide = 88f * u
+                    val coinGap = 10f * u
+                    val groupW = coinSide + coinGap + starsPlusLayout.width
+                    val groupLeft = rightColX - groupW / 2f
+                    drawGameImageFit(
+                        images[R.drawable.game_icon_coin],
+                        Offset(groupLeft + coinSide / 2f, colValueY),
+                        Size(coinSide, coinSide),
                     )
-                    if (content.missionNote.isEmpty()) {
-                        label(content.note, 48f, GamePalette.gold, y = 545f)
-                        label(content.mainLabel, 56f, GamePalette.textDim, y = 450f)
-                    } else {
-                        // 미션 줄이 있으면 메모를 위로 올리고 그 아래(주 점수 이름 위)에 한 줄 — 위 테두리·이름과 간격을 둔다
-                        label(content.note, 48f, GamePalette.gold, y = 570f)
-                        label(content.missionNote, 40f, GamePalette.correct, y = 512f)
-                        label(content.mainLabel, 56f, GamePalette.textDim, y = 445f)
-                    }
-                    label("${content.mainValue}", 190f, GamePalette.text, y = 310f)
+                    drawGameText(
+                        starsPlusLayout,
+                        Offset(groupLeft + coinSide + coinGap + starsPlusLayout.width / 2f, colValueY),
+                    )
 
-                    // 왼쪽 칸: 보조 점수 / 오른쪽 칸: 받은 별(코인 + "+N") 과 모은 별
-                    label(content.subLabel, 48f, GamePalette.textDim, x = -220f, y = 175f)
-                    label("${content.subValue}", 96f, GamePalette.gold, x = -220f, y = 80f)
-                    label(starsEarned, 48f, GamePalette.textDim, x = 220f, y = 175f)
-                    drawGameImageFit(images[R.drawable.game_icon_coin], Offset(c.x + 135 * u, c.y - 80 * u), Size(88 * u, 88 * u))
-                    drawLeadingText(measurer, "+${content.stars}", left = c.x + 185 * u, centerY = c.y - 80 * u, px = 96 * u,
-                        color = GamePalette.gold, maxWidth = 260 * u)
-                    label(starTotal, 38f, GamePalette.textDim, x = 220f, y = 5f)
-                    // 왼쪽 칸 아래: 학습 기록 XP(앱 레벨) — 오른쪽 "모은 별" 과 같은 줄
-                    if (xpText != null) label(xpText, 38f, GamePalette.textDim, x = -220f, y = 5f)
+                    drawGameText(starTotalLayout, Offset(rightColX, colFooterY))
+                    if (xpLayout != null) drawGameText(xpLayout, Offset(leftColX, colFooterY))
 
-                    drawRect(GamePalette.wall, Offset(c.x - 380 * u, c.y + 50 * u - 2 * u), Size(760 * u, 4 * u))
+                    drawRect(GamePalette.wall, Offset(cx - 380f * u, dividerY - 2f * u), Size(760f * u, 4f * u))
 
-                    label(review, 44f, GamePalette.textDim, y = -120f)
-                    if (missText != null) {
-                        label(missText, 92f, GamePalette.correct, y = -215f)
-                        if (picked != null) label(picked, 44f, GamePalette.wrong, y = -300f)
-                    } else {
-                        label(noMiss, 92f, GamePalette.correct, y = -215f)
+                    drawGameText(reviewLayout, Offset(cx, reviewY))
+                    if (missLayout != null) {
+                        drawGameText(missLayout, Offset(cx, missOrNoMissY))
+                        if (pickedLayout != null) drawGameText(pickedLayout, Offset(cx, pickedY))
+                    } else if (noMissLayout != null) {
+                        drawGameText(noMissLayout, Offset(cx, missOrNoMissY))
                     }
                 },
         )
         JellyButton(
-            stringResource(R.string.game_play_again), GamePalette.correct, GamePalette.background,
+            playAgain, GamePalette.correct, GamePalette.background,
             fontSize = 84f, jellyScale = 0.9f, unit = u, enabled = restartArmed,
-            modifier = Modifier.placed(Offset(card.x, card.y + 455 * u), viewport.px(760f, 200f)),
+            modifier = Modifier.placed(Offset(cardCenter.x, cardTop + againYFromTop), Size(btnW, againH)),
             onClick = onRestart,
         )
         // 카드 밖 아래 작은 버튼 — 아이 손이 닿는 [다시 하기]와 떨어뜨려 둔다
-        val exit = stringResource(R.string.exit)
         Box(
             Modifier
-                .placed(viewport.screenCenter(0f, -640f), viewport.px(420f, 110f))
+                .placed(exitCenter, Size(exitW, exitH))
                 .semantics { contentDescription = exit }
                 .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) {
                     Haptics.impactLight()
@@ -166,24 +316,8 @@ fun GameResultPanel(
                         GamePalette.wall, topLeft = Offset(line / 2, line / 2), size = Size(size.width - line, size.height - line),
                         cornerRadius = CornerRadius((size.height - line) / 2), style = Stroke(line),
                     )
-                    drawGameText(measurer, exit, Offset(size.width / 2, size.height / 2), 46 * u, GamePalette.text, maxWidth = size.width)
+                    drawGameText(exitLayout, Offset(size.width / 2, size.height / 2))
                 },
         )
     }
-}
-
-/** 왼쪽 끝을 맞춘 한 줄 글자(결과 창 "+N") — 칸 폭을 넘으면 절반까지 줄임(왼쪽 끝 기준) */
-private fun DrawScope.drawLeadingText(
-    measurer: TextMeasurer,
-    text: String,
-    left: Float,
-    centerY: Float,
-    px: Float,
-    color: Color,
-    maxWidth: Float,
-) {
-    val layout = measureGameText(measurer, text, gameTextStyle(px, color))
-    val w = layout.size.width.toFloat()
-    val fit = if (w > maxWidth) maxOf(0.5f, maxWidth / w) else 1f
-    drawGameText(measurer, text, Offset(left + w * fit / 2, centerY), px, color, maxWidth = maxWidth, minScale = 0.5f)
 }

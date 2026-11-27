@@ -7,10 +7,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
@@ -22,7 +22,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -30,16 +30,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
@@ -48,11 +52,14 @@ import kotlinx.coroutines.delay
 import site.smap.gugudan.R
 import site.smap.gugudan.core.AppLanguage
 import site.smap.gugudan.core.GameMode
+import site.smap.gugudan.core.Problem
+import site.smap.gugudan.core.Problems
 import site.smap.gugudan.core.SpokenMath
+import site.smap.gugudan.core.Statement
 import site.smap.gugudan.core.VoiceLines
 import site.smap.gugudan.core.ModeKind
 import site.smap.gugudan.designsystem.*
-import site.smap.gugudan.features.home.GaugeBar
+import site.smap.gugudan.features.guardian.KidWorldModalCard
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Speech
 import site.smap.gugudan.services.rememberStrings
@@ -66,7 +73,7 @@ import site.smap.gugudan.store.LocalSync
 @Composable
 fun SessionScreen(mode: GameMode, table: Int?, review: Boolean = false, onExit: () -> Unit) {
     val game = LocalGame.current
-    val gg = LocalGG.current
+    val world = LocalWorld.current
     val sync = LocalSync.current
     val auth = LocalAuth.current
     val engine = remember(mode, table, review) {
@@ -85,7 +92,8 @@ fun SessionScreen(mode: GameMode, table: Int?, review: Boolean = false, onExit: 
         }
     }
 
-    Box(Modifier.fillMaxSize().background(gg.bg)) {
+    // 홈·지도와 같은 하늘 바탕(결과 화면도 이 위에 그린다)
+    Box(Modifier.fillMaxSize().background(world.skyGradient)) {
         val done = engine.done
         if (done != null) {
             // 결과 화면에서 뒤로가기 = 닫기
@@ -102,6 +110,7 @@ fun SessionScreen(mode: GameMode, table: Int?, review: Boolean = false, onExit: 
 @Composable
 private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
     val gg = LocalGG.current
+    val world = LocalWorld.current
     val prefs = LocalPrefs.current
     var confirmExit by remember { mutableStateOf(false) }
     /** 마지막으로 소리 내어 읽은 문제 번호 — 확인 시트 동안 넘어간 문제를 재개할 때 읽기 위해서다 */
@@ -147,11 +156,7 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PressableCard(onClick = { requestExit() }) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Filled.Close, stringResource(R.string.quit), tint = gg.textMuted, modifier = Modifier.size(22.dp))
-                        }
-                    }
+                    WorldRoundButton(Icons.Filled.Close, stringResource(R.string.quit), onClick = { requestExit() })
                     when (engine.modeKind) {
                         ModeKind.FIXED -> {
                             Box(Modifier.weight(1f).clearAndSetSemantics { }) {
@@ -162,7 +167,7 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                             } else {
                                 val progressLabel = stringResource(R.string.problem_of, engine.total, engine.idx + 1)
                                 Text("${engine.idx + 1}/${engine.total}",
-                                    style = suite(FontWeight.Bold, 14), color = gg.textMuted,
+                                    style = suite(FontWeight.Bold, 14), color = world.text2,
                                     modifier = Modifier.semantics {
                                         contentDescription = progressLabel
                                     })
@@ -180,19 +185,16 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                     }
                     // 문제 읽어주기 — 켜면 지금 문제부터 바로 읽는다
                     if (AppLanguage.current.supportsReadAloud) {
-                        PressableCard(onClick = {
-                            prefs.updateReadAloud(!prefs.readAloud)
-                            readQuestion()
-                        }) {
-                            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                                Icon(
-                                    if (prefs.readAloud) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                                    stringResource(if (prefs.readAloud) R.string.turn_off_read_aloud else R.string.turn_on_read_aloud),
-                                    tint = if (prefs.readAloud) gg.accent else gg.textMuted,
-                                    modifier = Modifier.size(20.dp),
-                                )
-                            }
-                        }
+                        // 켜져 있으면 lav 원(고른 상태) — 이름은 지금처럼 "읽어주기 끄기/켜기"
+                        WorldRoundButton(
+                            icon = if (prefs.readAloud) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                            label = stringResource(if (prefs.readAloud) R.string.turn_off_read_aloud else R.string.turn_on_read_aloud),
+                            selected = prefs.readAloud,
+                            onClick = {
+                                prefs.updateReadAloud(!prefs.readAloud)
+                                readQuestion()
+                            },
+                        )
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -201,15 +203,9 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                 Box(Modifier.fillMaxWidth().height(28.dp)) {
                     if (engine.modeKind != ModeKind.FIXED) {
                         val scoreLabel = pluralStringResource(R.plurals.correct_answers, engine.score, engine.score)
-                        Row(
-                            Modifier.align(Alignment.CenterStart).clip(CircleShape)
-                                .background(gg.surface2).padding(horizontal = 10.dp, vertical = 5.dp)
-                                .clearAndSetSemantics { contentDescription = scoreLabel },
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(Icons.Filled.Check, null, tint = gg.success, modifier = Modifier.size(13.dp))
-                            Text("${engine.score}", style = suite(FontWeight.ExtraBold, 14), color = gg.text)
+                        SessionChip(Modifier.align(Alignment.CenterStart).clearAndSetSemantics { contentDescription = scoreLabel }) {
+                            Icon(Icons.Filled.Check, null, tint = world.ok, modifier = Modifier.size(13.dp))
+                            Text("${engine.score}", style = suite(FontWeight.ExtraBold, 14), color = world.text)
                         }
                     }
                     androidx.compose.animation.AnimatedVisibility(
@@ -217,9 +213,9 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                         modifier = Modifier.align(Alignment.Center),
                         enter = scaleIn() + fadeIn(), exit = fadeOut(),
                     ) {
-                        Pill(bg = gg.danger.copy(alpha = 0.15f), fg = gg.danger) {
-                            Icon(Icons.Filled.LocalFireDepartment, null, Modifier.size(14.dp))
-                            Text(stringResource(R.string.combo, engine.combo))
+                        SessionChip {
+                            Image(painterResource(R.drawable.game_combo_flame), null, Modifier.size(16.dp), contentScale = ContentScale.Fit)
+                            Text(stringResource(R.string.combo, engine.combo), style = suite(FontWeight.ExtraBold, 12), color = world.text)
                         }
                     }
                 }
@@ -239,7 +235,7 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                                     val correct = fb == AnswerFeedback.CORRECT
                                     Icon(
                                         if (correct) Icons.Filled.CheckCircle else Icons.Filled.Cancel, null,
-                                        tint = if (correct) gg.success else gg.danger,
+                                        tint = if (correct) world.ok else gg.danger,
                                         modifier = Modifier.padding(bottom = 12.dp).size(32.dp),
                                     )
                                 }
@@ -251,7 +247,7 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                                 Text(
                                     wrongExplanation(engine),
                                     style = suite(FontWeight.Bold, 15),
-                                    color = gg.textMuted,
+                                    color = world.text2,
                                     textAlign = TextAlign.Center,
                                     // 식의 상태 설명("오답. …")에 이미 들어 있다 — 두 번 읽히지 않게 숨긴다
                                     modifier = Modifier.padding(top = 10.dp, start = 16.dp, end = 16.dp)
@@ -265,18 +261,16 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                         val hintLabel = stringResource(R.string.hint, hint.title, hint.scaffold)
                         Row(
                             Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 4.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(gg.warning.copy(alpha = 0.12f))
-                                .border(1.dp, gg.warning.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+                                .worldCard(radius = 16.dp, borderWidth = 2.dp, shadowOffset = 3.dp)
                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                                 .clearAndSetSemantics { contentDescription = hintLabel },
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Icon(Icons.Filled.Lightbulb, null, tint = gg.warning, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Filled.Lightbulb, null, tint = world.text, modifier = Modifier.size(18.dp))
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(hint.title, style = suite(FontWeight.ExtraBold, 13), color = gg.text)
-                                Text(hint.scaffold, style = suite(FontWeight.Bold, 15), color = gg.textMuted)
+                                Text(hint.title, style = suite(FontWeight.ExtraBold, 13), color = world.text)
+                                Text(hint.scaffold, style = suite(FontWeight.Bold, 15), color = world.text2)
                             }
                         }
                     }
@@ -296,14 +290,9 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
                 }
             }
 
-            ConfirmSheet(
+            SessionQuitPanel(
                 visible = confirmExit,
-                title = stringResource(R.string.want_to_stop),
-                message = pluralStringResource(
-                    R.plurals.the_problems_you_ve_solved_so_far_will, engine.answeredCount, engine.answeredCount,
-                ),
-                cancelLabel = stringResource(R.string.keep_going),
-                confirmLabel = stringResource(R.string.quit),
+                answeredCount = engine.answeredCount,
                 onCancel = {
                     confirmExit = false
                     engine.resume()
@@ -319,59 +308,178 @@ private fun SessionPlayView(engine: SessionEngine, onExit: () -> Unit) {
     }
 }
 
-/** 식 — 색이 다른 조각을 하나의 Text 로 이어 붙여 한 덩어리로 배치한다 */
+/** 세션 위 작은 칩(맞힌 수·콤보) — paper 알약 + line 2dp 테두리. 놓인 줄 높이(28dp)를 넘지 않게 그림자는 두지 않는다 */
+@Composable
+private fun SessionChip(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    val world = LocalWorld.current
+    Row(
+        modifier.clip(CircleShape).background(world.paper).border(2.dp, world.line, CircleShape)
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
+}
+
+/**
+ * 그만하기 확인 — 공용 ConfirmSheet(보호자 쪽 모양) 대신 세션 전용 월드 창(잠김 카드·게임 시작 창과 같은 KidWorldModalCard).
+ * 아이가 실수로 닫기를 눌러도 쉽게 돌아가도록 [계속하기]를 sun 주 단추로, [그만하기]를 보조 단추로 둔다.
+ * 떠 있는 동안 시스템 뒤로가기와 창 밖 누르기는 [계속하기]와 같다.
+ */
+@Composable
+private fun SessionQuitPanel(
+    visible: Boolean,
+    answeredCount: Int,
+    onCancel: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    val world = LocalWorld.current
+    val title = stringResource(R.string.want_to_stop)
+
+    BackHandler(enabled = visible, onBack = onCancel)
+    LaunchedEffect(visible) { if (visible) Haptics.warning() }
+
+    androidx.compose.animation.AnimatedVisibility(visible, enter = fadeIn(), exit = fadeOut()) {
+        KidWorldModalCard(paneLabel = title, onOutsideDismiss = onCancel) {
+            Box(
+                Modifier.size(56.dp).clip(CircleShape).background(world.paper2).border(2.5.dp, world.line, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Filled.Pause, null, tint = world.text, modifier = Modifier.size(26.dp))
+            }
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                PhraseText(
+                    title,
+                    style = suite(FontWeight.Black, 22),
+                    color = world.text,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { heading() },
+                )
+                PhraseText(
+                    pluralStringResource(R.plurals.the_problems_you_ve_solved_so_far_will, answeredCount, answeredCount),
+                    style = suite(FontWeight.Bold, 15),
+                    color = world.text2,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            WorldPrimaryButton(label = stringResource(R.string.keep_going), onClick = onCancel)
+            WorldSecondaryButton(label = stringResource(R.string.quit), onClick = onConfirm)
+        }
+    }
+}
+
+/** 세션 식 고정 설계 크기(fontScale=1 고정) — 360dp 좁은 화면에서도 최장 식("19 × 19 = 380")이 한 줄에 들어가며, 더 좁으면 '=' 뒤 두 줄 */
+internal const val SESSION_EQUATION_FONT_SIZE = 46
+
+/** 세션 식을 '=' 기준 좌변("a × b =")과 우변("ans")으로 나눈 순수 모델 (단위 테스트·두 줄 감싸기 공용) */
+internal data class SessionEquationParts(
+    val left: String,
+    val right: String,
+) {
+    val singleLine: String get() = "$left $right"
+    val twoLines: String get() = "$left\n$right"
+}
+
+internal fun sessionEquationParts(
+    problem: Problem,
+    mode: GameMode,
+    slot: String,
+    showAnswer: Boolean,
+    statement: Statement?,
+): SessionEquationParts {
+    val answer = problem.a * problem.b
+    return when {
+        mode == GameMode.TRUEFALSE && statement != null ->
+            SessionEquationParts("${problem.a} × ${problem.b} =", "${statement.shown}")
+        mode == GameMode.MISSING ->
+            SessionEquationParts("${problem.a} × ${if (showAnswer) "${problem.b}" else slot} =", "$answer")
+        else ->
+            SessionEquationParts("${problem.a} × ${problem.b} =", if (showAnswer) "$answer" else slot)
+    }
+}
+
+/** 전 모드(빈칸·OX·19단 포함) 중 세션에 나올 수 있는 가장 긴 식 (spec-u13-no-shrink-all.md 2·4절) */
+internal fun sessionWorstEquation(mode: GameMode): SessionEquationParts {
+    val p = Problem(Problems.MAX_TABLE, Problems.SUPPORTED_MAX_B)
+    val maxOx = Problems.statementCandidates(p).maxOrNull() ?: (p.a * p.b)
+    return when (mode) {
+        GameMode.TRUEFALSE -> sessionEquationParts(p, mode, slot = "", showAnswer = false, statement = Statement(maxOx, isTrue = false))
+        GameMode.MISSING -> sessionEquationParts(p, mode, slot = "${p.b}", showAnswer = true, statement = null)
+        else -> sessionEquationParts(p, mode, slot = "${p.a * p.b}", showAnswer = true, statement = null)
+    }
+}
+
+/** 식 — 게임 판처럼 고정 크기(fontScale 미적용). 360dp 에서도 한 줄에 들어가고, 안 들어가면 '=' 뒤에서 두 줄로 감싼다 */
 @Composable
 private fun Equation(engine: SessionEngine) {
     val gg = LocalGG.current
+    val world = LocalWorld.current
+    val density = LocalDensity.current
+    val fixedDensity = remember(density.density) { Density(density.density, 1f) }
+    val measurer = rememberTextMeasurer()
     val p = engine.problem
     val answer = p.a * p.b
     val showAnswer = engine.feedback == AnswerFeedback.WRONG
     // 정답이면 입력한 수를 초록으로 — 위치는 그대로 두고 색으로만 알린다
     val inputColor = when {
-        engine.feedback == AnswerFeedback.CORRECT -> gg.success
-        engine.input.isEmpty() -> gg.border
-        else -> gg.accent
+        engine.feedback == AnswerFeedback.CORRECT -> world.ok
+        engine.input.isEmpty() -> world.text3
+        else -> world.text
     }
     val slot = engine.input.ifEmpty { "?" }
     val st = engine.statement
 
-    val text = buildAnnotatedString {
+    fun buildText(wrapAfterEquals: Boolean) = buildAnnotatedString {
         fun num(s: String, c: Color) = withStyle(SpanStyle(color = c)) { append(s) }
-        fun op(s: String) = withStyle(SpanStyle(color = gg.textMuted)) { append(s) }
+        fun op(s: String) = withStyle(SpanStyle(color = world.text2)) { append(s) }
+        val eqSep = if (wrapAfterEquals) " =\n" else " = "
         when {
             engine.mode == GameMode.TRUEFALSE && st != null -> {
-                num("${p.a}", gg.text); op(" × "); num("${p.b}", gg.text); op(" = ")
+                num("${p.a}", world.text); op(" × "); num("${p.b}", world.text); op(eqSep)
                 num("${st.shown}", when (engine.feedback) {
-                    AnswerFeedback.CORRECT -> gg.success
+                    AnswerFeedback.CORRECT -> world.ok
                     AnswerFeedback.WRONG -> gg.danger
-                    null -> gg.text
+                    null -> world.text
                 })
             }
             engine.mode == GameMode.MISSING -> {
-                num("${p.a}", gg.text); op(" × ")
-                num(if (showAnswer) "${p.b}" else slot, if (showAnswer) gg.success else inputColor)
-                op(" = "); num("$answer", gg.text)
+                num("${p.a}", world.text); op(" × ")
+                num(if (showAnswer) "${p.b}" else slot, if (showAnswer) world.ok else inputColor)
+                op(eqSep); num("$answer", world.text)
             }
             else -> {
-                num("${p.a}", gg.text); op(" × "); num("${p.b}", gg.text); op(" = ")
-                num(if (showAnswer) "$answer" else slot, if (showAnswer) gg.success else inputColor)
+                num("${p.a}", world.text); op(" × "); num("${p.b}", world.text); op(eqSep)
+                num(if (showAnswer) "$answer" else slot, if (showAnswer) world.ok else inputColor)
             }
         }
     }
+
     val stateText = when (engine.feedback) {
         AnswerFeedback.CORRECT -> stringResource(R.string.correct)
         AnswerFeedback.WRONG -> stringResource(R.string.wrong, wrongExplanation(engine))
         null -> if (engine.input.isEmpty()) "" else stringResource(R.string.entered, engine.input)
     }
-    Text(
-        text,
-        style = suite(FontWeight.ExtraBold, 52),
-        maxLines = 1, softWrap = false,
-        modifier = Modifier.clearAndSetSemantics {
-            contentDescription = SpokenMath.question(p, engine.mode, st)
-            stateDescription = stateText
-        },
-    )
+    val style = suite(FontWeight.ExtraBold, SESSION_EQUATION_FONT_SIZE).copy(textAlign = TextAlign.Center)
+    val oneLine = buildText(wrapAfterEquals = false)
+
+    CompositionLocalProvider(LocalDensity provides fixedDensity) {
+        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            val singleWidth = measurer.measure(oneLine, style, density = fixedDensity).size.width
+            val display = if (singleWidth <= constraints.maxWidth) oneLine else buildText(wrapAfterEquals = true)
+            Text(
+                display,
+                style = style,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.clearAndSetSemantics {
+                    contentDescription = SpokenMath.question(p, engine.mode, st)
+                    stateDescription = stateText
+                },
+            )
+        }
+    }
 }
 
 @Composable
@@ -391,17 +499,18 @@ private fun wrongExplanation(engine: SessionEngine): String {
 
 @Composable
 private fun SpeedTimer(engine: SessionEngine) {
-    val gg = LocalGG.current
+    val world = LocalWorld.current
     var elapsed by remember { mutableStateOf(0L) }
     LaunchedEffect(engine) {
         while (true) { elapsed = engine.elapsedMs(); delay(100) }
     }
-    Text("%.1fs".format(elapsed / 1000.0), style = suite(FontWeight.Bold, 14), color = gg.textMuted)
+    Text("%.1fs".format(elapsed / 1000.0), style = suite(FontWeight.Bold, 14), color = world.text2)
 }
 
 @Composable
 private fun CountdownTimer(engine: SessionEngine, limitMs: Int, modifier: Modifier = Modifier) {
     val gg = LocalGG.current
+    val world = LocalWorld.current
     var left by remember { mutableStateOf(limitMs.toLong()) }
     LaunchedEffect(engine) {
         // 만료 판정은 엔진이 한다 (일시정지 중에는 표시만 멈춘다)
@@ -419,15 +528,17 @@ private fun CountdownTimer(engine: SessionEngine, limitMs: Int, modifier: Modifi
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.weight(1f)) {
-            GaugeBar(left.toDouble() / limitMs, color = if (urgent) gg.danger else gg.accent)
+            // 채움은 world.ok, 10초 이하로 급할 때만 빨강 그대로
+            GaugeBar(left.toDouble() / limitMs, color = if (urgent) gg.danger else world.ok)
         }
-        Text("${sec}s", style = suite(FontWeight.Bold, 14), color = if (urgent) gg.danger else gg.textMuted)
+        Text("${sec}s", style = suite(FontWeight.Bold, 14), color = if (urgent) gg.danger else world.text2)
     }
 }
 
 @Composable
 private fun HeartsView(lives: Int, max: Int) {
     val gg = LocalGG.current
+    val world = LocalWorld.current
     val heartsLabel = pluralStringResource(R.plurals.hearts_left, lives, lives)
     Row(
         Modifier.clearAndSetSemantics { contentDescription = heartsLabel },
@@ -438,7 +549,7 @@ private fun HeartsView(lives: Int, max: Int) {
             Icon(
                 if (alive) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                 null,
-                tint = if (alive) gg.danger else gg.textMuted.copy(alpha = 0.3f),
+                tint = if (alive) gg.danger else world.text3,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -447,16 +558,21 @@ private fun HeartsView(lives: Int, max: Int) {
 
 // MARK: 키패드 (iOS Keypad.swift 이식)
 
+/**
+ * 월드 키패드 — 숫자 키는 paper 젤리 판(모서리 16, line 2.5dp 테두리, 아래 4dp 그림자), [지우기]는 paper2, [확인]은 sun.
+ * 판 위 글은 world.text(밤에는 밝은 글) — 고정 남색(ink)은 sun 위에만 쓴다(U14 5절).
+ */
 @Composable
 fun Keypad(onInput: (Int) -> Unit, onDelete: () -> Unit, onSubmit: () -> Unit, canSubmit: Boolean) {
-    val gg = LocalGG.current
+    val world = LocalWorld.current
 
     @Composable
-    fun key(modifier: Modifier, onClick: () -> Unit, content: @Composable () -> Unit) {
+    fun key(modifier: Modifier, fill: Color, enabled: Boolean = true, onClick: () -> Unit, content: @Composable () -> Unit) {
         // PressableCard 가 가벼운 탭 진동을 내장한다
-        PressableCard(modifier = modifier, onClick = onClick) {
+        PressableCard(modifier = modifier, enabled = enabled, onClick = onClick) {
             Box(
-                Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(16.dp)).background(gg.surface2),
+                Modifier.fillMaxWidth().height(64.dp)
+                    .worldCard(radius = 16.dp, fill = fill, borderWidth = 2.5.dp, shadowOffset = 4.dp),
                 contentAlignment = Alignment.Center,
             ) { content() }
         }
@@ -466,31 +582,27 @@ fun Keypad(onInput: (Int) -> Unit, onDelete: () -> Unit, onSubmit: () -> Unit, c
         listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { n ->
-                    key(Modifier.weight(1f), { onInput(n) }) {
-                        Text("$n", style = suite(FontWeight.Bold, 24), color = gg.text)
+                    key(Modifier.weight(1f), world.paper, onClick = { onInput(n) }) {
+                        Text("$n", style = suite(FontWeight.Bold, 24), color = world.text)
                     }
                 }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            key(Modifier.weight(1f), onDelete) {
-                Icon(Icons.AutoMirrored.Filled.Backspace, stringResource(R.string.delete), tint = gg.textMuted, modifier = Modifier.size(22.dp))
+            key(Modifier.weight(1f), world.paper2, onClick = onDelete) {
+                Icon(Icons.AutoMirrored.Filled.Backspace, stringResource(R.string.delete), tint = world.text2, modifier = Modifier.size(22.dp))
             }
-            key(Modifier.weight(1f), { onInput(0) }) {
-                Text("0", style = suite(FontWeight.Bold, 24), color = gg.text)
+            key(Modifier.weight(1f), world.paper, onClick = { onInput(0) }) {
+                Text("0", style = suite(FontWeight.Bold, 24), color = world.text)
             }
-            PressableCard(
-                modifier = Modifier.weight(1f),
+            // 입력이 없으면 꺼진 [확인] — 반투명 sun 은 젤리 그림자가 비쳐 보여 paper2 + 흐린 글로 둔다
+            key(
+                Modifier.weight(1f),
+                if (canSubmit) world.sun else world.paper2,
                 enabled = canSubmit,
                 onClick = { Haptics.impactMedium(); onSubmit() },
             ) {
-                Box(
-                    Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(16.dp))
-                        .background(if (canSubmit) gg.accent else gg.accent.copy(alpha = 0.4f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(stringResource(R.string.ok_2), style = suite(FontWeight.Bold, 18), color = gg.accentFg)
-                }
+                Text(stringResource(R.string.ok_2), style = suite(FontWeight.Bold, 18), color = if (canSubmit) world.ink else world.text3)
             }
         }
     }
@@ -505,30 +617,34 @@ fun oxMark(isTrue: Boolean): String = when (AppLanguage.current) {
     AppLanguage.EN, AppLanguage.HI, AppLanguage.VI, AppLanguage.ID -> if (isTrue) "✓" else "✗"
 }
 
+/** OX 패드 ✕ 판 색 — 섬 시트 OX 원(MethodTile OX_ROSE)과 같은 빨강. 월드 토큰에 빨강이 없어 새 토큰을 만들지 않는다(U14 3절) */
+private val OX_FALSE_FILL = Color(0xFFF0506E)
+
+/** OX 패드 — O 는 world.ok 젤리 판, ✕ 는 섬 시트 OX 원과 같은 빨강 젤리 판, 기호·글은 흰색 */
 @Composable
 fun OxPad(onAnswer: (Boolean) -> Unit) {
-    val gg = LocalGG.current
+    val world = LocalWorld.current
     val trueLabel = stringResource(R.string.true_the_equation_is_right)
     val falseLabel = stringResource(R.string.false_the_equation_is_wrong)
 
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    // 젤리 판 아래 5dp 그림자 자리
+    Row(Modifier.padding(bottom = 5.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         PressableCard(
             modifier = Modifier.weight(1f).clearAndSetSemantics { contentDescription = trueLabel },
             onClick = { onAnswer(true) },
         ) {
             Column(
-                Modifier.fillMaxWidth().height(128.dp).clip(RoundedCornerShape(16.dp))
-                    .background(gg.success.copy(alpha = 0.12f)),
+                Modifier.fillMaxWidth().height(128.dp).worldCard(radius = 22.dp, fill = world.ok),
                 verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 // 영어권은 O/X 관습이 없어 ✓/✗ 로 보인다 (iOS 와 같음)
                 if (AppLanguage.current !in listOf(AppLanguage.KO, AppLanguage.JA)) {
-                    Icon(Icons.Filled.Check, null, tint = gg.success, modifier = Modifier.size(48.dp))
+                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(48.dp))
                 } else {
-                    Box(Modifier.size(44.dp).border(5.dp, gg.success, CircleShape))
+                    Box(Modifier.size(44.dp).border(5.dp, Color.White, CircleShape))
                 }
-                Text(stringResource(R.string.true_label), style = suite(FontWeight.ExtraBold, 14), color = gg.success)
+                Text(stringResource(R.string.true_label), style = suite(FontWeight.ExtraBold, 14), color = Color.White)
             }
         }
         PressableCard(
@@ -536,13 +652,12 @@ fun OxPad(onAnswer: (Boolean) -> Unit) {
             onClick = { onAnswer(false) },
         ) {
             Column(
-                Modifier.fillMaxWidth().height(128.dp).clip(RoundedCornerShape(16.dp))
-                    .background(gg.danger.copy(alpha = 0.12f)),
+                Modifier.fillMaxWidth().height(128.dp).worldCard(radius = 22.dp, fill = OX_FALSE_FILL),
                 verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Icon(Icons.Filled.Close, null, tint = gg.danger, modifier = Modifier.size(48.dp))
-                Text(stringResource(R.string.false_label), style = suite(FontWeight.ExtraBold, 14), color = gg.danger)
+                Icon(Icons.Filled.Close, null, tint = Color.White, modifier = Modifier.size(48.dp))
+                Text(stringResource(R.string.false_label), style = suite(FontWeight.ExtraBold, 14), color = Color.White)
             }
         }
     }

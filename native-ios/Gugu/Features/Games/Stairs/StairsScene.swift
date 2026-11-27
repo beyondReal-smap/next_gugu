@@ -66,7 +66,7 @@ struct StairsScene: View {
     }
 
     private func drawLabels(_ ctx: inout GraphicsContext, _ camera: StairsCamera) {
-        let font = Font.suiteNum(.extrabold, CGFloat(Self.labelEm) * camera.unitPoints)
+        let font = Font.board(.extrabold, CGFloat(Self.labelEm) * camera.unitPoints)
         for row in stage.rows.values {
             for (i, lane) in row.lanes.enumerated() where lane.visible && lane.alpha > 0 && !lane.label.isEmpty {
                 let p = camera.point(StairsStage.laneX(i), StairsStage.labelY(row.height) - StairsStage.fallDrop(lane))

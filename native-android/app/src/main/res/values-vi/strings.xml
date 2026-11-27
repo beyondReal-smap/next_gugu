@@ -4,30 +4,26 @@
     <string name="app_name">Gugu Phiêu lưu</string>
     <string name="app_language_code">vi</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">Rung nhẹ khi chạm nút hoặc trả lời đúng.</string>
-    <string name="a_round_of_times_tables_today">Hôm nay lại chơi bảng nhân nhé!</string>
-    <string name="a_short_daily_habit_matters_most_turning">Duy trì học mỗi ngày dù chỉ một chút là quan trọng nhất. Bật nhắc học có thể giúp bạn.</string>
-    <string name="about">Thông tin ứng dụng</string>
     <string name="accessory_flower_crown">Vòng hoa</string>
     <string name="accessory_party_hat">Mũ tiệc</string>
     <string name="accessory_pirate_hat">Mũ hải tặc</string>
     <string name="accessory_ribbon">Nơ đỏ</string>
     <string name="accessory_wizard_hat">Mũ phù thủy</string>
     <string name="account_linked">Đã liên kết tài khoản</string>
+    <string name="account_pass">Tài khoản và vé</string>
     <string name="accuracy">Độ chính xác</string>
-    <string name="achievement_unlocked">Đạt thành tích</string>
-    <string name="achievements">Thành tích (%1$d/%2$d)</string>
     <string name="active">Đang sử dụng</string>
     <string name="add_it_twice">Cộng hai lần</string>
     <string name="add_the_5s_and_the_2s">Cộng bảng nhân 5 và bảng nhân 2</string>
     <string name="add_times">Cộng %1$d, %2$d lần</string>
     <string name="adventure">Phiêu lưu</string>
+    <string name="adventure_map">Bản đồ phiêu lưu</string>
     <string name="agree_and_turn_on">Đồng ý và bật</string>
     <string name="agreed_on">Đã đồng ý nhận vào %s</string>
     <string name="all_features_work_even_with">Bạn vẫn dùng được mọi tính năng khi tắt thông báo.</string>
     <string name="all_star">Ngôi sao toàn năng</string>
     <string name="almost_there">Cố thêm chút nữa!</string>
     <string name="already_has_an_account_enter_the_6_digit">%s đã có tài khoản. Nhập mã 6 chữ số trong email để đăng nhập vào tài khoản đó.</string>
-    <string name="an_even_mix_of_tables_2_9">Trộn đều các bảng nhân từ 2 đến 19</string>
     <string name="announcements">Thông báo chung</string>
     <string name="announcements_service_channel">Thông báo chung và dịch vụ</string>
     <plurals name="answers">
@@ -37,38 +33,60 @@
     <string name="available_after_you_link_an_email_and">Có thể nhận sau khi liên kết email và bật lưu lịch sử học tập.</string>
     <string name="avg_speed">Tốc độ trung bình</string>
     <string name="back">Quay lại</string>
+    <string name="back_to_kids">Về màn hình của bé</string>
+    <string name="back_to_the_kids_screen">Quay lại màn hình của bé</string>
+    <string name="badges">Huy hiệu</string>
+    <string name="badges_of">Huy hiệu, %2$d trên %1$d</string>
     <string name="battle_in_the_world">Thi đấu trong thế giới</string>
     <string name="battle_the_residents_of_a_3d_world_with">Đấu bảng nhân với cư dân thế giới 3D. Tiến trình phiêu lưu được lưu riêng với các chế độ luyện tập.</string>
     <string name="beat_the_clock">Ghi nhiều điểm nhất trong thời gian giới hạn</string>
-    <string name="beat_your_best">Thử phá kỷ lục</string>
-    <string name="beat_your_best_with_speed_and_focus">Phá kỷ lục bằng tốc độ và sự tập trung</string>
     <string name="best">Cao nhất %d</string>
     <string name="best_combo">Chuỗi cao nhất</string>
+    <plurals name="best_monsters">
+        <item quantity="other">Kỷ lục %d quái vật</item>
+    </plurals>
     <plurals name="best_points">
         <item quantity="other">Kỷ lục: %d điểm</item>
     </plurals>
     <plurals name="best_points_2">
         <item quantity="other">%1$s, cao nhất %2$d điểm</item>
     </plurals>
-    <plurals name="best_pts">
-        <item quantity="other">Cao nhất %1$d điểm · %2$s</item>
-    </plurals>
     <string name="best_scores">Kỷ lục</string>
+    <plurals name="best_steps">
+        <item quantity="other">Kỷ lục %d bậc</item>
+    </plurals>
+    <plurals name="buy_for_coins">
+        <item quantity="other">Mua với %d xu</item>
+    </plurals>
+    <string name="call_a_grown_up">Gọi phụ huynh</string>
+    <string name="can_t_be_undone">Không thể hoàn tác</string>
     <string name="cancel">Hủy</string>
-    <string name="challenge_about_five_rounds_to_reach_it">Thử thách — khoảng năm lượt là đủ</string>
-    <string name="change_goal">Đổi mục tiêu</string>
+    <string name="chase_the_clouds">Xua mây đen</string>
+    <string name="chase_the_clouds_review_tricky_questions">Xua mây đen, ôn lại %d câu dễ nhầm</string>
     <string name="checking">Đang kiểm tra…</string>
-    <string name="choose_a_table">Chọn bảng nhân</string>
     <string name="choose_how_far_each_table_goes">Chọn mỗi bảng nhân đến số mấy. Chọn 9 thì bảng nhân 19 cũng chỉ đến 19 × 9.</string>
-    <string name="choose_how_many_correct_answers_to_aim">Chọn số câu đúng cần đạt mỗi ngày. Khi đạt mục tiêu, sẽ không nhắc học thêm trong ngày đó.</string>
     <string name="choose_which_records_to_continue_with">Chọn lịch sử muốn dùng tiếp</string>
     <string name="close">Đóng</string>
+    <string name="closet">Tủ đồ</string>
+    <string name="closet_of_accessories_owned">Tủ đồ, có %2$d trên %1$d phụ kiện</string>
+    <plurals name="coins">
+        <item quantity="other">%d xu</item>
+    </plurals>
+    <plurals name="coins_collected">
+        <item quantity="other">Đã có %d xu</item>
+    </plurals>
+    <string name="coins_earned">Xu nhận được</string>
+    <plurals name="collect_coins_in_games">
+        <item quantity="other">Thu %d xu trong trò chơi</item>
+    </plurals>
+    <plurals name="collect_more_coins">
+        <item quantity="other">Gom thêm %d xu nhé</item>
+    </plurals>
     <string name="collect_stars_on_each_table_to_master">Thu thập sao để chinh phục từng bảng nhân</string>
     <string name="collected_12_stars">Thu thập 12 sao</string>
     <string name="combo">Chuỗi %d</string>
     <string name="combo_10">Chuỗi 10</string>
     <string name="combo_20">Chuỗi 20</string>
-    <string name="coming_in">Sắp có trong %s</string>
     <string name="complete">Hoàn thành %s</string>
     <string name="confirm_delete">Xác nhận xóa</string>
     <string name="confirm_reset">Xác nhận đặt lại</string>
@@ -81,6 +99,7 @@
     <plurals name="correct_answers">
         <item quantity="other">Đã đúng %d câu</item>
     </plurals>
+    <string name="correct_answers_2">Số câu đúng</string>
     <string name="correct_answers_to_aim_for_each_day">Số câu đúng cần đạt mỗi ngày. Khi đạt mục tiêu, sẽ ngừng nhắc trong ngày đó.</string>
     <plurals name="correct_answers_vs_last_week">
         <item quantity="other">Đúng nhiều hơn tuần trước %d câu</item>
@@ -95,8 +114,12 @@
     <string name="couldn_t_resend_because_there_s_no">Không gửi lại được vì không có phiên đăng nhập</string>
     <string name="count_by_5s_times">Đếm cách 5, %d lần nhé</string>
     <string name="daily_goal">Mục tiêu mỗi ngày</string>
-    <string name="dark">Tối</string>
+    <string name="daily_goal_2">Mục tiêu mỗi ngày %d</string>
+    <string name="day">Ngày</string>
     <plurals name="days">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+    <plurals name="days_2">
         <item quantity="other">%d ngày</item>
     </plurals>
     <string name="days_practiced">Ngày đã học</string>
@@ -104,15 +127,13 @@
     <string name="delete_account">Xóa tài khoản</string>
     <string name="deleting">Đang xóa…</string>
     <string name="dismiss">Đóng hướng dẫn</string>
-    <string name="display">Hiển thị</string>
-    <string name="done">Hoàn tất</string>
+    <string name="display_sound_notifications">Màn hình, âm thanh và thông báo</string>
     <string name="double_the_2s">Gấp đôi bảng nhân 2</string>
     <string name="double_the_4s">Gấp đôi bảng nhân 4</string>
     <string name="e_g_1985">Ví dụ: 1985</string>
     <string name="earn_levels_streaks_and_mastery_as_you">Lên cấp, học liên tục và thu thập sao để ghi nhớ bảng nhân tự nhiên.</string>
     <string name="earn_xp_for_every_correct_answer_and">Thu thập XP từ mỗi câu đúng để lên cấp</string>
     <string name="earned">%s, đã đạt được</string>
-    <string name="easy_one_round_10_problems_almost_does">Nhẹ nhàng — một lượt (10 câu) gần đủ rồi</string>
     <string name="enter_the_6_digit_code_sent_to_the">Nhập mã 6 chữ số gửi đến email phụ huynh để đăng nhập lại.</string>
     <string name="enter_the_parent_s_4_digit_birth_year">Vui lòng nhập năm sinh của phụ huynh gồm 4 chữ số.</string>
     <string name="enter_the_verification_code">Vui lòng nhập mã xác nhận</string>
@@ -124,7 +145,6 @@
     <string name="finish_linking">Hoàn tất liên kết</string>
     <string name="first_correct">Câu đúng đầu tiên</string>
     <string name="first_mastery">Lần đầu thành thạo</string>
-    <string name="focus_problems">Câu cần tập trung luyện</string>
     <string name="for_a_single_500_yen_coin_build_your">Chỉ bằng một đồng xu 500 yên,\ngiúp con giỏi bảng nhân hơn</string>
     <string name="for_about_the_price_of_a_coffee_build">Chỉ bằng giá một ly cà phê,\ngiúp con giỏi bảng nhân hơn</string>
     <plurals name="free_problems">
@@ -134,7 +154,6 @@
     <plurals name="free_trial_problems">
         <item quantity="other">Chơi thử miễn phí · %d câu</item>
     </plurals>
-    <string name="from_learning_to_games_it_s_all_times">Từ học bài đến trò chơi, tất cả đều giúp luyện bảng nhân.</string>
     <string name="game_back_to_menu">Về menu</string>
     <string name="game_keep_going">Chơi tiếp</string>
     <string name="game_order">Thứ tự câu hỏi</string>
@@ -144,9 +163,6 @@
     <string name="game_order_sequential_hint">Số nhân lần lượt từ 1 trở đi</string>
     <string name="game_pause_button">Tạm dừng</string>
     <string name="game_pause_lose_record">Thoát bây giờ sẽ mất kết quả ván này</string>
-    <plurals name="game_pause_lose_stars">
-        <item quantity="other">Thoát bây giờ sẽ mất %d sao\nvà kết quả ván này</item>
-    </plurals>
     <string name="game_pause_title">Nghỉ một chút</string>
     <string name="game_play_again">Chơi lại</string>
     <string name="game_result_best">Kỷ lục %d</string>
@@ -154,43 +170,35 @@
     <string name="game_result_no_miss">Không sai câu nào</string>
     <string name="game_result_picked">Bạn đã chọn %d</string>
     <string name="game_result_review">Xem lại nhé</string>
-    <string name="game_result_star_total">Tổng sao %d</string>
-    <string name="game_result_stars_earned">Sao nhận được</string>
     <string name="game_result_steps_climbed">Bậc đã leo</string>
     <string name="game_result_treasures">Kho báu</string>
     <string name="game_start">Bắt đầu</string>
     <string name="game_tile_up_to_nine_label">%s, chỉ chơi được đến bảng nhân 9</string>
     <string name="game_time_up">Hết giờ!</string>
-    <string name="games_group_desc">Leo cao, hạ quái vật, luyện bảng nhân</string>
-    <string name="games_group_title">Trò chơi</string>
     <string name="get_code">Nhận mã xác nhận</string>
     <string name="get_lifetime_pass">Mua Vé trọn đời</string>
     <string name="get_started">Bắt đầu</string>
-    <string name="goal_reached_awesome">Đạt mục tiêu rồi! Tuyệt lắm 🎉</string>
     <string name="golden_crown">Vương miện vàng</string>
     <string name="got_your_first_answer_right">Trả lời đúng câu đầu tiên</string>
-    <string name="great_accuracy_try_the_60_second">Độ chính xác rất tốt! Thử tăng tốc với Thử thách 60 giây nhé.</string>
+    <string name="great_at_every_table_try_the_60_second">Giỏi tất cả các bảng nhân! Hãy thử Thử thách 60 giây với bảng trộn.</string>
     <string name="great_job">Giỏi lắm!</string>
     <string name="growing_learner">Học trò tiến bộ</string>
+    <string name="grown_ups">Phụ huynh</string>
+    <string name="grown_ups_only">Chỉ dành cho phụ huynh</string>
     <string name="gugu_adventure">Gugu Phiêu lưu</string>
     <string name="gugu_adventure_notifications_are_turned">Thông báo Gugu Phiêu lưu đã bị tắt trong Cài đặt thiết bị.</string>
     <string name="hang_on_with_3_lives_you_lose_a_heart">Trụ vững với 3 mạng! Mỗi câu sai mất một trái tim.</string>
-    <string name="hard_about_three_rounds_to_reach_it">Chăm chỉ — khoảng ba lượt là đủ</string>
+    <string name="has_tricky_questions">có câu dễ nhầm</string>
     <string name="hear_it_action">Nghe đọc</string>
-    <plurals name="hearts">
-        <item quantity="other">%d trái tim</item>
-    </plurals>
     <plurals name="hearts_left">
         <item quantity="other">Còn %d trái tim</item>
     </plurals>
-    <string name="hi_there">Xin chào 👋</string>
     <string name="hint">Gợi ý, %1$s, %2$s</string>
+    <string name="holding">Đang giữ…</string>
     <string name="home">Trang chủ</string>
     <plurals name="how_about_a_round_today_your_goal_is">
         <item quantity="other">Hôm nay chơi một lượt nhé? Mục tiêu là %d câu đúng.</item>
     </plurals>
-    <string name="how_do_you_want_to_play">Mình chơi thế nào nhỉ?</string>
-    <string name="how_do_you_want_to_practice">Mình luyện thế nào nhỉ?</string>
     <string name="how_many_can_you_solve_in_60_seconds_go">Bạn giải được bao nhiêu câu trong 60 giây? Thử phá kỷ lục nhé!</string>
     <plurals name="if_you_sign_in_to_a_different_account">
         <item quantity="other">Nếu đăng nhập bằng tài khoản khác, %d bản ghi học tập chưa tải lên sẽ không được lưu trên máy chủ.</item>
@@ -198,7 +206,10 @@
     <string name="if_you_ve_used_an_email_before_please">Nếu đã từng dùng email, vui lòng nhập lại địa chỉ đó.</string>
     <string name="important_news_such_as_updates_and">Nhận tin quan trọng như cập nhật và bảo trì.</string>
     <string name="in_progress">%s, đang thực hiện</string>
+    <string name="is_locked">%s đang bị khóa.</string>
     <string name="is_the_equation_right_decide_fast_and">Nhanh tay xác định phép tính đúng hay sai! Nhận ra những khác biệt dễ nhầm nhé.</string>
+    <string name="island">Đảo bảng nhân %d</string>
+    <string name="island_stars">Đảo bảng nhân %1$d, %2$d sao</string>
     <string name="it_s_been_a_while_how_about_an_easy">Lâu rồi mới gặp! Bắt đầu nhẹ nhàng với một lượt bảng nhân nhé?</string>
     <string name="it_was_true">Phép tính đúng đấy — %1$d × %2$d = %3$d</string>
     <plurals name="just_more_correct_answers_to_reach_today">
@@ -210,13 +221,19 @@
     <string name="keep_your_lifetime_pass_and_records_safe">Giữ vé và lịch sử bằng email phụ huynh. Khi cài lại ứng dụng hoặc đổi thiết bị, đăng nhập bằng cùng email để tiếp tục. Không cần mật khẩu.</string>
     <string name="keep_your_streak_going">Nối dài chuỗi ngày học</string>
     <string name="language">Ngôn ngữ</string>
+    <string name="last_2_weeks_accuracy_average_time_per">2 tuần gần đây · độ chính xác · thời gian trung bình mỗi câu</string>
     <string name="last_practiced">Lần học gần nhất: %s</string>
     <plurals name="last_rounds_dashed_line_50">
         <item quantity="other">%d lượt gần nhất · Đường nét đứt là 50%%</item>
     </plurals>
-    <string name="learn">Học tập</string>
+    <string name="learn">Học</string>
     <string name="learning_records_from_a_child_s_account">Lịch sử học tập của tài khoản trẻ em không được tải lên máy chủ.</string>
+    <plurals name="leaving_now_loses_coins_and_this_round_s">
+        <item quantity="other">Thoát bây giờ sẽ mất %d xu\nvà kết quả ván này</item>
+    </plurals>
+    <string name="let_s_open_it_with_a_grown_up">Cùng mở với người lớn nhé</string>
     <string name="let_s_start_again">Cùng bắt đầu lại</string>
+    <string name="level">Cấp %d</string>
     <string name="level_15">Cấp 15</string>
     <string name="level_5">Cấp 5</string>
     <string name="level_summary_a11y">Cấp %1$d, %2$s, cần %3$d XP để lên cấp</string>
@@ -227,30 +244,27 @@
     <string name="lifetime_pass_just_one_500_yen_coin">Vé trọn đời · Chỉ một đồng xu 500 yên</string>
     <string name="lifetime_pass_the_price_of_a_coffee">Vé trọn đời · Chỉ bằng giá một ly cà phê</string>
     <string name="lifetime_pass_unlocked">Đã mở Vé trọn đời 🎉</string>
-    <string name="light">Sáng</string>
     <string name="lightning_math">Tính nhanh như chớp</string>
     <string name="link_an_email_first_to_turn_on_record">Liên kết email trước để bật lưu lịch sử học tập.</string>
     <string name="listen_learn">Nghe và ghi nhớ</string>
-    <string name="locked_lifetime_pass_needed">%s, đã khóa, cần Vé trọn đời</string>
+    <string name="locked">%s, đang khóa</string>
+    <string name="lv">Cấp %d</string>
+    <string name="map">Bản đồ</string>
     <string name="mastered_a_times_table_earned_a_star">Thành thạo một bảng nhân (nhận sao)</string>
-    <string name="mastered_every_table_from_2_to_9">Thành thạo mọi bảng nhân từ 2 đến 19</string>
+    <string name="mastered_every_table_from_2_to_19">Thành thạo mọi bảng nhân từ 2 đến 19</string>
     <string name="mastery">Mức thành thạo</string>
+    <string name="match_device">Theo thiết bị</string>
     <string name="math_master">Bậc thầy tính toán</string>
     <string name="maybe_later">Để sau</string>
+    <string name="maybe_later_2">Để lần sau</string>
     <plurals name="min">
         <item quantity="other">%d phút</item>
-    </plurals>
-    <plurals name="misses">
-        <item quantity="other">%d lần</item>
     </plurals>
     <string name="missing_number">Tìm số còn thiếu</string>
     <string name="mission_all_done">Xong nhiệm vụ hôm nay! Mở rương báu ở Trang chủ nhé</string>
     <string name="mission_best_streak">Đúng %d câu liên tiếp trong một lượt</string>
     <string name="mission_board_label">Nhiệm vụ hôm nay, xong %2$d trên %1$d</string>
     <string name="mission_chest_hint">Hoàn thành cả 3 nhiệm vụ để mở rương báu</string>
-    <plurals name="mission_chest_received">
-        <item quantity="other">Bạn nhận được %d sao!</item>
-    </plurals>
     <string name="mission_come_back_tomorrow">Ngày mai có nhiệm vụ mới!</string>
     <string name="mission_completed">Xong nhiệm vụ! %s</string>
     <plurals name="mission_monsters_defeated">
@@ -260,15 +274,15 @@
     <plurals name="mission_stairs_steps">
         <item quantity="other">Leo %d bậc thang</item>
     </plurals>
-    <plurals name="mission_stars_earned">
-        <item quantity="other">Thu %d sao trong trò chơi</item>
-    </plurals>
     <string name="mission_title">Nhiệm vụ hôm nay</string>
     <string name="mission_week_stamps">Con dấu tuần này</string>
     <string name="mix_tables">Trộn bảng</string>
-    <string name="mixed_tables_2_9_evenly">Trộn đều bảng nhân từ 2 đến 19</string>
+    <string name="mixed_all_tables_evenly">Trộn bảng, ôn đều mọi bảng</string>
+    <string name="mixed_tables_let_s_go">Trộn bảng nhé!</string>
     <string name="mode_explorer">Nhà khám phá chế độ</string>
     <string name="mode_practice_name">Từng bước một</string>
+    <string name="monster_book_2">Sổ quái vật</string>
+    <string name="monster_book_met_of_kinds">Sổ quái vật, đã gặp %2$d trên %1$d loài</string>
     <string name="monster_card_desc">Chọn 2 thẻ có tích bằng số của quái vật!</string>
     <string name="monster_dex_registered">Đã vào sổ quái vật!</string>
     <string name="monster_hint">Chọn 2 thẻ nhân ra số này!</string>
@@ -284,48 +298,51 @@
         <item quantity="other">"Bạn đã hạ %d quái vật! "</item>
     </plurals>
     <string name="monster_up_to_nine">Đến bảng nhân 9</string>
-    <plurals name="more_correct_answers_to_go">
-        <item quantity="other">Đúng thêm %d câu để đạt mục tiêu!</item>
+    <plurals name="monsters">
+        <item quantity="other">%d quái vật</item>
     </plurals>
     <string name="multiplication_champ">Nhà vô địch phép nhân</string>
     <string name="multiplication_in_reverse_find_the">Phép nhân ngược! Tìm số còn thiếu để nhận thêm XP nhé.</string>
     <string name="multiply_up_to">Nhân đến</string>
     <string name="my_answer">Đáp án của tôi: %d</string>
     <string name="my_pick">Lựa chọn của tôi: %s</string>
+    <string name="needs_work">Bảng còn yếu</string>
     <string name="new_best">Kỷ lục mới!</string>
-    <string name="new_game">Ván mới</string>
     <string name="new_record">Đạt kỷ lục mới! 🏆</string>
     <string name="new_record_2">Kỷ lục mới!</string>
     <string name="new_record_3">Lập kỷ lục mới!</string>
     <string name="new_turn_on_announcements_to_hear_about">Tính năng mới: Bật thông báo chung để nhận tin cập nhật và bảo trì.</string>
     <string name="news_about_new_features_and_events_a">Nhận tin về tính năng mới và sự kiện. Có thể bật sau khi xác minh phụ huynh.</string>
-    <string name="nice_consistency_use_review_weak_spots">Bạn đang học rất đều đặn. Ôn lại những câu hay nhầm để nắm chắc hơn nhé.</string>
     <string name="nice_try">Bạn đã cố gắng tốt!</string>
     <string name="nice_work">Bạn đã cố gắng rất tốt!</string>
-    <string name="no_activity_yet_this_week_start_together">Tuần này chưa có lịch sử. Cùng bắt đầu một lượt, mỗi ngày 5 phút nhé.</string>
-    <string name="no_best_score_yet">Chưa có kỷ lục</string>
+    <string name="night">Đêm</string>
     <string name="no_extra_charges_all_updates_included">Không trả thêm · Bao gồm mọi nội dung cập nhật</string>
     <string name="no_pressure_one_at_a_time_missed">Chậm rãi, không áp lực — câu sai sẽ xuất hiện lại.</string>
     <string name="no_purchases_to_restore">Không có giao dịch mua để khôi phục.</string>
+    <string name="no_record">Chưa có</string>
+    <string name="no_records_in_the_last_2_weeks_try_a">Chưa có kết quả trong 2 tuần gần đây. Hãy cùng bé chơi một lượt nhé.</string>
     <string name="no_streak_yet_let_s_start_today">Chưa có chuỗi ngày học, bắt đầu hôm nay nhé</string>
     <string name="no_thanks">Không, cảm ơn</string>
-    <string name="normal_about_two_rounds_to_reach_it">Vừa sức — khoảng hai lượt là đủ</string>
+    <string name="no_weak_tables_today_practice_table">Không có bảng nhân nào còn yếu. Hôm nay hãy luyện bảng nhân %d.</string>
     <string name="not_a_subscription_buy_once_and_you_re">Không phải thuê bao — chỉ cần mua một lần!</string>
     <string name="notifications">Thông báo</string>
     <string name="notifications_are_off_you_can_turn_on">Thông báo đang tắt. Bạn có thể bật thông báo Gugu Phiêu lưu trong Cài đặt thiết bị.</string>
     <string name="number_strategist">Chiến lược gia con số</string>
     <string name="often_missed">Câu thường trả lời sai</string>
-    <string name="ok">Đồng ý</string>
     <string name="ok_2">Xác nhận</string>
     <string name="once_a_day_we_ll_remind_you_about_today">Mỗi ngày nhắc bạn học bảng nhân một lần. Không gửi thông báo vào ban đêm.</string>
     <string name="once_this_is_confirmed_as_a_parent">Khi xác minh tài khoản phụ huynh, lịch sử sẽ được lưu an toàn.</string>
     <string name="one_payment_unlocks_every_feature_for">Thanh toán một lần để dùng mọi tính năng trọn đời</string>
-    <string name="one_table_at_a_time_in_roadmap_order">Học từng bảng nhân theo lộ trình</string>
     <string name="one_time">· chỉ một lần</string>
     <string name="only_3_chances">Chỉ có 3 cơ hội</string>
     <string name="open_settings">Mở cài đặt</string>
+    <string name="open_the_grown_ups_door">Mở cửa phụ huynh</string>
+    <string name="open_with_birth_year">Mở bằng năm sinh</string>
+    <string name="opens_the_grown_ups_door">Nhấn để mở cửa phụ huynh</string>
+    <string name="opens_the_report_settings_and_pass">Mở báo cáo, cài đặt và vé sử dụng.</string>
     <string name="opt_out_recorded">Đã tắt nhận thông báo</string>
     <string name="parent_check">Xác minh phụ huynh</string>
+    <string name="parent_s_4_digit_birth_year">Năm sinh phụ huynh gồm 4 chữ số</string>
     <string name="parent_s_email">Email phụ huynh</string>
     <string name="pay_once_keep_forever">Trả một lần, dùng trọn đời</string>
     <plurals name="paywall_games_desc">
@@ -336,12 +353,12 @@
     <string name="perfect_month">Học đủ một tháng</string>
     <string name="perfect_week">Học đủ một tuần</string>
     <string name="pick">Gợi ý</string>
+    <string name="play">Chơi</string>
     <string name="play_again">Chơi thêm lượt nữa</string>
     <string name="played_every_game_mode">Chơi tất cả chế độ</string>
     <string name="please_check_the_birth_year_again">Vui lòng kiểm tra lại năm sinh.</string>
     <string name="please_check_the_email_address">Vui lòng kiểm tra địa chỉ email</string>
     <string name="please_sign_in_again">Vui lòng đăng nhập lại</string>
-    <string name="please_verify_with_a_parent_s_email">Vui lòng xác minh bằng email phụ huynh</string>
     <string name="practice_every_day_to_grow_your_streak">Học mỗi ngày để nối dài chuỗi học tập</string>
     <plurals name="practice_records_not_yet_uploaded_won_t">
         <item quantity="other">Nếu đăng xuất, %d bản ghi học tập chưa tải lên sẽ không được lưu trên máy chủ.</item>
@@ -355,16 +372,15 @@
     <plurals name="practiced_days_in_a_row">
         <item quantity="other">Đã học %d ngày liên tiếp</item>
     </plurals>
+    <string name="practicing">Đang luyện</string>
+    <string name="press_and_hold_for_3_seconds">Nhấn giữ trong 3 giây</string>
+    <string name="press_and_hold_the_button_below_for_3">Nhấn giữ nút bên dưới trong 3 giây.</string>
+    <string name="press_hold">Nhấn giữ</string>
     <string name="price_of_a_coffee">☕ Chỉ bằng một ly cà phê</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="problem_of">Câu %2$d trên %1$d</string>
-    <plurals name="problems">
-        <item quantity="other">%d câu hỏi</item>
-    </plurals>
     <string name="problems_to_review">Câu cần xem lại</string>
     <string name="processing">Đang xử lý…</string>
-    <string name="profile">Hồ sơ</string>
-    <string name="profile_pass_all_modes_games">Mọi chế độ, Gugu Cầu thang và Gugu Quái vật · Mua một lần, dùng mãi</string>
     <string name="progress_of">Tiến độ: %2$d trên %1$d</string>
     <string name="promotion_channel_description">Nhận tin về tính năng mới và sự kiện.</string>
     <string name="protect_your_records">Giữ lịch sử</string>
@@ -375,10 +391,8 @@
     <string name="purchase_confirmed_turning_on_record">Đã xác nhận giao dịch mua. Đang bật lưu lịch sử học tập.</string>
     <string name="purchase_failed_please_try_again_in_a">Mua không thành công. Vui lòng thử lại sau ít phút.</string>
     <string name="purchase_restored">Đã khôi phục giao dịch mua! 🎉</string>
-    <string name="purchases">Vé sử dụng</string>
-    <string name="quick_start">Bắt đầu học nhanh</string>
+    <string name="purchases_resets_and_account_deletion">Thanh toán, đặt lại và xóa tài khoản sẽ được xác nhận thêm lần nữa bên trong.</string>
     <string name="quit">Dừng chơi</string>
-    <string name="random_mix">%s · Trộn ngẫu nhiên</string>
     <string name="re_enter_address">Nhập lại địa chỉ</string>
     <string name="reached_level_15">Đạt cấp 15</string>
     <string name="reached_level_5">Đạt cấp 5</string>
@@ -386,10 +400,12 @@
     <string name="reads_each_new_problem_aloud">Giọng giáo viên sẽ đọc mỗi câu hỏi mới.</string>
     <string name="recent_accuracy">Xu hướng độ chính xác gần đây</string>
     <string name="recent_accuracy_2">Độ chính xác gần đây: %s</string>
+    <string name="recommended">%s, gợi ý</string>
     <string name="record_backup_is_available_on_the">Bạn có thể bật lưu lịch sử trên tài khoản đã mua vé.</string>
     <string name="record_backup_turns_on_once_the_parent_s">Tính năng lưu lịch sử sẽ bật sau khi xác minh phụ huynh đủ tuổi trưởng thành.</string>
     <string name="records_and_your_lifetime_pass_on_this">Lịch sử và vé trên thiết bị vẫn được giữ nguyên. Bạn có thể dùng lại vé bằng “Khôi phục giao dịch mua”.</string>
     <string name="reminder_time">Giờ thông báo</string>
+    <string name="report">Báo cáo</string>
     <string name="resend_code">Gửi lại mã</string>
     <plurals name="resend_code_s">
         <item quantity="other">Gửi lại mã (%d giây)</item>
@@ -398,10 +414,6 @@
     <string name="restore_on_same_google_account">Dù chưa đăng nhập, bạn vẫn có thể khôi phục bằng “Khôi phục giao dịch mua” với cùng tài khoản Google.</string>
     <string name="restore_purchases">Khôi phục giao dịch mua</string>
     <string name="retry_mistakes">Làm lại câu sai (%d)</string>
-    <plurals name="retry_the_problems_you_found_tricky">
-        <item quantity="other">Làm lại %d câu bạn từng thấy khó</item>
-    </plurals>
-    <string name="review">Ôn tập</string>
     <string name="review_time">Ôn câu hay nhầm</string>
     <string name="review_weak_spots">Ôn câu hay nhầm</string>
     <string name="right_wrong">Đúng chọn ✓, sai chọn ✗</string>
@@ -414,7 +426,6 @@
     <string name="s_20_correct_in_a_row">Trả lời đúng 20 câu liên tiếp</string>
     <string name="s_3_day_streak">3 ngày liên tiếp</string>
     <string name="s_3_stars_on_every_table">3 sao ở mọi bảng nhân</string>
-    <string name="s_3_stars_on_every_table_2">3 sao ở mọi bảng nhân! %s</string>
     <string name="s_500_club">Vượt mốc 500 câu</string>
     <string name="s_500_correct_answers_in_total">Tổng cộng 500 câu đúng</string>
     <string name="s_60_second_challenge">Thử thách 60 giây</string>
@@ -422,29 +433,29 @@
     <string name="s_7">%s giây</string>
     <string name="same_as_last_week">Bằng tuần trước</string>
     <string name="scored_15_in_the_60_second_challenge">Đạt 15 điểm trong Thử thách 60 giây</string>
-    <plurals name="sec_limit">
-        <item quantity="other">Giới hạn %d giây</item>
-    </plurals>
     <plurals name="seconds_left">
         <item quantity="other">Còn %d giây</item>
     </plurals>
-    <string name="see_lifetime_pass">Xem Vé trọn đời</string>
+    <string name="see_the_table_and_learn_it_by_ear">Xem bảng nhân và nghe để ghi nhớ</string>
     <string name="sending">Đang gửi…</string>
-    <string name="settings">Cài đặt</string>
+    <string name="settings_account">Cài đặt và tài khoản</string>
     <string name="settings_group_learning">Học tập</string>
+    <string name="show_this_screen_to_a_grown_up">Hãy cho phụ huynh xem màn hình này.</string>
+    <string name="shows_all_badges">Nhấn để xem tất cả huy hiệu</string>
+    <string name="shows_the_lifetime_pass">Có thể xem Vé trọn đời.</string>
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_in_with_a_parent_s_email_and_your">Đăng nhập bằng email phụ huynh để giữ vé khi cài lại ứng dụng hoặc đổi thiết bị.</string>
-    <string name="sign_in_with_email_to_pick_up_where_you">Đăng nhập bằng email để tiếp tục trên thiết bị mới</string>
     <string name="sign_in_with_this_email_on_another">Đăng nhập bằng email này trên thiết bị khác để tiếp tục dùng vé và lịch sử học tập.</string>
     <string name="sign_out">Đăng xuất</string>
     <string name="sign_out_2">Đăng xuất nhé?</string>
     <string name="sign_out_on_this_device">Đăng xuất trên thiết bị này</string>
     <string name="signed_in_as">Đã đăng nhập bằng %s</string>
     <string name="signing_out">Đang đăng xuất…</string>
+    <string name="skill_by_table">Kỹ năng theo bảng nhân</string>
     <string name="skip_count_by_5s">Đếm cách 5</string>
     <string name="slow_and_steady">Chậm rãi, chắc chắn</string>
+    <string name="solve">Giải</string>
     <string name="sound_effects">Hiệu ứng âm thanh</string>
-    <string name="sound_haptics">Âm thanh và rung</string>
     <string name="speech_unavailable">Không có giọng đọc cho ngôn ngữ này. Vui lòng kiểm tra cài đặt giọng nói trên thiết bị.</string>
     <string name="speed_is_your_score_the_faster_you">Càng nhanh càng nhiều điểm! Giải càng nhanh, XP càng cao.</string>
     <string name="speed_run">Giải nhanh</string>
@@ -469,24 +480,36 @@
     <string name="stars_levels_and_coins_are_saved_only_on">Sao, cấp độ và xu chỉ lưu trên thiết bị này.</string>
     <string name="stars_levels_and_coins_on_this_device">Giữ nguyên sao, cấp độ và xu trên thiết bị này, đồng thời tải vé và lịch sử học tập của tài khoản.</string>
     <string name="stars_levels_coins_and_passes_bought_on">Sao, cấp độ, xu và vé mua trên thiết bị này vẫn được giữ nguyên. Vé của tài khoản và tính năng lưu lịch sử học tập sẽ trở lại khi đăng nhập.</string>
-    <string name="start_review">Bắt đầu ôn tập</string>
     <string name="starts_with_mixed_tables">Bắt đầu với các bảng trộn</string>
     <string name="starts_with_the_times_table">Bắt đầu với bảng nhân %d</string>
+    <plurals name="steps">
+        <item quantity="other">%d bậc</item>
+    </plurals>
     <string name="stop">Tạm dừng</string>
     <string name="streak">Chuỗi ngày học</string>
+    <string name="strong">Giỏi</string>
+    <string name="strong_at">Giỏi từ %d%%</string>
     <string name="survival">Sinh tồn</string>
     <string name="survived_20_problems_in_survival">Vượt 20 câu trong chế độ Sinh tồn</string>
     <string name="survivor">Vua sinh tồn</string>
     <string name="swap_the_order_and_add_it_twice">Đổi thứ tự rồi cộng hai lần</string>
-    <string name="system">Cài đặt thiết bị</string>
     <string name="table">Bảng nhân %d</string>
-    <string name="table_and_recite">Xem và học thuộc</string>
+    <string name="table_accuracy_per_problem">Bảng nhân %1$d, độ chính xác %2$d%%, trung bình mỗi câu %3$s, %4$s</string>
+    <string name="table_let_s_go">Bảng nhân %d nhé!</string>
+    <string name="table_listen">Xem bảng và học thuộc</string>
     <string name="table_mastery">Mức thành thạo bảng nhân %d</string>
     <string name="table_mastery_stars">Bảng nhân %1$d, thành thạo %2$d sao</string>
     <string name="table_mastery_stars_new_record">Bảng nhân %1$d, thành thạo %2$d sao, kỷ lục mới</string>
+    <string name="table_needs_work_today_start_table_with">Bảng nhân %1$d còn yếu. Hôm nay hãy bắt đầu bảng nhân %2$d với “Xem bảng và học thuộc”.</string>
+    <string name="table_no_recent_records">Bảng nhân %d, chưa có kết quả gần đây</string>
+    <string name="table_stars_of">Sao bảng nhân: %1$d trên %2$d</string>
     <string name="table_trick">Mẹo bảng nhân %1$d · %2$s</string>
-    <string name="tap_a_table_to_choose_how_to_practice">Chạm vào bảng nhân để chọn cách luyện tập</string>
-    <string name="tap_to_see_goals">Chạm để xem mục tiêu</string>
+    <string name="tables_and_need_work_today_start_table">Bảng nhân %1$d và %2$d còn yếu. Hôm nay hãy bắt đầu bảng nhân %3$d với “Xem bảng và học thuộc”.</string>
+    <string name="tap_to_call_a_grown_up">Chạm để gọi phụ huynh</string>
+    <string name="tap_to_choose_how_to_practice">Chạm để chọn cách luyện tập</string>
+    <string name="tap_to_open_the_closet">Chạm để mở tủ đồ</string>
+    <string name="tap_to_start">Chạm để bắt đầu %s</string>
+    <string name="tap_to_start_right_away">Chạm để bắt đầu ngay</string>
     <string name="terms_of_use">Điều khoản sử dụng</string>
     <string name="that_s_the_end_of_the_free_trial">Hết phần chơi thử rồi!</string>
     <string name="that_s_wrong">%1$d × %2$d = %3$d — phép tính sai</string>
@@ -496,35 +519,30 @@
     <plurals name="the_problems_you_ve_solved_so_far_will">
         <item quantity="other">%d câu đã giải sẽ được lưu lại.</item>
     </plurals>
-    <string name="the_trickiest_one_this_week_is_try">Câu hay nhầm là %1$s. Hãy cùng đọc to bảng nhân %2$d nhé.</string>
     <string name="theme">Giao diện</string>
     <string name="there_s_no_account_for_this_email_please">Chưa có tài khoản với email này. Vui lòng kiểm tra địa chỉ.</string>
     <string name="this_deletes_your_account_and_the">Tài khoản và lịch sử học tập lưu trên máy chủ sẽ bị xóa. Không thể hoàn tác.</string>
     <string name="this_email_address_can_t_be_used_please">Không dùng được địa chỉ email này. Vui lòng nhập địa chỉ khác.</string>
     <string name="this_email_is_already_linked">Email này đã được liên kết.</string>
-    <string name="this_week">Học tập tuần này</string>
+    <string name="this_week_2">Tuần này</string>
     <string name="time_spent">Thời gian giải</string>
     <string name="times_10_take_one_away">Nhân 10 rồi bớt đi một lần</string>
     <string name="times_1_stays_the_same">Nhân với 1 thì giữ nguyên</string>
-    <string name="times_missed">%1$s, sai %2$d lần</string>
     <string name="times_table">Bảng nhân</string>
     <string name="times_table_beginner">Người mới học bảng nhân</string>
     <string name="times_table_champion">Chinh phục bảng nhân</string>
     <string name="times_table_legend">Huyền thoại bảng nhân</string>
     <string name="times_table_runner">Người chạy bảng nhân</string>
     <string name="times_table_stars">Bảng nhân %1$d, %2$d sao</string>
-    <string name="times_table_stars_recommended">Bảng nhân %1$d, %2$d sao, đề xuất</string>
     <string name="times_tables_1_minute_a_day">Mỗi ngày 1 phút bảng nhân</string>
     <string name="times_tables_made_fun_like_a_game">Học bảng nhân\n**thật vui**\nnhư chơi trò chơi</string>
-    <string name="tip_for_parents">Lời nhắn cho phụ huynh. %s</string>
     <string name="today_correct_wrong">%1$s, hôm nay: đúng %2$d câu, sai %3$d câu</string>
-    <string name="today_s_goal">Mục tiêu hôm nay</string>
-    <string name="today_s_goal_of_correct">Mục tiêu hôm nay: đúng %2$d trên %1$d câu</string>
-    <string name="today_s_pick">Gợi ý hôm nay: %1$s, %2$s</string>
-    <string name="today_s_table">Bảng nhân gợi ý hôm nay</string>
+    <string name="today_here">Hôm nay ở đây!</string>
+    <string name="today_s_island">Đảo hôm nay</string>
+    <string name="today_s_island_2">Đảo hôm nay, %s</string>
     <string name="today_s_times_tables">Bảng nhân hôm nay</string>
-    <string name="todays_pick">Gợi ý hôm nay</string>
     <string name="too_many_requests_please_try_again_in_a">Có quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.</string>
+    <string name="total_coins">Tổng xu %d</string>
     <string name="trial">Chơi thử %1$d/%2$d</string>
     <string name="true_label">Đúng</string>
     <string name="true_or_false">Đúng hay sai</string>
@@ -542,22 +560,11 @@
     <string name="version_build_description">Phiên bản %1$s, bản dựng %2$d</string>
     <string name="vibration">Rung</string>
     <string name="want_a_reminder_at_this_time_tomorrow">Ngày mai nhắc bạn vào giờ này nhé?</string>
+    <string name="want_to_play_more_let_s_open_it_with_a">Muốn chơi tiếp thì cùng mở với người lớn nhé.</string>
     <string name="want_to_stop">Dừng chơi nhé?</string>
     <string name="want_to_try_again">Thử lại %s nhé?</string>
     <string name="wardrobe_back">Menu</string>
-    <plurals name="wardrobe_buy_for_stars">
-        <item quantity="other">Mua với %d sao</item>
-    </plurals>
-    <plurals name="wardrobe_card_label">
-        <item quantity="other">Gugu Thay đồ, đã có %d sao</item>
-    </plurals>
     <string name="wardrobe_card_open">Mở tủ đồ</string>
-    <plurals name="wardrobe_card_stars">
-        <item quantity="other">Đã có %d sao</item>
-    </plurals>
-    <plurals name="wardrobe_need_more_stars">
-        <item quantity="other">Gom thêm %d sao nhé</item>
-    </plurals>
     <string name="wardrobe_owned">Đã có</string>
     <string name="wardrobe_pick_item">Chọn một món phụ kiện nhé</string>
     <string name="wardrobe_preview_bare">Gugu — không đeo gì</string>
@@ -570,23 +577,24 @@
     <string name="we_just_sent_a_verification_email_please">Vừa gửi email xác nhận. Vui lòng thử lại sau ít phút.</string>
     <string name="we_ll_also_send_important_announcements">Cũng nhận các thông báo quan trọng.</string>
     <string name="we_ll_let_you_know_when_the_weekly">Thông báo khi báo cáo học tập hằng tuần sẵn sàng.</string>
-    <string name="we_ll_remind_you_every_day_at_you_can">Sẽ nhắc bạn lúc %s mỗi ngày. Có thể đổi tại Hồ sơ &gt; Cài đặt.</string>
+    <string name="we_ll_remind_you_every_day_at_you_can_2">Sẽ nhắc bạn lúc %s mỗi ngày. Có thể đổi tại Phụ huynh &gt; Cài đặt và tài khoản.</string>
     <string name="we_ll_send_news_about_gugu_adventure_s">Nhận thông báo trong ứng dụng về tính năng mới, sự kiện và ưu đãi của Gugu Phiêu lưu.\n· Người gửi: Gugu Phiêu lưu\n· Thời gian nhận: 8:00–21:00\n· Có thể tắt bất cứ lúc nào tại Cài đặt &gt; Thông báo.\nBạn vẫn dùng ứng dụng bình thường nếu không đồng ý.</string>
     <string name="we_ll_send_today_s_times_tables_every">Nhắc bạn học bảng nhân lúc %s mỗi ngày. Không gửi thông báo vào ban đêm.</string>
     <string name="we_sent_a_6_digit_code_to">Đã gửi mã xác nhận gồm 6 chữ số đến %s.</string>
+    <string name="weak">Còn yếu</string>
     <string name="weekly_progress_for_parents">Tin học tập cho phụ huynh</string>
     <string name="what_goes_in_the">Số nào điền vào dấu ?</string>
-    <string name="with_the_lifetime_pass_you_can_keep">Với Vé trọn đời, bạn có thể tiếp tục vừa chơi vừa luyện không giới hạn.</string>
-    <string name="with_the_lifetime_pass_you_can_play_with">Với Vé trọn đời, bạn có thể chơi không giới hạn.</string>
+    <string name="when_the_trial_ends_you_can_open_it_with">Hết phần chơi thử thì có thể cùng mở với người lớn.</string>
+    <string name="with_table">với bảng nhân %d</string>
     <string name="wrong">Sai rồi. %s</string>
+    <string name="xp">%1$d/%2$d XP</string>
     <string name="xp_earned">XP nhận được</string>
-    <string name="xp_xp_to_next_level">%1$d XP · Cần %2$d XP để lên cấp</string>
     <string name="you_can_delete_your_account_after">Bạn cần đăng nhập lại để xóa tài khoản.</string>
     <string name="you_can_sign_in_with_this_email_on_other">Bạn cũng có thể dùng email này để đăng nhập trên thiết bị khác. Tính năng lưu lịch sử học tập dành cho người có vé.</string>
+    <string name="you_got_a_badge">Đã nhận huy hiệu</string>
     <plurals name="you_got_problems_right">
         <item quantity="other">"Bạn đã trả lời đúng %d câu! "</item>
     </plurals>
-    <string name="you_need_to_sign_in_again">Cần đăng nhập lại</string>
     <string name="you_re_on_a_day_streak_play_today_to">Bạn đã học liên tiếp %1$d ngày! Chơi hôm nay để đạt %2$d ngày nhé.</string>
     <string name="you_reached_today_s_goal">🎉 Bạn đã đạt mục tiêu hôm nay!</string>
     <string name="you_ve_opted_out_of_event_offer">%1$s · %2$s\nBạn đã tắt thông báo sự kiện và ưu đãi.</string>

@@ -6,7 +6,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.Icon
@@ -14,13 +13,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import site.smap.gugudan.R
@@ -51,10 +54,61 @@ fun achievementIcon(key: String): ImageVector = when (key) {
     else -> Icons.Filled.Star
 }
 
-/** 업적 id → (이름 리소스, 아이콘). 정의된 업적만 — 옛 저장본에 남은 어드벤처 업적 id(adv_*)는 null(알림을 띄우지 않는다) */
-fun achievementInfo(id: String): Pair<Int, ImageVector>? {
-    Achievements.get(id)?.let { return it.nameRes to achievementIcon(it.icon) }
-    return null
+/**
+ * 동그란 배지 메달 — 받은 것은 sun 원 + 업적 기호 + 4dp 아래 그림자, 못 받은 것은 점선 원 + 회색 기호
+ * (iOS BadgeMedal 대응). 기호는 그림이라 글꼴 크기를 따라 커지지 않는다. 보물 탭·배지 목록·업적 상세·업적 알림이 같이 쓴다.
+ */
+@Composable
+fun BadgeMedal(
+    icon: String,
+    earned: Boolean,
+    diameter: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val world = LocalWorld.current
+    val lineColor = world.line
+    val sunColor = world.sun
+    val paper2 = world.paper2
+
+    Box(
+        modifier
+            .size(diameter)
+            .drawBehind {
+                val radius = size.minDimension / 2f
+                val center = Offset(size.width / 2f, size.height / 2f)
+                if (earned) {
+                    val stroke = 3.dp.toPx()
+                    drawCircle(color = lineColor, radius = radius, center = Offset(center.x, center.y + 4.dp.toPx()))
+                    drawCircle(color = sunColor, radius = radius, center = center)
+                    drawCircle(
+                        color = lineColor,
+                        radius = radius - stroke / 2f,
+                        center = center,
+                        style = Stroke(width = stroke),
+                    )
+                } else {
+                    val stroke = 2.5.dp.toPx()
+                    drawCircle(color = paper2, radius = radius, center = center)
+                    drawCircle(
+                        color = lineColor.copy(alpha = 0.7f),
+                        radius = radius - stroke / 2f,
+                        center = center,
+                        style = Stroke(
+                            width = stroke,
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())),
+                        ),
+                    )
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            achievementIcon(icon),
+            contentDescription = null,
+            tint = if (earned) world.ink else world.text3,
+            modifier = Modifier.size(diameter * 0.4f),
+        )
+    }
 }
 
 // MARK: Confetti
@@ -113,22 +167,24 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.rotate(
 @Composable
 fun LevelUpOverlay(show: Boolean, level: Int, onClose: () -> Unit) {
     if (!show) return
-    val gg = LocalGG.current
+    // 월드 창(잠김 카드·게임 시작 창)과 같은 남색 막 + paper 젤리 판 + 월드 글색 (iOS LevelUpOverlay 대응)
+    val world = LocalWorld.current
     LaunchedEffect(Unit) { site.smap.gugudan.services.Haptics.success() }
     Box(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f))
+        Modifier.fillMaxSize().background(Color(27, 29, 70).copy(alpha = 0.55f))
             .clickable(onClick = onClose),
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            Modifier.clip(RoundedCornerShape(28.dp)).background(gg.surface).padding(40.dp),
+            Modifier.padding(horizontal = 24.dp).padding(bottom = 5.dp).worldCard(radius = 30.dp)
+                .padding(horizontal = 32.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.Filled.AutoAwesome, null, tint = gg.warning, modifier = Modifier.size(44.dp))
-            Text(stringResource(R.string.level_up), style = suite(FontWeight.ExtraBold, 28), color = gg.text)
-            Text("Lv.$level", style = suite(FontWeight.Black, 48), color = gg.accent)
-            Text(stringResource(Level.titleRes(level)), style = suite(FontWeight.Bold, 15), color = gg.textMuted)
+            Icon(Icons.Filled.AutoAwesome, null, tint = world.sun, modifier = Modifier.size(44.dp))
+            PhraseText(stringResource(R.string.level_up), style = suite(FontWeight.Black, 28), color = world.text, textAlign = TextAlign.Center)
+            Text("Lv.$level", style = suite(FontWeight.Black, 48), color = world.text)
+            PhraseText(stringResource(Level.titleRes(level)), style = suite(FontWeight.Bold, 15), color = world.text2, textAlign = TextAlign.Center)
         }
     }
 }
@@ -138,7 +194,8 @@ fun LevelUpOverlay(show: Boolean, level: Int, onClose: () -> Unit) {
 @Composable
 fun AchievementToast(ids: List<String>, modifier: Modifier = Modifier) {
     var visible by remember(ids) { mutableStateOf(ids) }
-    val gg = LocalGG.current
+    // 월드 젤리 판 + 보물 탭과 같은 sun 메달 (U14 — 옛 보라 카드 대신)
+    val world = LocalWorld.current
 
     LaunchedEffect(ids) {
         if (ids.isEmpty()) return@LaunchedEffect
@@ -149,19 +206,17 @@ fun AchievementToast(ids: List<String>, modifier: Modifier = Modifier) {
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         visible.forEach { id ->
-            achievementInfo(id)?.let { (name, icon) ->
+            // 정의된 업적만 — 옛 저장본에 남은 어드벤처 업적 id(adv_*)는 null(알림을 띄우지 않는다)
+            Achievements.get(id)?.let { def ->
                 Row(
-                    Modifier.fillMaxWidth().ggCard(16.dp).padding(12.dp),
+                    Modifier.fillMaxWidth().padding(bottom = 5.dp).worldCard(radius = 20.dp).padding(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp))
-                        .background(gg.warning.copy(alpha = 0.15f)), contentAlignment = Alignment.Center) {
-                        Icon(icon, null, tint = gg.warning, modifier = Modifier.size(20.dp))
-                    }
+                    BadgeMedal(icon = def.icon, earned = true, diameter = 40.dp)
                     Column {
-                        Text(stringResource(R.string.achievement_unlocked), style = suite(FontWeight.Bold, 11), color = gg.textMuted)
-                        Text(stringResource(name), style = suite(FontWeight.ExtraBold, 15), color = gg.text)
+                        Text(stringResource(R.string.you_got_a_badge), style = suite(FontWeight.Bold, 11), color = world.text2)
+                        Text(stringResource(def.nameRes), style = suite(FontWeight.ExtraBold, 15), color = world.text)
                     }
                 }
             }
