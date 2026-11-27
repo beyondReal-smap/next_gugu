@@ -29,3 +29,4 @@
 - 업로드(대표님 지시, 11-27): ASC 2.10.0(cf222b30) ko·en-US·en-GB·ja 의 APP_IPHONE_67 9장·APP_IPAD_PRO_3GEN_129 7장 교체(64장 COMPLETE, 글은 gugu-b5 담당이라 안 건드림). Play edit 10253262499962202109 커밋 — 4개 언어 폰·7형·10형 8장씩 + 피처 그래픽. 헤더·검색 결과(21:9·3:2)는 ASC API 대상 아님 — 쓸 곳(Today 탭·인앱 이벤트·Apple Ads)이 생기면 그때 올림.
 - 업로드 스크립트: 스크래치패드 store/asc_shots.py(--only·--types 로 세트 일부만 교체)·play_images.py. Play 키는 play.properties 경로가 아니라 ~/Downloads/코드·프로젝트/인증키/ 에 있음.
 - 남은 것: gugu-b5 결함 수정 빌드 → iPad monster·wardrobe(3언어)·iPhone ja island 재촬영 → compose.py ios-ipad 목록 되돌림 → 재합성 → `asc_shots.py --types ipad` 전체 + `--only ja --types iphone` 재업로드(Play 는 Android 정상이라 그대로) → 커밋 → 이 계획 삭제.
+- 헤더·검색 결과(11-27): 자산 보관함 `header-2100-*`·`search-2100-*` 6개 → 심사 제출 6cce8749(WAITING_FOR_REVIEW). 승인 + 2.10.0 출시 뒤 버전 페이지 언어별로 게시.
