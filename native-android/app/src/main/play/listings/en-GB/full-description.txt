@@ -1,38 +1,35 @@
 Times tables become an adventure!
 
-Gugu Adventure turns learning the 2–9 times tables into a game. Explore a 3D world, take on friendly characters in multiplication battles, and build a one-minute-a-day maths habit.
+Gugu Adventure turns learning times tables into a game. Hop across sky islands with Gugu, practise one table at a time, and build a one-minute-a-day maths habit.
 
-■ 3D Adventure — learn by exploring
-· 8 regions, from Sprout Meadow to Lava Volcano — one for each times table
-· Roam the world with a joystick and battle the residents with times tables
-· Answer in a row to build combos! Beat the boss to open the next region
+■ Adventure Map — learn island by island
+· One sky island for every table from 2 to 19
+· "Here today!" — Gugu shows which island to play today
+· Each island goes step by step: Learn → Solve → Play
+· Collect 3 stars on every table to fill the map
 
-■ 6 game modes
-· Practice: no pressure — missed problems come back later
+■ Two new games
+· Gugu Stairs: climb the stairs with the right answers — don't let the rising storm cloud catch you!
+· Gugu Monsters: beat monsters with multiplication and fill your Monster Book
+
+■ Solve modes
+· Step by step: no pressure — missed problems come back later
 · Speed Run: 10 problems at top speed
-· 60-Second Challenge: score as many as you can before time runs out
-· Survival: only 3 chances — how far can you go?
 · Missing Number: multiplication in reverse — find the number behind the ?
 · True or False: is the equation right? Decide fast
+· 60-Second Challenge and Survival: take on mixed tables
 
 ■ Progress you can see
-· Streaks for practicing every day
-· A Daily Goal ring that fills as you play
-· Levels and XP for correct, speedy answers
-· Mastery stars for every table from 2 to 9
-· 17 achievements to collect
-
-■ Mistakes are okay
-See the right answer right away, and tricky problems come back just when you might forget them. "Retry mistakes" at the end of each round locks in weak spots.
+· Today's Missions and daily streaks
+· Levels, XP and achievements
+· Gugu Dress-up: spend the stars you earn in games on accessories for Gugu
+· Clear the clouds: replay just the problems you found tricky
 
 ■ Listen & Learn
 A friendly teacher's voice reads every problem and the whole times table aloud — built into the app, so it works offline.
 
-■ Great for
-· Kids learning their times tables for the first time
-· Kids who love games more than worksheets
-· Parents who want a learning app without ads or pushy purchases
-· Grown-ups who want to sharpen their mental maths
+■ A report for grown-ups
+Open the report with the grown-ups' key to see accuracy and average time for each table, weak tables, most-missed problems and this week's practice at a glance.
 
 ■ Made for families
 · Start right away with no sign-up. Progress stays on the device, and a parent can link an email to back it up
@@ -41,9 +38,9 @@ A friendly teacher's voice reads every problem and the whole times table aloud �
 · No subscriptions — the Lifetime Pass is a single one-time purchase
 
 ■ Free vs Lifetime Pass
-· Free: Practice and Speed Run, any table from 2 to 9, streaks, levels, mastery, Review Weak Spots, times-table charts with Listen & Learn, and read-aloud
-· Free taste: Move & Play games (Gugu Jump, Gugu Lanes, Gugu Basket) — 3 problems per round
-· Lifetime Pass (one-time purchase): every 3D Adventure region, 60-Second Challenge, Survival, Missing Number, True or False, and unlimited Move & Play
+· Free: the Adventure Map for tables 2 to 19, Step by step and Speed Run, times-table charts with Listen & Learn, read-aloud, Clear the clouds, Today's Missions and the grown-ups' report
+· Free taste: Gugu Stairs and Gugu Monsters — 10 problems per round
+· Lifetime Pass (one-time purchase): Missing Number, True or False, 60-Second Challenge, Survival, and unlimited Gugu Stairs and Gugu Monsters
 
 Download now and start today's first adventure!
 

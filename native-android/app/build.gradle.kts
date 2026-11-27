@@ -41,8 +41,8 @@ android {
         applicationId = "site.smap.gugudan"
         minSdk = 28          // 처음엔 SceneView(Filament) 요구. 2.9.0 에서 SceneView 제거 — 낮출지는 별도 검토 (기기 커버리지 ~97%)
         targetSdk = 36
-        versionCode = 29     // vc29: 2.8.2 — 설정 「곱하는 수」(단마다 몇까지 곱할지, 기본 9)
-        versionName = "2.8.2"
+        versionCode = 30     // vc30: 2.10.0 — 재디자인 「모험 지도」·새 게임(구구 계단·구구 몬스터)·오늘의 미션·구구 꾸미기
+        versionName = "2.10.0"
 
         buildConfigField("String", "SUPABASE_HOST", "\"${supabaseProp("SUPABASE_HOST")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseProp("SUPABASE_ANON_KEY")}\"")
