@@ -91,8 +91,7 @@ NINE = ["home", "map", "stairs", "monster", "island", "table", "wardrobe", "trea
 EIGHT = [s for s in NINE if s != "treasure"]          # Play 폰은 최대 8장 — 보물은 홈·꾸미기와 겹쳐 뺀다
 SETS_ALL = {   # 세트: (캔버스, 원본 기기, 장면, 기기 종류)
     "ios-phone": ((1320, 2868), "ios", NINE, "phone"),
-    # iPad 13형은 몬스터(답 타일이 몬스터를 덮음)·꾸미기(구구 그림이 제목을 덮음) 화면 배치 결함이 있어 앱을 고칠 때까지 뺀다
-    "ios-ipad": ((2064, 2752), "ipad", [s for s in NINE if s not in ("monster", "wardrobe")], "tablet"),
+    "ios-ipad": ((2064, 2752), "ipad", NINE, "tablet"),
     "play-phone": ((1080, 2400), "android", EIGHT, "android"),
     "play-tablet-7": ((1600, 2560), "android-tablet", EIGHT, "tablet"),
     "play-tablet-10": ((1600, 2560), "android-tablet", EIGHT, "tablet"),

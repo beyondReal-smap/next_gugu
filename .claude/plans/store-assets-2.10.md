@@ -30,3 +30,5 @@
 - 업로드 스크립트: 스크래치패드 store/asc_shots.py(--only·--types 로 세트 일부만 교체)·play_images.py. Play 키는 play.properties 경로가 아니라 ~/Downloads/코드·프로젝트/인증키/ 에 있음.
 - 남은 것: gugu-b5 결함 수정 빌드 → iPad monster·wardrobe(3언어)·iPhone ja island 재촬영 → compose.py ios-ipad 목록 되돌림 → 재합성 → `asc_shots.py --types ipad` 전체 + `--only ja --types iphone` 재업로드(Play 는 Android 정상이라 그대로) → 커밋 → 이 계획 삭제.
 - 헤더·검색 결과(11-27): 자산 보관함 `header-2100-*`·`search-2100-*` 6개 → 심사 제출 6cce8749(WAITING_FOR_REVIEW). 승인 + 2.10.0 출시 뒤 버전 페이지 언어별로 게시.
+- 결함 수정 e4072a0 반영(11-27 20:2x): iPad monster·wardrobe(3언어)·iPhone ja island 재촬영 → compose.py ios-ipad 9장면 복귀·재합성 → ASC iPad 4개 언어 9장·ja iPhone 9장 교체(COMPLETE). Play 는 그대로.
+- 남은 것: 헤더·검색 결과 심사(6cce8749) 승인 확인, 2.10.0 출시 후 이 계획 삭제.
