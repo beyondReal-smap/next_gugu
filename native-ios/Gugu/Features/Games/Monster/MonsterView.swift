@@ -38,10 +38,13 @@ struct MonsterView: View {
             let insets = geo.safeAreaInsets
             let full = CGSize(width: geo.size.width + insets.leading + insets.trailing,
                               height: geo.size.height + insets.top + insets.bottom)
-            let viewport = GameViewport(size: full, safeArea: insets)
+            // 놀이판(배지 줄·문제 판·카드·[⏸])과 엔진의 카드 칸은 세로 16칸 월드와 같은 비율 — iPad 에서 카드·판이 몬스터를
+            // 덮지 않게(fittingReferenceHeight, 휴대폰은 그대로). 창(쉬는 창·결과 창·학습 알림)은 구구 계단과 같은 폭 맞춤
+            let screen = GameViewport(size: full, safeArea: insets)
+            let viewport = screen.fittingReferenceHeight()
             ZStack {
                 if let engine {
-                    MonsterPlayfield(engine: engine, viewport: viewport, isPremium: premium.isPremium,
+                    MonsterPlayfield(engine: engine, viewport: viewport, screen: screen, isPremium: premium.isPremium,
                                      onOrder: { order in
                                          // 두 손가락으로 [시작]과 같이 눌러 판이 이미 시작됐으면 무시(엔진은 시작 뒤 순서 변경을 버그로 보고 멈춘다)
                                          guard engine.phase == .ready else { return }
@@ -111,7 +114,10 @@ struct MonsterView: View {
 /// 엔진이 있는 동안의 화면 — 프레임마다 엔진 상태를 그린다
 private struct MonsterPlayfield: View {
     let engine: MonsterEngine
+    /// 놀이판 좌표(세로 16칸 월드 비율)
     let viewport: GameViewport
+    /// 창 좌표(폭 맞춤 — 다른 게임 창과 같은 크기)
+    let screen: GameViewport
     let isPremium: Bool
     /// 시작 전 패널의 [순서대로]·[무작위]
     let onOrder: (ProblemOrder) -> Void
@@ -135,7 +141,7 @@ private struct MonsterPlayfield: View {
             }
             overlays(u)
             // 학습 기록 알림(새 업적·레벨 업) — 결과·체험 종료 창 위
-            GameCommitFeedback(commit: engine.learning.commit, round: engine.round, viewport: viewport)
+            GameCommitFeedback(commit: engine.learning.commit, round: engine.round, viewport: screen)
         }
         .frame(width: viewport.size.width, height: viewport.size.height)
         .coordinateSpace(.named(Self.space))
@@ -247,13 +253,13 @@ private struct MonsterPlayfield: View {
                               xpEarned: result.xpEarned, missionNote: result.missionNote,
                               onCallGuardian: onCallGuardian, onExit: onExit)
             } else {
-                GameResultPanel(viewport: viewport, content: result, restartArmed: engine.restartArmed,
+                GameResultPanel(viewport: screen, content: result, restartArmed: engine.restartArmed,
                                 onRestart: { engine.restart(trial: MinigameTrial.limit(isPremium: isPremium)) },
                                 onExit: onExit)
             }
         }
         if engine.paused {
-            PausePanelView(viewport: viewport, starsThisRound: engine.session.stars,
+            PausePanelView(viewport: screen, starsThisRound: engine.session.stars,
                            onResume: { engine.resume() }, onQuit: onExit)
         }
     }

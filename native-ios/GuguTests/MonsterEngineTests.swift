@@ -416,4 +416,40 @@ final class MonsterEngineTests: XCTestCase {
             XCTAssertLessThanOrEqual(sub.width, MonsterBoard.textWidth, "\(language) \(sub.text)")
         }
     }
+
+    // MARK: - 넓은 화면(iPad) 배치
+
+    /// 휴대폰(9:16 이하)·iPad 화면(pt, 세로)과 안전 영역(위·아래)
+    private static let screens: [(name: String, size: CGSize, top: CGFloat, bottom: CGFloat)] = [
+        ("SE", CGSize(width: 375, height: 667), 20, 0),
+        ("17e", CGSize(width: 390, height: 844), 47, 34),
+        ("17 Pro Max", CGSize(width: 440, height: 956), 62, 34),
+        ("iPad 11형", CGSize(width: 834, height: 1210), 24, 20),
+        ("iPad 13형", CGSize(width: 1032, height: 1376), 24, 20),
+    ]
+
+    /// 놀이판 좌표는 휴대폰에서 폭 맞춤 그대로, iPad 에서는 설계 1920 높이에 맞춘다(세로 16칸 월드와 같은 비율)
+    func testPlayfieldUnitFollowsWorldOnWideScreens() {
+        for s in Self.screens {
+            let screen = GameViewport(size: s.size, safeArea: EdgeInsets(top: s.top, leading: 0, bottom: s.bottom, trailing: 0))
+            let fitted = screen.fittingReferenceHeight()
+            let camera = MonsterCamera(size: s.size)
+            // 월드 1유닛 = 설계 120px(가로 9유닛 = 1080, 세로 16유닛 = 1920)
+            XCTAssertEqual(camera.unitPoints / fitted.unit, 120, accuracy: 0.001, s.name)
+            if s.size.width / s.size.height <= 9.0 / 16 {
+                XCTAssertEqual(fitted, screen, "\(s.name) 휴대폰은 그대로")
+            }
+        }
+    }
+
+    /// 카드 윗줄 위 끝이 몬스터 발보다 아래 — iPad 13형에서 폭 맞춤 카드가 높이 맞춤 몬스터를 덮었다(2.10.0 촬영 중 발견)
+    func testCardsStayBelowMonsterOnEveryScreen() {
+        for s in Self.screens {
+            let fitted = GameViewport(size: s.size, safeArea: EdgeInsets(top: s.top, leading: 0, bottom: s.bottom, trailing: 0))
+                .fittingReferenceHeight()
+            let feet = MonsterCamera(size: s.size).point(0, MonsterStage.feetY).y
+            let cardTop = (0..<3).map { MonsterEngine.Cards.frame($0, fitted).minY }.min()!
+            XCTAssertLessThan(feet, cardTop, s.name)
+        }
+    }
 }

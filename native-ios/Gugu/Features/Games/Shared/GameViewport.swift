@@ -1,21 +1,39 @@
 import SwiftUI
 
 // 게임 화면 좌표 — Unity 시험판의 캔버스(CanvasScaler 1080×1920, match width)를 그대로 옮긴다.
-// 설계 좌표 1px = 화면 폭 / 1080 pt. 위치는 Unity 처럼 기준점(안전 영역 위 가운데·가운데, 화면 가운데)에서의
+// 설계 좌표 1px = 화면 폭 / 1080 pt(넓은 화면에서 높이에 맞춘 좌표는 fittingReferenceHeight). 위치는 Unity 처럼 기준점(안전 영역 위 가운데·가운데, 화면 가운데)에서의
 // 오프셋(오른쪽 +x, 위 +y)으로 적고, 여기서 화면 좌표(왼쪽 위 원점, 아래 +y, pt)로 바꾼다.
 // 모든 좌표는 안전 영역을 무시한 전체 화면 기준이다(배경·먹구름·결과 창 어두운 막은 시스템 영역까지 덮음).
 
 struct GameViewport: Equatable {
-    /// Unity 기준 해상도 폭(설계 px)
+    /// Unity 기준 해상도 폭·높이(설계 px)
     static let referenceWidth: CGFloat = 1080
+    static let referenceHeight: CGFloat = 1920
 
     /// 전체 화면 크기(pt)
     let size: CGSize
     /// 안전 영역(pt) — 상태 표시줄·홈 표시줄을 뺀 곳
     let safeArea: EdgeInsets
+    /// 설계 px 하나가 몇 pt 인지 — 기본은 폭 맞춤(화면 폭 / 1080)
+    let unit: CGFloat
 
-    /// 설계 px 하나가 몇 pt 인지
-    var unit: CGFloat { size.width / Self.referenceWidth }
+    init(size: CGSize, safeArea: EdgeInsets) {
+        self.init(size: size, safeArea: safeArea, unit: size.width / Self.referenceWidth)
+    }
+
+    private init(size: CGSize, safeArea: EdgeInsets, unit: CGFloat) {
+        self.size = size
+        self.safeArea = safeArea
+        self.unit = unit
+    }
+
+    /// 9:16 보다 넓은 화면(iPad)에서는 설계 1920 높이가 화면 높이에 들도록 줄인 좌표 — 가로는 가운데 기준이라 양옆이 빈다.
+    /// 세로 16칸에 맞춰 작아지는 월드(MonsterCamera: 가로 9칸·세로 16칸 중 작은 쪽, 1유닛 = 설계 120px)와 같은 비율이라
+    /// 그림과 카드·제목의 자리 관계가 9:16 휴대폰(SE)과 같다. 9:16 보다 길쭉한 화면(모든 휴대폰)은 그대로(폭 맞춤).
+    /// 폭 맞춤 그대로 두면 iPad 13형(1032×1376)에서 카드·판이 폭 기준으로 커져 몬스터·구구 그림을 덮었다
+    func fittingReferenceHeight() -> GameViewport {
+        GameViewport(size: size, safeArea: safeArea, unit: min(unit, size.height / Self.referenceHeight))
+    }
 
     var safeRect: CGRect {
         CGRect(x: safeArea.leading, y: safeArea.top,

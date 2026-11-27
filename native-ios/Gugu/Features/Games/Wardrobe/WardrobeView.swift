@@ -3,7 +3,7 @@ import SwiftUI
 // 구구 꾸미기(옷장) 화면 (Unity 시험판 WardrobeScreen.cs 의 화면 구성 이식)
 // 위 [메뉴로]·모은 별 배지, 제목, 가운데 둥근 받침 위 큰 구구(써 보기), 장신구 카드 3×2(값·"가짐"·"쓰는 중"·빛 테두리),
 // 아래 젤리 버튼(사기 / 별 N개 더 모아요 / 쓰기 / 벗기). 규칙·상태는 WardrobeModel, 여기서는 그리기와 누름 연결만.
-// 좌표는 게임 화면과 같은 설계 px(1080 폭, GameViewport) — 바탕은 화면 전체, 내용은 안전 영역 안.
+// 좌표는 게임 화면과 같은 설계 px(1080 폭, iPad 처럼 넓은 화면은 1920 높이 — GameViewport) — 바탕은 화면 전체, 내용은 안전 영역 안.
 
 struct WardrobeView: View {
     let onClose: () -> Void
@@ -20,7 +20,9 @@ struct WardrobeView: View {
             let insets = geo.safeAreaInsets
             let full = CGSize(width: geo.size.width + insets.leading + insets.trailing,
                               height: geo.size.height + insets.top + insets.bottom)
-            let viewport = GameViewport(size: full, safeArea: insets)
+            // 설계 1920 높이에 든 배치(제목·구구 받침·카드 3×2·버튼) — 폭 맞춤 그대로면 iPad 에서 카드·버튼이 폭 기준으로 커져
+            // 받침 칸이 좁아지고 구구 원이 제목 "구구 꾸미기"·카드를 덮었다. 9:16 보다 넓은 화면만 높이에 맞춘다(휴대폰은 그대로)
+            let viewport = GameViewport(size: full, safeArea: insets).fittingReferenceHeight()
             ZStack {
                 Self.backdrop
                 if let model {

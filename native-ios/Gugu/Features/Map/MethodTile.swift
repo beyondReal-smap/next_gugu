@@ -349,7 +349,9 @@ struct GameTile: View {
                     .opacity(enabled ? 1 : 0.5)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(game.title)
+                    // 낱말(일본어는 띄어 쓴 덩어리) 안에서 끊지 않는다 — 그냥 Text 는 "九九モンスタ/ー" 처럼 장음을 줄 머리로 보냈다.
+                    // 가장 좁게 접은 폭이 이름 전체라 칸에 안 들어가면 TileGrid 가 1열로 바꾼다(Android 와 같은 모습)
+                    WordWrappedText(game.title)
                         .font(.suite(.heavy, 16))
                         .foregroundStyle(World.ink.opacity(enabled ? 1 : 0.55))
                         .fixedSize(horizontal: false, vertical: true)
