@@ -41,8 +41,8 @@ android {
         applicationId = "site.smap.gugudan"
         minSdk = 28          // 처음엔 SceneView(Filament) 요구. 2.9.0 에서 SceneView 제거 — 낮출지는 별도 검토 (기기 커버리지 ~97%)
         targetSdk = 36
-        versionCode = 30     // vc30: 2.10.0 — 재디자인 「모험 지도」·새 게임(구구 계단·구구 몬스터)·오늘의 미션·구구 꾸미기
-        versionName = "2.10.0"
+        versionCode = 31     // vc31: 2.10.1 — 앱 이용 통계(Firebase Analytics)·보호자 「이용 통계 보내기」 끄기
+        versionName = "2.10.1"
 
         buildConfigField("String", "SUPABASE_HOST", "\"${supabaseProp("SUPABASE_HOST")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseProp("SUPABASE_ANON_KEY")}\"")
