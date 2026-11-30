@@ -1,7 +1,7 @@
 import SwiftUI
 
 // 보호자 설정·계정 쪽 — 보호자 화면(GuardianView)의 [설정·계정] 쪽 내용 (계획서 redesign-v1 3-8, V1 shots/07).
-// 묶음: 학습 / 화면·소리·알림 / 계정·이용권 / 되돌릴 수 없는 일. 알림·이용권·기록 지키기는 안쪽 쪽(SettingsSubpage)으로 들어간다.
+// 묶음: 학습 / 화면·소리·알림 / 계정·이용권(이용 통계 보내기 포함) / 되돌릴 수 없는 일. 알림·이용권·기록 지키기는 안쪽 쪽(SettingsSubpage)으로 들어간다.
 // 켜기/끄기는 네이티브 스위치로, 여러 값 중 고르기는 칩으로 보여 준다.
 
 /// 설정 안쪽 쪽 — 보호자 화면의 NavigationStack 경로 값
@@ -123,6 +123,11 @@ struct SettingsPage: View {
                 NavRow(icon: "person.badge.shield.checkmark", title: String(localized: "기록 지키기"),
                        value: auth.isPermanent ? auth.email : nil, route: .account)
             }
+            SettingsDivider()
+            ToggleRow(icon: "chart.bar", title: String(localized: "이용 통계 보내기", comment: "보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치"),
+                      subtitle: String(localized: "앱을 고치는 데 쓰려고 어떤 화면과 놀이를 쓰는지 이름 없이 모아요. 끄면 보내지 않고, 이 기기에 모은 것도 지워요.",
+                                       comment: "보호자 설정 — 이용 통계 스위치 설명"),
+                      isOn: Binding(get: { prefs.analyticsOn }, set: { prefs.analyticsOn = $0 }))
             SettingsDivider()
             HStack(spacing: 12) {
                 SettingsIcon("info.circle")

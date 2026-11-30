@@ -34,6 +34,12 @@ struct SessionView: View {
                     // 보호자 검증 전이면 flush 가 요청 없이 큐에 남긴다.
                     sync.record(result)
                     sync.flush(auth: auth)
+                    // 완료·중도 이탈(partial) 모두 여기로 온다. 푼 문제 없이 나가면 오지 않는다
+                    AppAnalytics.log(.learnEnd(
+                        mode: result.mode, table: result.table,
+                        correct: result.answers.filter(\.correct).count, total: result.answers.count,
+                        durationMs: result.durationMs, partial: result.partial
+                    ))
                 }
                 e.start()
                 engine = e

@@ -52,7 +52,11 @@ struct MonsterView: View {
                                          engine.setOrder(order)
                                          orders.setOrder(order, for: .monster)
                                      },
-                                     onExit: exit, onCallGuardian: { send(.callGuardian) })
+                                     onExit: exit, onCallGuardian: {
+                                         // 문 카드가 이미 떠 있으면(연타) 흐름이 무시하므로 세지 않는다
+                                         if guardian == .idle { AppAnalytics.log(.paywallRequest(.trialEnd(.monster))) }
+                                         send(.callGuardian)
+                                     })
                 } else {
                     Self.backdrop
                 }

@@ -34,7 +34,10 @@ struct KidLockedCard: View {
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
 
-            WorldPrimaryButton(title: String(localized: "보호자 부르기")) { onEvent(.callGuardian) } icon: {
+            WorldPrimaryButton(title: String(localized: "보호자 부르기")) {
+                AppAnalytics.log(.paywallRequest(.lockedMode(mode)))
+                onEvent(.callGuardian)
+            } icon: {
                 WorldArt.iconKey.image.frame(width: 28, height: 28)
             }
             .accessibilityIdentifier("locked.callGuardian")

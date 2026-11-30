@@ -60,6 +60,8 @@ final class StairsEngine {
     private(set) var trial: Int?
     /// 체험 문제 수만큼 올라 판이 끝났는지
     private(set) var trialFinished = false
+    /// 이 판의 game_end 를 남겼는지 (logRoundEnd)
+    @ObservationIgnored private var roundEndLogged = false
     private(set) var stage = StairsStage()
     private(set) var sparkles = SparklesState()
     private(set) var reward = RewardHudState()
@@ -192,6 +194,7 @@ final class StairsEngine {
         precondition(viewport != nil, "화면 크기를 먼저 알려야 함(setViewport)")
         self.trial = trial
         phase = .playing
+        AppAnalytics.log(.gameStart(.stairs, table: firstTable, trial: trial != nil))
         Sound.shared.tap()
         startLoop()
     }
@@ -212,6 +215,7 @@ final class StairsEngine {
         session = Self.makeSession(order: order, topStep: topStep, firstTable: firstTable, random: random)
         resetRound()
         self.trial = trial
+        AppAnalytics.log(.gameStart(.stairs, table: firstTable, trial: trial != nil))
         Sound.shared.tap()
         startLoop()
     }
@@ -258,6 +262,7 @@ final class StairsEngine {
     func abandon() {
         guard phase == .playing else { return }
         closeLearning(partial: !roundOver)
+        logRoundEnd(partial: !roundOver)
     }
 
     func teardown() { stopLoop() }
@@ -366,7 +371,15 @@ final class StairsEngine {
 
     // MARK: - 판 시작·끝
 
+    /// game_end 는 한 판에 한 번 — 결과를 띄운 뒤 나가거나, 나가기가 두 번 불려도(빠른 연타) 겹치지 않게
+    private func logRoundEnd(partial: Bool) {
+        guard !roundEndLogged else { return }
+        roundEndLogged = true
+        AppAnalytics.log(.gameEnd(.stairs, score: session.climbed, trial: trial != nil, trialDone: trialFinished, partial: partial))
+    }
+
     private func resetRound() {
+        roundEndLogged = false
         round += 1
         pendingTaps.removeAll()
         bestAtStart = rewards.best(.stairs)
@@ -397,6 +410,7 @@ final class StairsEngine {
     private func showResult() {
         let record = rewards.recordRound(.stairs, score: session.climbed, stars: session.stars, bestStreak: session.bestStreak)
         let commit = closeLearning(partial: false)
+        logRoundEnd(partial: false)
         let miss = session.missToShow
         result = GameResultContent(
             note: GameResultContent.note(record),

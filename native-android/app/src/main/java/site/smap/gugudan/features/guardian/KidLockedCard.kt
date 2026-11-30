@@ -50,6 +50,9 @@ import site.smap.gugudan.designsystem.WorldPrimaryButton
 import site.smap.gugudan.designsystem.WorldSecondaryButton
 import site.smap.gugudan.designsystem.suite
 import site.smap.gugudan.designsystem.worldCard
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
+import site.smap.gugudan.services.PaywallSource
 import site.smap.gugudan.services.rememberStrings
 
 // 잠김 카드 "어른이랑 같이 열어요" (계획서 redesign-v1 2-8, 3-9, V1 shots/08-locked-kid.png, iOS KidLockedCard.swift 대응).
@@ -179,7 +182,10 @@ fun KidLockedCard(
 
         WorldPrimaryButton(
             label = stringResource(R.string.call_a_grown_up),
-            onClick = { onEvent(GuardianEvent.CallGuardian) },
+            onClick = {
+                AppAnalytics.log(AnalyticsEvent.PaywallRequest(PaywallSource.LockedMode(mode)))
+                onEvent(GuardianEvent.CallGuardian)
+            },
             modifier = Modifier.testTag("locked.callGuardian"),
             icon = { GuardianKeyArt() },
         )

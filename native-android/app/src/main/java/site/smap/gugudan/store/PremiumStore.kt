@@ -21,6 +21,8 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import site.smap.gugudan.core.GameMode
 import site.smap.gugudan.core.PremiumConfig
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.DevProps
 import site.smap.gugudan.services.LearningApi
 import site.smap.gugudan.services.LearningApiException
@@ -228,7 +230,10 @@ class PremiumStore(
 
     /** 복원 — 스토어에 명시적으로 재조회 */
     fun restore(onResult: (Boolean) -> Unit) {
-        refreshEntitlements(onResult)
+        refreshEntitlements { owned ->
+            AppAnalytics.log(AnalyticsEvent.Restore(owned))
+            onResult(owned)
+        }
     }
 
     private fun onPurchasesUpdated(result: BillingResult, purchases: List<Purchase>?) {

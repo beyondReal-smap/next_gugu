@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import site.smap.gugudan.R
 import site.smap.gugudan.designsystem.*
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.store.LocalGame
 
@@ -128,6 +130,7 @@ fun OnboardingScreen() {
 
         WorldPrimaryButton(label = stringResource(R.string.get_started), onClick = {
             Haptics.impactMedium()
+            AppAnalytics.log(AnalyticsEvent.OnboardingComplete)
             game.setOnboarded(true)
         })
     }

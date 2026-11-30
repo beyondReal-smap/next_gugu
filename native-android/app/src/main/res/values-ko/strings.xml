@@ -602,4 +602,7 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\n이벤트·혜택 알림 수신 동의가 처리됐어요.</string>
     <string name="your_purchase_is_pending_approval_needed">구매가 대기 중이에요 (승인 필요).</string>
     <string name="your_sign_in_has_expired_practice">로그인이 만료됐어요. 그동안 공부한 기록은 기기에 쌓아 두었다가 다시 로그인하면 올려요.</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">이용 통계 보내기</string>
+    <string name="share_usage_statistics_detail">앱을 고치는 데 쓰려고 어떤 화면과 놀이를 쓰는지 이름 없이 모아요. 끄면 보내지 않고, 이 기기에 모은 것도 지워요.</string>
 </resources>

@@ -115,6 +115,7 @@ final class PremiumStore {
                 case .verified(let transaction):
                     await transaction.finish()
                     grant()
+                    AppAnalytics.logTransaction(transaction)
                     return .ok
                 case .unverified:
                     print("[Premium] 서명 검증 실패 — 프리미엄 미부여")
@@ -136,6 +137,7 @@ final class PremiumStore {
     func restore() async -> Bool {
         try? await AppStore.sync()
         await refreshEntitlements()
+        AppAnalytics.log(.restoreResult(success: isPremium))
         return isPremium
     }
 
@@ -161,6 +163,9 @@ final class PremiumStore {
                 guard let self else { return }
                 if case .verified(let t) = update {
                     await t.finish()
+                    // 여기서는 매출(in_app_purchase)을 남기지 않는다 — 다른 기기·가족 공유 구매도 이 흐름으로 와서 한 번 산 것이
+                    // 기기마다 매출로 겹친다. 승인 요청(Ask to Buy)이 나중에 승인된 구매는 그래서 in_app_purchase 에 빠지고
+                    // purchase_result=pending 으로만 보인다
                     await self.refreshEntitlements()
                 }
             }

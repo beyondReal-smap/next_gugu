@@ -121,6 +121,8 @@ struct PaywallView: View {
         .background(Color.world.paper2.ignoresSafeArea())
         // 오프라인으로 시작했거나 조회가 실패했어도, 페이월을 열 때 다시 스토어에 묻는다 (이미 받았으면 건너뜀)
         .task { await premium.loadProducts() }
+        // 보호자 확인을 거쳐 실제로 결제 화면을 본 횟수 — paywall_request 와 비교하면 보호자 단계 이탈이 보인다
+        .onAppear { AppAnalytics.log(.paywallView) }
         .onChange(of: premium.storeReady) { _, ready in
             // 재조회가 성공하면 "준비 중" 안내는 더 이상 맞지 않는다
             if ready && notice == Self.storeNotReadyNotice { notice = nil }
@@ -291,6 +293,7 @@ struct PaywallView: View {
         Task {
             let result = await premium.purchase()
             busy = false
+            AppAnalytics.log(.purchaseResult(result))
             switch result {
             case .ok: break // isPremium 변경 → onChange가 닫음
             case .cancelled: break

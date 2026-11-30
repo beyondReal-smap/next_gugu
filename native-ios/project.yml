@@ -7,7 +7,8 @@ options:
   groupSortPosition: top
   developmentLanguage: ko
 
-# 원격 푸시(FCM) — Messaging 제품만 쓴다 (Analytics 없음)
+# 원격 푸시(FCM) + 이용 통계(Analytics) — Analytics 는 광고 ID(IDFA)를 읽지 않는 FirebaseAnalyticsCore 를 쓴다
+# (아동 대상 앱: AdSupport 를 링크하지 않는다. FirebaseAnalytics 제품은 IDFA 지원을 함께 넣는다)
 packages:
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk
@@ -45,6 +46,8 @@ targets:
     dependencies:
       - package: Firebase
         product: FirebaseMessaging
+      - package: Firebase
+        product: FirebaseAnalyticsCore
     # 원격 푸시 — 개발 서명은 development, 배포(App Store) 내보내기 때 production 으로 바뀐다
     entitlements:
       path: Gugu/Gugu.entitlements
@@ -84,6 +87,17 @@ targets:
         FirebaseAppDelegateProxyEnabled: false
         # 알림을 켜기 전에는 FCM 토큰을 발급하지 않는다 (PushStore 가 켤 때만 자동 초기화를 켠다)
         FirebaseMessagingAutoInitEnabled: false
+        # 이용 통계 — 구성 직후에는 꺼 두고 AppAnalytics.start() 가 빌드 종류에 따라 켠다
+        # (Debug 는 -FIRDebugEnabled 실행 인자로 DebugView 를 볼 때만). 아동 대상이라 IDFV·광고 개인화 신호를 보내지 않는다
+        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
+        GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
+        # 동의 모드 기본값 — 광고 저장·광고용 사용자 데이터 거부, 광고 네트워크 등록(SKAdNetwork) 안 함. 분석 저장만 허용(기본값)
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA: false
+        GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
+        # 화면 이름은 AppAnalytics 가 직접 보낸다 — 자동 수집은 SwiftUI 호스팅 컨트롤러 클래스 이름이 찍혀 쓸모가 없다
+        FirebaseAutomaticScreenReportingEnabled: false
         UIAppFonts:
           - SUITE-Light.ttf
           - SUITE-Regular.ttf

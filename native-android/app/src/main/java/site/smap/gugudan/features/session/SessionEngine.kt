@@ -9,6 +9,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import site.smap.gugudan.R
 import site.smap.gugudan.core.*
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Sound
 import site.smap.gugudan.services.Speech
@@ -117,6 +119,8 @@ class SessionEngine(
     }
 
     fun start() {
+        // "한 판 더"(restart)도 여기를 지나므로 판마다 한 번씩 남는다
+        AppAnalytics.log(AnalyticsEvent.LearnStart(mode, table, review))
         sessionStart = now()
         qStart = now()
         problemSerial += 1

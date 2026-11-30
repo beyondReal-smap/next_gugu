@@ -602,4 +602,7 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nĐã ghi nhận sự đồng ý nhận thông báo sự kiện và ưu đãi.</string>
     <string name="your_purchase_is_pending_approval_needed">Giao dịch đang chờ phê duyệt.</string>
     <string name="your_sign_in_has_expired_practice">Phiên đăng nhập đã hết hạn. Lịch sử học tập sẽ được lưu trên thiết bị và tải lên khi bạn đăng nhập lại.</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">Gửi thống kê sử dụng</string>
+    <string name="share_usage_statistics_detail">Để cải thiện ứng dụng, chúng tôi thu thập màn hình và trò chơi nào được dùng, không kèm tên. Tắt đi sẽ ngừng gửi và xóa dữ liệu đã lưu trên thiết bị này.</string>
 </resources>

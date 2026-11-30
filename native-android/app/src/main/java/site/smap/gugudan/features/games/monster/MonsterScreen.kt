@@ -32,6 +32,7 @@ import site.smap.gugudan.core.games.MonsterSession
 import site.smap.gugudan.core.games.PlayGame
 import site.smap.gugudan.core.games.ProblemOrder
 import site.smap.gugudan.core.guardian.GuardianEvent
+import site.smap.gugudan.core.guardian.GuardianStep
 import site.smap.gugudan.designsystem.rememberReduceMotion
 import site.smap.gugudan.features.games.shared.GameCommit
 import site.smap.gugudan.features.games.shared.GameCommitFeedback
@@ -62,7 +63,10 @@ import site.smap.gugudan.features.games.shared.rememberGameTextMeasurer
 import site.smap.gugudan.features.paywall.MinigameTrial
 import site.smap.gugudan.features.paywall.TrialEndPanel
 import site.smap.gugudan.features.paywall.TrialProgressPill
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.DevProps
+import site.smap.gugudan.services.PaywallSource
 import site.smap.gugudan.services.rememberStrings
 import site.smap.gugudan.store.LocalAuth
 import site.smap.gugudan.store.LocalGame
@@ -71,6 +75,7 @@ import site.smap.gugudan.store.LocalPlayRewards
 import site.smap.gugudan.store.LocalPremium
 import site.smap.gugudan.store.LocalRouter
 import site.smap.gugudan.store.LocalSync
+import site.smap.gugudan.store.Minigame
 import site.smap.gugudan.store.MinigameStart
 import kotlin.math.abs
 import kotlin.math.sin
@@ -173,7 +178,14 @@ fun MonsterScreen(start: MinigameStart, onExit: () -> Unit) {
                     engine.setOrder(order)
                     orders.setOrder(order, PlayGame.MONSTER)
                 },
-                onExit = exit, onCallGuardian = { router.send(GuardianEvent.CallGuardian) },
+                onExit = exit,
+                onCallGuardian = {
+                    // 문 카드가 이미 떠 있으면(연타) 흐름이 무시하므로 세지 않는다
+                    if (router.guardian == GuardianStep.Idle) {
+                        AppAnalytics.log(AnalyticsEvent.PaywallRequest(PaywallSource.TrialEnd(Minigame.MONSTER)))
+                    }
+                    router.send(GuardianEvent.CallGuardian)
+                },
             )
         }
     }

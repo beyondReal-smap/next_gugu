@@ -134,6 +134,7 @@ struct OnboardingView: View {
 
     private func begin() {
         Haptics.impact(.medium)
+        AppAnalytics.log(.onboardingComplete)
         withAnimation { game.setOnboarded(true) }
     }
 }

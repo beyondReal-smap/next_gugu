@@ -602,4 +602,7 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nPersetujuan pemberitahuan acara dan penawaran telah disimpan.</string>
     <string name="your_purchase_is_pending_approval_needed">Pembelian menunggu persetujuan.</string>
     <string name="your_sign_in_has_expired_practice">Sesi masuk berakhir. Catatan belajar disimpan di perangkat dan diunggah setelah masuk kembali.</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">Kirim statistik penggunaan</string>
+    <string name="share_usage_statistics_detail">Untuk memperbaiki aplikasi, kami mengumpulkan layar dan permainan yang dipakai, tanpa nama. Jika dimatikan, data tidak dikirim dan yang tersimpan di perangkat ini dihapus.</string>
 </resources>

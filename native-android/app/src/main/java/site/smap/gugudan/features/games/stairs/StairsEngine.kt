@@ -32,8 +32,11 @@ import site.smap.gugudan.features.games.shared.PauseLayout
 import site.smap.gugudan.features.games.shared.RewardHudState
 import site.smap.gugudan.features.games.shared.RoundLearningLog
 import site.smap.gugudan.features.games.shared.SparklesState
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Sound
+import site.smap.gugudan.store.Minigame
 import site.smap.gugudan.store.MinigameStart
 import site.smap.gugudan.store.PlayRewardsStore
 import kotlin.math.max
@@ -123,6 +126,9 @@ class StairsEngine(
     /** 체험 문제 수만큼 올라 판이 끝났는지 */
     var trialFinished = false
         private set
+
+    /** 이 판의 game_end 를 남겼는지 (logRoundEnd) */
+    private var roundEndLogged = false
     val stage = StairsStage(reduceMotion)
     val sparkles = SparklesState()
     val reward = RewardHudState()
@@ -233,6 +239,7 @@ class StairsEngine(
         checkNotNull(viewport) { "화면 크기를 먼저 알려야 함(updateViewport)" }
         applyTrial(trial)
         phase = Phase.PLAYING
+        AppAnalytics.log(AnalyticsEvent.GameStart(Minigame.STAIRS, firstTable, trial = trial != null))
         Sound.tap()
     }
 
@@ -252,6 +259,7 @@ class StairsEngine(
         session = makeSession(order)
         resetRound()
         applyTrial(trial)
+        AppAnalytics.log(AnalyticsEvent.GameStart(Minigame.STAIRS, firstTable, trial = trial != null))
         Sound.tap()
     }
 
@@ -293,6 +301,7 @@ class StairsEngine(
     fun abandon() {
         if (phase != Phase.PLAYING) return
         closeLearning(partial = !isRoundOver())
+        logRoundEnd(partial = !isRoundOver())
     }
 
     /**
@@ -434,7 +443,20 @@ class StairsEngine(
         trialLeft = limit?.let { max(0, it - session.climbed) }
     }
 
+    /**
+     * game_end 는 한 판에 한 번 — 나가기 버튼의 abandon 뒤 화면 정리(onDispose)가 abandon 을 한 번 더 부르고,
+     * 결과를 띄운 뒤 나갈 수도 있어서 겹치지 않게 막는다
+     */
+    private fun logRoundEnd(partial: Boolean) {
+        if (roundEndLogged) return
+        roundEndLogged = true
+        AppAnalytics.log(
+            AnalyticsEvent.GameEnd(Minigame.STAIRS, session.climbed, trial = trial != null, trialDone = trialFinished, partial = partial),
+        )
+    }
+
     private fun resetRound() {
+        roundEndLogged = false
         round += 1
         pendingTaps.clear()
         bestAtStart = rewards.best(PlayGame.STAIRS)
@@ -468,6 +490,7 @@ class StairsEngine(
     private fun showResult() {
         val record = rewards.recordRound(PlayGame.STAIRS, score = session.climbed, stars = session.stars, bestStreak = session.bestStreak)
         val done = closeLearning(partial = false)
+        logRoundEnd(partial = false)
         val miss = session.missToShow
         result = GameResultContent(
             note = GameResultContent.note(record, strings),

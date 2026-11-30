@@ -152,6 +152,8 @@ final class Router {
             send(.dismiss)
             tab = target
         case .guardian(let destination):
+            // 보호자 흐름이 이미 떠 있으면 흐름이 무시하거나 목적지만 바꾸므로 새 요청으로 세지 않는다
+            if destination == .paywall, guardian == .idle { AppAnalytics.log(.paywallRequest(.push)) }
             send(.route(destination))
         }
     }

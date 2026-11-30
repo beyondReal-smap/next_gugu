@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- 개인정보 매니페스트 — 수집 데이터(기기 ID) + 필수 사유 API(Required Reason API) 선언. 추적 없음. -->
+<!-- 개인정보 매니페스트 — 수집 데이터(기기 ID·제품 상호작용·구매 내역) + 필수 사유 API(Required Reason API) 선언. 추적 없음.
+     이용 통계(Firebase Analytics Core): 광고 ID·IDFV 없이 앱 설치 단위 식별자(app instance ID)로 화면·학습·게임·결제 이벤트를 모은다 (Services/AppAnalytics.swift) -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>
@@ -9,7 +10,8 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
-		<!-- 기기 ID: 원격 알림을 켠 기기만 FCM 토큰·푸시 설치 식별자를 서버에 등록한다 (Store/PushStore.swift).
+		<!-- 기기 ID: ① 원격 알림을 켠 기기만 FCM 토큰·푸시 설치 식별자를 서버에 등록한다 (Store/PushStore.swift).
+		     ② 이용 통계는 모든 기기에서 앱 설치 단위 식별자(app instance ID)를 쓴다 (분석 목적, 아래 Analytics).
 		     공지·보호자 학습 소식(앱 기능)과 이벤트·혜택 알림(광고 동의자만, 개발자 광고)에 쓰고, 계정에 연결되며 추적하지 않는다 -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
@@ -22,6 +24,34 @@
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 				<string>NSPrivacyCollectedDataTypePurposeDeveloperAdvertising</string>
+				<!-- 이용 통계의 앱 설치 식별자(Firebase app instance ID) -->
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<!-- 제품 상호작용: 화면 이동·학습/게임 시작과 끝·결제 화면 열람 (이용 통계, 계정에 연결하지 않음) -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<!-- 구매 내역: 이용권 구매 거래(상품·금액·통화)를 이용 통계에 남긴다 (Analytics.logTransaction) -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
 			</array>
 		</dict>
 	</array>

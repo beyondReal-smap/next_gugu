@@ -60,6 +60,8 @@ import site.smap.gugudan.core.VoiceLines
 import site.smap.gugudan.core.ModeKind
 import site.smap.gugudan.designsystem.*
 import site.smap.gugudan.features.guardian.KidWorldModalCard
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Speech
 import site.smap.gugudan.services.rememberStrings
@@ -82,6 +84,13 @@ fun SessionScreen(mode: GameMode, table: Int?, review: Boolean = false, onExit: 
         SessionEngine(mode, table, game, review) { result ->
             sync.record(result)
             sync.flush(auth)
+            // 완료·중도 이탈(partial) 모두 여기로 온다. 푼 문제 없이 나가면 오지 않는다
+            AppAnalytics.log(
+                AnalyticsEvent.LearnEnd(
+                    result.mode, result.table, correct = result.answers.count { it.correct }, total = result.answers.size,
+                    durationMs = result.durationMs, partial = result.partial,
+                ),
+            )
         }.also { it.start() }
     }
 

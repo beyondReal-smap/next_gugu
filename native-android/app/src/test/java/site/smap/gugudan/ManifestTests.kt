@@ -41,7 +41,11 @@ class ManifestTests {
     @Test fun mergedManifestHasNoAdId() {
         val merged = File("build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml")
         if (!merged.exists()) return
-        assertFalse(merged.readText().contains("permission.AD_ID"), "병합 매니페스트에 AD_ID 가 남아 있다")
+        val text = merged.readText()
+        assertFalse(text.contains("permission.AD_ID"), "병합 매니페스트에 AD_ID 가 남아 있다")
+        // 이용 통계(play-services-measurement)가 넣는 광고 서비스(Privacy Sandbox) 권한·라이브러리도 없어야 한다
+        assertFalse(text.contains("ADSERVICES"), "병합 매니페스트에 ACCESS_ADSERVICES_* 권한이 남아 있다")
+        assertFalse(text.contains("android.ext.adservices"), "병합 매니페스트에 adservices 라이브러리가 남아 있다")
     }
 
     /** FCM 자동 초기화 끔 — 알림을 켜기 전에는 토큰을 만들지 않는다 */
@@ -50,6 +54,24 @@ class ManifestTests {
             Regex("""android:name="firebase_messaging_auto_init_enabled"\s+android:value="false"""").containsMatchIn(manifest),
             "firebase_messaging_auto_init_enabled=false 가 없다",
         )
+    }
+
+    /** 이용 통계 — 시작 때 꺼 두고(코드가 켬), 광고 ID·SSAID·광고 개인화·자동 화면 수집을 끈다 (아동 대상 앱) */
+    @Test fun analyticsChildSafeDefaults() {
+        for (name in listOf(
+            "firebase_analytics_collection_enabled",
+            "google_analytics_adid_collection_enabled",
+            "google_analytics_ssaid_collection_enabled",
+            "google_analytics_default_allow_ad_personalization_signals",
+            "google_analytics_automatic_screen_reporting_enabled",
+            "google_analytics_default_allow_ad_storage",
+            "google_analytics_default_allow_ad_user_data",
+        )) {
+            assertTrue(
+                Regex("""android:name="$name"\s+android:value="false"""").containsMatchIn(manifest),
+                "$name=false 가 없다",
+            )
+        }
     }
 
     @Test fun defaultChannelAndIcon() {

@@ -44,6 +44,8 @@ import site.smap.gugudan.designsystem.*
 import androidx.compose.material.icons.filled.Verified
 import site.smap.gugudan.features.guardian.BirthYearGateDialog
 import site.smap.gugudan.features.settings.AccountSettingsCard
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.store.AuthStore
 import site.smap.gugudan.store.LocalAuth
 import site.smap.gugudan.store.LocalPremium
@@ -89,6 +91,7 @@ fun PaywallScreen(onDismiss: () -> Unit) {
         notice = null
         premium.purchase(activity) { result ->
             busy = false
+            AppAnalytics.log(AnalyticsEvent.Purchase(result))
             notice = when (result) {
                 PurchaseResult.OK, PurchaseResult.CANCELLED -> null
                 PurchaseResult.PENDING -> R.string.your_purchase_is_pending_approval_needed
@@ -118,6 +121,8 @@ fun PaywallScreen(onDismiss: () -> Unit) {
 
     // 오프라인으로 시작했거나 연결이 끊겼어도, 페이월을 열 때 스토어를 다시 준비시킨다 (이미 준비됐으면 건너뜀)
     LaunchedEffect(Unit) { premium.ensureStoreReady() }
+    // 보호자 확인을 거쳐 실제로 결제 화면을 본 횟수 — paywall_request 와 비교하면 보호자 단계 이탈이 보인다
+    LaunchedEffect(Unit) { AppAnalytics.log(AnalyticsEvent.PaywallView) }
     // 재연결이 끝나면 "준비 중" 안내는 더 이상 맞지 않는다
     LaunchedEffect(premium.storeReady) {
         if (premium.storeReady && notice == STORE_NOT_READY_NOTICE) notice = null

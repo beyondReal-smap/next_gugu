@@ -15022,6 +15022,47 @@
         }
       }
     },
+    "앱을 고치는 데 쓰려고 어떤 화면과 놀이를 쓰는지 이름 없이 모아요. 끄면 보내지 않고, 이 기기에 모은 것도 지워요." : {
+      "comment" : "보호자 설정 — 이용 통계 스위치 설명",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To improve the app, we collect which screens and games are used, without names. Turn it off to stop sending and erase what's stored on this device."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप को बेहतर बनाने के लिए हम बिना नाम के यह जानकारी लेते हैं कि कौन-सी स्क्रीन और खेल इस्तेमाल हुए। बंद करने पर भेजना रुक जाता है और इस डिवाइस पर जमा जानकारी मिट जाती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untuk memperbaiki aplikasi, kami mengumpulkan layar dan permainan yang dipakai, tanpa nama. Jika dimatikan, data tidak dikirim dan yang tersimpan di perangkat ini dihapus."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリの改善のため、どの画面や遊びを使ったかを名前なしで集めます。オフにすると送信せず、この端末にたまった分も消します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱을 고치는 데 쓰려고 어떤 화면과 놀이를 쓰는지 이름 없이 모아요. 끄면 보내지 않고, 이 기기에 모은 것도 지워요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Để cải thiện ứng dụng, chúng tôi thu thập màn hình và trò chơi nào được dùng, không kèm tên. Tắt đi sẽ ngừng gửi và xóa dữ liệu đã lưu trên thiết bị này."
+          }
+        }
+      }
+    },
     "약점 복습" : {
       "comment" : "학습 알림 제목",
       "localizations" : {
@@ -17271,6 +17312,47 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Đang sử dụng"
+          }
+        }
+      }
+    },
+    "이용 통계 보내기" : {
+      "comment" : "보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Share usage statistics"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उपयोग के आँकड़े भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim statistik penggunaan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "利用統計を送る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이용 통계 보내기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gửi thống kê sử dụng"
           }
         }
       }

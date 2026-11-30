@@ -18,6 +18,9 @@ import site.smap.gugudan.core.guardian.NavTab
 import site.smap.gugudan.core.guardian.NavTarget
 import site.smap.gugudan.core.learning.LearningFactStats
 import site.smap.gugudan.core.learning.LearningRestore
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AppAnalytics
+import site.smap.gugudan.services.PaywallSource
 import site.smap.gugudan.services.Persistence
 
 // 상태 스토어 (iOS Store/ @Observable 이식) — Compose mutableStateOf 기반
@@ -335,7 +338,13 @@ class Router(debugScreen: String? = null) {
                     NavTab.TREASURE -> AppTab.TREASURE
                 }
             }
-            is NavTarget.Guardian -> send(GuardianEvent.Route(target.destination))
+            is NavTarget.Guardian -> {
+                // 보호자 흐름이 이미 떠 있으면 흐름이 무시하거나 목적지만 바꾸므로 새 요청으로 세지 않는다
+                if (target.destination == GuardianDestination.Paywall && guardian == GuardianStep.Idle) {
+                    AppAnalytics.log(AnalyticsEvent.PaywallRequest(PaywallSource.Push))
+                }
+                send(GuardianEvent.Route(target.destination))
+            }
         }
     }
 }

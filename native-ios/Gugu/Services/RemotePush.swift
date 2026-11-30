@@ -41,6 +41,8 @@ enum RemotePush {
         }
         FirebaseApp.configure()
         isConfigured = true
+        // 이용 통계도 같은 Firebase 구성을 쓴다 — 수집을 켤지는 빌드 종류로 정한다
+        AppAnalytics.start()
     }
 
     static func setDelegate(_ delegate: MessagingDelegate) {

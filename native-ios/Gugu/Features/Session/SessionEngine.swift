@@ -104,6 +104,8 @@ final class SessionEngine {
     }
 
     func start() {
+        // "한 판 더"(restart)도 여기를 지나므로 판마다 한 번씩 남는다
+        AppAnalytics.log(.learnStart(mode: mode, table: table, review: review))
         sessionStart = now()
         qStart = now()
         problemSerial += 1

@@ -138,9 +138,11 @@ dependencies {
     implementation("com.android.billingclient:billing-ktx:8.0.0")
     // 앱 평가 요청 — Play In-App Review (ReviewPolicy 가 시점을 정한다, iOS requestReview 대응)
     implementation("com.google.android.play:review:2.0.2")
-    // 원격 푸시(FCM) — Messaging 만 쓴다. Analytics 는 넣지 않는다 (게스트 개인정보 미수집 방침)
+    // 원격 푸시(FCM) + 이용 통계(Analytics, 2026-11-30 도입) — 광고 ID·SSAID·광고 개인화는 매니페스트에서 끄고
+    // AD_ID 권한도 지운다 (아동 대상 앱·Play 가족 정책). 이벤트는 services/AppAnalytics.kt 에서만 보낸다
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
     implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.firebase:firebase-analytics")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlin:kotlin-test:2.1.20")

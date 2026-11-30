@@ -825,4 +825,7 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nYour consent to event &amp; offer notifications has been recorded.</string>
     <string name="your_purchase_is_pending_approval_needed">Your purchase is pending (approval needed).</string>
     <string name="your_sign_in_has_expired_practice">Your sign-in has expired. Practice records are kept on this device and will be uploaded when you sign in again.</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">Share usage statistics</string>
+    <string name="share_usage_statistics_detail">To improve the app, we collect which screens and games are used, without names. Turn it off to stop sending and erase what\'s stored on this device.</string>
 </resources>

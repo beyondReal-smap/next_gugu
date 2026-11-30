@@ -34,7 +34,10 @@ import site.smap.gugudan.features.games.shared.blockTouches
 import site.smap.gugudan.features.games.stairs.StairsScreen
 import site.smap.gugudan.features.games.wardrobe.WardrobeScreen
 import site.smap.gugudan.features.session.SessionScreen
+import site.smap.gugudan.services.AnalyticsEvent
+import site.smap.gugudan.services.AnalyticsScreen
 import site.smap.gugudan.services.AndroidStrings
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.DevProps
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.LearningIdentityStore
@@ -83,6 +86,7 @@ class MainActivity : ComponentActivity() {
         Haptics.init(applicationContext, persistence)
         Sound.init(persistence)
         Speech.init(applicationContext)
+        AppAnalytics.init(applicationContext, persistence)
         val game = GameStore(persistence, debugSeed = DevProps.get("debug.gugu.seed"))
         // 구구 계단·몬스터 보상(모은 별·옷장·도감·최고 기록) — 처음 한 번 옛 어드벤처 저장본(gugu.adventure.v1)의 별 조각을 옮긴다
         val gameStorage = PersistencePlayRewardsStorage(persistence)
@@ -279,6 +283,29 @@ private const val DEBUG_GAME_MONSTER = "monster"
 private const val DEBUG_GAME_WARDROBE = "wardrobe"
 private val DEBUG_GAMES = listOf(DEBUG_GAME_STAIRS, DEBUG_GAME_MONSTER, DEBUG_GAME_WARDROBE)
 
+/**
+ * 지금 맨 위에 보이는 화면 — 전체화면(세션·게임·옷장)이 시트·탭보다 앞선다.
+ * 보호자 화면(리포트·설정·결제)은 여러 곳이 따로 띄워 여기서는 보지 않고, 결제는 paywall_view 로 따로 센다
+ */
+private fun analyticsScreen(onboarded: Boolean, inSession: Boolean, router: Router): AnalyticsScreen {
+    if (!onboarded) return AnalyticsScreen.ONBOARDING
+    if (inSession) return AnalyticsScreen.SESSION
+    router.minigame?.let {
+        return when (it.game) {
+            Minigame.STAIRS -> AnalyticsScreen.GAME_STAIRS
+            Minigame.MONSTER -> AnalyticsScreen.GAME_MONSTER
+        }
+    }
+    if (router.wardrobeOpen) return AnalyticsScreen.WARDROBE
+    if (router.tableSheet != null) return AnalyticsScreen.TABLE_STUDY
+    if (router.islandSheet != null) return AnalyticsScreen.ISLAND
+    return when (router.tab) {
+        AppTab.HOME -> AnalyticsScreen.HOME
+        AppTab.MAP -> AnalyticsScreen.MAP
+        AppTab.TREASURE -> AnalyticsScreen.TREASURE
+    }
+}
+
 // 앱 셸 (iOS RootView 이식) — 온보딩 게이트 + 탭 + 오버레이(세션/게임/옷장/설정/페이월).
 // 시스템 뒤로가기는 가장 위에 떠 있는 화면이 먼저 받는다 (각 화면이 자기 BackHandler 를 가진다).
 // debugGame: DEBUG 훅(debug.gugu.game stairs|monster|wardrobe) — 구구 계단·구구 몬스터·옷장을 온보딩 여부와 상관없이 맨 위 전체 화면으로 띄운다
@@ -303,6 +330,10 @@ fun RootScreen(debugGame: String? = null) {
             onboarded = game.state.onboarded, playing = routeBlocked, isPremium = premium.isPremium,
         )
     }
+
+    // 이용 통계 화면 이름 — 보이는 맨 위 화면이 바뀔 때마다 한 번 (자동 화면 수집은 껐다, iOS RootView.analyticsScreen)
+    val analyticsScreen = analyticsScreen(game.state.onboarded, session.active != null, router)
+    LaunchedEffect(analyticsScreen) { AppAnalytics.log(AnalyticsEvent.Screen(analyticsScreen)) }
 
     // 보호자 덮개(문 카드·보호자 화면·결제 화면)가 떠 있는 동안 뒤의 아이 화면·게임은 TalkBack 초점에서 숨긴다
     val guardianHolding = router.guardian as? GuardianStep.Holding

@@ -5,12 +5,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import site.smap.gugudan.core.Problems
+import site.smap.gugudan.services.AppAnalytics
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Persistence
 import site.smap.gugudan.services.Sound
 import site.smap.gugudan.services.Speech
 
-// 환경설정 — 효과음·진동·문제 읽어주기·곱하는 수 상한 (iOS PrefsStore.swift / 웹 PrefsProvider 대응).
+// 환경설정 — 효과음·진동·문제 읽어주기·곱하는 수 상한·이용 통계 보내기 (iOS PrefsStore.swift / 웹 PrefsProvider 대응).
 // 실제 동작은 각 서비스(Sound/Haptics/Speech)가 하고, 이 스토어는 설정 화면이 관찰할 상태와 저장을 맡는다.
 
 class PrefsStore(private val persistence: Persistence) {
@@ -26,6 +27,10 @@ class PrefsStore(private val persistence: Persistence) {
 
     /** 새 문제가 나오면 소리 내어 읽어 준다 */
     var readAloud by mutableStateOf(persistence.getString(READ_ALOUD_KEY) == "1")
+        private set
+
+    /** 이용 통계 보내기 — 저장과 Firebase 켜고 끄기는 AppAnalytics 가 맡는다 (MainActivity 가 먼저 init) */
+    var analyticsOn by mutableStateOf(AppAnalytics.allowed)
         private set
 
     /** 각 단에서 몇까지 곱할지 (Problems.MAX_B_OPTIONS 중 하나) — 출제·학습표·게임이 Problems.maxB 로 따른다 */
@@ -65,6 +70,11 @@ class PrefsStore(private val persistence: Persistence) {
         hapticsOn = on
         Haptics.enabled = on
         persistence.putString(Haptics.ENABLED_KEY, if (on) "1" else "0")
+    }
+
+    fun updateAnalytics(on: Boolean) {
+        analyticsOn = on
+        AppAnalytics.setAllowed(on)
     }
 
     fun updateReadAloud(on: Boolean) {

@@ -105,6 +105,34 @@ struct RootView: View {
             .onChange(of: game.state.dailyCorrect) { _, _ in
                 Task { await reminder.reschedule(state: game.state) }
             }
+            // 이용 통계 화면 이름 — 보이는 맨 위 화면이 바뀔 때마다 한 번 (자동 화면 수집은 껐다)
+            .onChange(of: analyticsScreen, initial: true) { _, screen in
+                AppAnalytics.log(.screen(screen))
+            }
+    }
+
+    /// 지금 맨 위에 보이는 화면 — 전체화면(세션·게임·옷장)이 시트·탭보다 앞선다.
+    /// 보호자 화면(리포트·설정·결제)은 여러 곳이 따로 띄워 여기서는 보지 않고, 결제는 paywall_view 로 따로 센다
+    private var analyticsScreen: AnalyticsScreen {
+        if !game.state.onboarded { return .onboarding }
+        if session.active != nil { return .session }
+        if let launch = router.minigame {
+            switch launch.game {
+            case .stairs: return .gameStairs
+            case .monster: return .gameMonster
+            }
+        }
+        if router.wardrobeOpen { return .wardrobe }
+        switch router.mapSheet {
+        case .table: return .tableStudy
+        case .island: return .island
+        case nil: break
+        }
+        switch router.tab {
+        case .home: return .home
+        case .map: return .map
+        case .treasure: return .treasure
+        }
     }
 
     /// 계정 식별 — 사용자가 바뀌거나 익명이 이메일 계정이 되면 달라진다

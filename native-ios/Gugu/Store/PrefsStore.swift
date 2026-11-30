@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-// 환경설정 — 효과음·진동·문제 읽어주기·곱하는 수 상한 (웹 PrefsProvider 대응).
+// 환경설정 — 효과음·진동·문제 읽어주기·곱하는 수 상한·이용 통계 보내기 (웹 PrefsProvider 대응).
 // 실제 동작은 각 서비스(Sound/Haptics/Speech)가 하고, 이 스토어는 설정 화면이 관찰할 상태와 저장을 맡는다.
 
 @Observable
@@ -36,7 +36,13 @@ final class PrefsStore {
         }
     }
 
+    /// 이용 통계 보내기 — 저장과 Firebase 켜고 끄기는 AppAnalytics 가 맡는다
+    var analyticsOn: Bool {
+        didSet { AppAnalytics.setAllowed(analyticsOn) }
+    }
+
     init() {
+        analyticsOn = AppAnalytics.allowed
         soundOn = Sound.shared.enabled
         hapticsOn = Haptics.enabled
         readAloud = Persistence.string(Self.readAloudKey) == "1"

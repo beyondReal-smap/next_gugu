@@ -10,6 +10,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 광고 ID 는 쓰지 않는다 — 라이브러리(Firebase 등)가 병합해 넣더라도 지운다 (Play 가족 정책·아동 대상 앱) -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <!-- 이용 통계(play-services-measurement)가 병합해 넣는 광고 서비스(Privacy Sandbox) 권한도 지운다 —
+         광고 ID·광고 기여 측정을 쓰지 않는다 -->
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
 
     <!-- 진행도(gugu.xml)는 백업하되, 기기에 묶인 값(gugu_device.xml: 세션·학습 신원·아웃박스)은 백업·기기 이전에서 뺀다.
          API 28~30 은 fullBackupContent, 31+ 는 dataExtractionRules 를 본다 (minSdk 28 이라 둘 다 필요) -->
@@ -44,6 +48,9 @@
             </intent-filter>
         </activity>
 
+        <!-- 광고 서비스(Privacy Sandbox) 라이브러리 연결도 뺀다 — 위 ADSERVICES 권한과 같은 이유 -->
+        <uses-library android:name="android.ext.adservices" tools:node="remove" />
+
         <!-- 원격 푸시(FCM). 알림을 켜기 전에는 토큰을 만들지 않는다 — 자동 초기화를 끄고 PushStore 가 켤 때만 발급한다 -->
         <meta-data
             android:name="firebase_messaging_auto_init_enabled"
@@ -55,6 +62,32 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_reminder" />
+
+        <!-- 이용 통계(Firebase Analytics) — 시작 직후에는 꺼 두고 AppAnalytics.init 이 빌드 종류에 따라 켠다.
+             아동 대상 앱이라 광고 ID·SSAID(Android ID)를 모으지 않고 광고 개인화 신호를 보내지 않는다.
+             화면 이름은 AppAnalytics 가 직접 보낸다(자동 수집은 Activity 하나뿐이라 쓸모가 없다) -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_ssaid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
+        <!-- 동의 모드 기본값 — 광고 저장·광고용 사용자 데이터 거부. 분석 저장만 허용(기본값) -->
+        <meta-data
+            android:name="google_analytics_default_allow_ad_storage"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_user_data"
+            android:value="false" />
 
         <service
             android:name=".services.GuguMessagingService"

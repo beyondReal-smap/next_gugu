@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.Info
@@ -226,6 +227,13 @@ fun SettingsPage(onNavigate: (SettingsRoute) -> Unit) {
                     onTap = { onNavigate(SettingsRoute.ACCOUNT) },
                 )
             }
+            SettingsDivider()
+            ToggleRow(
+                icon = Icons.Filled.BarChart,
+                title = stringResource(R.string.share_usage_statistics),
+                subtitle = stringResource(R.string.share_usage_statistics_detail),
+                checked = prefs.analyticsOn,
+            ) { prefs.updateAnalytics(it) }
             SettingsDivider()
             val versionDescription = stringResource(
                 R.string.version_build_description,

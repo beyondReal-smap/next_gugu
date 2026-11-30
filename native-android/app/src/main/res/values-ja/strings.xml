@@ -602,4 +602,7 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nイベント・特典のお知らせの受信同意を受け付けました。</string>
     <string name="your_purchase_is_pending_approval_needed">購入は保留中です（承認が必要です）。</string>
     <string name="your_sign_in_has_expired_practice">ログインの有効期限が切れました。その間の学習記録は端末に保存しておき、再度ログインするとアップロードします。</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">利用統計を送る</string>
+    <string name="share_usage_statistics_detail">アプリの改善のため、どの画面や遊びを使ったかを名前なしで集めます。オフにすると送信せず、この端末にたまった分も消します。</string>
 </resources>

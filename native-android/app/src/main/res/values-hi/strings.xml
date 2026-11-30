@@ -639,4 +639,7 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nकार्यक्रमों और ऑफ़र की सूचनाओं के लिए आपकी सहमति दर्ज हो गई है।</string>
     <string name="your_purchase_is_pending_approval_needed">खरीद लंबित है (मंज़ूरी चाहिए)।</string>
     <string name="your_sign_in_has_expired_practice">साइन इन की अवधि खत्म हो गई। तब तक सीखने के रिकॉर्ड डिवाइस पर रहेंगे और फिर साइन इन करते ही अपलोड होंगे।</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">उपयोग के आँकड़े भेजें</string>
+    <string name="share_usage_statistics_detail">ऐप को बेहतर बनाने के लिए हम बिना नाम के यह जानकारी लेते हैं कि कौन-सी स्क्रीन और खेल इस्तेमाल हुए। बंद करने पर भेजना रुक जाता है और इस डिवाइस पर जमा जानकारी मिट जाती है।</string>
 </resources>
