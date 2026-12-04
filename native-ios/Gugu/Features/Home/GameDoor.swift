@@ -37,7 +37,7 @@ struct GameDoor: View {
                 namePlate
             }
             .frame(maxHeight: .infinity)
-            .background(door.game == .stairs ? World.stairsDoor : World.monsterDoor)
+            .background(doorBackground)
             .clipShape(shape)
             .overlay(shape.strokeBorder(Color.world.line, lineWidth: 3))
             .background(shape.fill(Color.world.line).offset(y: 6))
@@ -54,7 +54,15 @@ struct GameDoor: View {
         return "\(door.game.title), \(chipSpoken(chip))"
     }
 
-    /// 칩 낭독 — 최고 기록은 단위까지 말한다(구구 계단 칸, 구구 몬스터 마리)
+    private var doorBackground: LinearGradient {
+        switch door.game {
+        case .stairs: return World.stairsDoor
+        case .monster: return World.monsterDoor
+        case .bingo: return World.bingoDoor
+        }
+    }
+
+    /// 칩 낭독 — 최고 기록은 단위까지 말한다(구구 계단 칸, 구구 몬스터 마리, 구구 빙고 줄)
     private func chipSpoken(_ chip: HomeYard.DoorChip) -> String {
         switch chip {
         case .trial(let questions): return String(localized: "\(questions)문제 체험")
@@ -62,6 +70,7 @@ struct GameDoor: View {
             switch door.game {
             case .stairs: return String(localized: "최고 \(n)칸", comment: "홈 게임 문 낭독 — 구구 계단 최고 기록")
             case .monster: return String(localized: "최고 \(n)마리", comment: "홈 게임 문 낭독 — 구구 몬스터 최고 기록")
+            case .bingo: return String(localized: "최고 \(n)줄", comment: "홈 게임 문 낭독 — 구구 빙고 최고 기록")
             }
         }
     }
@@ -103,6 +112,20 @@ struct GameDoor: View {
                 GameArt.image(GameArt.monsterFile(.pink)).resizable().scaledToFit()
                     .frame(width: 62)
                     .offset(x: 12, y: 74)
+                    .accessibilityHidden(true)
+            }
+        case .bingo:
+            ZStack(alignment: .center) {
+                WorldArt.portalBingo.image
+                    .frame(width: 146)
+                    .offset(x: -10, y: 8)
+                Color.clear
+            }
+            .overlay(alignment: .topTrailing) {
+                GameArt.image("bingo_stamp").resizable().scaledToFit()
+                    .frame(width: 66)
+                    .cardBreathing(phase: Motion.cardBreathPhaseStep * 2, paused: paused)
+                    .offset(x: -16, y: 26)
                     .accessibilityHidden(true)
             }
         }

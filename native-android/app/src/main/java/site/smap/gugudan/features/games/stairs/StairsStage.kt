@@ -2,6 +2,7 @@ package site.smap.gugudan.features.games.stairs
 
 import androidx.compose.ui.graphics.Color
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.core.games.RoundClock
 import site.smap.gugudan.core.games.StairsQuestion
 import site.smap.gugudan.core.games.StairsSession
@@ -136,6 +137,8 @@ class StairsStage(
         private set
     var accessory: Accessory? = null
         private set
+    var bodyAccessory: BodyAccessory? = null
+        private set
     /** 먹구름 삼킴(0~1) */
     var swallow = 0.0
         private set
@@ -163,7 +166,7 @@ class StairsStage(
     // MARK: 사건
 
     /** 새 판: 출발 발판 하나(가운데, "출발") 위에 선 구구, 카메라 제자리 */
-    fun reset(startLabel: String, accessory: Accessory?, best: Int) {
+    fun reset(startLabel: String, accessory: Accessory?, best: Int, bodyAccessory: BodyAccessory? = null) {
         rowMap.clear()
         chestList.clear()
         setPose(GameArt.GuguPose.IDLE, 0.0)
@@ -183,6 +186,7 @@ class StairsStage(
         dust.forEach { it.alive = false }
         cameraY = cameraTarget(0)
         this.accessory = accessory
+        this.bodyAccessory = bodyAccessory
         swallow = 0.0
         flag = Flag(best)
     }

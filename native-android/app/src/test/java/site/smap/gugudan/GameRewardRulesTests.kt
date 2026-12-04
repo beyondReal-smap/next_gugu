@@ -149,18 +149,21 @@ class GameRewardRulesTests {
         assertEquals(6, MonsterDex.unlockedCount(25))
         assertEquals(7, MonsterDex.unlockedCount(45))
         assertEquals(7, MonsterDex.unlockedCount(69))
-        assertEquals(MonsterDex.KINDS, MonsterDex.unlockedCount(70))
+        assertEquals(8, MonsterDex.unlockedCount(70))
+        assertEquals(MonsterDex.KINDS, MonsterDex.unlockedCount(700))
         assertEquals(MonsterKind.PINK, MonsterDex.newlyUnlocked(before = 9, after = 10))
         assertNull(MonsterDex.newlyUnlocked(before = 10, after = 11))
         assertEquals(MonsterKind.GOLD, MonsterDex.newlyUnlocked(before = 69, after = 70))
-        assertEquals(listOf(0, 0, 0, 0, 10, 25, 45, 70), MonsterKind.entries.map { MonsterDex.unlockAt(it) })
+        assertEquals(MonsterKind.RAINBOW, MonsterDex.newlyUnlocked(before = 699, after = 700))
+        assertEquals(listOf(0, 0, 0, 0, 10, 25, 45, 70), MonsterKind.entries.take(8).map { MonsterDex.unlockAt(it) })
+        assertEquals(24, MonsterDex.KINDS)
         for (k in 1 until MonsterDex.KINDS) {
             assertTrue(
                 MonsterDex.unlockAt(MonsterKind.entries[k]) >= MonsterDex.unlockAt(MonsterKind.entries[k - 1]),
                 "해금 기준은 앞 종보다 작지 않음",
             )
         }
-        assertEquals(listOf(1, 2, 4, 8, 16, 32, 64, 128), MonsterKind.entries.map { it.bit }, "저장 비트 위치 고정")
+        assertEquals(List(24) { 1 shl it }, MonsterKind.entries.map { it.bit }, "저장 비트 위치 고정")
         assertFailsWith<IllegalArgumentException>("음수 누적 처치") { MonsterDex.unlockedCount(-1) }
     }
 
@@ -198,7 +201,7 @@ class GameRewardRulesTests {
         // 오래 돌려도 같은 종이 연달아 나오지 않음(해금이 바뀌는 순간 포함)
         var prev: MonsterKind? = null
         seen = 0
-        for (i in 0 until 200) {
+        for (i in 0 until 750) {
             val total = i
             val kind = MonsterDex.nextKind(totalDefeated = total, seenMask = seen, spawnIndex = i, previous = prev)
             assertTrue(MonsterDex.isUnlocked(kind, total), "${i}번째: 해금 안 된 종 $kind")
@@ -206,7 +209,7 @@ class GameRewardRulesTests {
             seen = MonsterDex.markSeen(kind, seen)
             prev = kind
         }
-        assertEquals(MonsterDex.KINDS, MonsterDex.seenCount(seen), "200마리면 8종을 모두 만남")
+        assertEquals(MonsterDex.KINDS, MonsterDex.seenCount(seen), "750마리면 24종을 모두 만남")
     }
 
     // 도감 순환 — 게임 흐름 (원본 Round2PlayTests)
@@ -260,32 +263,35 @@ class GameRewardRulesTests {
     }
 
     @Test fun allEightSeenMonstersCycleNoSameKindTwiceInARow() {
-        val dex = DexPlay(total = 100, seen = 0xFF)
+        val dex = DexPlay(total = 70, seen = 0xFF)
         val s = MonsterSession(ProblemOrder.RANDOM, random = rng(77))
         val kinds = mutableListOf(dex.startRound())
         repeat(9) { kinds.add(dex.defeat(s)) }
         for (i in 1 until kinds.size) assertNotEquals(kinds[i - 1], kinds[i])
-        assertEquals(MonsterDex.KINDS, kinds.toSet().size, "10마리 안에 8종 모두")
+        assertEquals(8, kinds.toSet().size, "10마리 안에 해금된 8종 모두")
     }
 
     /** 한 판에 3마리씩만 잡는 아이: 판마다 0번부터 다시 돌면 0~3번만 보게 됨 → 누적 처치 수로 이어 돈다 */
     @Test fun shortRoundsCycleContinuesAcrossRoundsAllEightAppear() {
-        val dex = DexPlay(total = 100, seen = 0xFF)
+        val dex = DexPlay(total = 70, seen = 0xFF)
         val kinds = mutableSetOf<MonsterKind>()
         for (round in 0 until 3) {
             val s = MonsterSession(ProblemOrder.RANDOM, random = rng(77 + round))
             kinds.add(dex.startRound())
             repeat(3) { kinds.add(dex.defeat(s)) }
         }
-        assertEquals(MonsterDex.KINDS, kinds.size, "짧은 판 3번에 8종 모두 만남")
+        assertEquals(8, kinds.size, "짧은 판 3번에 해금된 8종 모두 만남")
     }
 
     // 옷장·고도계 (원본 Round2RulesTests)
 
     @Test fun wardrobePricesRiseBuyNeedsEnoughStarsNoDoubleBuy() {
-        assertEquals(listOf(15, 30, 50, 80, 120, 200), Accessory.entries.map { it.price }, "뒤로 갈수록 비쌈")
-        assertEquals(listOf(1, 2, 4, 8, 16, 32), Accessory.entries.map { it.bit }, "저장 비트 위치 고정")
-        assertEquals(6, Wardrobe.COUNT)
+        assertEquals(listOf(15, 30, 50, 80, 120, 200), Accessory.entries.take(6).map { it.price }, "기존 6종 값 그대로")
+        assertEquals(List(24) { 1 shl it }, Accessory.entries.map { it.bit }, "저장 비트 위치 고정")
+        assertEquals(24, Wardrobe.COUNT)
+        for (i in 1 until Accessory.entries.size) {
+            assertTrue(Accessory.entries[i].price > 0)
+        }
         assertEquals(5, Wardrobe.shortfall(Accessory.RIBBON, balance = 10))
         assertEquals(0, Wardrobe.shortfall(Accessory.RIBBON, balance = 15))
         val lack = assertFailsWith<WardrobeError.NotEnoughStars> {

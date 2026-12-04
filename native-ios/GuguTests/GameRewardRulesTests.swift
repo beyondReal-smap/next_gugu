@@ -118,16 +118,20 @@ final class GameRewardRulesTests: XCTestCase {
         XCTAssertEqual(MonsterDex.unlockedCount(totalDefeated: 25), 6)
         XCTAssertEqual(MonsterDex.unlockedCount(totalDefeated: 45), 7)
         XCTAssertEqual(MonsterDex.unlockedCount(totalDefeated: 69), 7)
-        XCTAssertEqual(MonsterDex.unlockedCount(totalDefeated: 70), MonsterDex.kinds)
+        XCTAssertEqual(MonsterDex.unlockedCount(totalDefeated: 70), 8)
+        XCTAssertEqual(MonsterDex.unlockedCount(totalDefeated: 700), MonsterDex.kinds)
         XCTAssertEqual(MonsterDex.newlyUnlocked(before: 9, after: 10), .pink)
         XCTAssertNil(MonsterDex.newlyUnlocked(before: 10, after: 11))
         XCTAssertEqual(MonsterDex.newlyUnlocked(before: 69, after: 70), .gold)
-        XCTAssertEqual(MonsterKind.allCases.map(MonsterDex.unlockAt), [0, 0, 0, 0, 10, 25, 45, 70])
+        XCTAssertEqual(MonsterDex.newlyUnlocked(before: 699, after: 700), .rainbow)
+        XCTAssertEqual(Array(MonsterKind.allCases.prefix(8)).map(MonsterDex.unlockAt), [0, 0, 0, 0, 10, 25, 45, 70])
+        XCTAssertEqual(MonsterDex.kinds, 24)
         for k in 1..<MonsterDex.kinds {
             XCTAssertGreaterThanOrEqual(MonsterDex.unlockAt(MonsterKind.allCases[k]),
                                         MonsterDex.unlockAt(MonsterKind.allCases[k - 1]), "해금 기준은 앞 종보다 작지 않음")
         }
-        XCTAssertEqual(MonsterKind.allCases.map(\.bit), [1, 2, 4, 8, 16, 32, 64, 128], "저장 비트 위치 고정")
+        XCTAssertEqual(Array(MonsterKind.allCases.prefix(8)).map(\.bit), [1, 2, 4, 8, 16, 32, 64, 128], "기존 8종 저장 비트 위치 고정")
+        XCTAssertEqual(MonsterKind.allCases.map(\.bit), (0..<24).map { 1 << $0 }, "24종 비트 위치 고유")
     }
 
     func testDexNewPlayerMeetsFirstFourInOrderThenCycles() {
@@ -156,7 +160,7 @@ final class GameRewardRulesTests: XCTestCase {
         // 오래 돌려도 같은 종이 연달아 나오지 않음(해금이 바뀌는 순간 포함)
         var prev: MonsterKind?
         seen = 0
-        for i in 0..<200 {
+        for i in 0..<720 {
             let total = i
             let kind = MonsterDex.nextKind(totalDefeated: total, seenMask: seen, spawnIndex: i, previous: prev)
             XCTAssertTrue(MonsterDex.isUnlocked(kind, totalDefeated: total), "\(i)번째: 해금 안 된 종 \(kind)")
@@ -164,7 +168,7 @@ final class GameRewardRulesTests: XCTestCase {
             seen = MonsterDex.markSeen(kind, seenMask: seen)
             prev = kind
         }
-        XCTAssertEqual(MonsterDex.seenCount(seen), MonsterDex.kinds, "200마리면 8종을 모두 만남")
+        XCTAssertEqual(MonsterDex.seenCount(seen), MonsterDex.kinds, "720마리면 24종을 모두 만남")
     }
 
     // MARK: - 도감 순환 — 게임 흐름 (원본 Round2PlayTests)
@@ -226,32 +230,34 @@ final class GameRewardRulesTests: XCTestCase {
     }
 
     func testAllEightSeenMonstersCycleNoSameKindTwiceInARow() {
-        var dex = DexPlay(total: 100, seen: 0xFF)
+        var dex = DexPlay(total: 80, seen: 0xFF)
         let s = MonsterSession(order: .random, random: rng(77))
         var kinds = [dex.startRound()]
         for _ in 0..<9 { kinds.append(dex.defeat(s)) }
         for i in 1..<kinds.count { XCTAssertNotEqual(kinds[i], kinds[i - 1]) }
-        XCTAssertEqual(Set(kinds).count, MonsterDex.kinds, "10마리 안에 8종 모두")
+        XCTAssertEqual(Set(kinds).count, 8, "10마리 안에 해금된 8종 모두")
     }
 
     /// 한 판에 3마리씩만 잡는 아이: 판마다 0번부터 다시 돌면 0~3번만 보게 됨 → 누적 처치 수로 이어 돈다
     func testShortRoundsCycleContinuesAcrossRoundsAllEightAppear() {
-        var dex = DexPlay(total: 100, seen: 0xFF)
+        var dex = DexPlay(total: 80, seen: 0xFF)
         var kinds = Set<MonsterKind>()
         for round: UInt32 in 0..<3 {
             let s = MonsterSession(order: .random, random: rng(77 + round))
             kinds.insert(dex.startRound())
             for _ in 0..<3 { kinds.insert(dex.defeat(s)) }
         }
-        XCTAssertEqual(kinds.count, MonsterDex.kinds, "짧은 판 3번에 8종 모두 만남")
+        XCTAssertEqual(kinds.count, 8, "짧은 판 3번에 해금된 8종 모두 만남")
     }
 
     // MARK: - 옷장·고도계 (원본 Round2RulesTests)
 
     func testWardrobePricesRiseBuyNeedsEnoughStarsNoDoubleBuy() throws {
-        XCTAssertEqual(Accessory.allCases.map(\.price), [15, 30, 50, 80, 120, 200], "뒤로 갈수록 비쌈")
-        XCTAssertEqual(Accessory.allCases.map(\.bit), [1, 2, 4, 8, 16, 32], "저장 비트 위치 고정")
-        XCTAssertEqual(Wardrobe.count, 6)
+        XCTAssertEqual(Array(Accessory.allCases.prefix(6)).map(\.price), [15, 30, 50, 80, 120, 200], "기존 6종 값 고정")
+        XCTAssertEqual(Array(Accessory.allCases.prefix(6)).map(\.bit), [1, 2, 4, 8, 16, 32], "기존 6종 저장 비트 위치 고정")
+        XCTAssertEqual(Accessory.allCases.map(\.bit), (0..<24).map { 1 << $0 }, "24종 비트 위치 고유")
+        XCTAssertEqual(Wardrobe.count, 24)
+        XCTAssertEqual(Wardrobe.showcase(ownedMask: 0, equipped: nil, balance: 0).count, 6)
         XCTAssertEqual(Wardrobe.shortfall(.ribbon, balance: 10), 5)
         XCTAssertEqual(Wardrobe.shortfall(.ribbon, balance: 15), 0)
         XCTAssertThrowsError(try Wardrobe.buy(.ribbon, balance: 14, ownedMask: 0)) { error in

@@ -64,6 +64,8 @@ enum World {
                                            startPoint: .top, endPoint: .bottom)
     static let monsterDoor = LinearGradient(colors: [world(day: 0xBFF0D2, night: 0x256B58), world(day: 0xE9FBF0, night: 0x318469)],
                                             startPoint: .top, endPoint: .bottom)
+    static let bingoDoor = LinearGradient(colors: [world(day: 0xFFD9EB, night: 0x5B357A), world(day: 0xFFF0F7, night: 0x764799)],
+                                          startPoint: .top, endPoint: .bottom)
 }
 
 extension Color {
@@ -172,6 +174,7 @@ enum WorldArt: String, CaseIterable {
     case houseGugu = "house_gugu"
     case portalStairs = "portal_stairs"
     case portalForest = "portal_forest"
+    case portalBingo = "portal_bingo"
     case isle1 = "isle_1"
     case isle2 = "isle_2"
     case isle3 = "isle_3"

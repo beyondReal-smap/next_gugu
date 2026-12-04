@@ -93,6 +93,9 @@ data class WorldColors(
     /** 구구 몬스터 문 바탕 그라데이션 */
     val monster1: Color,
     val monster2: Color,
+    /** 구구 빙고 문 바탕 그라데이션 */
+    val bingo1: Color,
+    val bingo2: Color,
     /** sun·lav·흰 숫자 원 등 밝은 고정 색 위 고정 남색 글자 */
     val ink: Color,
     val isDark: Boolean,
@@ -103,6 +106,8 @@ data class WorldColors(
     val stairsDoor: Brush get() = Brush.verticalGradient(listOf(stairs1, stairs2))
     /** 구구 몬스터 문 바탕 그라데이션 (위 → 아래) */
     val monsterDoor: Brush get() = Brush.verticalGradient(listOf(monster1, monster2))
+    /** 구구 빙고 문 바탕 그라데이션 (위 → 아래) */
+    val bingoDoor: Brush get() = Brush.verticalGradient(listOf(bingo1, bingo2))
 }
 
 val DayWorldColors = WorldColors(
@@ -130,6 +135,8 @@ val DayWorldColors = WorldColors(
     stairs2 = Color(0xFFEAF7FF),
     monster1 = Color(0xFFBFF0D2),
     monster2 = Color(0xFFE9FBF0),
+    bingo1 = Color(0xFFFFD9EB),
+    bingo2 = Color(0xFFFFF0F7),
     ink = Color(0xFF2B2D5E),
     isDark = false,
 )
@@ -160,6 +167,8 @@ val NightWorldColors = WorldColors(
     stairs2 = Color(0xFF4366B8),
     monster1 = Color(0xFF256B58),
     monster2 = Color(0xFF318469),
+    bingo1 = Color(0xFF5B357A),
+    bingo2 = Color(0xFF764799),
     ink = Color(0xFF2B2D5E),
     isDark = true,
 )
@@ -533,7 +542,7 @@ object WorldArt {
     val ALL_NAMES: List<String> = listOf(
         "tab_home", "tab_map", "tab_treasure",
         "icon_key", "icon_book", "icon_trophy",
-        "house_gugu", "portal_stairs", "portal_forest",
+        "house_gugu", "portal_stairs", "portal_forest", "portal_bingo",
         "isle_1", "isle_2", "isle_3", "isle_4", "isle_5", "isle_6",
     )
 
@@ -548,6 +557,7 @@ object WorldArt {
         "house_gugu" -> R.drawable.world_house_gugu
         "portal_stairs" -> R.drawable.world_portal_stairs
         "portal_forest" -> R.drawable.world_portal_forest
+        "portal_bingo" -> R.drawable.world_portal_bingo
         "isle_1" -> R.drawable.world_isle_1
         "isle_2" -> R.drawable.world_isle_2
         "isle_3" -> R.drawable.world_isle_3

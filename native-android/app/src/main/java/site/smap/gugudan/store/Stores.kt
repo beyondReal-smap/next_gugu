@@ -8,6 +8,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import site.smap.gugudan.BuildConfig
 import site.smap.gugudan.R
 import site.smap.gugudan.core.*
+import site.smap.gugudan.core.games.BingoSession
 import site.smap.gugudan.core.games.MonsterSession
 import site.smap.gugudan.core.games.StairsSession
 import site.smap.gugudan.core.guardian.GuardianDestination
@@ -120,19 +121,20 @@ sealed interface IslandPick {
     data object Mixed : IslandPick
 }
 
-/** 게임(구구 계단·구구 몬스터) — 선언 순서가 홈·단 시트·'섞어서' 시트의 표시 순서다 */
+/** 게임(구구 계단·구구 몬스터·구구 빙고) — 선언 순서가 홈·단 시트·'섞어서' 시트의 표시 순서다 */
 enum class Minigame {
-    STAIRS, MONSTER;
+    STAIRS, MONSTER, BINGO;
 
     /**
-     * 단 시트에서 고른 단으로 시작할 수 있는지 (null = 섞어서는 둘 다 가능).
-     * 구구 계단은 2~19단 어디서나 시작한다. 구구 몬스터는 카드가 1~9 라 2~9단만 만들 수 있다(대표님 결정)
+     * 단 시트에서 고른 단으로 시작할 수 있는지 (null = 섞어서는 모두 가능).
+     * 구구 계단·구구 빙고는 2~19단 어디서나 시작한다. 구구 몬스터는 카드가 1~9 라 2~9단만 만들 수 있다(대표님 결정)
      */
     fun supports(table: Int?): Boolean {
         if (table == null) return true
         return when (this) {
             STAIRS -> table in StairsSession.FIRST_TABLES
             MONSTER -> table in MonsterSession.TABLES
+            BINGO -> table in BingoSession.TABLES
         }
     }
 }

@@ -85,6 +85,7 @@ extension Minigame {
         switch game {
         case .stairs: self = .stairs
         case .monster: self = .monster
+        case .bingo: self = .bingo
         }
     }
 
@@ -92,6 +93,7 @@ extension Minigame {
         switch self {
         case .stairs: return .stairs
         case .monster: return .monster
+        case .bingo: return .bingo
         }
     }
 }

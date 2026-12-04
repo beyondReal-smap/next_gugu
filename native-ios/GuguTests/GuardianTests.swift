@@ -296,7 +296,8 @@ final class PaywallPathTests: XCTestCase {
         let lines = try codeLines()
         let holders = Set(lines.filter { $0.line.hasPrefix(".guardianPresenter(") }.map(\.path))
         XCTAssertEqual(holders, ["App/RootView.swift", "Features/Map/IslandSheet.swift",
-                                 "Features/Games/Stairs/StairsView.swift", "Features/Games/Monster/MonsterView.swift"])
+                                 "Features/Games/Stairs/StairsView.swift", "Features/Games/Monster/MonsterView.swift",
+                                 "Features/Games/Bingo/BingoView.swift"])
         let resumeSenders = lines.filter { $0.line.contains("becameActive(at:") || $0.line.contains(".resumed(awaySeconds:") }
         XCTAssertEqual(Set(resumeSenders.map(\.path)), ["Features/Guardian/GuardianPresenter.swift", "Core/Guardian/GuardianFlow.swift"])
     }

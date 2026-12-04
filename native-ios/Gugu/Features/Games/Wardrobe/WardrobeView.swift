@@ -1,9 +1,9 @@
 import SwiftUI
 
-// 구구 꾸미기(옷장) 화면 (Unity 시험판 WardrobeScreen.cs 의 화면 구성 이식)
-// 위 [메뉴로]·모은 별 배지, 제목, 가운데 둥근 받침 위 큰 구구(써 보기), 장신구 카드 3×2(값·"가짐"·"쓰는 중"·빛 테두리),
-// 아래 젤리 버튼(사기 / 별 N개 더 모아요 / 쓰기 / 벗기). 규칙·상태는 WardrobeModel, 여기서는 그리기와 누름 연결만.
-// 좌표는 게임 화면과 같은 설계 px(1080 폭, iPad 처럼 넓은 화면은 1920 높이 — GameViewport) — 바탕은 화면 전체, 내용은 안전 영역 안.
+// 구구 꾸미기(옷장) 화면 (Unity 시험판 WardrobeScreen.cs 이식 → 2.11.0 24종 분류 + 스크롤 그리드 확장)
+// 위 [메뉴로]·모은 코인 배지, 제목, 둥근 받침 위 큰 구구(써 보기), 분류 탭(전체·귀요미·모험·스페셜),
+// 3열 스크롤 장신구 젤리 카드, 아래 큰 젤리 버튼(사기 / 코인 N개 더 모아요 / 쓰기 / 벗기).
+// 규칙·상태는 WardrobeModel, 여기서는 그리기와 누름 연결만.
 
 struct WardrobeView: View {
     let onClose: () -> Void
@@ -15,13 +15,10 @@ struct WardrobeView: View {
     static let backdrop = Color(hex: "#CFE9FF")
 
     var body: some View {
-        // 안전 영역을 읽는 바깥 GeometryReader + 전체 화면 안쪽(게임 화면과 같은 방식)
         GeometryReader { geo in
             let insets = geo.safeAreaInsets
             let full = CGSize(width: geo.size.width + insets.leading + insets.trailing,
                               height: geo.size.height + insets.top + insets.bottom)
-            // 설계 1920 높이에 든 배치(제목·구구 받침·카드 3×2·버튼) — 폭 맞춤 그대로면 iPad 에서 카드·버튼이 폭 기준으로 커져
-            // 받침 칸이 좁아지고 구구 원이 제목 "구구 꾸미기"·카드를 덮었다. 9:16 보다 넓은 화면만 높이에 맞춘다(휴대폰은 그대로)
             let viewport = GameViewport(size: full, safeArea: insets).fittingReferenceHeight()
             ZStack {
                 Self.backdrop
@@ -34,7 +31,6 @@ struct WardrobeView: View {
         }
         .background(Self.backdrop.ignoresSafeArea())
         .onAppear {
-            // 모델은 환경의 저장소가 필요해 화면이 뜰 때 만든다 — 열 때마다 쓰고 있는 것이 골라진 채로
             if model == nil { model = WardrobeModel(rewards: rewards) }
         }
         .onDisappear { model?.teardown() }
@@ -51,56 +47,63 @@ private struct WardrobeContent: View {
     let viewport: GameViewport
     let onClose: () -> Void
 
-    private static let cardSize = CGSize(width: 300, height: 250)
-    private static let cardGapX: CGFloat = 330
-    /// 윗줄·아랫줄 가운데 높이(안전 영역 아래 끝에서 위로 — 엄지 영역)
-    private static let rowY: [CGFloat] = [690, 410]
-    private static let previewSize: CGFloat = 440
-    /// 미리 보기 칸: 위 끝(안전 영역 위에서)~아래 끝(안전 영역 아래에서). 키 큰 화면에서 가운데가 비지 않게
-    /// 제목 아래~카드 위 사이를 늘어나는 칸으로 잡고 그 가운데에 둔다(1920 높이에서는 위에서 650)
-    private static let stageTop: CGFloat = 230
-    private static let stageBottom: CGFloat = 850
-    /// [메뉴로] 왼쪽 끝·모은 코인 배지 오른쪽 끝(안전 영역 가운데 기준 설계 px) — 글이 길면 안쪽으로 자란다
+    private static let cardSize = CGSize(width: 292, height: 242)
+    private static let previewSize: CGFloat = 340
     private static let menuLeft: CGFloat = -500
     private static let coinRight: CGFloat = 510
-    /// 아래 큰 버튼: 아래 끝(안전 영역 아래에서 위로 60)·한 줄 높이 160 — 글이 감겨 높아지면 카드·미리 보기를 그만큼 올린다
-    private static let actionBottom: CGFloat = 60
-    private static let actionHeight: CGFloat = 160
-    /// 제목: 한 줄 칸 높이 120·가운데(안전 영역 위에서 아래로 210)
-    private static let titleHeight: CGFloat = 120
-    private static let titleCenter: CGFloat = 210
-    /// 카드 색(무채색 젤리에 곱함) — 장신구 순서
-    private static let cardColors: [Color] = ["#FFC2CC", "#D9F5C5", "#CDEBFF", "#D6D3E6", "#E3D6FF", "#FFF0B3"].map { Color(hex: $0) }
+    private static let actionBottom: CGFloat = 54
+    private static let actionHeight: CGFloat = 152
+    private static let titleHeight: CGFloat = 104
+    private static let titleCenter: CGFloat = 192
 
-    /// 제목이 두 줄 이상으로 감겨 늘어난 높이·아래 버튼이 감겨 늘어난 높이(pt) — 미리 보기·카드를 그만큼 비킨다
+    /// 카드 파스텔 색 순환(무채색 젤리에 곱함)
+    private static let cardColors: [Color] = [
+        "#FFC2CC", "#D9F5C5", "#CDEBFF", "#D6D3E6", "#E3D6FF", "#FFF0B3",
+    ].map { Color(hex: $0) }
+
+    @State private var category: WardrobeCategory = .all
     @State private var titleGrow: CGFloat = 0
     @State private var actionGrow: CGFloat = 0
 
     var body: some View {
         let u = viewport.unit
+        let safe = viewport.safeRect
+        let topLimit = safe.minY + 250 * u + titleGrow
+        let bottomLimit = safe.maxY - (Self.actionBottom + Self.actionHeight + 26) * u - actionGrow
+        let middleH = max(200, bottomLimit - topLimit)
+
         ZStack {
             topRow(u)
-            preview(u)
-                .position(stageCenter)
-            // 카드 모습은 body 에서 값으로 만들어 넘긴다(ForEach 안에서 모델을 읽으면 갱신이 빠질 수 있음 — MonsterView 참고)
-            ForEach(cardFaces) { face in
-                card(face, u)
-                    .position(viewport.safeBottom(x: CGFloat(face.id.rawValue % 3 - 1) * Self.cardGapX,
-                                                  y: Self.rowY[face.id.rawValue / 3]))
-                    .offset(y: -actionGrow)
+
+            VStack(spacing: 18 * u) {
+                preview(u)
+                    .padding(.top, 12 * u)
+                categoryBar(u)
+                ScrollView {
+                    let columns = Array(repeating: GridItem(.fixed((Self.cardSize.width + 26) * u), spacing: 14 * u), count: 3)
+                    LazyVGrid(columns: columns, spacing: 14 * u) {
+                        ForEach(cardFaces) { face in
+                            card(face, u)
+                        }
+                    }
+                    .padding(.vertical, 12 * u)
+                    .padding(.horizontal, 12 * u)
+                }
+                .scrollIndicators(.hidden)
+                .frame(maxWidth: 1020 * u)
+                .frame(maxHeight: .infinity)
             }
+            .frame(width: 1040 * u, height: middleH)
+            .position(x: safe.midX, y: topLimit + middleH / 2)
         }
         .frame(width: viewport.size.width, height: viewport.size.height)
-        // 제목·아래 버튼은 글 높이만큼 자라므로 .position 대신 화면 위·아래 끝에 붙인 덧그림으로 —
-        // 크기가 정해지지 않은 자식을 .position 으로 놓으면 ZStack 이 화면보다 커져 내용 전체가 위로 밀렸다
         .overlay(alignment: .top) { title(u) }
         .overlay(alignment: .bottom) { actionButton(u) }
     }
 
-    /// 제목: 한 줄이면 예전 120 칸(가운데 -210) 자리, 감기면 위 끝(-150)에 붙여 아래로 자란다
     private func title(_ u: CGFloat) -> some View {
         WordWrappedText(String(localized: "구구 꾸미기"))
-            .font(.board(.extrabold, 84 * u))
+            .font(.board(.extrabold, 76 * u))
             .foregroundStyle(GamePalette.ink)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
@@ -112,15 +115,7 @@ private struct WardrobeContent: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    /// 미리 보기 칸 가운데(화면 pt) — 제목·아래 버튼이 늘어나면 그만큼 좁아진 칸의 가운데
-    private var stageCenter: CGPoint {
-        let safe = viewport.safeRect
-        let top = safe.minY + Self.stageTop * viewport.unit + titleGrow
-        let bottom = safe.maxY - Self.stageBottom * viewport.unit - actionGrow
-        return CGPoint(x: safe.midX, y: (top + bottom) / 2)
-    }
-
-    // MARK: - 위 줄: 돌아가기 · 모은 별
+    // MARK: - 위 줄: 돌아가기 · 모은 코인
 
     private func topRow(_ u: CGFloat) -> some View {
         ZStack {
@@ -128,7 +123,6 @@ private struct WardrobeContent: View {
                 Haptics.impact(.light)
                 onClose()
             } label: {
-                // 글꼴(SUITE)에 화살표 기호가 없을 수 있어 글자만. 글이 넓으면 알약이 오른쪽으로 길어진다
                 Text("메뉴로")
                     .font(.board(.extrabold, 50 * u))
                     .foregroundStyle(GamePalette.ink)
@@ -141,7 +135,7 @@ private struct WardrobeContent: View {
             .buttonStyle(.plain)
             .frame(width: 520 * u, alignment: .leading)
             .position(viewport.safeTop(x: Self.menuLeft + 260, y: PauseLayout.hudRowY))
-            // 모은 코인 배지 — 자리 수가 늘면 왼쪽으로 길어진다(오른쪽 끝 고정)
+
             HudBadgeView(state: model.starsBadge, icon: "icon_coin", width: 280, unit: u)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("모은 코인 \(model.stars)개"))
@@ -157,38 +151,80 @@ private struct WardrobeContent: View {
         return ZStack {
             Circle()
                 .fill(Color.white.opacity(0.6))
-                .frame(width: size + 60 * u, height: size + 60 * u)
-                .offset(y: -10 * u)
-            DressedGugu(pose: .happy, wearing: model.previewWearing, size: size)
-            // 홈 게임 카드와 같은 숨쉬기(장신구도 함께) — 고를 때 통통은 그 위에 곱해진다
-            .cardBreathing(phase: 0)
-            .scaleEffect(model.previewScale)
+                .frame(width: size + 52 * u, height: size + 52 * u)
+                .offset(y: -8 * u)
+            DressedGugu(pose: .happy, wearing: model.previewWearing, bodyItem: model.previewBody, size: size)
+                .cardBreathing(phase: 0)
+                .scaleEffect(model.previewScale)
         }
+        .frame(height: size + 64 * u)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(previewLabel))
         .accessibilityIdentifier("wardrobe.preview")
     }
 
     private var previewLabel: String {
-        guard let item = model.previewWearing else { return String(localized: "구구 — 맨머리") }
-        return String(localized: "구구 — \(WardrobeContent.name(item))")
+        let parts: [String] = [
+            model.previewWearing.map { WardrobeContent.name($0) },
+            model.previewBody.map { WardrobeContent.name($0) },
+        ].compactMap { $0 }
+        guard !parts.isEmpty else { return String(localized: "구구 — 맨머리") }
+        return String(localized: "구구 — \(parts.joined(separator: ", "))")
+    }
+
+    // MARK: - 분류 탭
+
+    private func categoryBar(_ u: CGFloat) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12 * u) {
+                ForEach(WardrobeCategory.allCases) { cat in
+                    let selected = category == cat
+                    Button {
+                        Haptics.selection()
+                        category = cat
+                    } label: {
+                        Text(Self.categoryTitle(cat))
+                            .font(.board(.extrabold, 40 * u))
+                            .foregroundStyle(GamePalette.ink)
+                            .fixedSize()
+                            .padding(.horizontal, 24 * u)
+                            .padding(.vertical, 14 * u)
+                            .background(Capsule().fill(selected ? GamePalette.gold : Color.white.opacity(0.75)))
+                            .overlay(Capsule().strokeBorder(GamePalette.ink, lineWidth: (selected ? 6 : 3.5) * u))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, 20 * u)
+        }
+        .frame(maxWidth: 1040 * u)
+    }
+
+    private static func categoryTitle(_ cat: WardrobeCategory) -> String {
+        switch cat {
+        case .all: return String(localized: "전체")
+        case .cute: return String(localized: "귀요미")
+        case .adventure: return String(localized: "모험")
+        case .special: return String(localized: "스페셜")
+        case .bag: return String(localized: "가방")
+        case .capeWing: return String(localized: "망토·날개")
+        }
     }
 
     // MARK: - 장신구 카드
 
-    /// 카드 한 장의 그릴 값
     private struct CardFace: Identifiable, Equatable {
-        let id: Accessory
+        let id: WardrobeItem
         let owned: Bool
         let selected: Bool
         let cannotAfford: Bool
-        /// 쓰는 중 / 가짐 / 값
         let priceText: String
     }
 
     private var cardFaces: [CardFace] {
-        Accessory.allCases.map { item in
-            CardFace(id: item, owned: model.owns(item), selected: model.selected == item,
+        category.allItems.map { item in
+            CardFace(id: item, owned: model.owns(item), selected: model.selectedItem == item,
                      cannotAfford: model.cannotAfford(item), priceText: priceText(item))
         }
     }
@@ -203,20 +239,19 @@ private struct WardrobeContent: View {
             model.select(item)
         } label: {
             ZStack {
-                // 고른 카드: 같은 젤리 모양을 조금 크게 흰색으로 뒤에 깔아 빛 테두리
                 if selected {
                     GameArt.image("card_jelly")
                         .resizable()
-                        .frame(width: w + 34 * u, height: h + 34 * u)
+                        .frame(width: w + 26 * u, height: h + 26 * u)
                 }
                 GameArt.image("card_jelly")
                     .resizable()
-                    .colorMultiply(Self.cardColors[item.rawValue])
+                    .colorMultiply(Self.cardColors[item.colorIndex % Self.cardColors.count])
                     .frame(width: w, height: h)
                 GameArt.image(GameArt.file(item))
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 190 * u, height: 120 * u)
+                    .frame(width: 176 * u, height: 112 * u)
                     .offset(y: -34 * u)
                 if owned {
                     WordWrappedText(face.priceText)
@@ -225,32 +260,38 @@ private struct WardrobeContent: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(width: WardrobeCard.ownedTextWidth * u)
-                        .offset(y: 64 * u)
+                        .offset(y: 62 * u)
                 } else {
                     GameArt.image("icon_coin")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 52 * u, height: 52 * u)
-                        .offset(x: -50 * u, y: 66 * u)
+                        .frame(width: 50 * u, height: 50 * u)
+                        .offset(x: -50 * u, y: 64 * u)
                     Text(face.priceText)
                         .font(.board(.extrabold, WardrobeCard.fontSize * u))
                         .foregroundStyle(face.cannotAfford ? GamePalette.wrong : GamePalette.ink)
                         .fixedSize()
                         .frame(width: WardrobeCard.priceTextWidth * u, height: 70 * u, alignment: .leading)
-                        .offset(x: 50 * u, y: 64 * u)
+                        .offset(x: 50 * u, y: 62 * u)
                 }
             }
-            .frame(width: w + 34 * u, height: h + 34 * u)
+            .frame(width: w + 26 * u, height: h + 26 * u)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("\(WardrobeContent.name(item)), \(face.priceText)"))
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityIdentifier("wardrobe.card.\(String(describing: item))")
+        .accessibilityIdentifier("wardrobe.card.\(Self.cardId(item))")
     }
 
-    /// 쓰는 중 / 가짐 / 값
-    private func priceText(_ item: Accessory) -> String {
+    private static func cardId(_ item: WardrobeItem) -> String {
+        switch item {
+        case .head(let a): return String(describing: a)
+        case .body(let b): return String(describing: b)
+        }
+    }
+
+    private func priceText(_ item: WardrobeItem) -> String {
         if model.isEquipped(item) { return String(localized: "쓰는 중") }
         if model.owns(item) { return String(localized: "가짐") }
         return "\(item.price)"
@@ -262,15 +303,13 @@ private struct WardrobeContent: View {
         JellyButton(title: model.actionTitle, color: actionColor, textColor: GamePalette.ink,
                     fontSize: 60, jellyScale: 0.75, minHeight: Self.actionHeight, unit: u, action: model.pressAction)
             .frame(width: 860 * u)
-            .fixedSize(horizontal: false, vertical: true)   // 남는 세로 공간을 받지 않고 글 높이만큼(최소 160)
+            .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { max(0, $0.size.height - Self.actionHeight * u) } action: { actionGrow = $0 }
             .offset(x: CGFloat(model.actionShakeX) * u)
-            // 아래 끝(안전 영역 아래에서 60)에 붙여 위로 자란다(한 줄이면 가운데 140 — 예전 자리)
             .padding(.bottom, viewport.safeArea.bottom + Self.actionBottom * u)
             .accessibilityIdentifier("wardrobe.action")
     }
 
-    /// 사기·쓰기 초록, 벗기 금색, 고르기 전·별 부족 회색
     private var actionColor: Color {
         switch model.action {
         case .buy, .wear: return GamePalette.correct
@@ -288,6 +327,46 @@ private struct WardrobeContent: View {
         case .pirateHat: return String(localized: "해적 모자")
         case .wizardHat: return String(localized: "마법사 모자")
         case .crown: return String(localized: "황금 왕관")
+        case .sprout: return String(localized: "새싹 잎사귀")
+        case .cap: return String(localized: "야구 모자")
+        case .beret: return String(localized: "화가 베레모")
+        case .beanie: return String(localized: "방울 비니")
+        case .bunnyEars: return String(localized: "토끼 귀 머리띠")
+        case .catEars: return String(localized: "고양이 귀 머리띠")
+        case .chefHat: return String(localized: "요리사 모자")
+        case .explorerHat: return String(localized: "탐험가 모자")
+        case .sailorHat: return String(localized: "선원 모자")
+        case .graduationCap: return String(localized: "학사모")
+        case .knightHelmet: return String(localized: "기사 투구")
+        case .astronautHelmet: return String(localized: "우주 헬멧")
+        case .halo: return String(localized: "천사 링")
+        case .witchHat: return String(localized: "호박 마녀 모자")
+        case .dinoHood: return String(localized: "공룡 모자")
+        case .unicornHorn: return String(localized: "유니콘 화관")
+        case .starTiara: return String(localized: "별빛 티아라")
+        case .rainbowCrown: return String(localized: "무지개 왕관")
+        }
+    }
+
+    static func name(_ item: BodyAccessory) -> String {
+        switch item {
+        case .starBag: return String(localized: "별 크로스백")
+        case .strawberryBag: return String(localized: "딸기 크로스백")
+        case .bearBag: return String(localized: "곰돌이 가방")
+        case .cloudBag: return String(localized: "구름 크로스백")
+        case .schoolBag: return String(localized: "학교 책가방")
+        case .explorerPack: return String(localized: "탐험가 배낭")
+        case .starCape: return String(localized: "별빛 망토")
+        case .angelWings: return String(localized: "천사 날개")
+        case .butterflyWings: return String(localized: "나비 날개")
+        case .dragonWings: return String(localized: "아기 용 날개")
+        }
+    }
+
+    static func name(_ item: WardrobeItem) -> String {
+        switch item {
+        case .head(let a): return name(a)
+        case .body(let b): return name(b)
         }
     }
 }

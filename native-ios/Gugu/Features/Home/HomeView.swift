@@ -195,7 +195,7 @@ struct HomeView: View {
     /// 접근성 큰 글꼴에서는 Lv 딱지가 길어져 옷걸이에 가리므로(vi "Cấp 8" AX5) 둘을 구구 아래 한 줄로 내린다
     @ViewBuilder
     private func guguColumn(level: Int) -> some View {
-        let gugu = DressedGugu(pose: .happy, wearing: playRewards.equipped, size: 138)
+        let gugu = DressedGugu(pose: .happy, wearing: playRewards.equipped, bodyItem: playRewards.equippedBody, size: 138)
             .padding(.top, 22)   // 모자가 머리 줄에 닿지 않게
             .accessibilityHidden(true)
         if typeSize.isAccessibilitySize {
@@ -266,20 +266,27 @@ struct HomeView: View {
 
     // MARK: - 게임 문
 
-    /// 두 장 나란히(같은 높이). 이름판·칩의 가장 긴 낱말(일본어는 덩어리)이 한 장 폭에 안 들어가면 한 장씩 세로로 —
-    /// 말풍선(TodayBubble)과 같은 "가장 긴 낱말 폭이 들어가는가" 규칙이라 낱말 중간에서 끊기지 않는다(3-0, spec-u11a 1)
+    /// 앞 두 장(구구 계단·구구 몬스터)은 나란히(안 들어가면 세로), 3번째 문(구구 빙고)은 아래 전체 폭으로 균형 배치.
+    /// 낱말이 한 장 폭에 안 들어가 세로로 쌓이면 3줄, 나란히면 2줄(HomeFill 이 줄 수를 쓴다)
     private func doors(_ yard: HomeYard, artGrowth: CGFloat) -> some View {
-        TileGrid(maxColumns: 2, spacing: 14) {
-            ForEach(yard.doors, id: \.game) { door in
+        let pair = Array(yard.doors.prefix(2))
+        let extra = Array(yard.doors.dropFirst(2))
+        return VStack(spacing: 14) {
+            TileGrid(maxColumns: 2, spacing: 14) {
+                ForEach(pair, id: \.game) { door in
+                    GameDoor(door: door, paused: covered, artGrowth: artGrowth) { router.open(door.game) }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .onGeometryChange(for: Bool.self) { $0.frame(in: .named(Self.doorsSpace)).minY > 1 } action: { below in
+                            if door.game == pair.last?.game { doorRows = (below ? 2 : 1) + extra.count }
+                        }
+                }
+            }
+            .coordinateSpace(.named(Self.doorsSpace))
+            ForEach(extra, id: \.game) { door in
                 GameDoor(door: door, paused: covered, artGrowth: artGrowth) { router.open(door.game) }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    // 마지막 문이 첫 줄보다 아래에 있으면 세로로 쌓인 것 — 키 큰 화면 채우기(HomeFill)가 줄 수를 쓴다
-                    .onGeometryChange(for: Bool.self) { $0.frame(in: .named(Self.doorsSpace)).minY > 1 } action: { below in
-                        if door.game == yard.doors.last?.game { doorRows = below ? 2 : 1 }
-                    }
+                    .frame(maxWidth: .infinity)
             }
         }
-        .coordinateSpace(.named(Self.doorsSpace))
     }
 
     private static let doorsSpace = "doors"

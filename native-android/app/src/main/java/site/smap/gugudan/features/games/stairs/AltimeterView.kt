@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import site.smap.gugudan.R
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.core.games.Altimeter
 import site.smap.gugudan.core.games.SkyZone
 import site.smap.gugudan.features.games.shared.GameArt
@@ -74,6 +75,7 @@ fun DrawScope.drawAltimeter(
     best: Int,
     accessory: Accessory?,
     viewport: GameViewport,
+    bodyAccessory: BodyAccessory? = null,
 ) {
     val u = viewport.unit
     val safe = viewport.safeRect
@@ -95,5 +97,5 @@ fun DrawScope.drawAltimeter(
     if (best > 0) icon(R.drawable.game_flag, Offset(x, y(best.toDouble())), AltimeterLayout.FLAG_ICON * u)
     icon(R.drawable.game_icon_cloud, Offset(x, y(cloudTop)), AltimeterLayout.CLOUD_ICON * u)
     // 고도계 구구(맨 앞) — 옷장에서 고른 장신구도 씀(월드 구구와 같은 계산을 아이콘 크기로)
-    drawGugu(images, GameArt.GuguPose.IDLE, accessory, Offset(x, y(state.guguHeight)), AltimeterLayout.GUGU_ICON * u)
+    drawGugu(images, GameArt.GuguPose.IDLE, accessory, Offset(x, y(state.guguHeight)), AltimeterLayout.GUGU_ICON * u, bodyItem = bodyAccessory)
 }

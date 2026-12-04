@@ -63,6 +63,10 @@ object Modes {
             GameMode.MONSTER, R.string.monster_title, R.string.monster_mode_tagline,
             R.string.monster_mode_detail,
             ModeKind.TIMED, 0, 60_000, null, supportsTable = true, scored = false, xpBonus = 0),
+        GameMode.BINGO to ModeDef(
+            GameMode.BINGO, R.string.bingo_title, R.string.bingo_hint,
+            R.string.bingo_card_desc,
+            ModeKind.TIMED, 0, 60_000, null, supportsTable = true, scored = false, xpBonus = 0),
     )
 
     /**

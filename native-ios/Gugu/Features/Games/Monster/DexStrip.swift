@@ -17,13 +17,19 @@ struct DexStripState: Equatable {
 
     private(set) var seenMask = 0
     private(set) var total = 0
+    private(set) var chapter: MonsterChapter = .forest
     private(set) var popKind: MonsterKind?
     private var pop: Double = 0
 
     /// 저장소 값을 그대로 보여 줌(해금되면 자물쇠도 풀림)
-    mutating func show(seenMask: Int, total: Int) {
+    mutating func show(seenMask: Int, total: Int, chapter: MonsterChapter? = nil) {
         self.seenMask = seenMask
         self.total = total
+        if let chapter { self.chapter = chapter }
+    }
+
+    mutating func focus(_ chapter: MonsterChapter) {
+        self.chapter = chapter
     }
 
     /// 처음 물리친 종: 칸이 통통 튐(색은 show 가 채움). 앞 칸 튐이 덜 끝났으면 그 칸은 제자리로
@@ -70,15 +76,16 @@ struct DexStripView: View {
     /// 숲 위 옅은 어둠
     private static let backColor = Color(red: 0.10, green: 0.16, blue: 0.12)
 
-    static var width: CGFloat { CGFloat(MonsterDex.kinds) * slot + CGFloat(MonsterDex.kinds - 1) * gap + 36 }
+    static var width: CGFloat { CGFloat(MonsterDex.chapterSize) * slot + CGFloat(MonsterDex.chapterSize - 1) * gap + 36 }
 
     var body: some View {
-        ZStack {
+        let kinds = state.chapter.kinds
+        return ZStack {
             PillBackground(color: Self.backColor)
                 .opacity(0.5)
-            ForEach(MonsterKind.allCases, id: \.self) { kind in
+            ForEach(Array(kinds.enumerated()), id: \.element) { idx, kind in
                 slot(kind)
-                    .offset(x: (CGFloat(kind.rawValue) - CGFloat(MonsterDex.kinds - 1) / 2) * (Self.slot + Self.gap) * unit)
+                    .offset(x: (CGFloat(idx) - CGFloat(kinds.count - 1) / 2) * (Self.slot + Self.gap) * unit)
             }
         }
         .frame(width: Self.width * unit, height: Self.height * unit)

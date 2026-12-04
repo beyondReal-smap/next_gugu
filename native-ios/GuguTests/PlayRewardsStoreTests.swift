@@ -100,7 +100,7 @@ final class PlayRewardsStoreTests: XCTestCase {
         let cases = [
             #"{"stars":3,"ownedMask":0,"equipped":0,"adventureMigrated":true}"#,
             #"{"stars":-1,"adventureMigrated":true}"#,
-            #"{"stars":1,"ownedMask":1024,"adventureMigrated":true}"#,
+            #"{"stars":1,"ownedMask":33554432,"adventureMigrated":true}"#,
         ]
         for json in cases {
             let keys = makeKeys()
@@ -235,5 +235,34 @@ final class PlayRewardsStoreTests: XCTestCase {
         store.equip(.flowerCrown)
         XCTAssertEqual(try saved(keys).equippedAccessory, .flowerCrown)
         XCTAssertEqual(try saved(keys).stars, 10)
+    }
+
+    /// 2슬롯 코디: 머리(모자)와 가방·날개를 독립적으로 사고 동시에 착용·해제할 수 있다
+    func testTwoSlotHeadAndBodyEquip() throws {
+        let keys = makeKeys()
+        let store = makeStore(keys)
+        store.recordRound(.stairs, score: 1, stars: 300, bestStreak: 0)
+
+        try store.buy(.explorerHat)
+        try store.buy(.explorerPack)
+        XCTAssertEqual(store.equipped, .explorerHat)
+        XCTAssertEqual(store.equippedBody, .explorerPack)
+        XCTAssertEqual(store.stars, 300 - Accessory.explorerHat.price - BodyAccessory.explorerPack.price)
+
+        // 모자만 벗겨도 배낭은 유지
+        store.equip(nil)
+        XCTAssertNil(store.equipped)
+        XCTAssertEqual(store.equippedBody, .explorerPack)
+
+        // 배낭도 해제 가능
+        store.equipBody(nil)
+        XCTAssertNil(store.equippedBody)
+
+        // 다시 저장본에서 복원돼도 2슬롯 모두 유지
+        store.equip(.explorerHat)
+        store.equipBody(.explorerPack)
+        let reopened = makeStore(keys)
+        XCTAssertEqual(reopened.equipped, .explorerHat)
+        XCTAssertEqual(reopened.equippedBody, .explorerPack)
     }
 }

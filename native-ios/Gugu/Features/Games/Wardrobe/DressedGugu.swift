@@ -5,17 +5,25 @@ import SwiftUI
 
 struct DressedGugu: View {
     let pose: GameArt.GuguPose
-    /// 쓰고 있는 장신구(nil = 맨머리)
+    /// 쓰고 있는 머리 장신구(nil = 맨머리)
     let wearing: Accessory?
+    /// 메고·걸치고 있는 몸·등 장신구(가방·망토·날개, nil = 없음)
+    var bodyItem: BodyAccessory? = nil
     /// 구구 그림 한 변(pt)
     let size: CGFloat
 
     var body: some View {
         ZStack {
+            if let bodyItem, bodyItem.layer == .behind {
+                bodyView(bodyItem)
+            }
             GameArt.image(pose.file)
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)
+            if let bodyItem, bodyItem.layer == .front {
+                bodyView(bodyItem)
+            }
             if let item = wearing {
                 let place = GameArt.accessoryPlacement(item, pose: pose)
                 GameArt.image(GameArt.file(item))
@@ -26,5 +34,14 @@ struct DressedGugu: View {
             }
         }
         .frame(width: size, height: size)
+    }
+
+    private func bodyView(_ item: BodyAccessory) -> some View {
+        let place = GameArt.bodyPlacement(item, pose: pose)
+        return GameArt.image(GameArt.file(item))
+            .resizable()
+            .scaledToFit()
+            .frame(width: place.size.width * size, height: place.size.height * size)
+            .offset(x: place.center.x * size, y: -place.center.y * size)
     }
 }

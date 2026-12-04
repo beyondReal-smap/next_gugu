@@ -29,10 +29,26 @@ extension GameArt {
         case .red: return Color(hex: "#FF6B5B")
         case .night: return Color(hex: "#4B55D6")
         case .gold: return Color(hex: "#FFC93C")
+        case .mint: return Color(hex: "#4CE2B8")
+        case .coral: return Color(hex: "#FF7B6B")
+        case .lemon: return Color(hex: "#FFE04B")
+        case .cloud: return Color(hex: "#9AD2FF")
+        case .aqua: return Color(hex: "#28C7E8")
+        case .peach: return Color(hex: "#FFA98F")
+        case .indigo: return Color(hex: "#6B74E8")
+        case .sunset: return Color(hex: "#FF9248")
+        case .crystal: return Color(hex: "#66E5FF")
+        case .moss: return Color(hex: "#58B84E")
+        case .lava: return Color(hex: "#FF5630")
+        case .frost: return Color(hex: "#A6DCFF")
+        case .galaxy: return Color(hex: "#8F5CFF")
+        case .sakura: return Color(hex: "#FFA8D4")
+        case .thunder: return Color(hex: "#FFD82E")
+        case .rainbow: return Color(hex: "#FF8EE8")
         }
     }
 
-    /// 몬스터 배의 빈 크림색 패널 중심 — 그림 높이 대비, 중심 기준(y 위가 +). 8종 모두 같음(실측 오차 1% 이내)
+    /// 몬스터 배의 빈 크림색 패널 중심 — 그림 높이 대비, 중심 기준(y 위가 +). 24종 모두 같음(실측 오차 1% 이내)
     static let monsterPanelCenter = CGPoint(x: 0, y: -0.17)
 
     static let stumpPixels = CGSize(width: 265, height: 112)
@@ -48,6 +64,22 @@ extension GameArt {
         case .red: return "red"
         case .night: return "night"
         case .gold: return "gold"
+        case .mint: return "mint"
+        case .coral: return "coral"
+        case .lemon: return "lemon"
+        case .cloud: return "cloud"
+        case .aqua: return "aqua"
+        case .peach: return "peach"
+        case .indigo: return "indigo"
+        case .sunset: return "sunset"
+        case .crystal: return "crystal"
+        case .moss: return "moss"
+        case .lava: return "lava"
+        case .frost: return "frost"
+        case .galaxy: return "galaxy"
+        case .sakura: return "sakura"
+        case .thunder: return "thunder"
+        case .rainbow: return "rainbow"
         }
     }
 }

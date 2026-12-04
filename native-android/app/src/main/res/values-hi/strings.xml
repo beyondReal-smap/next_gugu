@@ -4,10 +4,28 @@
     <string name="app_name">गुगु एडवेंचर</string>
     <string name="app_language_code">hi</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">बटन छूने या सही जवाब देने पर हल्का कंपन होगा।</string>
+    <string name="accessory_astronaut_helmet">अंतरिक्ष हेलमेट</string>
+    <string name="accessory_beanie">पॉम बीनी</string>
+    <string name="accessory_beret">कलाकार बेरे</string>
+    <string name="accessory_bunny_ears">खरगोश के कान</string>
+    <string name="accessory_cap">बेसबॉल कैप</string>
+    <string name="accessory_cat_ears">बिल्ली के कान</string>
+    <string name="accessory_chef_hat">शेफ टोपी</string>
+    <string name="accessory_dino_hood">डायनो हुड</string>
+    <string name="accessory_explorer_hat">खोजी टोपी</string>
     <string name="accessory_flower_crown">फूलों का ताज</string>
+    <string name="accessory_graduation_cap">दीक्षांत टोपी</string>
+    <string name="accessory_halo">परी का प्रभामंडल</string>
+    <string name="accessory_knight_helmet">शूरवीर हेलमेट</string>
     <string name="accessory_party_hat">पार्टी टोपी</string>
     <string name="accessory_pirate_hat">समुद्री डाकू टोपी</string>
+    <string name="accessory_rainbow_crown">इंद्रधनुष मुकुट</string>
     <string name="accessory_ribbon">लाल रिबन</string>
+    <string name="accessory_sailor_hat">नाविक टोपी</string>
+    <string name="accessory_sprout">पत्ती अंकुर</string>
+    <string name="accessory_star_tiara">तारा टियारा</string>
+    <string name="accessory_unicorn_horn">यूनिकॉर्न मुकुट</string>
+    <string name="accessory_witch_hat">जादूगरनी टोपी</string>
     <string name="accessory_wizard_hat">जादूगर टोपी</string>
     <string name="account_linked">खाता जुड़ा हुआ है</string>
     <string name="account_pass">खाता और पास</string>
@@ -43,6 +61,10 @@
     <string name="beat_the_clock">समय के भीतर सबसे ज़्यादा अंक</string>
     <string name="best">सर्वश्रेष्ठ %d</string>
     <string name="best_combo">सबसे बड़ा कॉम्बो</string>
+    <plurals name="best_lines">
+        <item quantity="one">सर्वश्रेष्ठ: %d लाइन</item>
+        <item quantity="other">सर्वश्रेष्ठ: %d लाइनें</item>
+    </plurals>
     <plurals name="best_monsters">
         <item quantity="one">सर्वश्रेष्ठ %d मॉन्स्टर</item>
         <item quantity="other">सर्वश्रेष्ठ %d मॉन्स्टर</item>
@@ -60,6 +82,36 @@
         <item quantity="one">सर्वश्रेष्ठ %d सीढ़ी</item>
         <item quantity="other">सर्वश्रेष्ठ %d सीढ़ियाँ</item>
     </plurals>
+    <string name="bingo_board_cleared">पूरा बोर्ड साफ़! नया बोर्ड!</string>
+    <string name="bingo_card_desc">सही जवाब पर स्टैंप लगाएं और बिंगो लाइन पूरी करें!</string>
+    <string name="bingo_cell_a11y">बिंगो टाइल %d</string>
+    <string name="bingo_cell_stamped_a11y">%d, स्टैंप लगा हुआ</string>
+    <string name="bingo_completed_label">पूरे बिंगो</string>
+    <string name="bingo_correct_label">सही जवाब</string>
+    <string name="bingo_double_line">डबल बिंगो! +%d सिक्के</string>
+    <string name="bingo_hint">स्टैंप लगाने के लिए सही संख्या टैप करें!</string>
+    <plurals name="bingo_lines">
+        <item quantity="one">%d लाइन</item>
+        <item quantity="other">%d लाइनें</item>
+    </plurals>
+    <string name="bingo_single_line">बिंगो! +%d सिक्के</string>
+    <string name="bingo_summary">सही संख्या पर स्टैंप लगाएं और सीधी या तिरछी बिंगो लाइन बनाएं!</string>
+    <string name="bingo_title">गूगू बिंगो</string>
+    <string name="bingo_title_table">गूगू बिंगो · %d का पहाड़ा</string>
+    <plurals name="bingo_trial_lines">
+        <item quantity="one">"आपने %d बिंगो लाइन पूरी की! "</item>
+        <item quantity="other">"आपने %d बिंगो लाइनें पूरी कीं! "</item>
+    </plurals>
+    <string name="body_angel_wings">परी के पंख</string>
+    <string name="body_bear_bag">टेडी बियर बैग</string>
+    <string name="body_butterfly_wings">तितली के पंख</string>
+    <string name="body_cloud_bag">इंद्रधनुष बादल बैग</string>
+    <string name="body_dragon_wings">नन्हा ड्रैगन पंख</string>
+    <string name="body_explorer_pack">खोजी बैकपैक</string>
+    <string name="body_school_bag">स्कूल बैग</string>
+    <string name="body_star_bag">स्टार स्लिंग बैग</string>
+    <string name="body_star_cape">तारा केप</string>
+    <string name="body_strawberry_bag">स्ट्रॉबेरी बैग</string>
     <plurals name="buy_for_coins">
         <item quantity="one">%d सिक्के में खरीदें</item>
         <item quantity="other">%d सिक्कों में खरीदें</item>
@@ -141,6 +193,9 @@
     <string name="delete">मिटाएँ</string>
     <string name="delete_account">खाता हटाएँ</string>
     <string name="deleting">हटा रहे हैं…</string>
+    <string name="dex_chapter_forest">जंगल</string>
+    <string name="dex_chapter_legend">दिग्गज</string>
+    <string name="dex_chapter_ocean_sky">समुद्र·आकाश</string>
     <string name="dismiss">निर्देश बंद करें</string>
     <string name="display_sound_notifications">स्क्रीन, आवाज़ और सूचनाएँ</string>
     <string name="double_the_2s">2 के पहाड़े को दोगुना करें</string>
@@ -308,7 +363,6 @@
     <string name="mode_explorer">खेल खोजी</string>
     <string name="mode_practice_name">कदम दर कदम</string>
     <string name="monster_book_2">मॉन्स्टर संग्रह</string>
-    <string name="monster_book_met_of_kinds">मॉन्स्टर संग्रह, %1$d में से %2$d से मिले</string>
     <string name="monster_card_desc">ऐसे 2 कार्ड चुनें जिनका गुणा मॉन्स्टर की संख्या हो!</string>
     <string name="monster_dex_registered">संग्रह में जुड़ा!</string>
     <string name="monster_hint">2 कार्ड गुणा करके यह संख्या बनाएँ!</string>
@@ -474,6 +528,8 @@
     <string name="sending">भेज रहे हैं…</string>
     <string name="settings_account">सेटिंग और खाता</string>
     <string name="settings_group_learning">सीखना</string>
+    <string name="share_usage_statistics">उपयोग के आँकड़े भेजें</string>
+    <string name="share_usage_statistics_detail">ऐप को बेहतर बनाने के लिए हम बिना नाम के यह जानकारी लेते हैं कि कौन-सी स्क्रीन और खेल इस्तेमाल हुए। बंद करने पर भेजना रुक जाता है और इस डिवाइस पर जमा जानकारी मिट जाती है।</string>
     <string name="show_this_screen_to_a_grown_up">यह स्क्रीन किसी अभिभावक को दिखाओ।</string>
     <string name="shows_all_badges">सभी बैज देखने के लिए दबाएँ</string>
     <string name="shows_the_lifetime_pass">आजीवन पास देख सकते हैं।</string>
@@ -601,6 +657,12 @@
     <string name="want_to_try_again">%s फिर आज़माएँ?</string>
     <string name="wardrobe_back">मेनू</string>
     <string name="wardrobe_card_open">अलमारी खोलें</string>
+    <string name="wardrobe_cat_adventure">साहस</string>
+    <string name="wardrobe_cat_all">सभी</string>
+    <string name="wardrobe_cat_bag">बैग</string>
+    <string name="wardrobe_cat_cape_wing">केप और पंख</string>
+    <string name="wardrobe_cat_cute">प्यारा</string>
+    <string name="wardrobe_cat_special">खास</string>
     <string name="wardrobe_owned">आपका है</string>
     <string name="wardrobe_pick_item">पहनने के लिए कुछ चुनें</string>
     <string name="wardrobe_preview_bare">गुगु — बिना सजावट</string>
@@ -639,7 +701,4 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nकार्यक्रमों और ऑफ़र की सूचनाओं के लिए आपकी सहमति दर्ज हो गई है।</string>
     <string name="your_purchase_is_pending_approval_needed">खरीद लंबित है (मंज़ूरी चाहिए)।</string>
     <string name="your_sign_in_has_expired_practice">साइन इन की अवधि खत्म हो गई। तब तक सीखने के रिकॉर्ड डिवाइस पर रहेंगे और फिर साइन इन करते ही अपलोड होंगे।</string>
-    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
-    <string name="share_usage_statistics">उपयोग के आँकड़े भेजें</string>
-    <string name="share_usage_statistics_detail">ऐप को बेहतर बनाने के लिए हम बिना नाम के यह जानकारी लेते हैं कि कौन-सी स्क्रीन और खेल इस्तेमाल हुए। बंद करने पर भेजना रुक जाता है और इस डिवाइस पर जमा जानकारी मिट जाती है।</string>
 </resources>

@@ -4,10 +4,28 @@
     <string name="app_name">Gugu Adventure</string>
     <string name="app_language_code">en</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">A light buzz when you tap a button or get an answer right.</string>
+    <string name="accessory_astronaut_helmet">Space Helmet</string>
+    <string name="accessory_beanie">Pom Beanie</string>
+    <string name="accessory_beret">Artist Beret</string>
+    <string name="accessory_bunny_ears">Bunny Ears</string>
+    <string name="accessory_cap">Baseball Cap</string>
+    <string name="accessory_cat_ears">Cat Ears</string>
+    <string name="accessory_chef_hat">Chef Hat</string>
+    <string name="accessory_dino_hood">Dino Hood</string>
+    <string name="accessory_explorer_hat">Explorer Hat</string>
     <string name="accessory_flower_crown">Flower Crown</string>
+    <string name="accessory_graduation_cap">Grad Cap</string>
+    <string name="accessory_halo">Angel Halo</string>
+    <string name="accessory_knight_helmet">Knight Helmet</string>
     <string name="accessory_party_hat">Party Hat</string>
     <string name="accessory_pirate_hat">Pirate Hat</string>
+    <string name="accessory_rainbow_crown">Rainbow Crown</string>
     <string name="accessory_ribbon">Red Ribbon</string>
+    <string name="accessory_sailor_hat">Sailor Hat</string>
+    <string name="accessory_sprout">Leaf Sprout</string>
+    <string name="accessory_star_tiara">Star Tiara</string>
+    <string name="accessory_unicorn_horn">Unicorn Crown</string>
+    <string name="accessory_witch_hat">Witch Hat</string>
     <string name="accessory_wizard_hat">Wizard Hat</string>
     <string name="account_linked">Account linked</string>
     <!-- 보호자 설정 묶음 제목 — 평생 이용권·기록 지키기·버전 -->
@@ -61,6 +79,11 @@
     <string name="beat_the_clock">Beat the clock</string>
     <string name="best">Best %d</string>
     <string name="best_combo">Best Combo</string>
+    <!-- 홈 게임 문 낭독 — 구구 빙고 최고 기록 -->
+    <plurals name="best_lines">
+        <item quantity="one">Best: %d line</item>
+        <item quantity="other">Best: %d lines</item>
+    </plurals>
     <!-- 홈 게임 문 낭독 — 구구 몬스터 최고 기록 -->
     <plurals name="best_monsters">
         <item quantity="one">Best: %d monster</item>
@@ -80,6 +103,38 @@
         <item quantity="one">Best: %d step</item>
         <item quantity="other">Best: %d steps</item>
     </plurals>
+    <string name="bingo_board_cleared">Board Clear! New board!</string>
+    <string name="bingo_card_desc">Stamp the right answer! Complete lines for bingo bonuses.</string>
+    <string name="bingo_cell_a11y">Bingo tile %d</string>
+    <string name="bingo_cell_stamped_a11y">%d, stamped</string>
+    <string name="bingo_completed_label">Bingo Lines</string>
+    <string name="bingo_correct_label">Correct</string>
+    <string name="bingo_double_line">Double Bingo! +%d coins</string>
+    <string name="bingo_hint">Tap the right number to stamp!</string>
+    <!-- 보물 탭 최고 기록 — 구구 빙고에서 완성한 빙고 줄 수 -->
+    <plurals name="bingo_lines">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
+    <string name="bingo_single_line">Bingo! +%d coins</string>
+    <string name="bingo_summary">Stamp the matching answers to complete rows, columns, or diagonals!</string>
+    <!-- 게임 이름 -->
+    <string name="bingo_title">Gugu Bingo</string>
+    <string name="bingo_title_table">Gugu Bingo · ×%d</string>
+    <plurals name="bingo_trial_lines">
+        <item quantity="one">"You completed %d bingo line! "</item>
+        <item quantity="other">"You completed %d bingo lines! "</item>
+    </plurals>
+    <string name="body_angel_wings">Angel Wings</string>
+    <string name="body_bear_bag">Teddy Bear Bag</string>
+    <string name="body_butterfly_wings">Butterfly Wings</string>
+    <string name="body_cloud_bag">Rainbow Cloud Bag</string>
+    <string name="body_dragon_wings">Baby Dragon Wings</string>
+    <string name="body_explorer_pack">Explorer Backpack</string>
+    <string name="body_school_bag">School Backpack</string>
+    <string name="body_star_bag">Star Crossbody Bag</string>
+    <string name="body_star_cape">Starlight Cape</string>
+    <string name="body_strawberry_bag">Strawberry Crossbody Bag</string>
     <plurals name="buy_for_coins">
         <item quantity="one">Buy for %d coin</item>
         <item quantity="other">Buy for %d coins</item>
@@ -175,6 +230,9 @@
     <string name="delete">Delete</string>
     <string name="delete_account">Delete Account</string>
     <string name="deleting">Deleting…</string>
+    <string name="dex_chapter_forest">Forest</string>
+    <string name="dex_chapter_legend">Legend</string>
+    <string name="dex_chapter_ocean_sky">Sea &amp; Sky</string>
     <!-- 알림 설정 문구 -->
     <string name="dismiss">Dismiss</string>
     <!-- 보호자 설정 묶음 제목 — 테마·언어·효과음·진동·알림 -->
@@ -386,7 +444,6 @@
     <!-- 모드 이름 — 단을 골라 천천히 푸는 연습 모드 (학습 탭 이름과 다름) -->
     <string name="mode_practice_name">Step by step</string>
     <string name="monster_book_2">Monster Book</string>
-    <string name="monster_book_met_of_kinds">Monster Book, met %2$d of %1$d kinds</string>
     <string name="monster_card_desc">Pick 2 cards that multiply to the monster\'s number!</string>
     <string name="monster_dex_registered">Added to Monster Book!</string>
     <string name="monster_hint">Multiply 2 cards to make it!</string>
@@ -607,6 +664,10 @@
     <string name="settings_account">Settings &amp; Account</string>
     <!-- 설정 화면 구역 제목 — 학습 관련 설정 -->
     <string name="settings_group_learning">Learning</string>
+    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
+    <string name="share_usage_statistics">Share usage statistics</string>
+    <!-- 보호자 설정 — 이용 통계 스위치 설명 -->
+    <string name="share_usage_statistics_detail">To improve the app, we collect which screens and games are used, without names. Turn it off to stop sending and erase what\'s stored on this device.</string>
     <string name="show_this_screen_to_a_grown_up">Show this screen to a grown-up.</string>
     <string name="shows_all_badges">Shows all badges</string>
     <string name="shows_the_lifetime_pass">Shows the Lifetime Pass.</string>
@@ -776,6 +837,12 @@
     <string name="want_to_try_again">Want to try %s again?</string>
     <string name="wardrobe_back">Menu</string>
     <string name="wardrobe_card_open">Open closet</string>
+    <string name="wardrobe_cat_adventure">Adventure</string>
+    <string name="wardrobe_cat_all">All</string>
+    <string name="wardrobe_cat_bag">Bags</string>
+    <string name="wardrobe_cat_cape_wing">Capes &amp; Wings</string>
+    <string name="wardrobe_cat_cute">Cute</string>
+    <string name="wardrobe_cat_special">Special</string>
     <string name="wardrobe_owned">Owned</string>
     <string name="wardrobe_pick_item">Pick an accessory</string>
     <string name="wardrobe_preview_bare">Gugu — no accessory</string>
@@ -825,7 +892,4 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nYour consent to event &amp; offer notifications has been recorded.</string>
     <string name="your_purchase_is_pending_approval_needed">Your purchase is pending (approval needed).</string>
     <string name="your_sign_in_has_expired_practice">Your sign-in has expired. Practice records are kept on this device and will be uploaded when you sign in again.</string>
-    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
-    <string name="share_usage_statistics">Share usage statistics</string>
-    <string name="share_usage_statistics_detail">To improve the app, we collect which screens and games are used, without names. Turn it off to stop sending and erase what\'s stored on this device.</string>
 </resources>

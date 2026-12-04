@@ -13,6 +13,7 @@ struct TreasureView: View {
 
     @State private var selectedAchievement: AchievementDef?
     @State private var badgeListOpen = false
+    @State private var dexChapter: MonsterChapter = .forest
 
     /// 배지 판에 보이는 메달 수
     static let medalCount = 5
@@ -97,7 +98,7 @@ struct TreasureView: View {
     }
 
     private var meGugu: some View {
-        DressedGugu(pose: .happy, wearing: rewards.equipped, size: 112)
+        DressedGugu(pose: .happy, wearing: rewards.equipped, bodyItem: rewards.equippedBody, size: 112)
             .padding(.top, 14)   // 모자가 판 테두리에 닿지 않게
             .accessibilityHidden(true)
     }
@@ -143,6 +144,7 @@ struct TreasureView: View {
 
     private var wardrobeCard: some View {
         let owned = Accessory.allCases.filter { rewards.owns($0) }.count
+            + BodyAccessory.allCases.filter { rewards.owns($0) }.count
         return Button {
             Haptics.impact(.light)
             router.openWardrobe()
@@ -151,12 +153,15 @@ struct TreasureView: View {
                 cardHeader("옷장") {
                     GameArt.image("icon_hanger").resizable().scaledToFit()
                 } trailing: {
-                    HStack(spacing: 5) {
-                        GameArt.image("icon_coin").resizable().scaledToFit().frame(width: 26, height: 26)
-                        Text(rewards.stars, format: .number)
-                            .font(.suite(.heavy, 18))
-                            .foregroundStyle(Color.world.text)
-                            .monospacedDigit()
+                    HStack(spacing: 10) {
+                        countText(owned, Wardrobe.totalCount)
+                        HStack(spacing: 5) {
+                            GameArt.image("icon_coin").resizable().scaledToFit().frame(width: 26, height: 26)
+                            Text(rewards.stars, format: .number)
+                                .font(.suite(.heavy, 18))
+                                .foregroundStyle(Color.world.text)
+                                .monospacedDigit()
+                        }
                     }
                 }
                 wardrobeSlots
@@ -167,7 +172,7 @@ struct TreasureView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(PressScaleStyle())
-        .accessibilityLabel(Text("옷장, 장신구 \(Accessory.allCases.count)개 중 \(owned)개 가짐"))
+        .accessibilityLabel(Text("옷장, 장신구 \(Wardrobe.totalCount)개 중 \(owned)개 가짐"))
         .accessibilityHint(Text("눌러서 옷장 열기"))
         .accessibilityIdentifier("treasure.wardrobe")
     }
@@ -182,7 +187,15 @@ struct TreasureView: View {
     }
 
     private func slotGrid(perRow: Int) -> some View {
-        let rows = Self.chunked(Accessory.allCases, perRow)
+        let preview = Wardrobe.showcaseAll(
+            ownedMask: rewards.rewards.ownedMask,
+            equipped: rewards.equipped,
+            ownedBodyMask: rewards.rewards.ownedBodyMask,
+            equippedBody: rewards.equippedBody,
+            balance: rewards.stars,
+            limit: 6
+        )
+        let rows = Self.chunked(preview, perRow)
         return Grid(horizontalSpacing: 8, verticalSpacing: 8) {
             ForEach(rows.indices, id: \.self) { r in
                 GridRow {
@@ -192,8 +205,13 @@ struct TreasureView: View {
         }
     }
 
-    private func wardrobeSlot(_ item: Accessory) -> some View {
-        let look = Wardrobe.slot(item, ownedMask: rewards.rewards.ownedMask, equipped: rewards.equipped, balance: rewards.stars)
+    private func wardrobeSlot(_ item: WardrobeItem) -> some View {
+        let look: WardrobeSlot = switch item {
+        case .head(let a):
+            Wardrobe.slot(a, ownedMask: rewards.rewards.ownedMask, equipped: rewards.equipped, balance: rewards.stars)
+        case .body(let b):
+            Wardrobe.slot(b, ownedBodyMask: rewards.rewards.ownedBodyMask, equippedBody: rewards.equippedBody, balance: rewards.stars)
+        }
         let fill: Color = switch look {
         case .wearing: Color.world.ok.opacity(0.55)
         case .owned: Color.world.paper2
@@ -244,6 +262,7 @@ struct TreasureView: View {
             } trailing: {
                 countText(seen, MonsterDex.kinds)
             }
+            dexChapterTabs
             ViewThatFits(in: .horizontal) {
                 dexGrid(perRow: 4)
                 dexGrid(perRow: 2)
@@ -252,12 +271,51 @@ struct TreasureView: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .worldCard()
-        .accessibilityElement(children: .ignore)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("몬스터 도감, \(MonsterDex.kinds)종 중 \(seen)종 만남"))
     }
 
+    private var dexChapterTabs: some View {
+        HStack(spacing: 6) {
+            ForEach(MonsterChapter.allCases) { chapter in
+                let selected = dexChapter == chapter
+                let chapterSeen = chapter.kinds.filter { MonsterDex.isSeen($0, seenMask: rewards.dexSeenMask) }.count
+                Button {
+                    Haptics.selection()
+                    dexChapter = chapter
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(Self.chapterTitle(chapter))
+                            .font(.suite(.heavy, 13))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(verbatim: "\(chapterSeen)/\(chapter.kinds.count)")
+                            .font(.suite(.bold, 11))
+                            .monospacedDigit()
+                            .opacity(0.8)
+                    }
+                    .foregroundStyle(selected ? World.ink : Color.world.text2)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .frame(maxWidth: .infinity)
+                    .background(Capsule().fill(selected ? Color.world.sun : Color.world.paper2))
+                    .overlay(Capsule().strokeBorder(selected ? Color.world.line : Color.world.track, lineWidth: 2))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
+    }
+
+    private static func chapterTitle(_ chapter: MonsterChapter) -> String {
+        switch chapter {
+        case .forest: return String(localized: "숲속")
+        case .oceanSky: return String(localized: "바다·하늘")
+        case .legend: return String(localized: "전설")
+        }
+    }
+
     private func dexGrid(perRow: Int) -> some View {
-        let rows = Self.chunked(MonsterKind.allCases, perRow)
+        let rows = Self.chunked(dexChapter.kinds, perRow)
         return Grid(horizontalSpacing: 10, verticalSpacing: 10) {
             ForEach(rows.indices, id: \.self) { r in
                 GridRow {
@@ -374,6 +432,8 @@ struct TreasureView: View {
                    value: value(rewards.best(.stairs)) { String(localized: "\($0)칸", comment: "보물 탭 최고 기록 — 구구 계단에서 오른 칸 수") }),
             Record(id: "monster", name: Minigame.monster.title,
                    value: value(rewards.best(.monster)) { String(localized: "\($0)마리", comment: "보물 탭 최고 기록 — 구구 몬스터에서 물리친 몬스터 수") }),
+            Record(id: "bingo", name: Minigame.bingo.title,
+                   value: value(rewards.best(.bingo)) { String(localized: "\($0)줄", comment: "보물 탭 최고 기록 — 구구 빙고에서 완성한 빙고 줄 수") }),
             Record(id: "challenge", name: Modes.def(.challenge).name, value: value(challenge) { String(localized: "\($0)점") }),
             Record(id: "survival", name: Modes.def(.survival).name, value: value(survival) { String(localized: "\($0)점") }),
         ]

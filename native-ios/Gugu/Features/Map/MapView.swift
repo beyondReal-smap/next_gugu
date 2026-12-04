@@ -203,7 +203,7 @@ private struct IslandMapScroll: View {
                     .layoutValue(key: MapSlotKey.self, value: .island(island.table))
                 }
                 if map.todayIsland != nil {
-                    MapGugu(wearing: playRewards.equipped, size: MapSpec.gugu.width * s)
+                    MapGugu(wearing: playRewards.equipped, bodyItem: playRewards.equippedBody, size: MapSpec.gugu.width * s)
                         .layoutValue(key: MapSlotKey.self, value: .gugu)
                 }
                 MapTag(text: Text("섞어서"), scale: s)
@@ -550,13 +550,14 @@ private struct MapNumberCircle: View {
 /// 오늘의 섬 위 구구 — 입은 장신구 그대로, 둥실(동작 줄이기면 멈춤). 누르기는 아래 섬이 받는다
 private struct MapGugu: View {
     let wearing: Accessory?
+    var bodyItem: BodyAccessory? = nil
     let size: CGFloat
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var bob = false
 
     var body: some View {
-        DressedGugu(pose: .idle, wearing: wearing, size: size)
+        DressedGugu(pose: .idle, wearing: wearing, bodyItem: bodyItem, size: size)
             .offset(y: bob ? -5 * size / MapSpec.gugu.width : 0)
             .animation(bob ? .easeInOut(duration: 1.3).repeatForever(autoreverses: true) : .default, value: bob)
             .onChange(of: reduceMotion, initial: true) { _, reduce in bob = !reduce }

@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import site.smap.gugudan.R
+import site.smap.gugudan.core.games.MonsterChapter
 import site.smap.gugudan.core.games.MonsterDex
 import site.smap.gugudan.core.games.MonsterKind
 import site.smap.gugudan.features.games.shared.GameImages
@@ -30,14 +31,21 @@ class DexStripState {
         private set
     var total = 0
         private set
+    var chapter: MonsterChapter = MonsterChapter.FOREST
+        private set
     var popKind: MonsterKind? = null
         private set
     private var pop = 0.0
 
     /** 저장소 값을 그대로 보여 줌(해금되면 자물쇠도 풀림) */
-    fun show(seenMask: Int, total: Int) {
+    fun show(seenMask: Int, total: Int, chapter: MonsterChapter? = null) {
         this.seenMask = seenMask
         this.total = total
+        if (chapter != null) this.chapter = chapter
+    }
+
+    fun focus(chapter: MonsterChapter) {
+        this.chapter = chapter
     }
 
     /** 처음 물리친 종: 칸이 통통 튐(색은 show 가 채움). 앞 칸 튐이 덜 끝났으면 그 칸은 제자리로 */
@@ -77,7 +85,7 @@ object DexStripLayout {
     /** 몬스터 그림은 둘레 여백이 있어 칸보다 살짝 크게 */
     const val ICON_SCALE = 1.15f
     const val LOCK_SIZE = 36f
-    val WIDTH: Float get() = MonsterDex.KINDS * SLOT + (MonsterDex.KINDS - 1) * GAP + 36
+    val WIDTH: Float get() = MonsterDex.CHAPTER_SIZE * SLOT + (MonsterDex.CHAPTER_SIZE - 1) * GAP + 36
     /** Ink(0.17, 0.14, 0.31) — 실루엣 색, 투명도는 따로 */
     val INK = Color(0.17f, 0.14f, 0.31f)
     val SLOT_COLOR = Color(1f, 0.97f, 0.88f, 0.92f)
@@ -90,8 +98,9 @@ fun DrawScope.drawDexStrip(state: DexStripState, images: GameImages, center: Off
     val l = DexStripLayout
     drawPill(images, center, Size(l.WIDTH * unit, l.HEIGHT * unit), l.BACK_COLOR, alpha = 0.5f)
     val s = l.SLOT * unit
-    for (kind in MonsterKind.entries) {
-        val slotCenter = Offset(center.x + (kind.ordinal - (MonsterDex.KINDS - 1) / 2f) * (l.SLOT + l.GAP) * unit, center.y)
+    val kinds = state.chapter.kinds
+    for ((idx, kind) in kinds.withIndex()) {
+        val slotCenter = Offset(center.x + (idx - (kinds.size - 1) / 2f) * (l.SLOT + l.GAP) * unit, center.y)
         scale(state.scale(kind), pivot = slotCenter) {
             drawCircle(l.SLOT_COLOR, radius = s / 2, center = slotCenter)
             // 그림은 칸 안에 비율 유지(scaledToFit)로, 살짝 아래로

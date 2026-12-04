@@ -422,6 +422,7 @@ final class MonsterEngine {
         let total = rewards.dexTotal
         let kind = MonsterDex.nextKind(totalDefeated: total, seenMask: seen, spawnIndex: total, previous: currentKind)
         currentKind = kind
+        dex.focus(kind.chapter)
         stage.spawn(hp: q.target.a * q.target.b, kind: kind, drop: drop)
         // 뒤 4종(누적 처치로 해금)을 처음 만나면 알림 — 처음 4종은 도감 띠의 실루엣으로 충분
         if MonsterDex.unlockAt(kind) > 0 && !MonsterDex.isSeen(kind, seenMask: seen) {
@@ -434,7 +435,7 @@ final class MonsterEngine {
         guard let kind = currentKind else { preconditionFailure("처치한 몬스터 종이 없음") }
         let record = rewards.recordDefeat(kind)
         guard record.newlySeen || record.unlocked != nil else { return }
-        dex.show(seenMask: rewards.dexSeenMask, total: rewards.dexTotal)   // 해금되면 자물쇠도 풀림
+        dex.show(seenMask: rewards.dexSeenMask, total: rewards.dexTotal, chapter: kind.chapter)   // 해금되면 자물쇠도 풀림
         guard record.newlySeen else { return }
         dex.reveal(kind)
         banner.show(String(localized: "도감에 등록!"))

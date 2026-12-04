@@ -19,6 +19,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 import site.smap.gugudan.R
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
+import site.smap.gugudan.core.games.WardrobeItem
 import kotlin.math.min
 
 // A·B 게임 그림과 색 (Unity 시험판 GameArt.cs·Palette.cs 이식, iOS GameArt.swift 와 같은 수치)
@@ -49,6 +51,24 @@ object GameArt {
         Accessory.PIRATE_HAT -> R.drawable.game_acc_pirate_hat
         Accessory.WIZARD_HAT -> R.drawable.game_acc_wizard_hat
         Accessory.CROWN -> R.drawable.game_acc_crown
+        Accessory.SPROUT -> R.drawable.game_acc_sprout
+        Accessory.CAP -> R.drawable.game_acc_cap
+        Accessory.BERET -> R.drawable.game_acc_beret
+        Accessory.BEANIE -> R.drawable.game_acc_beanie
+        Accessory.BUNNY_EARS -> R.drawable.game_acc_bunny_ears
+        Accessory.CAT_EARS -> R.drawable.game_acc_cat_ears
+        Accessory.CHEF_HAT -> R.drawable.game_acc_chef_hat
+        Accessory.EXPLORER_HAT -> R.drawable.game_acc_explorer_hat
+        Accessory.SAILOR_HAT -> R.drawable.game_acc_sailor_hat
+        Accessory.GRADUATION_CAP -> R.drawable.game_acc_graduation_cap
+        Accessory.KNIGHT_HELMET -> R.drawable.game_acc_knight_helmet
+        Accessory.ASTRONAUT_HELMET -> R.drawable.game_acc_astronaut_helmet
+        Accessory.HALO -> R.drawable.game_acc_halo
+        Accessory.WITCH_HAT -> R.drawable.game_acc_witch_hat
+        Accessory.DINO_HOOD -> R.drawable.game_acc_dino_hood
+        Accessory.UNICORN_HORN -> R.drawable.game_acc_unicorn_horn
+        Accessory.STAR_TIARA -> R.drawable.game_acc_star_tiara
+        Accessory.RAINBOW_CROWN -> R.drawable.game_acc_rainbow_crown
     }
 
     /** 장신구 원본 px 크기 — 머리에 얹을 때 가로세로 비율 */
@@ -59,6 +79,24 @@ object GameArt {
         Accessory.PIRATE_HAT -> Size(253f, 146f)
         Accessory.WIZARD_HAT -> Size(248f, 199f)
         Accessory.CROWN -> Size(244f, 170f)
+        Accessory.SPROUT -> Size(256f, 177f)
+        Accessory.CAP -> Size(256f, 200f)
+        Accessory.BERET -> Size(256f, 189f)
+        Accessory.BEANIE -> Size(251f, 256f)
+        Accessory.BUNNY_EARS -> Size(256f, 223f)
+        Accessory.CAT_EARS -> Size(256f, 135f)
+        Accessory.CHEF_HAT -> Size(256f, 219f)
+        Accessory.EXPLORER_HAT -> Size(256f, 179f)
+        Accessory.SAILOR_HAT -> Size(256f, 161f)
+        Accessory.GRADUATION_CAP -> Size(256f, 180f)
+        Accessory.KNIGHT_HELMET -> Size(223f, 256f)
+        Accessory.ASTRONAUT_HELMET -> Size(256f, 163f)
+        Accessory.HALO -> Size(256f, 163f)
+        Accessory.WITCH_HAT -> Size(256f, 227f)
+        Accessory.DINO_HOOD -> Size(256f, 220f)
+        Accessory.UNICORN_HORN -> Size(256f, 193f)
+        Accessory.STAR_TIARA -> Size(256f, 172f)
+        Accessory.RAINBOW_CROWN -> Size(256f, 189f)
     }
 
     /** 머리 맞춤: width = 구구 그림 폭 대비 장신구 폭(머리 폭 ≈ 0.48), sink = 장신구 높이 중 머리 윗면 아래로 덮는 비율 */
@@ -69,6 +107,24 @@ object GameArt {
         Accessory.PIRATE_HAT -> 0.56f to 0.35f
         Accessory.WIZARD_HAT -> 0.56f to 0.22f
         Accessory.CROWN -> 0.44f to 0.25f
+        Accessory.SPROUT -> 0.32f to 0.22f
+        Accessory.CAP -> 0.54f to 0.38f
+        Accessory.BERET -> 0.52f to 0.38f
+        Accessory.BEANIE -> 0.52f to 0.30f
+        Accessory.BUNNY_EARS -> 0.52f to 0.26f
+        Accessory.CAT_EARS -> 0.54f to 0.34f
+        Accessory.CHEF_HAT -> 0.52f to 0.26f
+        Accessory.EXPLORER_HAT -> 0.60f to 0.36f
+        Accessory.SAILOR_HAT -> 0.50f to 0.36f
+        Accessory.GRADUATION_CAP -> 0.58f to 0.34f
+        Accessory.KNIGHT_HELMET -> 0.52f to 0.30f
+        Accessory.ASTRONAUT_HELMET -> 0.54f to 0.36f
+        Accessory.HALO -> 0.48f to 0.04f
+        Accessory.WITCH_HAT -> 0.58f to 0.26f
+        Accessory.DINO_HOOD -> 0.56f to 0.41f
+        Accessory.UNICORN_HORN -> 0.52f to 0.36f
+        Accessory.STAR_TIARA -> 0.48f to 0.32f
+        Accessory.RAINBOW_CROWN -> 0.48f to 0.28f
     }
 
     /** 장신구 자리 — 구구 그림 크기 대비, 그림 중심 기준(y 위가 +)의 중심과 크기 */
@@ -83,6 +139,64 @@ object GameArt {
         val height = width * px.height / px.width
         val top = pose.headTop
         return Placement(Offset(top.x, top.y + height * (0.5f - sink)), Size(width, height))
+    }
+
+    // MARK: 몸·등 장신구 (가방·망토·날개)
+
+    @DrawableRes
+    fun res(item: BodyAccessory): Int = when (item) {
+        BodyAccessory.STAR_BAG -> R.drawable.game_body_star_bag
+        BodyAccessory.STRAWBERRY_BAG -> R.drawable.game_body_strawberry_bag
+        BodyAccessory.BEAR_BAG -> R.drawable.game_body_bear_bag
+        BodyAccessory.CLOUD_BAG -> R.drawable.game_body_cloud_bag
+        BodyAccessory.SCHOOL_BAG -> R.drawable.game_body_school_bag
+        BodyAccessory.EXPLORER_PACK -> R.drawable.game_body_explorer_pack
+        BodyAccessory.STAR_CAPE -> R.drawable.game_body_star_cape
+        BodyAccessory.ANGEL_WINGS -> R.drawable.game_body_angel_wings
+        BodyAccessory.BUTTERFLY_WINGS -> R.drawable.game_body_butterfly_wings
+        BodyAccessory.DRAGON_WINGS -> R.drawable.game_body_dragon_wings
+    }
+
+    @DrawableRes
+    fun res(item: WardrobeItem): Int = when (item) {
+        is WardrobeItem.Head -> res(item.item)
+        is WardrobeItem.Body -> res(item.item)
+    }
+
+    fun pixelSize(item: BodyAccessory): Size = when (item) {
+        BodyAccessory.STAR_BAG -> Size(268f, 258f)
+        BodyAccessory.STRAWBERRY_BAG -> Size(251f, 268f)
+        BodyAccessory.BEAR_BAG -> Size(251f, 268f)
+        BodyAccessory.CLOUD_BAG -> Size(253f, 268f)
+        BodyAccessory.SCHOOL_BAG -> Size(268f, 239f)
+        BodyAccessory.EXPLORER_PACK -> Size(326f, 348f)
+        BodyAccessory.STAR_CAPE -> Size(348f, 235f)
+        BodyAccessory.ANGEL_WINGS -> Size(348f, 173f)
+        BodyAccessory.BUTTERFLY_WINGS -> Size(348f, 259f)
+        BodyAccessory.DRAGON_WINGS -> Size(348f, 140f)
+    }
+
+    fun bodyPlacement(item: BodyAccessory, pose: GuguPose): Placement {
+        val px = pixelSize(item)
+        val (width, offsetX, offsetY) = when (item) {
+            BodyAccessory.STAR_BAG -> Triple(0.46f, -0.02f, -0.20f)
+            BodyAccessory.STRAWBERRY_BAG -> Triple(0.44f, -0.03f, -0.20f)
+            BodyAccessory.BEAR_BAG -> Triple(0.44f, -0.03f, -0.20f)
+            BodyAccessory.CLOUD_BAG -> Triple(0.44f, -0.03f, -0.20f)
+            BodyAccessory.SCHOOL_BAG -> Triple(0.88f, 0.00f, -0.03f)
+            BodyAccessory.EXPLORER_PACK -> Triple(0.88f, 0.00f, -0.04f)
+            BodyAccessory.STAR_CAPE -> Triple(1.02f, 0.00f, -0.08f)
+            BodyAccessory.ANGEL_WINGS -> Triple(1.14f, 0.00f, -0.03f)
+            BodyAccessory.BUTTERFLY_WINGS -> Triple(1.12f, 0.00f, -0.04f)
+            BodyAccessory.DRAGON_WINGS -> Triple(1.18f, 0.00f, -0.02f)
+        }
+        val poseNudgeY = when {
+            pose == GuguPose.JUMP && item.layer == BodyAccessory.Layer.FRONT -> 0.03f
+            pose == GuguPose.JUMP && item == BodyAccessory.STAR_CAPE -> -0.04f
+            else -> 0f
+        }
+        val height = width * px.height / px.width
+        return Placement(Offset(offsetX, offsetY + poseNudgeY), Size(width, height))
     }
 
     // MARK: 원본 px 크기 (크기·비율 계산용)
@@ -101,8 +215,31 @@ object GameArt {
  * 구구(+장신구)를 그림 중심·한 변 크기(px)로 그린다. 장신구 자리는 GameArt.accessoryPlacement —
  * 게임 속 구구·고도계 아이콘·옷장 미리 보기가 같은 모양
  */
-fun DrawScope.drawGugu(images: GameImages, pose: GameArt.GuguPose, accessory: Accessory?, center: Offset, side: Float) {
+fun DrawScope.drawGugu(
+    images: GameImages,
+    pose: GameArt.GuguPose,
+    accessory: Accessory?,
+    center: Offset,
+    side: Float,
+    bodyItem: BodyAccessory? = null,
+) {
+    if (bodyItem != null && bodyItem.layer == BodyAccessory.Layer.BEHIND) {
+        val place = GameArt.bodyPlacement(bodyItem, pose)
+        drawGameImage(
+            images[GameArt.res(bodyItem)],
+            Offset(center.x + place.center.x * side, center.y - place.center.y * side),
+            Size(place.size.width * side, place.size.height * side),
+        )
+    }
     drawGameImage(images[pose.res], center, Size(side, side))
+    if (bodyItem != null && bodyItem.layer == BodyAccessory.Layer.FRONT) {
+        val place = GameArt.bodyPlacement(bodyItem, pose)
+        drawGameImage(
+            images[GameArt.res(bodyItem)],
+            Offset(center.x + place.center.x * side, center.y - place.center.y * side),
+            Size(place.size.width * side, place.size.height * side),
+        )
+    }
     if (accessory == null) return
     val place = GameArt.accessoryPlacement(accessory, pose)
     drawGameImage(

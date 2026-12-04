@@ -9,6 +9,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import site.smap.gugudan.core.Commit
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.core.games.DailyMissionLog
 import site.smap.gugudan.core.games.DailyMissionPlan
 import site.smap.gugudan.core.games.Mission
@@ -150,12 +151,14 @@ class PlayRewardsStore(
 
     val stars: Int get() = rewards.stars
     val equipped: Accessory? get() = rewards.equippedAccessory
+    val equippedBody: BodyAccessory? get() = rewards.equippedBodyAccessory
     val dexTotal: Int get() = rewards.dexTotal
     val dexSeenMask: Int get() = rewards.dexSeenMask
 
     fun best(game: PlayGame): Int = rewards.best(game)
 
     fun owns(item: Accessory): Boolean = Wardrobe.owns(item, rewards.ownedMask)
+    fun owns(item: BodyAccessory): Boolean = Wardrobe.owns(item, rewards.ownedBodyMask)
 
     // MARK: 결과 화면
 
@@ -181,6 +184,7 @@ class PlayRewardsStore(
             next = when (game) {
                 PlayGame.STAIRS -> next.copy(stairsBest = score)
                 PlayGame.MONSTER -> next.copy(monsterBest = score)
+                PlayGame.BINGO -> next.copy(bingoBest = score)
             }
         }
         rewards = next
@@ -256,6 +260,18 @@ class PlayRewardsStore(
     fun equip(item: Accessory?) {
         if (item != null) require(owns(item)) { "갖지 않은 장신구는 쓸 수 없음: $item" }
         rewards = rewards.copy(equipped = item?.ordinal)
+        persist()
+    }
+
+    fun buy(item: BodyAccessory) {
+        val next = Wardrobe.buy(item, rewards.stars, rewards.ownedBodyMask)
+        rewards = rewards.copy(stars = next.balance, ownedBodyMask = next.ownedMask, equippedBody = item.ordinal)
+        persist()
+    }
+
+    fun equipBody(item: BodyAccessory?) {
+        if (item != null) require(owns(item)) { "갖지 않은 가방·소품은 쓸 수 없음: $item" }
+        rewards = rewards.copy(equippedBody = item?.ordinal)
         persist()
     }
 

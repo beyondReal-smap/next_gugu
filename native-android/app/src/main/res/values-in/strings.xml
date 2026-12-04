@@ -4,10 +4,28 @@
     <string name="app_name">Petualangan Gugu</string>
     <string name="app_language_code">id</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">Getaran singkat saat mengetuk tombol atau menjawab dengan benar.</string>
+    <string name="accessory_astronaut_helmet">Helm astronot</string>
+    <string name="accessory_beanie">Kupluk pom-pom</string>
+    <string name="accessory_beret">Topi baret</string>
+    <string name="accessory_bunny_ears">Bando telinga kelinci</string>
+    <string name="accessory_cap">Topi bisbol</string>
+    <string name="accessory_cat_ears">Bando telinga kucing</string>
+    <string name="accessory_chef_hat">Topi koki</string>
+    <string name="accessory_dino_hood">Topi dinosaurus</string>
+    <string name="accessory_explorer_hat">Topi penjelajah</string>
     <string name="accessory_flower_crown">Mahkota Bunga</string>
+    <string name="accessory_graduation_cap">Topi toga</string>
+    <string name="accessory_halo">Lingkaran malaikat</string>
+    <string name="accessory_knight_helmet">Helm ksatria</string>
     <string name="accessory_party_hat">Topi Pesta</string>
     <string name="accessory_pirate_hat">Topi Bajak Laut</string>
+    <string name="accessory_rainbow_crown">Mahkota pelangi</string>
     <string name="accessory_ribbon">Pita Merah</string>
+    <string name="accessory_sailor_hat">Topi pelaut</string>
+    <string name="accessory_sprout">Tunas daun</string>
+    <string name="accessory_star_tiara">Tiara bintang</string>
+    <string name="accessory_unicorn_horn">Bando unicorn</string>
+    <string name="accessory_witch_hat">Topi penyihir</string>
     <string name="accessory_wizard_hat">Topi Penyihir</string>
     <string name="account_linked">Akun terhubung</string>
     <string name="account_pass">Akun &amp; Akses</string>
@@ -42,6 +60,9 @@
     <string name="beat_the_clock">Poin terbanyak sebelum waktu habis</string>
     <string name="best">Terbaik %d</string>
     <string name="best_combo">Kombo Terbaik</string>
+    <plurals name="best_lines">
+        <item quantity="other">Terbaik %d garis</item>
+    </plurals>
     <plurals name="best_monsters">
         <item quantity="other">Rekor %d monster</item>
     </plurals>
@@ -55,6 +76,34 @@
     <plurals name="best_steps">
         <item quantity="other">Rekor %d anak tangga</item>
     </plurals>
+    <string name="bingo_board_cleared">Papan Penuh! Lanjut papan baru!</string>
+    <string name="bingo_card_desc">Cap jawaban yang benar! Selesaikan garis bingo untuk bonus.</string>
+    <string name="bingo_cell_a11y">Kotak bingo %d</string>
+    <string name="bingo_cell_stamped_a11y">%d, sudah dicap</string>
+    <string name="bingo_completed_label">Garis Bingo</string>
+    <string name="bingo_correct_label">Benar</string>
+    <string name="bingo_double_line">Bingo Ganda! +%d koin</string>
+    <string name="bingo_hint">Ketuk angka yang benar untuk mengecap!</string>
+    <plurals name="bingo_lines">
+        <item quantity="other">%d garis</item>
+    </plurals>
+    <string name="bingo_single_line">Bingo! +%d koin</string>
+    <string name="bingo_summary">Cap kotak jawaban yang benar untuk menyelesaikan baris, kolom, atau diagonal!</string>
+    <string name="bingo_title">Gugu Bingo</string>
+    <string name="bingo_title_table">Gugu Bingo · ×%d</string>
+    <plurals name="bingo_trial_lines">
+        <item quantity="other">"Kamu menyelesaikan %d garis bingo! "</item>
+    </plurals>
+    <string name="body_angel_wings">Sayap Malaikat</string>
+    <string name="body_bear_bag">Tas Beruang</string>
+    <string name="body_butterfly_wings">Sayap Kupu-kupu</string>
+    <string name="body_cloud_bag">Tas Awan Pelangi</string>
+    <string name="body_dragon_wings">Sayap Naga Kecil</string>
+    <string name="body_explorer_pack">Ransel Penjelajah</string>
+    <string name="body_school_bag">Tas Sekolah</string>
+    <string name="body_star_bag">Tas Bintang</string>
+    <string name="body_star_cape">Jubah Bintang</string>
+    <string name="body_strawberry_bag">Tas Stroberi</string>
     <plurals name="buy_for_coins">
         <item quantity="other">Beli dengan %d koin</item>
     </plurals>
@@ -126,6 +175,9 @@
     <string name="delete">Hapus</string>
     <string name="delete_account">Hapus Akun</string>
     <string name="deleting">Menghapus…</string>
+    <string name="dex_chapter_forest">Hutan</string>
+    <string name="dex_chapter_legend">Legenda</string>
+    <string name="dex_chapter_ocean_sky">Laut &amp; Langit</string>
     <string name="dismiss">Tutup panduan</string>
     <string name="display_sound_notifications">Tampilan, suara &amp; pemberitahuan</string>
     <string name="double_the_2s">Gandakan perkalian 2</string>
@@ -282,7 +334,6 @@
     <string name="mode_explorer">Penjelajah Mode</string>
     <string name="mode_practice_name">Langkah demi langkah</string>
     <string name="monster_book_2">Buku monster</string>
-    <string name="monster_book_met_of_kinds">Buku monster, bertemu %2$d dari %1$d jenis</string>
     <string name="monster_card_desc">Pilih 2 kartu yang hasil kalinya sama dengan angka monster!</string>
     <string name="monster_dex_registered">Masuk buku monster!</string>
     <string name="monster_hint">Kalikan 2 kartu jadi angka ini!</string>
@@ -440,6 +491,8 @@
     <string name="sending">Mengirim…</string>
     <string name="settings_account">Pengaturan &amp; Akun</string>
     <string name="settings_group_learning">Pembelajaran</string>
+    <string name="share_usage_statistics">Kirim statistik penggunaan</string>
+    <string name="share_usage_statistics_detail">Untuk memperbaiki aplikasi, kami mengumpulkan layar dan permainan yang dipakai, tanpa nama. Jika dimatikan, data tidak dikirim dan yang tersimpan di perangkat ini dihapus.</string>
     <string name="show_this_screen_to_a_grown_up">Tunjukkan layar ini ke orang tua.</string>
     <string name="shows_all_badges">Ketuk untuk melihat semua lencana</string>
     <string name="shows_the_lifetime_pass">Bisa melihat Akses Seumur Hidup.</string>
@@ -565,6 +618,12 @@
     <string name="want_to_try_again">Mau mencoba %s lagi?</string>
     <string name="wardrobe_back">Menu</string>
     <string name="wardrobe_card_open">Buka lemari</string>
+    <string name="wardrobe_cat_adventure">Petualang</string>
+    <string name="wardrobe_cat_all">Semua</string>
+    <string name="wardrobe_cat_bag">Tas</string>
+    <string name="wardrobe_cat_cape_wing">Jubah &amp; Sayap</string>
+    <string name="wardrobe_cat_cute">Lucu</string>
+    <string name="wardrobe_cat_special">Spesial</string>
     <string name="wardrobe_owned">Dimiliki</string>
     <string name="wardrobe_pick_item">Pilih aksesori</string>
     <string name="wardrobe_preview_bare">Gugu — tanpa aksesori</string>
@@ -602,7 +661,4 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nPersetujuan pemberitahuan acara dan penawaran telah disimpan.</string>
     <string name="your_purchase_is_pending_approval_needed">Pembelian menunggu persetujuan.</string>
     <string name="your_sign_in_has_expired_practice">Sesi masuk berakhir. Catatan belajar disimpan di perangkat dan diunggah setelah masuk kembali.</string>
-    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
-    <string name="share_usage_statistics">Kirim statistik penggunaan</string>
-    <string name="share_usage_statistics_detail">Untuk memperbaiki aplikasi, kami mengumpulkan layar dan permainan yang dipakai, tanpa nama. Jika dimatikan, data tidak dikirim dan yang tersimpan di perangkat ini dihapus.</string>
 </resources>

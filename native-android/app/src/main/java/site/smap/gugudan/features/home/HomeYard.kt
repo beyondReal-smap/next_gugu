@@ -140,11 +140,13 @@ val TodayIsland.islandPick: IslandPick
 fun PlayGame.toMinigame(): Minigame = when (this) {
     PlayGame.STAIRS -> Minigame.STAIRS
     PlayGame.MONSTER -> Minigame.MONSTER
+    PlayGame.BINGO -> Minigame.BINGO
 }
 
 fun Minigame.toPlayGame(): PlayGame = when (this) {
     Minigame.STAIRS -> PlayGame.STAIRS
     Minigame.MONSTER -> PlayGame.MONSTER
+    Minigame.BINGO -> PlayGame.BINGO
 }
 
 /**

@@ -4,10 +4,28 @@
     <string name="app_name">구구 어드벤처</string>
     <string name="app_language_code">ko</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">버튼을 누르거나 정답을 맞힐 때 톡 울려요.</string>
+    <string name="accessory_astronaut_helmet">우주 헬멧</string>
+    <string name="accessory_beanie">방울 비니</string>
+    <string name="accessory_beret">화가 베레모</string>
+    <string name="accessory_bunny_ears">토끼 귀 머리띠</string>
+    <string name="accessory_cap">야구 모자</string>
+    <string name="accessory_cat_ears">고양이 귀 머리띠</string>
+    <string name="accessory_chef_hat">요리사 모자</string>
+    <string name="accessory_dino_hood">공룡 모자</string>
+    <string name="accessory_explorer_hat">탐험가 모자</string>
     <string name="accessory_flower_crown">꽃 화관</string>
+    <string name="accessory_graduation_cap">학사모</string>
+    <string name="accessory_halo">천사 링</string>
+    <string name="accessory_knight_helmet">기사 투구</string>
     <string name="accessory_party_hat">파티 모자</string>
     <string name="accessory_pirate_hat">해적 모자</string>
+    <string name="accessory_rainbow_crown">무지개 왕관</string>
     <string name="accessory_ribbon">빨간 리본</string>
+    <string name="accessory_sailor_hat">선원 모자</string>
+    <string name="accessory_sprout">새싹 잎사귀</string>
+    <string name="accessory_star_tiara">별빛 티아라</string>
+    <string name="accessory_unicorn_horn">유니콘 화관</string>
+    <string name="accessory_witch_hat">호박 마녀 모자</string>
     <string name="accessory_wizard_hat">마법사 모자</string>
     <string name="account_linked">계정이 연결돼 있어요</string>
     <string name="account_pass">계정·이용권</string>
@@ -42,6 +60,9 @@
     <string name="beat_the_clock">제한 시간 최대 점수</string>
     <string name="best">최고 %d</string>
     <string name="best_combo">최고 콤보</string>
+    <plurals name="best_lines">
+        <item quantity="other">최고 %d줄</item>
+    </plurals>
     <plurals name="best_monsters">
         <item quantity="other">최고 %d마리</item>
     </plurals>
@@ -55,6 +76,34 @@
     <plurals name="best_steps">
         <item quantity="other">최고 %d칸</item>
     </plurals>
+    <string name="bingo_board_cleared">퍼펙트 빙고! 새 판 출발!</string>
+    <string name="bingo_card_desc">정답 칸에 도장을 쾅! 가로·세로·대각선 빙고를 완성해요.</string>
+    <string name="bingo_cell_a11y">빙고 칸 %d</string>
+    <string name="bingo_cell_stamped_a11y">%d, 도장 완료</string>
+    <string name="bingo_completed_label">완성한 빙고</string>
+    <string name="bingo_correct_label">맞힌 문제</string>
+    <string name="bingo_double_line">더블 빙고! +%d 코인</string>
+    <string name="bingo_hint">정답 숫자를 눌러 도장을 찍어요!</string>
+    <plurals name="bingo_lines">
+        <item quantity="other">%d줄</item>
+    </plurals>
+    <string name="bingo_single_line">빙고! +%d 코인</string>
+    <string name="bingo_summary">정답 숫자 칸에 도장을 찍어 가로·세로·대각선 빙고를 완성해요!</string>
+    <string name="bingo_title">구구 빙고</string>
+    <string name="bingo_title_table">구구 빙고 · %d단</string>
+    <plurals name="bingo_trial_lines">
+        <item quantity="other">"빙고 %d줄을 완성했어요! "</item>
+    </plurals>
+    <string name="body_angel_wings">천사 날개</string>
+    <string name="body_bear_bag">곰돌이 가방</string>
+    <string name="body_butterfly_wings">나비 날개</string>
+    <string name="body_cloud_bag">구름 크로스백</string>
+    <string name="body_dragon_wings">아기 용 날개</string>
+    <string name="body_explorer_pack">탐험가 배낭</string>
+    <string name="body_school_bag">학교 책가방</string>
+    <string name="body_star_bag">별 크로스백</string>
+    <string name="body_star_cape">별빛 망토</string>
+    <string name="body_strawberry_bag">딸기 크로스백</string>
     <plurals name="buy_for_coins">
         <item quantity="other">코인 %d개로 사기</item>
     </plurals>
@@ -126,6 +175,9 @@
     <string name="delete">지우기</string>
     <string name="delete_account">계정 삭제</string>
     <string name="deleting">삭제 중…</string>
+    <string name="dex_chapter_forest">숲속</string>
+    <string name="dex_chapter_legend">전설</string>
+    <string name="dex_chapter_ocean_sky">바다·하늘</string>
     <string name="dismiss">안내 닫기</string>
     <string name="display_sound_notifications">화면·소리·알림</string>
     <string name="double_the_2s">2단을 두 배로</string>
@@ -282,7 +334,6 @@
     <string name="mode_explorer">모드 탐험가</string>
     <string name="mode_practice_name">차근차근</string>
     <string name="monster_book_2">몬스터 도감</string>
-    <string name="monster_book_met_of_kinds">몬스터 도감, %1$d종 중 %2$d종 만남</string>
     <string name="monster_card_desc">곱해서 몬스터 숫자가 되는 카드 2장을 골라요!</string>
     <string name="monster_dex_registered">도감에 등록!</string>
     <string name="monster_hint">곱해서 몬스터 숫자가 되는 카드 2장!</string>
@@ -440,6 +491,8 @@
     <string name="sending">보내는 중…</string>
     <string name="settings_account">설정·계정</string>
     <string name="settings_group_learning">학습</string>
+    <string name="share_usage_statistics">이용 통계 보내기</string>
+    <string name="share_usage_statistics_detail">앱을 고치는 데 쓰려고 어떤 화면과 놀이를 쓰는지 이름 없이 모아요. 끄면 보내지 않고, 이 기기에 모은 것도 지워요.</string>
     <string name="show_this_screen_to_a_grown_up">보호자에게 이 화면을 보여 주세요.</string>
     <string name="shows_all_badges">눌러서 모든 배지 보기</string>
     <string name="shows_the_lifetime_pass">평생 이용권을 볼 수 있어요.</string>
@@ -565,6 +618,12 @@
     <string name="want_to_try_again">%s, 다시 도전해 볼까요?</string>
     <string name="wardrobe_back">메뉴로</string>
     <string name="wardrobe_card_open">옷장 열기</string>
+    <string name="wardrobe_cat_adventure">모험</string>
+    <string name="wardrobe_cat_all">전체</string>
+    <string name="wardrobe_cat_bag">가방</string>
+    <string name="wardrobe_cat_cape_wing">망토·날개</string>
+    <string name="wardrobe_cat_cute">귀요미</string>
+    <string name="wardrobe_cat_special">스페셜</string>
     <string name="wardrobe_owned">가짐</string>
     <string name="wardrobe_pick_item">장신구를 골라 보세요</string>
     <string name="wardrobe_preview_bare">구구 — 맨머리</string>
@@ -602,7 +661,4 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\n이벤트·혜택 알림 수신 동의가 처리됐어요.</string>
     <string name="your_purchase_is_pending_approval_needed">구매가 대기 중이에요 (승인 필요).</string>
     <string name="your_sign_in_has_expired_practice">로그인이 만료됐어요. 그동안 공부한 기록은 기기에 쌓아 두었다가 다시 로그인하면 올려요.</string>
-    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
-    <string name="share_usage_statistics">이용 통계 보내기</string>
-    <string name="share_usage_statistics_detail">앱을 고치는 데 쓰려고 어떤 화면과 놀이를 쓰는지 이름 없이 모아요. 끄면 보내지 않고, 이 기기에 모은 것도 지워요.</string>
 </resources>

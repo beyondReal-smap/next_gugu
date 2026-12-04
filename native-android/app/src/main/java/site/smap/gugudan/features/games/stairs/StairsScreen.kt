@@ -277,7 +277,7 @@ private fun DrawScope.drawStairsHud(
 ) {
     val u = viewport.unit
     drawProblemBoard(engine, viewport, images, measurer, hint)
-    drawAltimeter(engine.altimeter, images, engine.session.cloud.top, engine.bestAtStart, engine.accessory, viewport)
+    drawAltimeter(engine.altimeter, images, engine.session.cloud.top, engine.bestAtStart, engine.accessory, viewport, engine.stage.bodyAccessory)
     drawBanner(engine.banner, measurer, viewport.safeCenter(0f, 300f), u)
 
     fun badge(state: HudBadgeState, icon: Int, slot: StairsEngine.HudSlot, content: HudBadgeContent = HudBadgeContent.NUMBER, iconScale: Float = 1f) =

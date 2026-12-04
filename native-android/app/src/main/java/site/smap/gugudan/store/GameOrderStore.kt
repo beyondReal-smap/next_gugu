@@ -22,15 +22,17 @@ import site.smap.gugudan.services.Persistence
 data class GameOrderChoice(
     val stairs: ProblemOrder,
     val monster: ProblemOrder,
+    val bingo: ProblemOrder = ProblemOrder.SEQUENTIAL,
 ) {
     fun order(game: PlayGame): ProblemOrder = when (game) {
         PlayGame.STAIRS -> stairs
         PlayGame.MONSTER -> monster
+        PlayGame.BINGO -> bingo
     }
 
     companion object {
-        /** 저장본이 없을 때 — 둘 다 순서대로(지금까지의 동작) */
-        val DEFAULT = GameOrderChoice(ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL)
+        /** 저장본이 없을 때 — 모두 순서대로 */
+        val DEFAULT = GameOrderChoice(ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL)
     }
 }
 
@@ -64,6 +66,7 @@ class GameOrderStore(
         saved = when (game) {
             PlayGame.STAIRS -> saved.copy(stairs = order)
             PlayGame.MONSTER -> saved.copy(monster = order)
+            PlayGame.BINGO -> saved.copy(bingo = order)
         }
         storage.write(key, json.encodeToString(GameOrderChoice.serializer(), saved))
     }
@@ -84,7 +87,11 @@ class GameOrderStore(
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
         /** DEBUG 훅 이름(iOS GUGU_STAIRS_ORDER·GUGU_MONSTER_ORDER 대응) — adb shell setprop debug.gugu.stairs_order random */
-        val DEBUG_PROPS = mapOf(PlayGame.STAIRS to "debug.gugu.stairs_order", PlayGame.MONSTER to "debug.gugu.monster_order")
+        val DEBUG_PROPS = mapOf(
+            PlayGame.STAIRS to "debug.gugu.stairs_order",
+            PlayGame.MONSTER to "debug.gugu.monster_order",
+            PlayGame.BINGO to "debug.gugu.bingo_order",
+        )
 
         /**
          * prop 은 시스템 프로퍼티를 읽는 함수(DevProps.get — 릴리스는 늘 null).

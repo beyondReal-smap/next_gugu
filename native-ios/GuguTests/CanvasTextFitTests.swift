@@ -69,7 +69,7 @@ final class CanvasTextFitTests: XCTestCase {
     func testWardrobeCardTextsFitInEveryLanguage() throws {
         let size = WardrobeCard.fontSize
         let priciest = "\(Accessory.allCases.map(\.price).max()!)"
-        XCTAssertEqual(priciest, "200")
+        XCTAssertEqual(priciest, "400")
         for language in AppLanguage.allCases {
             for key in ["쓰는 중", "가짐"] {
                 let text = try CanvasText.localized(key, language)

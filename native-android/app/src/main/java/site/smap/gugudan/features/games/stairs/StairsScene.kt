@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.TextMeasurer
 import site.smap.gugudan.R
+import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.features.games.shared.GameArt
 import site.smap.gugudan.features.games.shared.GameImages
 import site.smap.gugudan.features.games.shared.GamePalette
@@ -44,7 +46,7 @@ object StairsScene {
     val IMAGES: List<Int> = listOf(
         R.drawable.game_platform_jelly, R.drawable.game_flag, R.drawable.game_chest_closed, R.drawable.game_chest_open,
         R.drawable.game_storm_cloud, R.drawable.game_sparkle, R.drawable.game_star,
-    ) + GameArt.GuguPose.entries.map { it.res } + StairsSky.IMAGES
+    ) + GameArt.GuguPose.entries.map { it.res } + Accessory.entries.map { GameArt.res(it) } + BodyAccessory.entries.map { GameArt.res(it) } + StairsSky.IMAGES
 
     /** 최고 기록 깃발 가운데(월드) — 엔진이 신기록 반짝이를 터뜨릴 자리 */
     fun flagCenter(camera: StairsCamera, best: Int, pop: Double = 1.0): Pair<Double, Double> {
@@ -139,7 +141,7 @@ private fun DrawScope.drawCharacter(stage: StairsStage, camera: StairsCamera, im
         rotate(stage.characterTilt.toFloat(), pivot = body)
         scale(squash.x.toFloat(), squash.y.toFloat(), pivot = Offset.Zero)
     }) {
-        drawGugu(images, stage.pose, stage.accessory, body, side)
+        drawGugu(images, stage.pose, stage.accessory, body, side, bodyItem = stage.bodyAccessory)
     }
 }
 

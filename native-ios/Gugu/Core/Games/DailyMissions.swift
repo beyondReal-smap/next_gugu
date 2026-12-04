@@ -160,6 +160,7 @@ struct DailyMissionLog: Codable, Equatable {
         switch game {
         case .stairs: stairsSteps += score
         case .monster: monstersDefeated += score
+        case .bingo: break
         }
         starsEarned += stars
         bestStreak = max(bestStreak, streak)

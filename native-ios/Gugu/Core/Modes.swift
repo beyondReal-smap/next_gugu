@@ -83,6 +83,12 @@ enum Modes {
             detail: String(localized: "곱해서 몬스터 숫자가 되는 카드 2장을 골라요.", comment: "모드 선택 시 하단 설명"),
             kind: .timed, total: 0, timeLimitMs: 60_000, lives: nil,
             supportsTable: true, scored: false, xpBonus: 0),
+        .bingo: ModeDef(
+            id: .bingo, name: String(localized: "구구 빙고", comment: "게임 이름"),
+            tagline: String(localized: "정답 숫자를 눌러 도장을 찍어요!"),
+            detail: String(localized: "정답 칸에 도장을 쾅! 가로·세로·대각선 빙고를 완성해요."),
+            kind: .timed, total: 0, timeLimitMs: 60_000, lives: nil,
+            supportsTable: true, scored: false, xpBonus: 0),
     ]
 
     /// 학습 탭에 노출하는 모드 (MODE_LIST). adventure 는 옛 3D 어드벤처 기록(2.9.0 제거, 저장 호환용), stairs·monster 는 게임 전용이라 제외.

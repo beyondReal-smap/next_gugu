@@ -3,6 +3,7 @@ package site.smap.gugudan
 import kotlinx.serialization.json.Json
 import org.junit.Test
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.core.games.MonsterDex
 import site.smap.gugudan.core.games.MonsterKind
 import site.smap.gugudan.core.games.PlayGame
@@ -117,7 +118,7 @@ class PlayRewardsStoreTests {
         val cases = listOf(
             """{"stars":3,"ownedMask":0,"equipped":0,"adventureMigrated":true}""",
             """{"stars":-1,"adventureMigrated":true}""",
-            """{"stars":1,"ownedMask":1024,"adventureMigrated":true}""",
+            """{"stars":1,"ownedMask":33554432,"adventureMigrated":true}""",
         )
         for (raw in cases) {
             val storage = MemoryRewardsStorage()
@@ -297,8 +298,34 @@ class PlayRewardsStoreTests {
         assertFalse(MonsterDex.isSeen(MonsterKind.PINK, store.dexSeenMask))
         assertEquals(MonsterKind.PINK, store.recordDefeat(MonsterKind.GREEN).unlocked)
 
-        val all = makeStore(MemoryRewardsStorage(), PlayRewardsDebug.from { if (it == "debug.gugu.play_dex") "70" else null })
+        val all = makeStore(MemoryRewardsStorage(), PlayRewardsDebug.from { if (it == "debug.gugu.play_dex") "700" else null })
         assertEquals(MonsterDex.KINDS, MonsterDex.seenCount(all.dexSeenMask))
         assertFailsWith<IllegalArgumentException> { PlayRewardsDebug.from { if (it == "debug.gugu.play_dex") "x" else null } }
+    }
+
+    /** 2슬롯 코디: 머리(모자)와 가방·날개를 독립적으로 사고 동시에 착용·해제할 수 있다 */
+    @Test fun twoSlotHeadAndBodyEquip() {
+        val storage = MemoryRewardsStorage()
+        val store = makeStore(storage)
+        store.recordRound(PlayGame.STAIRS, score = 1, stars = 300, bestStreak = 0)
+
+        store.buy(Accessory.EXPLORER_HAT)
+        store.buy(BodyAccessory.EXPLORER_PACK)
+        assertEquals(Accessory.EXPLORER_HAT, store.equipped)
+        assertEquals(BodyAccessory.EXPLORER_PACK, store.equippedBody)
+        assertEquals(300 - Accessory.EXPLORER_HAT.price - BodyAccessory.EXPLORER_PACK.price, store.stars)
+
+        store.equip(null)
+        assertNull(store.equipped)
+        assertEquals(BodyAccessory.EXPLORER_PACK, store.equippedBody)
+
+        store.equipBody(null)
+        assertNull(store.equippedBody)
+
+        store.equip(Accessory.EXPLORER_HAT)
+        store.equipBody(BodyAccessory.EXPLORER_PACK)
+        val reopened = makeStore(storage)
+        assertEquals(Accessory.EXPLORER_HAT, reopened.equipped)
+        assertEquals(BodyAccessory.EXPLORER_PACK, reopened.equippedBody)
     }
 }

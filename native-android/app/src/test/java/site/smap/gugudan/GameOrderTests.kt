@@ -141,7 +141,7 @@ class GameOrderTests {
         store.setOrder(ProblemOrder.RANDOM, PlayGame.STAIRS)
         assertEquals(ProblemOrder.RANDOM, store.order(PlayGame.STAIRS))
         assertEquals(ProblemOrder.SEQUENTIAL, store.order(PlayGame.MONSTER), "다른 게임은 그대로")
-        assertEquals("""{"stairs":"random","monster":"sequential"}""", storage.values[key], "iOS 와 같은 JSON 모양")
+        assertEquals("""{"stairs":"random","monster":"sequential","bingo":"sequential"}""", storage.values[key], "iOS 와 같은 JSON 모양")
 
         val reopened = GameOrderStore(storage, key)
         assertEquals(ProblemOrder.RANDOM, reopened.order(PlayGame.STAIRS))

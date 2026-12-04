@@ -151,7 +151,7 @@ private struct StairsPlayfield: View {
             problemBoard(u)
                 .offset(y: hudExtra)
             AltimeterView(state: engine.altimeter, cloudTop: engine.session.cloud.top, best: engine.bestAtStart,
-                          accessory: engine.accessory, viewport: viewport)
+                          accessory: engine.accessory, bodyAccessory: engine.bodyAccessory, viewport: viewport)
             BannerView(state: engine.banner, unit: u)
                 .position(viewport.safeCenter(x: 0, y: 300))
             // 배지 줄(계단·먹구름·보물·별) — 보상(별 배지·불꽃·코인)은 판·글자 위에

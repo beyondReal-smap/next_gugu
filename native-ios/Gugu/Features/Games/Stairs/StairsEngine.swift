@@ -142,6 +142,7 @@ final class StairsEngine {
     /// 남은 체험 문제 수(지금 문제 포함, 체험이 아니면 nil)
     var trialLeft: Int? { trial.map { max(0, $0 - session.climbed) } }
     var accessory: Accessory? { stage.accessory }
+    var bodyAccessory: BodyAccessory? { stage.bodyAccessory }
 
     /// 문제 판 윗줄 — 순서대로 "7단 · 3번째 계단", 무작위는 단이 문제마다 바뀌어 "3번째 계단"(보물까지 몇 번째 칸인지)만
     var tableLabel: String {
@@ -383,7 +384,7 @@ final class StairsEngine {
         round += 1
         pendingTaps.removeAll()
         bestAtStart = rewards.best(.stairs)
-        stage.reset(startLabel: String(localized: "출발"), accessory: rewards.equipped, best: bestAtStart)
+        stage.reset(startLabel: String(localized: "출발"), accessory: rewards.equipped, bodyAccessory: rewards.equippedBody, best: bestAtStart)
         sparkles.reset()
         reward.reset()
         stairsBadge.reset(0)

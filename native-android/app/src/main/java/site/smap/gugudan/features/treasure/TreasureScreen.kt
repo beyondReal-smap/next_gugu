@@ -72,6 +72,9 @@ import site.smap.gugudan.core.Level
 import site.smap.gugudan.core.LevelInfo
 import site.smap.gugudan.core.Modes
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
+import site.smap.gugudan.core.games.WardrobeItem
+import site.smap.gugudan.core.games.MonsterChapter
 import site.smap.gugudan.core.games.MonsterDex
 import site.smap.gugudan.core.games.MonsterKind
 import site.smap.gugudan.core.games.PlayGame
@@ -141,7 +144,7 @@ fun TreasureScreen() {
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             TreasureHeader()
-            MeCard(info = game.levelInfo, wearing = rewards.equipped)
+            MeCard(info = game.levelInfo, wearing = rewards.equipped, bodyItem = rewards.equippedBody)
             WardrobeCard(rewards = rewards, onOpenWardrobe = router::openWardrobe)
             DexCard(rewards = rewards)
             BadgeCard(
@@ -184,7 +187,7 @@ private fun TreasureHeader() {
 // MARK: 나 판
 
 @Composable
-private fun MeCard(info: LevelInfo, wearing: Accessory?) {
+private fun MeCard(info: LevelInfo, wearing: Accessory?, bodyItem: BodyAccessory? = null) {
     val largeFont = LocalDensity.current.fontScale >= 1.4f
     val levelTitle = stringResource(Level.titleRes(info.level))
     val toNext = info.xpForNextLevel - info.currentLevelXp
@@ -203,7 +206,7 @@ private fun MeCard(info: LevelInfo, wearing: Accessory?) {
                 Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                MeGugu(wearing)
+                MeGugu(wearing, bodyItem)
                 MeInfo(info = info, levelTitle = levelTitle, modifier = Modifier.fillMaxWidth())
             }
         } else {
@@ -212,7 +215,7 @@ private fun MeCard(info: LevelInfo, wearing: Accessory?) {
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                MeGugu(wearing)
+                MeGugu(wearing, bodyItem)
                 MeInfo(info = info, levelTitle = levelTitle, modifier = Modifier.weight(1f))
             }
         }
@@ -220,13 +223,14 @@ private fun MeCard(info: LevelInfo, wearing: Accessory?) {
 }
 
 @Composable
-private fun MeGugu(wearing: Accessory?) {
+private fun MeGugu(wearing: Accessory?, bodyItem: BodyAccessory? = null) {
     DressedGugu(
         pose = GameArt.GuguPose.HAPPY,
         wearing = wearing,
         size = 112.dp,
         // 모자가 판 테두리에 닿지 않게 위 여백을 둔다
         modifier = Modifier.padding(top = 14.dp),
+        bodyItem = bodyItem,
     )
 }
 
@@ -288,8 +292,8 @@ private fun XpBar(progress: Double) {
 @Composable
 private fun WardrobeCard(rewards: PlayRewardsStore, onOpenWardrobe: () -> Unit) {
     val world = LocalWorld.current
-    val owned = Accessory.entries.count { rewards.owns(it) }
-    val cardLabel = stringResource(R.string.closet_of_accessories_owned, Accessory.entries.size, owned)
+    val owned = Accessory.entries.count { rewards.owns(it) } + BodyAccessory.entries.count { rewards.owns(it) }
+    val cardLabel = stringResource(R.string.closet_of_accessories_owned, Wardrobe.TOTAL_COUNT, owned)
 
     PressableCard(
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
@@ -316,20 +320,26 @@ private fun WardrobeCard(rewards: PlayRewardsStore, onOpenWardrobe: () -> Unit) 
                 },
                 trailing = {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.game_icon_coin),
-                            contentDescription = null,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(26.dp),
-                        )
-                        Text(
-                            formatCount(rewards.stars),
-                            style = suite(FontWeight.Black, 18).copy(fontFeatureSettings = "tnum"),
-                            color = world.text,
-                        )
+                        CountText(owned, Wardrobe.TOTAL_COUNT)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Image(
+                                painter = painterResource(R.drawable.game_icon_coin),
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(26.dp),
+                            )
+                            Text(
+                                formatCount(rewards.stars),
+                                style = suite(FontWeight.Black, 18).copy(fontFeatureSettings = "tnum"),
+                                color = world.text,
+                            )
+                        }
                     }
                 },
             )
@@ -342,6 +352,14 @@ private fun WardrobeCard(rewards: PlayRewardsStore, onOpenWardrobe: () -> Unit) 
 @Composable
 private fun ResponsiveWardrobeSlots(rewards: PlayRewardsStore) {
     val world = LocalWorld.current
+    val previewItems = Wardrobe.showcaseAll(
+        rewards.rewards.ownedMask,
+        rewards.equipped,
+        rewards.rewards.ownedBodyMask,
+        rewards.equippedBody,
+        rewards.stars,
+        limit = 6,
+    )
     SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
         val maxW = constraints.maxWidth
         val gap = 8.dp.roundToPx()
@@ -351,7 +369,7 @@ private fun ResponsiveWardrobeSlots(rewards: PlayRewardsStore) {
 
         // 가격 줄(코인 + 숫자)의 실제 폭을 재어 큰 글꼴에서 숫자가 줄 바꿈되지 않게 칸 수를 정한다
         val priceWidths = subcompose("slotPrices") {
-            Accessory.entries.forEach { item ->
+            previewItems.forEach { item ->
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -378,7 +396,7 @@ private fun ResponsiveWardrobeSlots(rewards: PlayRewardsStore) {
             else -> 2
         }
 
-        val rows = chunkRows(Accessory.entries, perRow)
+        val rows = chunkRows(previewItems, perRow)
         val content = subcompose("slotGrid") {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 rows.forEach { row ->
@@ -408,12 +426,15 @@ private fun ResponsiveWardrobeSlots(rewards: PlayRewardsStore) {
 
 @Composable
 private fun WardrobeSlotCell(
-    item: Accessory,
+    item: WardrobeItem,
     rewards: PlayRewardsStore,
     modifier: Modifier = Modifier,
 ) {
     val world = LocalWorld.current
-    val look = Wardrobe.slot(item, rewards.rewards.ownedMask, rewards.equipped, rewards.stars)
+    val look = when (item) {
+        is WardrobeItem.Head -> Wardrobe.slot(item.item, rewards.rewards.ownedMask, rewards.equipped, rewards.stars)
+        is WardrobeItem.Body -> Wardrobe.slot(item.item, rewards.rewards.ownedBodyMask, rewards.equippedBody, rewards.stars)
+    }
     val fill = when (look) {
         WardrobeSlot.WEARING -> world.ok.copy(alpha = 0.55f)
         WardrobeSlot.OWNED -> world.paper2
@@ -488,15 +509,15 @@ private fun WardrobeSlotCell(
 
 @Composable
 private fun DexCard(rewards: PlayRewardsStore) {
+    val world = LocalWorld.current
     val seen = MonsterDex.seenCount(rewards.dexSeenMask)
-    val a11yLabel = stringResource(R.string.monster_book_met_of_kinds, MonsterDex.KINDS, seen)
+    var chapter by remember { mutableStateOf(MonsterChapter.FOREST) }
 
     Column(
         Modifier
             .fillMaxWidth()
             .worldCard()
-            .padding(16.dp)
-            .clearAndSetSemantics { contentDescription = a11yLabel },
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         CardHeader(
@@ -511,13 +532,55 @@ private fun DexCard(rewards: PlayRewardsStore) {
             },
             trailing = { CountText(seen, MonsterDex.KINDS) },
         )
-        ResponsiveDexGrid(rewards)
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            MonsterChapter.entries.forEach { ch ->
+                val selected = chapter == ch
+                val chSeen = ch.kinds.count { MonsterDex.isSeen(it, rewards.dexSeenMask) }
+                val label = stringResource(
+                    when (ch) {
+                        MonsterChapter.FOREST -> R.string.dex_chapter_forest
+                        MonsterChapter.OCEAN_SKY -> R.string.dex_chapter_ocean_sky
+                        MonsterChapter.LEGEND -> R.string.dex_chapter_legend
+                    },
+                )
+                PressableCard(
+                    modifier = Modifier.weight(1f),
+                    onClick = { chapter = ch },
+                ) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(CircleShape)
+                            .background(if (selected) world.sun else world.paper2)
+                            .border(2.dp, if (selected) world.line else world.track, CircleShape)
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            label,
+                            style = suite(FontWeight.Black, 13),
+                            color = if (selected) world.ink else world.text2,
+                        )
+                        Text(
+                            "$chSeen/${ch.kinds.size}",
+                            style = suite(FontWeight.Bold, 11).copy(fontFeatureSettings = "tnum"),
+                            color = (if (selected) world.ink else world.text2).copy(alpha = 0.8f),
+                        )
+                    }
+                }
+            }
+        }
+        ResponsiveDexGrid(rewards, chapter.kinds)
     }
 }
 
 /** 4열 2줄 → 안 들어가면 2열 4줄. 같은 줄 칸 높이를 통일한다 */
 @Composable
-private fun ResponsiveDexGrid(rewards: PlayRewardsStore) {
+private fun ResponsiveDexGrid(rewards: PlayRewardsStore, kinds: List<MonsterKind>) {
     val world = LocalWorld.current
     SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
         val maxW = constraints.maxWidth
@@ -528,7 +591,7 @@ private fun ResponsiveDexGrid(rewards: PlayRewardsStore) {
 
         val total = rewards.dexTotal
         val labelWidths = subcompose("dexLabels") {
-            MonsterKind.entries.forEach { kind ->
+            kinds.forEach { kind ->
                 if (!MonsterDex.isUnlocked(kind, total)) {
                     Text(
                         "$total/${MonsterDex.unlockAt(kind)}",
@@ -541,7 +604,7 @@ private fun ResponsiveDexGrid(rewards: PlayRewardsStore) {
 
         val minCellW = maxOf(minBaseW, (labelWidths.maxOrNull() ?: 0) + padH)
         val perRow = if (minCellW * 4 + gap * 3 <= maxW) 4 else 2
-        val rows = chunkRows(MonsterKind.entries, perRow)
+        val rows = chunkRows(kinds, perRow)
 
         val content = subcompose("dexGrid") {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -738,6 +801,7 @@ private fun RecordsCard(rewards: PlayRewardsStore, bestScores: Map<GameMode, Int
     val world = LocalWorld.current
     val stairsBest = rewards.best(PlayGame.STAIRS)
     val monsterBest = rewards.best(PlayGame.MONSTER)
+    val bingoBest = rewards.best(PlayGame.BINGO)
     val challengeBest = bestScores[GameMode.CHALLENGE] ?: 0
     val survivalBest = bestScores[GameMode.SURVIVAL] ?: 0
 
@@ -751,6 +815,11 @@ private fun RecordsCard(rewards: PlayRewardsStore, bestScores: Map<GameMode, Int
             id = "monster",
             name = stringResource(Minigames.nameRes(Minigame.MONSTER)),
             value = if (monsterBest > 0) pluralStringResource(R.plurals.monsters, monsterBest, monsterBest) else "—",
+        ),
+        BestRecordItem(
+            id = "bingo",
+            name = stringResource(Minigames.nameRes(Minigame.BINGO)),
+            value = if (bingoBest > 0) pluralStringResource(R.plurals.bingo_lines, bingoBest, bingoBest) else "—",
         ),
         BestRecordItem(
             id = "challenge",

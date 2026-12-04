@@ -115,8 +115,14 @@ struct StairsScene: View {
         c.rotate(by: .degrees(stage.characterTilt))
         c.translateBy(x: 0, y: -bodyCenterY)
         c.scaleBy(x: CGFloat(scale.x), y: CGFloat(scale.y))
+        if let body = stage.bodyAccessory, body.layer == .behind {
+            drawBody(body, in: &c, bodyCenterY: bodyCenterY, size: size)
+        }
         c.draw(c.resolve(GameArt.image(stage.pose.file)),
                in: CGRect(x: -size / 2, y: bodyCenterY - size / 2, width: size, height: size))
+        if let body = stage.bodyAccessory, body.layer == .front {
+            drawBody(body, in: &c, bodyCenterY: bodyCenterY, size: size)
+        }
         guard let accessory = stage.accessory else { return }
         let place = GameArt.accessoryPlacement(accessory, pose: stage.pose)
         let w = place.size.width * size
@@ -124,6 +130,15 @@ struct StairsScene: View {
         let cx = place.center.x * size
         let cy = bodyCenterY - place.center.y * size
         c.draw(c.resolve(GameArt.image(GameArt.file(accessory))), in: CGRect(x: cx - w / 2, y: cy - h / 2, width: w, height: h))
+    }
+
+    private func drawBody(_ item: BodyAccessory, in c: inout GraphicsContext, bodyCenterY: CGFloat, size: CGFloat) {
+        let place = GameArt.bodyPlacement(item, pose: stage.pose)
+        let w = place.size.width * size
+        let h = place.size.height * size
+        let cx = place.center.x * size
+        let cy = bodyCenterY - place.center.y * size
+        c.draw(c.resolve(GameArt.image(GameArt.file(item))), in: CGRect(x: cx - w / 2, y: cy - h / 2, width: w, height: h))
     }
 
     // MARK: - 최고 기록 깃발

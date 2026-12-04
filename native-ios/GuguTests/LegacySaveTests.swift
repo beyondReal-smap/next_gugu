@@ -58,7 +58,7 @@ final class LegacySaveTests: XCTestCase {
     /// 2.9.0 에서 GameMode 에 stairs·monster 를 더해도 원래 값(adventure 포함)의 저장 이름은 그대로다
     func testGameModeRawValuesAreStable() {
         XCTAssertEqual(GameMode.allCases.map(\.rawValue),
-                       ["practice", "timeAttack", "challenge", "survival", "missing", "truefalse", "adventure", "stairs", "monster"])
+                       ["practice", "timeAttack", "challenge", "survival", "missing", "truefalse", "adventure", "stairs", "monster", "bingo"])
     }
 
     /// 단별 합계(tables)가 생기기 전 저장본의 날짜 기록 — 읽히고(nil), 그날 다음 판부터는 새 답만 단별로 쌓인다.

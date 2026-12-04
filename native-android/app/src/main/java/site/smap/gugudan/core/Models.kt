@@ -33,13 +33,14 @@ enum class GameMode {
     @SerialName("truefalse") TRUEFALSE,
     @SerialName("adventure") ADVENTURE,
     @SerialName("stairs") STAIRS,
-    @SerialName("monster") MONSTER;
+    @SerialName("monster") MONSTER,
+    @SerialName("bingo") BINGO;
 
     /**
-     * 게임(구구 계단·구구 몬스터) 판 — 학습 기록(XP·오늘 목표·틀린 문제)에는 들어가지만 단 마스터리 별은 주지 않는다.
+     * 게임(구구 계단·구구 몬스터·구구 빙고) 판 — 학습 기록(XP·오늘 목표·틀린 문제)에는 들어가지만 단 마스터리 별은 주지 않는다.
      * 마스터리 별은 문제 수 하한 없이 정확도·속도로 매겨져서, 몇 마리짜리 체험 판만으로도 별 3개가 나오기 때문 (iOS GameMode.isGame)
      */
-    val isGame: Boolean get() = this == STAIRS || this == MONSTER
+    val isGame: Boolean get() = this == STAIRS || this == MONSTER || this == BINGO
 }
 
 /** 화면 테마 — SYSTEM 은 기기 설정(낮/밤)을 따른다. 고른 적 없으면 낮(LIGHT) */

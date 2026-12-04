@@ -46,7 +46,7 @@ object LearningRecord {
         GameMode.SURVIVAL -> LearningMode.SURVIVAL
         GameMode.MISSING -> LearningMode.MISSING
         GameMode.TRUEFALSE -> LearningMode.TRUEFALSE
-        GameMode.ADVENTURE, GameMode.STAIRS, GameMode.MONSTER -> LearningMode.PRACTICE
+        GameMode.ADVENTURE, GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO -> LearningMode.PRACTICE
     }
 
     /** 이 세션에 보낼 tableNo — 모든 문항이 같은 단일 때만 값을 갖는다.

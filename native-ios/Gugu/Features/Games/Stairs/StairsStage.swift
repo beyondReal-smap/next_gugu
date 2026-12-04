@@ -157,6 +157,7 @@ struct StairsStage {
     private(set) var standingLane = 1
     private(set) var cameraY = 0.0
     private(set) var accessory: Accessory?
+    private(set) var bodyAccessory: BodyAccessory?
     /// 먹구름 삼킴(0~1)
     private(set) var swallow = 0.0
     private(set) var flag = Flag()
@@ -194,7 +195,7 @@ struct StairsStage {
     // MARK: - 사건
 
     /// 새 판: 출발 발판 하나(가운데, "출발") 위에 선 구구, 카메라 제자리
-    mutating func reset(startLabel: String, accessory: Accessory?, best: Int) {
+    mutating func reset(startLabel: String, accessory: Accessory?, bodyAccessory: BodyAccessory? = nil, best: Int) {
         rows = [:]
         chests = []
         setPose(.idle, hold: 0)
@@ -215,6 +216,7 @@ struct StairsStage {
         for i in dust.indices { dust[i].alive = false }
         cameraY = Self.cameraTarget(standing: 0)
         self.accessory = accessory
+        self.bodyAccessory = bodyAccessory
         swallow = 0
         flag = Flag(best: best)
     }

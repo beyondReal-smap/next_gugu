@@ -8,6 +8,7 @@ extension Minigame {
         switch self {
         case .stairs: return String(localized: "구구 계단")
         case .monster: return String(localized: "구구 몬스터")
+        case .bingo: return String(localized: "구구 빙고")
         }
     }
 
@@ -15,14 +16,16 @@ extension Minigame {
         switch self {
         case .stairs: return String(localized: "정답 발판으로 점프! 먹구름보다 높이 올라가요.")
         case .monster: return String(localized: "곱해서 몬스터 숫자가 되는 카드 2장을 골라요!")
+        case .bingo: return String(localized: "정답 칸에 도장을 쾅! 가로·세로·대각선 빙고를 완성해요.")
         }
     }
 
-    /// 카드 썸네일 — 게임 그림(Assets.xcassets/Games). 계단은 점프하는 구구, 몬스터는 처음 만나는 초록 몬스터
+    /// 카드 썸네일 — 게임 그림(Assets.xcassets/Games). 계단은 점프하는 구구, 몬스터는 초록 몬스터, 빙고는 빙고 아이콘
     var thumbnail: String {
         switch self {
         case .stairs: return GameArt.GuguPose.jump.file
         case .monster: return GameArt.monsterFile(.green)
+        case .bingo: return "icon_bingo"
         }
     }
 }

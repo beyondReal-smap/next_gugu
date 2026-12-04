@@ -4,10 +4,28 @@
     <string name="app_name">Gugu Phiêu lưu</string>
     <string name="app_language_code">vi</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">Rung nhẹ khi chạm nút hoặc trả lời đúng.</string>
+    <string name="accessory_astronaut_helmet">Mũ phi hành gia</string>
+    <string name="accessory_beanie">Mũ len quả bông</string>
+    <string name="accessory_beret">Mũ nồi họa sĩ</string>
+    <string name="accessory_bunny_ears">Bờm tai thỏ</string>
+    <string name="accessory_cap">Mũ lưỡi trai</string>
+    <string name="accessory_cat_ears">Bờm tai mèo</string>
+    <string name="accessory_chef_hat">Mũ đầu bếp</string>
+    <string name="accessory_dino_hood">Mũ khủng long</string>
+    <string name="accessory_explorer_hat">Mũ thám hiểm</string>
     <string name="accessory_flower_crown">Vòng hoa</string>
+    <string name="accessory_graduation_cap">Mũ tốt nghiệp</string>
+    <string name="accessory_halo">Vòng thiên thần</string>
+    <string name="accessory_knight_helmet">Mũ hiệp sĩ</string>
     <string name="accessory_party_hat">Mũ tiệc</string>
     <string name="accessory_pirate_hat">Mũ hải tặc</string>
+    <string name="accessory_rainbow_crown">Vương miện cầu vồng</string>
     <string name="accessory_ribbon">Nơ đỏ</string>
+    <string name="accessory_sailor_hat">Mũ thủy thủ</string>
+    <string name="accessory_sprout">Mầm lá</string>
+    <string name="accessory_star_tiara">Vương miện sao</string>
+    <string name="accessory_unicorn_horn">Vòng kỳ lân</string>
+    <string name="accessory_witch_hat">Mũ phù thủy</string>
     <string name="accessory_wizard_hat">Mũ phù thủy</string>
     <string name="account_linked">Đã liên kết tài khoản</string>
     <string name="account_pass">Tài khoản và vé</string>
@@ -42,6 +60,9 @@
     <string name="beat_the_clock">Ghi nhiều điểm nhất trong thời gian giới hạn</string>
     <string name="best">Cao nhất %d</string>
     <string name="best_combo">Chuỗi cao nhất</string>
+    <plurals name="best_lines">
+        <item quantity="other">Kỷ lục %d hàng</item>
+    </plurals>
     <plurals name="best_monsters">
         <item quantity="other">Kỷ lục %d quái vật</item>
     </plurals>
@@ -55,6 +76,34 @@
     <plurals name="best_steps">
         <item quantity="other">Kỷ lục %d bậc</item>
     </plurals>
+    <string name="bingo_board_cleared">Hoàn thành cả bảng! Bảng mới nào!</string>
+    <string name="bingo_card_desc">Đóng dấu đáp án đúng! Hoàn thành các hàng bingo thật nhanh.</string>
+    <string name="bingo_cell_a11y">Ô bingo %d</string>
+    <string name="bingo_cell_stamped_a11y">%d, đã đóng dấu</string>
+    <string name="bingo_completed_label">Hàng bingo</string>
+    <string name="bingo_correct_label">Câu đúng</string>
+    <string name="bingo_double_line">Bingo đôi! +%d xu</string>
+    <string name="bingo_hint">Chạm vào số đúng để đóng dấu!</string>
+    <plurals name="bingo_lines">
+        <item quantity="other">%d hàng</item>
+    </plurals>
+    <string name="bingo_single_line">Bingo! +%d xu</string>
+    <string name="bingo_summary">Đóng dấu vào ô đáp án đúng để hoàn thành hàng ngang, dọc hoặc chéo!</string>
+    <string name="bingo_title">Gugu Bingo</string>
+    <string name="bingo_title_table">Gugu Bingo · Bảng %d</string>
+    <plurals name="bingo_trial_lines">
+        <item quantity="other">"Bé đã hoàn thành %d hàng bingo! "</item>
+    </plurals>
+    <string name="body_angel_wings">Cánh thiên thần</string>
+    <string name="body_bear_bag">Túi gấu bông</string>
+    <string name="body_butterfly_wings">Cánh bướm</string>
+    <string name="body_cloud_bag">Túi mây cầu vồng</string>
+    <string name="body_dragon_wings">Cánh rồng con</string>
+    <string name="body_explorer_pack">Ba lô thám hiểm</string>
+    <string name="body_school_bag">Cặp sách đi học</string>
+    <string name="body_star_bag">Túi đeo sao</string>
+    <string name="body_star_cape">Áo choàng ánh sao</string>
+    <string name="body_strawberry_bag">Túi đeo dâu tây</string>
     <plurals name="buy_for_coins">
         <item quantity="other">Mua với %d xu</item>
     </plurals>
@@ -126,6 +175,9 @@
     <string name="delete">Xóa</string>
     <string name="delete_account">Xóa tài khoản</string>
     <string name="deleting">Đang xóa…</string>
+    <string name="dex_chapter_forest">Rừng xanh</string>
+    <string name="dex_chapter_legend">Huyền thoại</string>
+    <string name="dex_chapter_ocean_sky">Biển &amp; Trời</string>
     <string name="dismiss">Đóng hướng dẫn</string>
     <string name="display_sound_notifications">Màn hình, âm thanh và thông báo</string>
     <string name="double_the_2s">Gấp đôi bảng nhân 2</string>
@@ -282,7 +334,6 @@
     <string name="mode_explorer">Nhà khám phá chế độ</string>
     <string name="mode_practice_name">Từng bước một</string>
     <string name="monster_book_2">Sổ quái vật</string>
-    <string name="monster_book_met_of_kinds">Sổ quái vật, đã gặp %2$d trên %1$d loài</string>
     <string name="monster_card_desc">Chọn 2 thẻ có tích bằng số của quái vật!</string>
     <string name="monster_dex_registered">Đã vào sổ quái vật!</string>
     <string name="monster_hint">Chọn 2 thẻ nhân ra số này!</string>
@@ -440,6 +491,8 @@
     <string name="sending">Đang gửi…</string>
     <string name="settings_account">Cài đặt và tài khoản</string>
     <string name="settings_group_learning">Học tập</string>
+    <string name="share_usage_statistics">Gửi thống kê sử dụng</string>
+    <string name="share_usage_statistics_detail">Để cải thiện ứng dụng, chúng tôi thu thập màn hình và trò chơi nào được dùng, không kèm tên. Tắt đi sẽ ngừng gửi và xóa dữ liệu đã lưu trên thiết bị này.</string>
     <string name="show_this_screen_to_a_grown_up">Hãy cho phụ huynh xem màn hình này.</string>
     <string name="shows_all_badges">Nhấn để xem tất cả huy hiệu</string>
     <string name="shows_the_lifetime_pass">Có thể xem Vé trọn đời.</string>
@@ -565,6 +618,12 @@
     <string name="want_to_try_again">Thử lại %s nhé?</string>
     <string name="wardrobe_back">Menu</string>
     <string name="wardrobe_card_open">Mở tủ đồ</string>
+    <string name="wardrobe_cat_adventure">Phiêu lưu</string>
+    <string name="wardrobe_cat_all">Tất cả</string>
+    <string name="wardrobe_cat_bag">Túi xách</string>
+    <string name="wardrobe_cat_cape_wing">Áo choàng &amp; Cánh</string>
+    <string name="wardrobe_cat_cute">Dễ thương</string>
+    <string name="wardrobe_cat_special">Đặc biệt</string>
     <string name="wardrobe_owned">Đã có</string>
     <string name="wardrobe_pick_item">Chọn một món phụ kiện nhé</string>
     <string name="wardrobe_preview_bare">Gugu — không đeo gì</string>
@@ -602,7 +661,4 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nĐã ghi nhận sự đồng ý nhận thông báo sự kiện và ưu đãi.</string>
     <string name="your_purchase_is_pending_approval_needed">Giao dịch đang chờ phê duyệt.</string>
     <string name="your_sign_in_has_expired_practice">Phiên đăng nhập đã hết hạn. Lịch sử học tập sẽ được lưu trên thiết bị và tải lên khi bạn đăng nhập lại.</string>
-    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
-    <string name="share_usage_statistics">Gửi thống kê sử dụng</string>
-    <string name="share_usage_statistics_detail">Để cải thiện ứng dụng, chúng tôi thu thập màn hình và trò chơi nào được dùng, không kèm tên. Tắt đi sẽ ngừng gửi và xóa dữ liệu đã lưu trên thiết bị này.</string>
 </resources>

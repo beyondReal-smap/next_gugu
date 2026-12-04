@@ -29,6 +29,7 @@ import site.smap.gugudan.features.onboarding.OnboardingScreen
 import site.smap.gugudan.features.paywall.PaywallScreen
 import site.smap.gugudan.features.shell.WorldTabBar
 import site.smap.gugudan.features.treasure.TreasureScreen
+import site.smap.gugudan.features.games.bingo.BingoScreen
 import site.smap.gugudan.features.games.monster.MonsterScreen
 import site.smap.gugudan.features.games.shared.blockTouches
 import site.smap.gugudan.features.games.stairs.StairsScreen
@@ -280,8 +281,9 @@ class MainActivity : ComponentActivity() {
 
 private const val DEBUG_GAME_STAIRS = "stairs"
 private const val DEBUG_GAME_MONSTER = "monster"
+private const val DEBUG_GAME_BINGO = "bingo"
 private const val DEBUG_GAME_WARDROBE = "wardrobe"
-private val DEBUG_GAMES = listOf(DEBUG_GAME_STAIRS, DEBUG_GAME_MONSTER, DEBUG_GAME_WARDROBE)
+private val DEBUG_GAMES = listOf(DEBUG_GAME_STAIRS, DEBUG_GAME_MONSTER, DEBUG_GAME_BINGO, DEBUG_GAME_WARDROBE)
 
 /**
  * 지금 맨 위에 보이는 화면 — 전체화면(세션·게임·옷장)이 시트·탭보다 앞선다.
@@ -294,6 +296,7 @@ private fun analyticsScreen(onboarded: Boolean, inSession: Boolean, router: Rout
         return when (it.game) {
             Minigame.STAIRS -> AnalyticsScreen.GAME_STAIRS
             Minigame.MONSTER -> AnalyticsScreen.GAME_MONSTER
+            Minigame.BINGO -> AnalyticsScreen.GAME_BINGO
         }
     }
     if (router.wardrobeOpen) return AnalyticsScreen.WARDROBE
@@ -386,6 +389,7 @@ fun RootScreen(debugGame: String? = null) {
                                 when (open.game) {
                                     Minigame.STAIRS -> StairsScreen(start = open.start, onExit = router::closeMinigame)
                                     Minigame.MONSTER -> MonsterScreen(start = open.start, onExit = router::closeMinigame)
+                                    Minigame.BINGO -> BingoScreen(start = open.start, onExit = router::closeMinigame)
                                 }
                             }
                         }
@@ -413,6 +417,7 @@ fun RootScreen(debugGame: String? = null) {
                 when (openGame) {
                     DEBUG_GAME_STAIRS -> StairsScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
                     DEBUG_GAME_MONSTER -> MonsterScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
+                    DEBUG_GAME_BINGO -> BingoScreen(start = MinigameStart.Default, onExit = { debugOpen = null })
                     DEBUG_GAME_WARDROBE -> WardrobeScreen(onClose = { debugOpen = null })
                     else -> error("모르는 debug.gugu.game: $openGame")
                 }

@@ -334,6 +334,7 @@ struct GameTile: View {
         switch game {
         case .stairs: return Color(hex: "#D6EEFF")
         case .monster: return Color(hex: "#D4F5E1")
+        case .bingo: return Color(hex: "#FFE1F0")
         }
     }
 

@@ -55,12 +55,14 @@ final class PlayRewardsStore {
 
     var stars: Int { rewards.stars }
     var equipped: Accessory? { rewards.equippedAccessory }
+    var equippedBody: BodyAccessory? { rewards.equippedBodyAccessory }
     var dexTotal: Int { rewards.dexTotal }
     var dexSeenMask: Int { rewards.dexSeenMask }
 
     func best(_ game: PlayGame) -> Int { rewards.best(game) }
 
     func owns(_ item: Accessory) -> Bool { Wardrobe.owns(item, ownedMask: rewards.ownedMask) }
+    func owns(_ item: BodyAccessory) -> Bool { Wardrobe.owns(item, ownedBodyMask: rewards.ownedBodyMask) }
 
     // MARK: - 결과 화면
 
@@ -77,6 +79,7 @@ final class PlayRewardsStore {
             switch game {
             case .stairs: rewards.stairsBest = score
             case .monster: rewards.monsterBest = score
+            case .bingo: rewards.bingoBest = score
             }
         }
         rewards.stars += earned  // 넘치면 트랩 — 음수로 돌지 않게
@@ -144,6 +147,20 @@ final class PlayRewardsStore {
         persist()
     }
 
+    func buy(_ item: BodyAccessory) throws {
+        let next = try Wardrobe.buy(item, balance: rewards.stars, ownedBodyMask: rewards.ownedBodyMask)
+        rewards.stars = next.balance
+        rewards.ownedBodyMask = next.ownedBodyMask
+        rewards.equippedBody = item.rawValue
+        persist()
+    }
+
+    func equipBody(_ item: BodyAccessory?) {
+        if let item { precondition(owns(item), "갖지 않은 가방·소품은 쓸 수 없음: \(item)") }
+        rewards.equippedBody = item?.rawValue
+        persist()
+    }
+
     // MARK: - 저장
 
     private func persist() {
@@ -184,6 +201,13 @@ final class PlayRewardsStore {
             }
             r.ownedMask |= item.bit
             r.equipped = item.rawValue
+        }
+        if let raw = env["GUGU_PLAY_EQUIP_BODY"] {
+            guard let item = BodyAccessory.allCases.first(where: { String(describing: $0) == raw }) else {
+                preconditionFailure("GUGU_PLAY_EQUIP_BODY 는 \(BodyAccessory.allCases.map { String(describing: $0) }) 중 하나: \(raw)")
+            }
+            r.ownedBodyMask |= item.bit
+            r.equippedBody = item.rawValue
         }
         if let raw = env["GUGU_PLAY_STAIRS_BEST"] {
             guard let n = Int(raw), n >= 0 else { preconditionFailure("GUGU_PLAY_STAIRS_BEST 는 0 이상 정수: \(raw)") }

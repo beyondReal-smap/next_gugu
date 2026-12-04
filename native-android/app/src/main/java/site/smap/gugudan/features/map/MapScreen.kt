@@ -78,6 +78,7 @@ import site.smap.gugudan.core.Problems
 import site.smap.gugudan.core.Strings
 import site.smap.gugudan.core.TodayIsland
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.designsystem.CircleFit
 import site.smap.gugudan.designsystem.HorizontalFitChoice
 import site.smap.gugudan.designsystem.HorizontalViewThatFits
@@ -222,6 +223,7 @@ fun MapScreen() {
                     state = mapState,
                     layout = layout,
                     wearing = rewards.equipped,
+                    bodyItem = rewards.equippedBody,
                     onLayoutResolved = { next ->
                         if (resolvedLayout != next) resolvedLayout = next
                     },
@@ -268,6 +270,7 @@ private fun AdventureMapCanvas(
     state: AdventureMapState,
     layout: AdventureMapLayout,
     wearing: Accessory?,
+    bodyItem: BodyAccessory? = null,
     onLayoutResolved: (AdventureMapLayout) -> Unit,
     onPick: (IslandPick) -> Unit,
     onCloudChase: () -> Unit,
@@ -456,6 +459,7 @@ private fun AdventureMapCanvas(
             subcompose("today_gugu") {
                 MapTodayGugu(
                     wearing = wearing,
+                    bodyItem = bodyItem,
                     size = (66f * s).dp,
                     bobAmplitudeDp = 5f * s,
                     animate = !reduceMotion,
@@ -670,6 +674,7 @@ private fun MapPathsCanvas(
 @Composable
 private fun MapTodayGugu(
     wearing: Accessory?,
+    bodyItem: BodyAccessory? = null,
     size: Dp,
     bobAmplitudeDp: Float,
     animate: Boolean,
@@ -696,6 +701,7 @@ private fun MapTodayGugu(
         modifier = Modifier
             .graphicsLayer { translationY = bobDp.dp.toPx() }
             .clearAndSetSemantics {},
+        bodyItem = bodyItem,
     )
 }
 

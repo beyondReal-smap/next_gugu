@@ -365,10 +365,10 @@ class GuardianTests {
         assertNotEquals(DayWorldColors.line, NightWorldColors.line, "밤 line 은 판보다 어두운 #0F1236")
         assertEquals(DayWorldColors.sun, NightWorldColors.sun)
 
-        // 계획서 5-3 그림 15종 전부 고유 리소스 ID 로 연결되고 실제 drawable-nodpi/world_*.webp 파일이 존재
-        assertEquals(15, WorldArt.ALL_NAMES.size)
+        // 계획서 5-3 그림 15종 + 2.11.0 빙고 포털 1종 = 16종 전부 고유 리소스 ID 로 연결되고 실제 drawable-nodpi/world_*.webp 파일이 존재
+        assertEquals(16, WorldArt.ALL_NAMES.size)
         val ids = WorldArt.ALL_NAMES.map { WorldArt.res(it) }
-        assertEquals(15, ids.toSet().size)
+        assertEquals(16, ids.toSet().size)
         for (name in WorldArt.ALL_NAMES) {
             val file = File("src/main/res/drawable-nodpi/world_$name.webp")
             assertTrue(file.isFile && file.length() in 1_000L..200_000L, "크기 확인: $file (${file.length()} bytes)")

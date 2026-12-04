@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import site.smap.gugudan.R
 import site.smap.gugudan.core.AppLanguage
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.designsystem.HorizontalFitChoice
 import site.smap.gugudan.designsystem.HorizontalViewThatFits
 import site.smap.gugudan.designsystem.LocalWorld
@@ -184,6 +185,7 @@ fun HomeScreen() {
                         YardScene(
                             yard = yard,
                             wearing = rewards.equipped,
+                            bodyItem = rewards.equippedBody,
                             largeFont = largeFont,
                             onBubble = { router.openIsland(yard.bubble) },
                             onWardrobe = router::openWardrobe,
@@ -207,10 +209,14 @@ fun HomeScreen() {
                     val h0 = headerP.sumOf { it.height }
                     val h1 = sceneP.sumOf { it.height }
                     val h2 = missionsP.sumOf { it.height }
+                    val pairPlates = plateHeights.take(2)
+                    val extraPlates = plateHeights.drop(2)
                     val doorsBaseH = if (stackDoors) {
                         plateHeights.sumOf { baseArtPx + it } + doorGapPx * (plateHeights.size - 1).coerceAtLeast(0)
                     } else {
-                        baseArtPx + (plateHeights.maxOrNull() ?: 50.dp.roundToPx())
+                        val row1H = baseArtPx + (pairPlates.maxOrNull() ?: 50.dp.roundToPx())
+                        val extraH = extraPlates.sumOf { baseArtPx + it + doorGapPx }
+                        row1H + extraH
                     }
 
                     val fill = HomeFill.compute(
@@ -222,7 +228,7 @@ fun HomeScreen() {
                         doorsBaseHeightPx = doorsBaseH,
                         baseArtPx = baseArtPx,
                         maxArtPx = maxArtPx,
-                        doorRows = if (stackDoors) yard.doors.size.coerceAtLeast(1) else 1,
+                        doorRows = if (stackDoors) yard.doors.size.coerceAtLeast(1) else 1 + extraPlates.size,
                         baseGapPx = baseGapPx,
                         baseBottomPaddingPx = baseBottomPadPx,
                         maxGapPx = maxGapPx,
@@ -407,6 +413,7 @@ private fun CoinChip(coins: Int, fillHeight: Boolean) {
 private fun YardScene(
     yard: HomeYard,
     wearing: Accessory?,
+    bodyItem: BodyAccessory? = null,
     largeFont: Boolean,
     onBubble: () -> Unit,
     onWardrobe: () -> Unit,
@@ -454,6 +461,7 @@ private fun YardScene(
             StackedScene(
                 yard = yard,
                 wearing = wearing,
+                bodyItem = bodyItem,
                 largeFont = true,
                 onBubble = onBubble,
                 onWardrobe = onWardrobe,
@@ -472,6 +480,7 @@ private fun YardScene(
                         GuguColumn(
                             level = yard.level,
                             wearing = wearing,
+                            bodyItem = bodyItem,
                             largeFont = false,
                             onWardrobe = onWardrobe,
                         )
@@ -505,6 +514,7 @@ private fun YardScene(
                         StackedScene(
                             yard = yard,
                             wearing = wearing,
+                            bodyItem = bodyItem,
                             largeFont = false,
                             onBubble = onBubble,
                             onWardrobe = onWardrobe,
@@ -525,6 +535,7 @@ private fun YardScene(
 private fun StackedScene(
     yard: HomeYard,
     wearing: Accessory?,
+    bodyItem: BodyAccessory? = null,
     largeFont: Boolean,
     onBubble: () -> Unit,
     onWardrobe: () -> Unit,
@@ -546,6 +557,7 @@ private fun StackedScene(
             GuguColumn(
                 level = yard.level,
                 wearing = wearing,
+                bodyItem = bodyItem,
                 largeFont = largeFont,
                 onWardrobe = onWardrobe,
             )
@@ -564,6 +576,7 @@ private fun StackedScene(
 private fun GuguColumn(
     level: Int,
     wearing: Accessory?,
+    bodyItem: BodyAccessory? = null,
     largeFont: Boolean,
     onWardrobe: () -> Unit,
 ) {
@@ -577,6 +590,7 @@ private fun GuguColumn(
                 wearing = wearing,
                 size = 138.dp,
                 modifier = Modifier.padding(top = 22.dp),
+                bodyItem = bodyItem,
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -596,6 +610,7 @@ private fun GuguColumn(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(top = 22.dp),
+                bodyItem = bodyItem,
             )
             LevelBadge(
                 level = level,
@@ -727,20 +742,37 @@ private fun YardDoors(
             }
         }
     } else {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(IntrinsicSize.Max),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        val pair = doors.take(2)
+        val extra = doors.drop(2)
+        Column(
+            Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            doors.forEach { door ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                pair.forEach { door ->
+                    GameDoor(
+                        door = door,
+                        paused = paused,
+                        onClick = { onOpen(door.game) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+                        artHeight = artHeight,
+                    )
+                }
+            }
+            extra.forEach { door ->
                 GameDoor(
                     door = door,
                     paused = paused,
                     onClick = { onOpen(door.game) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
+                    modifier = Modifier.fillMaxWidth(),
+                    fillHeight = false,
                     artHeight = artHeight,
                 )
             }

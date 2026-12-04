@@ -33,6 +33,7 @@ struct AltimeterView: View {
     /// 지난 최고 기록(0 = 깃발 없음)
     let best: Int
     let accessory: Accessory?
+    var bodyAccessory: BodyAccessory? = nil
     let viewport: GameViewport
 
     /// 안전 영역 왼쪽 끝에서 막대 중심까지(설계 px) — 왼쪽 발판 바깥
@@ -96,19 +97,8 @@ struct AltimeterView: View {
             .frame(width: size, height: size)
     }
 
-    /// 고도계 구구 — 옷장에서 고른 장신구도 씀(월드 구구와 같은 계산을 아이콘 크기로)
+    /// 고도계 구구 — 옷장에서 고른 장신구(머리 + 가방·날개)도 씀
     private func gugu(size: CGFloat) -> some View {
-        ZStack {
-            icon(GameArt.GuguPose.idle.file, size: size)
-            if let accessory {
-                let place = GameArt.accessoryPlacement(accessory, pose: .idle)
-                GameArt.image(GameArt.file(accessory))
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: place.size.width * size, height: place.size.height * size)
-                    .offset(x: place.center.x * size, y: -place.center.y * size)
-            }
-        }
-        .frame(width: size, height: size)
+        DressedGugu(pose: .idle, wearing: accessory, bodyItem: bodyAccessory, size: size)
     }
 }

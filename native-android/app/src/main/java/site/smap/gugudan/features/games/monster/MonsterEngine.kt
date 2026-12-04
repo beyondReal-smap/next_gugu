@@ -487,6 +487,7 @@ class MonsterEngine(
         val total = rewards.dexTotal
         val kind = MonsterDex.nextKind(total, seen, spawnIndex = total, previous = currentKind)
         currentKind = kind
+        dex.focus(kind.chapter)
         stage.spawn(q.target.a * q.target.b, kind, drop)
         // 뒤 4종(누적 처치로 해금)을 처음 만나면 알림 — 처음 4종은 도감 띠의 실루엣으로 충분
         if (MonsterDex.unlockAt(kind) > 0 && !MonsterDex.isSeen(kind, seen)) {
@@ -499,7 +500,7 @@ class MonsterEngine(
         val kind = checkNotNull(currentKind) { "처치한 몬스터 종이 없음" }
         val record = rewards.recordDefeat(kind)
         if (!record.newlySeen && record.unlocked == null) return
-        dex.show(rewards.dexSeenMask, rewards.dexTotal)   // 해금되면 자물쇠도 풀림
+        dex.show(rewards.dexSeenMask, rewards.dexTotal, kind.chapter)   // 해금되면 자물쇠도 풀림
         if (!record.newlySeen) return
         dex.reveal(kind)
         banner.show(strings.get(R.string.monster_dex_registered))

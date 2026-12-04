@@ -12,6 +12,7 @@ import site.smap.gugudan.core.GameMode
 import site.smap.gugudan.core.Problems
 import site.smap.gugudan.core.Strings
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.core.games.ActionReject
 import site.smap.gugudan.core.games.AttemptRecord
 import site.smap.gugudan.core.games.MissionText
@@ -460,7 +461,7 @@ class StairsEngine(
         round += 1
         pendingTaps.clear()
         bestAtStart = rewards.best(PlayGame.STAIRS)
-        stage.reset(strings.get(R.string.stairs_start_label), rewards.equipped, bestAtStart)
+        stage.reset(strings.get(R.string.stairs_start_label), rewards.equipped, bestAtStart, rewards.equippedBody)
         sparkles.reset()
         reward.reset()
         stairsBadge.reset(0)

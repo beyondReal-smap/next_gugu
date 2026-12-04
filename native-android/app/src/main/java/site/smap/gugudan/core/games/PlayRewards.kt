@@ -12,6 +12,8 @@ enum class PlayGame {
     STAIRS,
     /** 구구 몬스터 — 물리친 몬스터 */
     MONSTER,
+    /** 구구 빙고 — 완성한 빙고 줄 */
+    BINGO,
 }
 
 /**
@@ -28,6 +30,10 @@ data class PlayRewards(
     val ownedMask: Int = 0,
     /** 쓰고 있는 장신구(Accessory.ordinal — iOS rawValue 와 같음). null = 맨머리 */
     val equipped: Int? = null,
+    /** 가진 몸·등 장신구(가방·망토·날개) 비트 묶음(BodyAccessory.bit) */
+    val ownedBodyMask: Int = 0,
+    /** 쓰고 있는 몸·등 장신구(BodyAccessory.ordinal). null = 없음 */
+    val equippedBody: Int? = null,
     /** 구구 몬스터 누적 처치(판을 넘어 쌓임 — 도감 해금 기준) */
     val dexTotal: Int = 0,
     /** 한 번이라도 물리친 종 비트 묶음(MonsterKind.bit) */
@@ -36,6 +42,8 @@ data class PlayRewards(
     val stairsBest: Int = 0,
     /** 구구 몬스터 최고 기록(물리친 몬스터) */
     val monsterBest: Int = 0,
+    /** 구구 빙고 최고 기록(완성한 빙고 줄) */
+    val bingoBest: Int = 0,
     /** 어드벤처 별 조각을 별로 옮겼는지 — 처음 한 번만 옮긴다 */
     val adventureMigrated: Boolean = false,
     /** 오늘의 미션 진행도(가장 최근에 쓴 날 하나) — 2.9.0 전 저장본은 null */
@@ -44,31 +52,40 @@ data class PlayRewards(
     val chestDays: List<String> = emptyList(),
 ) {
     init {
-        require(stars >= 0 && dexTotal >= 0 && stairsBest >= 0 && monsterBest >= 0) { "음수 값이 있는 보상 저장본" }
+        require(stars >= 0 && dexTotal >= 0 && stairsBest >= 0 && monsterBest >= 0 && bingoBest >= 0) { "음수 값이 있는 보상 저장본" }
         chestDays.forEach(DailyMissionPlan::parseDay)
         require(chestDays.size <= DailyMissionPlan.CHEST_DAYS_CAP && chestDays.zipWithNext().all { (a, b) -> a < b }) {
             "보물상자 연 날이 오름차순·중복 없음·최근 ${DailyMissionPlan.CHEST_DAYS_CAP}개가 아님: $chestDays"  // i18n:skip — 단언 메시지(다음 줄로 넘긴 require)
         }
-        require((ownedMask and ALL_ACCESSORIES.inv()) == 0 && (dexSeenMask and ALL_KINDS.inv()) == 0) {
-            "알 수 없는 장신구·몬스터 비트: owned=$ownedMask seen=$dexSeenMask"  // i18n:skip — 단언 메시지(다음 줄로 넘긴 require)
+        require((ownedMask and ALL_ACCESSORIES.inv()) == 0 && (ownedBodyMask and ALL_BODY.inv()) == 0 && (dexSeenMask and ALL_KINDS.inv()) == 0) {
+            "알 수 없는 장신구·몬스터 비트: owned=$ownedMask body=$ownedBodyMask seen=$dexSeenMask"  // i18n:skip — 단언 메시지(다음 줄로 넘긴 require)
         }
         if (equipped != null) {
             require(equipped in Accessory.entries.indices && Wardrobe.owns(Accessory.entries[equipped], ownedMask)) {
                 "갖지 않은 장신구를 쓰고 있음: $equipped"  // i18n:skip — 단언 메시지(다음 줄로 넘긴 require)
             }
         }
+        if (equippedBody != null) {
+            require(equippedBody in BodyAccessory.entries.indices && Wardrobe.owns(BodyAccessory.entries[equippedBody], ownedBodyMask)) {
+                "갖지 않은 가방·소품을 쓰고 있음: $equippedBody"  // i18n:skip — 단언 메시지(다음 줄로 넘긴 require)
+            }
+        }
     }
 
-    /** 쓰고 있는 장신구 */
+    /** 쓰고 있는 머리 장신구 */
     val equippedAccessory: Accessory? get() = equipped?.let { Accessory.entries[it] }
+    /** 쓰고 있는 몸·등 장신구(가방·망토·날개) */
+    val equippedBodyAccessory: BodyAccessory? get() = equippedBody?.let { BodyAccessory.entries[it] }
 
     fun best(game: PlayGame): Int = when (game) {
         PlayGame.STAIRS -> stairsBest
         PlayGame.MONSTER -> monsterBest
+        PlayGame.BINGO -> bingoBest
     }
 
     companion object {
         private val ALL_ACCESSORIES = Accessory.entries.fold(0) { mask, item -> mask or item.bit }
+        private val ALL_BODY = BodyAccessory.entries.fold(0) { mask, item -> mask or item.bit }
         private val ALL_KINDS = MonsterKind.entries.fold(0) { mask, kind -> mask or kind.bit }
     }
 }

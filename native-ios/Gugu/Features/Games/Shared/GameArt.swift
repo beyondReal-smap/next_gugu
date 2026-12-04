@@ -48,6 +48,24 @@ enum GameArt {
         case .pirateHat: return "acc_pirate_hat"
         case .wizardHat: return "acc_wizard_hat"
         case .crown: return "acc_crown"
+        case .sprout: return "acc_sprout"
+        case .cap: return "acc_cap"
+        case .beret: return "acc_beret"
+        case .beanie: return "acc_beanie"
+        case .bunnyEars: return "acc_bunny_ears"
+        case .catEars: return "acc_cat_ears"
+        case .chefHat: return "acc_chef_hat"
+        case .explorerHat: return "acc_explorer_hat"
+        case .sailorHat: return "acc_sailor_hat"
+        case .graduationCap: return "acc_graduation_cap"
+        case .knightHelmet: return "acc_knight_helmet"
+        case .astronautHelmet: return "acc_astronaut_helmet"
+        case .halo: return "acc_halo"
+        case .witchHat: return "acc_witch_hat"
+        case .dinoHood: return "acc_dino_hood"
+        case .unicornHorn: return "acc_unicorn_horn"
+        case .starTiara: return "acc_star_tiara"
+        case .rainbowCrown: return "acc_rainbow_crown"
         }
     }
 
@@ -60,6 +78,24 @@ enum GameArt {
         case .pirateHat: return CGSize(width: 253, height: 146)
         case .wizardHat: return CGSize(width: 248, height: 199)
         case .crown: return CGSize(width: 244, height: 170)
+        case .sprout: return CGSize(width: 256, height: 177)
+        case .cap: return CGSize(width: 256, height: 200)
+        case .beret: return CGSize(width: 256, height: 189)
+        case .beanie: return CGSize(width: 251, height: 256)
+        case .bunnyEars: return CGSize(width: 256, height: 223)
+        case .catEars: return CGSize(width: 256, height: 135)
+        case .chefHat: return CGSize(width: 256, height: 219)
+        case .explorerHat: return CGSize(width: 256, height: 179)
+        case .sailorHat: return CGSize(width: 256, height: 161)
+        case .graduationCap: return CGSize(width: 256, height: 180)
+        case .knightHelmet: return CGSize(width: 223, height: 256)
+        case .astronautHelmet: return CGSize(width: 256, height: 163)
+        case .halo: return CGSize(width: 256, height: 163)
+        case .witchHat: return CGSize(width: 256, height: 227)
+        case .dinoHood: return CGSize(width: 256, height: 220)
+        case .unicornHorn: return CGSize(width: 256, height: 193)
+        case .starTiara: return CGSize(width: 256, height: 172)
+        case .rainbowCrown: return CGSize(width: 256, height: 189)
         }
     }
 
@@ -72,6 +108,24 @@ enum GameArt {
         case .pirateHat: return (0.56, 0.35)
         case .wizardHat: return (0.56, 0.22)
         case .crown: return (0.44, 0.25)
+        case .sprout: return (0.32, 0.22)
+        case .cap: return (0.54, 0.38)
+        case .beret: return (0.52, 0.38)
+        case .beanie: return (0.52, 0.30)
+        case .bunnyEars: return (0.52, 0.26)
+        case .catEars: return (0.54, 0.34)
+        case .chefHat: return (0.52, 0.26)
+        case .explorerHat: return (0.60, 0.36)
+        case .sailorHat: return (0.50, 0.36)
+        case .graduationCap: return (0.58, 0.34)
+        case .knightHelmet: return (0.52, 0.30)
+        case .astronautHelmet: return (0.54, 0.36)
+        case .halo: return (0.48, 0.04)
+        case .witchHat: return (0.58, 0.26)
+        case .dinoHood: return (0.56, 0.41)
+        case .unicornHorn: return (0.52, 0.36)
+        case .starTiara: return (0.48, 0.32)
+        case .rainbowCrown: return (0.48, 0.28)
         }
     }
 
@@ -83,6 +137,65 @@ enum GameArt {
         let height = f.width * px.height / px.width
         let top = pose.headTop
         return (CGPoint(x: top.x, y: top.y + height * (0.5 - f.sink)), CGSize(width: f.width, height: height))
+    }
+
+    // MARK: - 몸·등 장신구 (가방·망토·날개)
+
+    static func file(_ item: BodyAccessory) -> String {
+        switch item {
+        case .starBag: return "body_star_bag"
+        case .strawberryBag: return "body_strawberry_bag"
+        case .bearBag: return "body_bear_bag"
+        case .cloudBag: return "body_cloud_bag"
+        case .schoolBag: return "body_school_bag"
+        case .explorerPack: return "body_explorer_pack"
+        case .starCape: return "body_star_cape"
+        case .angelWings: return "body_angel_wings"
+        case .butterflyWings: return "body_butterfly_wings"
+        case .dragonWings: return "body_dragon_wings"
+        }
+    }
+
+    static func pixelSize(_ item: BodyAccessory) -> CGSize {
+        switch item {
+        case .starBag: return CGSize(width: 268, height: 258)
+        case .strawberryBag: return CGSize(width: 251, height: 268)
+        case .bearBag: return CGSize(width: 251, height: 268)
+        case .cloudBag: return CGSize(width: 253, height: 268)
+        case .schoolBag: return CGSize(width: 268, height: 239)
+        case .explorerPack: return CGSize(width: 326, height: 348)
+        case .starCape: return CGSize(width: 348, height: 235)
+        case .angelWings: return CGSize(width: 348, height: 173)
+        case .butterflyWings: return CGSize(width: 348, height: 259)
+        case .dragonWings: return CGSize(width: 348, height: 140)
+        }
+    }
+
+    /// 몸·등 장신구 맞춤: width = 구구 그림 폭 대비 폭, center = 그림 중심 기준(y 위가 +)
+    static func bodyPlacement(_ item: BodyAccessory, pose: GuguPose) -> (center: CGPoint, size: CGSize) {
+        let px = pixelSize(item)
+        let (width, offsetX, offsetY): (CGFloat, CGFloat, CGFloat) = switch item {
+        case .starBag:        (0.46, -0.02, -0.20)
+        case .strawberryBag:  (0.44, -0.03, -0.20)
+        case .bearBag:        (0.44, -0.03, -0.20)
+        case .cloudBag:       (0.44, -0.03, -0.20)
+        case .schoolBag:      (0.88,  0.00, -0.03)
+        case .explorerPack:   (0.88,  0.00, -0.04)
+        case .starCape:       (1.02,  0.00, -0.08)
+        case .angelWings:     (1.14,  0.00, -0.03)
+        case .butterflyWings: (1.12,  0.00, -0.04)
+        case .dragonWings:    (1.18,  0.00, -0.02)
+        }
+        let poseNudgeY: CGFloat = (pose == .jump && item.layer == .front) ? 0.03 : (pose == .jump && item == .starCape ? -0.04 : 0)
+        let height = width * px.height / px.width
+        return (CGPoint(x: offsetX, y: offsetY + poseNudgeY), CGSize(width: width, height: height))
+    }
+
+    static func file(_ item: WardrobeItem) -> String {
+        switch item {
+        case .head(let a): return file(a)
+        case .body(let b): return file(b)
+        }
     }
 
     // MARK: - 원본 px 크기 (크기·비율 계산용)

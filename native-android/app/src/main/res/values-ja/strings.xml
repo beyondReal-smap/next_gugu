@@ -4,10 +4,28 @@
     <string name="app_name">九九アドベンチャー</string>
     <string name="app_language_code">ja</string>
     <string name="a_light_buzz_when_you_tap_a_button_or">ボタンを押したときや正解したときに、軽く振動します。</string>
+    <string name="accessory_astronaut_helmet">うちゅうヘルメット</string>
+    <string name="accessory_beanie">ポンポンニット</string>
+    <string name="accessory_beret">ベレーぼう</string>
+    <string name="accessory_bunny_ears">うさみみカチューシャ</string>
+    <string name="accessory_cap">やきゅうぼう</string>
+    <string name="accessory_cat_ears">ねこみみカチューシャ</string>
+    <string name="accessory_chef_hat">コックぼう</string>
+    <string name="accessory_dino_hood">きょうりゅうフード</string>
+    <string name="accessory_explorer_hat">たんけんぼう</string>
     <string name="accessory_flower_crown">はなの かんむり</string>
+    <string name="accessory_graduation_cap">そつぎょうぼう</string>
+    <string name="accessory_halo">てんしのわ</string>
+    <string name="accessory_knight_helmet">きしのかぶと</string>
     <string name="accessory_party_hat">パーティー ぼうし</string>
     <string name="accessory_pirate_hat">かいぞく ぼうし</string>
+    <string name="accessory_rainbow_crown">にじのおうかん</string>
     <string name="accessory_ribbon">あかい リボン</string>
+    <string name="accessory_sailor_hat">すいへいぼう</string>
+    <string name="accessory_sprout">ふたばのめ</string>
+    <string name="accessory_star_tiara">ほしぞらティアラ</string>
+    <string name="accessory_unicorn_horn">ユニコーンかざり</string>
+    <string name="accessory_witch_hat">まじょのぼうし</string>
     <string name="accessory_wizard_hat">まほうつかいの ぼうし</string>
     <string name="account_linked">アカウントが連携されています</string>
     <string name="account_pass">アカウント・パス</string>
@@ -42,6 +60,9 @@
     <string name="beat_the_clock">時間内に ハイスコア</string>
     <string name="best">さいこう %d</string>
     <string name="best_combo">さいこう コンボ</string>
+    <plurals name="best_lines">
+        <item quantity="other">ベスト %dライン</item>
+    </plurals>
     <plurals name="best_monsters">
         <item quantity="other">さいこう %dひき</item>
     </plurals>
@@ -55,6 +76,34 @@
     <plurals name="best_steps">
         <item quantity="other">さいこう %dだん</item>
     </plurals>
+    <string name="bingo_board_cleared">パーフェクト！つぎのボードへ！</string>
+    <string name="bingo_card_desc">こたえにスタンプ！たて・よこ・ななめビンゴをそろえよう。</string>
+    <string name="bingo_cell_a11y">ビンゴのマス %d</string>
+    <string name="bingo_cell_stamped_a11y">%d、スタンプ済み</string>
+    <string name="bingo_completed_label">そろえたビンゴ</string>
+    <string name="bingo_correct_label">せいかい</string>
+    <string name="bingo_double_line">ダブルビンゴ！+%dコイン</string>
+    <string name="bingo_hint">こたえのすうじをおしてスタンプ！</string>
+    <plurals name="bingo_lines">
+        <item quantity="other">%dライン</item>
+    </plurals>
+    <string name="bingo_single_line">ビンゴ！+%dコイン</string>
+    <string name="bingo_summary">こたえのマスにスタンプをおして、たて・よこ・ななめをそろえよう！</string>
+    <string name="bingo_title">九九 ビンゴ</string>
+    <string name="bingo_title_table">九九 ビンゴ・%dのだん</string>
+    <plurals name="bingo_trial_lines">
+        <item quantity="other">"ビンゴを%dラインそろえたよ！ "</item>
+    </plurals>
+    <string name="body_angel_wings">てんしのはね</string>
+    <string name="body_bear_bag">くまさんバッグ</string>
+    <string name="body_butterfly_wings">ちょうちょのはね</string>
+    <string name="body_cloud_bag">くものポシェット</string>
+    <string name="body_dragon_wings">ちびドラゴンのはね</string>
+    <string name="body_explorer_pack">たんけんリュック</string>
+    <string name="body_school_bag">ランドセル</string>
+    <string name="body_star_bag">ほしのポシェット</string>
+    <string name="body_star_cape">ほしぞらマント</string>
+    <string name="body_strawberry_bag">いちごのポシェット</string>
     <plurals name="buy_for_coins">
         <item quantity="other">コイン %dこで かう</item>
     </plurals>
@@ -126,6 +175,9 @@
     <string name="delete">けす</string>
     <string name="delete_account">アカウントを削除</string>
     <string name="deleting">削除中…</string>
+    <string name="dex_chapter_forest">もり</string>
+    <string name="dex_chapter_legend">でんせつ</string>
+    <string name="dex_chapter_ocean_sky">うみ・そら</string>
     <string name="dismiss">閉じる</string>
     <string name="display_sound_notifications">画面・音・通知</string>
     <string name="double_the_2s">2のだんを 2ばいに</string>
@@ -282,7 +334,6 @@
     <string name="mode_explorer">モードたんけんか</string>
     <string name="mode_practice_name">じっくり</string>
     <string name="monster_book_2">モンスターずかん</string>
-    <string name="monster_book_met_of_kinds">モンスターずかん、%1$dしゅるいの うち %2$dしゅるいに あった</string>
     <string name="monster_card_desc">かけると モンスターの 数に なる カードを 2まい えらぼう！</string>
     <string name="monster_dex_registered">ずかんに とうろく！</string>
     <string name="monster_hint">かけて この 数に なる 2まい！</string>
@@ -440,6 +491,8 @@
     <string name="sending">送信中…</string>
     <string name="settings_account">設定・アカウント</string>
     <string name="settings_group_learning">学習</string>
+    <string name="share_usage_statistics">利用統計を送る</string>
+    <string name="share_usage_statistics_detail">アプリの改善のため、どの画面や遊びを使ったかを名前なしで集めます。オフにすると送信せず、この端末にたまった分も消します。</string>
     <string name="show_this_screen_to_a_grown_up">おうちの人に この がめんを 見せてね。</string>
     <string name="shows_all_badges">おすと ぜんぶの バッジが みられます</string>
     <string name="shows_the_lifetime_pass">買い切りパスを 見られます。</string>
@@ -565,6 +618,12 @@
     <string name="want_to_try_again">%s、もういちど ちょうせんしてみる？</string>
     <string name="wardrobe_back">メニュー</string>
     <string name="wardrobe_card_open">クローゼットを あける</string>
+    <string name="wardrobe_cat_adventure">ぼうけん</string>
+    <string name="wardrobe_cat_all">ぜんぶ</string>
+    <string name="wardrobe_cat_bag">バッグ</string>
+    <string name="wardrobe_cat_cape_wing">マント・はね</string>
+    <string name="wardrobe_cat_cute">かわいい</string>
+    <string name="wardrobe_cat_special">スペシャル</string>
     <string name="wardrobe_owned">もってる</string>
     <string name="wardrobe_pick_item">アクセサリーを えらんでね</string>
     <string name="wardrobe_preview_bare">九九 — なにも なし</string>
@@ -602,7 +661,4 @@
     <string name="your_consent_to_event_offer">%1$s · %2$s\nイベント・特典のお知らせの受信同意を受け付けました。</string>
     <string name="your_purchase_is_pending_approval_needed">購入は保留中です（承認が必要です）。</string>
     <string name="your_sign_in_has_expired_practice">ログインの有効期限が切れました。その間の学習記録は端末に保存しておき、再度ログインするとアップロードします。</string>
-    <!-- 보호자 설정 — 앱 이용 통계(Firebase용 Google 애널리틱스) 전송 스위치 -->
-    <string name="share_usage_statistics">利用統計を送る</string>
-    <string name="share_usage_statistics_detail">アプリの改善のため、どの画面や遊びを使ったかを名前なしで集めます。オフにすると送信せず、この端末にたまった分も消します。</string>
 </resources>

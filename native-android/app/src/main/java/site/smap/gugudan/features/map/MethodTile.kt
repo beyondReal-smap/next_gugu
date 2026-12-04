@@ -575,7 +575,8 @@ fun GameTile(
     val tint = when {
         !enabled -> DISABLED_TINT
         game == Minigame.STAIRS -> STAIRS_TINT
-        else -> MONSTER_TINT
+        game == Minigame.MONSTER -> MONSTER_TINT
+        else -> Color(0xFFFFE1F0)
     }
     val a11yLabel = if (enabled) "$name, $note" else stringResource(R.string.game_tile_up_to_nine_label, name)
     val a11yHint = if (enabled) {

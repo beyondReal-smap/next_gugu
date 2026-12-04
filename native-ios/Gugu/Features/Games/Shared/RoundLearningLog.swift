@@ -19,7 +19,7 @@ struct RoundLearningLog {
     private(set) var closed = false
 
     init(mode: GameMode, table: Int?) {
-        precondition(mode == .stairs || mode == .monster, "게임 판 학습 기록은 stairs·monster 만: \(mode)")
+        precondition(mode.isGame, "게임 판 학습 기록은 게임 모드만: \(mode)")
         self.mode = mode
         self.table = table
     }

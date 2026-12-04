@@ -104,8 +104,8 @@ class HomeYardTests {
         assertEquals(7, y.week.size)
         assertFalse(y.week.any { it.stamped })
         assertEquals(1, y.week.indexOfFirst { it.isToday }, "월요일 다음 칸이 오늘(화)")
-        assertEquals(listOf(Minigame.STAIRS, Minigame.MONSTER), y.doors.map { it.game })
-        assertEquals(listOf(null, null), y.doors.map { it.chip }, "기록 0 이면 최고 기록 칩을 숨긴다")
+        assertEquals(listOf(Minigame.STAIRS, Minigame.MONSTER, Minigame.BINGO), y.doors.map { it.game })
+        assertEquals(listOf(null, null, null), y.doors.map { it.chip }, "기록 0 이면 최고 기록 칩을 숨긴다")
     }
 
     /** 연속 칩은 어제·오늘 이어진 기록만 — 하루를 건너뛰면 0(불 꺼진 그림) */
@@ -210,14 +210,14 @@ class HomeYardTests {
     /** 무료는 기록과 상관없이 "10문제 체험", 이용권은 최고 기록(0 이면 칩 없음) */
     @Test fun doorChipsDifferOnlyByPass() {
         val withStairs = PlayRewards(stairsBest = 42)
-        assertEquals(listOf(HomeYard.DoorChip.Best(42), null), yard(GameState(), withStairs, premium = true).doors.map { it.chip })
+        assertEquals(listOf(HomeYard.DoorChip.Best(42), null, null), yard(GameState(), withStairs, premium = true).doors.map { it.chip })
         val trial = HomeYard.DoorChip.Trial(PremiumConfig.MINIGAME_TRIAL_QUESTIONS)
-        assertEquals(listOf(trial, trial), yard(GameState(), withStairs, premium = false).doors.map { it.chip })
+        assertEquals(listOf(trial, trial, trial), yard(GameState(), withStairs, premium = false).doors.map { it.chip })
 
-        val withBoth = PlayRewards(stairsBest = 42, monsterBest = 18)
+        val withAll = PlayRewards(stairsBest = 42, monsterBest = 18, bingoBest = 3)
         assertEquals(
-            listOf(HomeYard.DoorChip.Best(42), HomeYard.DoorChip.Best(18)),
-            yard(GameState(), withBoth, premium = true).doors.map { it.chip },
+            listOf(HomeYard.DoorChip.Best(42), HomeYard.DoorChip.Best(18), HomeYard.DoorChip.Best(3)),
+            yard(GameState(), withAll, premium = true).doors.map { it.chip },
         )
     }
 

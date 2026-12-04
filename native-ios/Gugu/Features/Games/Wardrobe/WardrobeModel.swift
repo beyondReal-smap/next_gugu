@@ -28,8 +28,13 @@ final class WardrobeModel {
     /// 별 부족 흔들림(초)
     static let shakeSec = 0.35
 
-    /// 고른 카드(처음엔 쓰고 있는 것)
-    private(set) var selected: Accessory?
+    /// 고른 카드(머리 또는 가방·날개 — 처음엔 쓰고 있는 것)
+    private(set) var selectedItem: WardrobeItem?
+    /// 기존 머리 장신구 테스트 호환
+    var selected: Accessory? {
+        if case .head(let a) = selectedItem { return a }
+        return nil
+    }
     /// 큰 구구가 고른 카드를 써 보는 중인지 — 카드를 누르면 켜지고, 사기·쓰기·벗기를 하면 꺼져 저장된 모습을 보여 줌
     private(set) var tryingOn = false
     private(set) var pop: Double = 0
@@ -49,7 +54,11 @@ final class WardrobeModel {
     init(rewards: PlayRewardsStore, runsLoop: Bool = true) {
         self.rewards = rewards
         self.runsLoop = runsLoop
-        selected = rewards.equipped   // 쓰고 있는 것을 골라 둔 채로 시작
+        if let head = rewards.equipped {
+            selectedItem = .head(head)
+        } else if let body = rewards.equippedBody {
+            selectedItem = .body(body)
+        }
         starsBadge.reset(rewards.stars)
     }
 
@@ -57,14 +66,30 @@ final class WardrobeModel {
 
     var stars: Int { rewards.stars }
 
-    /// 큰 구구가 쓰고 있을 것 — 써 보는 중이면 고른 것, 아니면 저장된 것(없으면 맨머리 nil)
-    var previewWearing: Accessory? { tryingOn ? selected : rewards.equipped }
+    /// 큰 구구가 쓰고 있을 머리 장신구 — 머리 카드를 써 보는 중이면 고른 것, 아니면 저장된 것(가방·날개를 써 볼 때도 유지)
+    var previewWearing: Accessory? {
+        if tryingOn, case .head(let a) = selectedItem { return a }
+        return rewards.equipped
+    }
+
+    /// 큰 구구가 메고·걸치고 있을 가방·날개 — 가방·날개 카드를 써 보는 중이면 고른 것, 아니면 저장된 것(모자를 써 볼 때도 유지)
+    var previewBody: BodyAccessory? {
+        if tryingOn, case .body(let b) = selectedItem { return b }
+        return rewards.equippedBody
+    }
 
     var action: Action {
-        guard let item = selected else { return .none }
-        if rewards.owns(item) { return rewards.equipped == item ? .takeOff : .wear }
-        let lack = Wardrobe.shortfall(item, balance: rewards.stars)
-        return lack > 0 ? .needMore(lack: lack) : .buy(price: item.price)
+        guard let item = selectedItem else { return .none }
+        switch item {
+        case .head(let a):
+            if rewards.owns(a) { return rewards.equipped == a ? .takeOff : .wear }
+            let lack = Wardrobe.shortfall(a, balance: rewards.stars)
+            return lack > 0 ? .needMore(lack: lack) : .buy(price: a.price)
+        case .body(let b):
+            if rewards.owns(b) { return rewards.equippedBody == b ? .takeOff : .wear }
+            let lack = Wardrobe.shortfall(b, balance: rewards.stars)
+            return lack > 0 ? .needMore(lack: lack) : .buy(price: b.price)
+        }
     }
 
     var actionTitle: String {
@@ -79,9 +104,27 @@ final class WardrobeModel {
 
     func owns(_ item: Accessory) -> Bool { rewards.owns(item) }
     func isEquipped(_ item: Accessory) -> Bool { rewards.equipped == item }
+    func owns(_ item: WardrobeItem) -> Bool {
+        switch item {
+        case .head(let a): return rewards.owns(a)
+        case .body(let b): return rewards.owns(b)
+        }
+    }
+    func isEquipped(_ item: WardrobeItem) -> Bool {
+        switch item {
+        case .head(let a): return rewards.equipped == a
+        case .body(let b): return rewards.equippedBody == b
+        }
+    }
     /// 별이 모자라 아직 못 사는 것(값을 빨갛게)
     func cannotAfford(_ item: Accessory) -> Bool {
         !owns(item) && Wardrobe.shortfall(item, balance: rewards.stars) > 0
+    }
+    func cannotAfford(_ item: WardrobeItem) -> Bool {
+        switch item {
+        case .head(let a): return !rewards.owns(a) && Wardrobe.shortfall(a, balance: rewards.stars) > 0
+        case .body(let b): return !rewards.owns(b) && Wardrobe.shortfall(b, balance: rewards.stars) > 0
+        }
     }
 
     /// 큰 구구 통통 배율
@@ -92,8 +135,10 @@ final class WardrobeModel {
     // MARK: - 조작
 
     /// 카드 누름: 써 보기(별은 아직 안 씀)
-    func select(_ item: Accessory) {
-        selected = item
+    func select(_ item: Accessory) { select(.head(item)) }
+    func select(_ item: BodyAccessory) { select(.body(item)) }
+    func select(_ item: WardrobeItem) {
+        selectedItem = item
         tryingOn = true
         pop = 1
         Sound.shared.tap()
@@ -108,9 +153,12 @@ final class WardrobeModel {
         case .none:
             return
         case .buy:
-            guard let item = selected else { preconditionFailure("사기 버튼인데 고른 장신구가 없음") }
+            guard let item = selectedItem else { preconditionFailure("사기 버튼인데 고른 장신구가 없음") }
             do {
-                try rewards.buy(item)   // 사면 바로 씀
+                switch item {
+                case .head(let a): try rewards.buy(a)   // 사면 바로 씀
+                case .body(let b): try rewards.buy(b)
+                }
             } catch {
                 // action 이 가진 것·별 부족을 이미 걸렀으므로 여기 오면 화면 규칙 버그
                 preconditionFailure("화면이 막았어야 하는 사기: \(error)")
@@ -119,13 +167,20 @@ final class WardrobeModel {
             Haptics.success()
             pop = 1
         case .wear:
-            guard let item = selected else { preconditionFailure("쓰기 버튼인데 고른 장신구가 없음") }
-            rewards.equip(item)
+            guard let item = selectedItem else { preconditionFailure("쓰기 버튼인데 고른 장신구가 없음") }
+            switch item {
+            case .head(let a): rewards.equip(a)
+            case .body(let b): rewards.equipBody(b)
+            }
             Sound.shared.correct()
             Haptics.impact(.light)
             pop = 1
         case .takeOff:
-            rewards.equip(nil)
+            guard let item = selectedItem else { return }
+            switch item {
+            case .head: rewards.equip(nil)
+            case .body: rewards.equipBody(nil)
+            }
             Sound.shared.tap()
             Haptics.impact(.light)
         case .needMore:

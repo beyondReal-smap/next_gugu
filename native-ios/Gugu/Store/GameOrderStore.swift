@@ -7,10 +7,24 @@ import Observation
 // 못 읽는 저장본(모르는 순서 값·빠진 항목)은 Persistence 가 원본을 격리하고 nil 을 준다 → 순서대로로 시작
 // (GameStore·PlayRewardsStore 와 같은 관례). 시작 때는 저장하지 않고, 시작 창에서 고를 때만 저장한다.
 
-/// 저장본 — 두 게임 값이 모두 있어야 읽힌다(빠진 항목을 기본값으로 메우지 않음)
+/// 저장본 — stairs·monster 는 필수(빠진 구버전 손상본은 격리), bingo 는 2.11.0 추가라 누락 시 기본값(.sequential)
 struct GameOrderChoice: Codable, Equatable {
     var stairs: ProblemOrder = .sequential
     var monster: ProblemOrder = .sequential
+    var bingo: ProblemOrder = .sequential
+
+    init(stairs: ProblemOrder = .sequential, monster: ProblemOrder = .sequential, bingo: ProblemOrder = .sequential) {
+        self.stairs = stairs
+        self.monster = monster
+        self.bingo = bingo
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        stairs = try c.decode(ProblemOrder.self, forKey: .stairs)
+        monster = try c.decode(ProblemOrder.self, forKey: .monster)
+        bingo = try c.decodeIfPresent(ProblemOrder.self, forKey: .bingo) ?? .sequential
+    }
 }
 
 @Observable
@@ -38,6 +52,7 @@ final class GameOrderStore {
         switch game {
         case .stairs: return saved.stairs
         case .monster: return saved.monster
+        case .bingo: return saved.bingo
         }
     }
 
@@ -54,6 +69,7 @@ final class GameOrderStore {
         switch game {
         case .stairs: saved.stairs = order
         case .monster: saved.monster = order
+        case .bingo: saved.bingo = order
         }
         Persistence.save(saved, key: key)
     }
@@ -62,7 +78,7 @@ final class GameOrderStore {
     /// SIMCTL_CHILD_GUGU_STAIRS_ORDER·GUGU_MONSTER_ORDER = sequential|random. 잘못된 값은 조용히 넘기지 않고 멈춘다
     static func debugOverrides(_ env: [String: String]) -> [PlayGame: ProblemOrder] {
         var result: [PlayGame: ProblemOrder] = [:]
-        for (name, game) in [("GUGU_STAIRS_ORDER", PlayGame.stairs), ("GUGU_MONSTER_ORDER", PlayGame.monster)] {
+        for (name, game) in [("GUGU_STAIRS_ORDER", PlayGame.stairs), ("GUGU_MONSTER_ORDER", PlayGame.monster), ("GUGU_BINGO_ORDER", PlayGame.bingo)] {
             guard let raw = env[name] else { continue }
             guard let order = ProblemOrder(rawValue: raw) else {
                 preconditionFailure("\(name) 는 \(ProblemOrder.allCases.map(\.rawValue)) 중 하나: \(raw)")

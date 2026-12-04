@@ -85,7 +85,11 @@ fun GameDoor(
     val desc = stringResource(Minigames.descRes(door.game))
     val chipSpoken = door.chip?.let { chipSpoken(door.game, it) }
     val label = if (chipSpoken == null) title else "$title, $chipSpoken"
-    val bg = if (door.game == Minigame.STAIRS) world.stairsDoor else world.monsterDoor
+    val bg = when (door.game) {
+        Minigame.STAIRS -> world.stairsDoor
+        Minigame.MONSTER -> world.monsterDoor
+        Minigame.BINGO -> world.bingoDoor
+    }
 
     PressableCard(
         modifier = modifier.clearAndSetSemantics {
@@ -135,6 +139,7 @@ private fun chipSpoken(game: Minigame, chip: HomeYard.DoorChip): String = when (
     is HomeYard.DoorChip.Best -> when (game) {
         Minigame.STAIRS -> pluralStringResource(R.plurals.best_steps, chip.count, chip.count)
         Minigame.MONSTER -> pluralStringResource(R.plurals.best_monsters, chip.count, chip.count)
+        Minigame.BINGO -> pluralStringResource(R.plurals.best_lines, chip.count, chip.count)
     }
 }
 
@@ -197,6 +202,28 @@ private fun DoorArt(game: Minigame, paused: Boolean, artHeight: Dp) {
                         .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                         .width(62.dp + grow * 0.25f)
                         .offset(x = 12.dp, y = (-2).dp),
+                )
+            }
+            Minigame.BINGO -> {
+                Image(
+                    painter = WorldArt.image("portal_bingo"),
+                    contentDescription = null,
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .wrapContentSize(Alignment.Center, unbounded = true)
+                        .width(146.dp + grow * 0.5f)
+                        .offset(x = (-10).dp, y = 4.dp),
+                )
+                BreathingArt(
+                    res = R.drawable.game_bingo_stamp,
+                    width = 66.dp + grow * 0.2f,
+                    phase = Motion.CARD_BREATH_PHASE_STEP * 2,
+                    paused = paused,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .wrapContentSize(Alignment.TopEnd, unbounded = true)
+                        .offset(x = (-16).dp, y = 26.dp + grow * 0.3f),
                 )
             }
         }

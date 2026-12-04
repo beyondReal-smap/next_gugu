@@ -7,8 +7,10 @@ import androidx.compose.runtime.setValue
 import site.smap.gugudan.R
 import site.smap.gugudan.core.Strings
 import site.smap.gugudan.core.games.Accessory
+import site.smap.gugudan.core.games.BodyAccessory
 import site.smap.gugudan.core.games.Wardrobe
 import site.smap.gugudan.core.games.WardrobeError
+import site.smap.gugudan.core.games.WardrobeItem
 import site.smap.gugudan.features.games.shared.HudBadgeState
 import site.smap.gugudan.services.Haptics
 import site.smap.gugudan.services.Sound
@@ -18,13 +20,6 @@ import kotlin.math.max
 import kotlin.math.sin
 
 // 구구 꾸미기(옷장) 화면 상태 (Unity 시험판 WardrobeScreen.cs 의 규칙 부분 이식, iOS WardrobeModel.swift 대응)
-// 장신구 카드를 누르면 먼저 큰 구구에게 씌워 보여 주고(써 보기 — 별은 안 씀), 아래 큰 버튼으로 사기·쓰기·벗기.
-// 한 번 잘못 눌러 별이 빠지지 않게 두 단계로 나눴다. 저장은 PlayRewardsStore(사면 바로 씀).
-// 시험판에서 고친 규칙(2026-11-23):
-//  ① 사기·쓰기·벗기 직후 0.4초는 버튼 잠금 — 같은 버튼이 곧바로 [벗기]·[쓰기]로 바뀌어, 연타하면 사자마자 벗겨졌음
-//  ② 큰 구구는 "카드를 눌러 써 보는 중"이면 고른 것, 사기·쓰기·벗기 뒤에는 저장된 모습 — 벗기면 맨머리(대표님 지적)
-//  ③ 별이 모자라면 버튼이 흔들리고 거절음 ④ 다시 열면 쓰고 있는 것이 골라져 있음
-// 프레임 루프는 움직이는 것(통통·흔들림·잠금·배지)이 있을 때만 화면이 돌린다(running). 테스트는 advance 를 직접 부른다.
 
 class WardrobeModel(
     private val rewards: PlayRewardsStore,
@@ -41,9 +36,15 @@ class WardrobeModel(
         data object TakeOff : Action()
     }
 
-    /** 고른 카드(처음엔 쓰고 있는 것) */
-    var selected by mutableStateOf(rewards.equipped)
+    /** 고른 카드(머리 또는 가방·날개 — 처음엔 쓰고 있는 것) */
+    var selectedItem by mutableStateOf<WardrobeItem?>(
+        rewards.equipped?.let { WardrobeItem.Head(it) } ?: rewards.equippedBody?.let { WardrobeItem.Body(it) },
+    )
         private set
+
+    /** 기존 머리 장신구 테스트 호환 */
+    val selected: Accessory? get() = (selectedItem as? WardrobeItem.Head)?.item
+
     /** 큰 구구가 고른 카드를 써 보는 중인지 — 카드를 누르면 켜지고, 사기·쓰기·벗기를 하면 꺼져 저장된 모습을 보여 줌 */
     var tryingOn by mutableStateOf(false)
         private set
@@ -68,15 +69,33 @@ class WardrobeModel(
 
     val stars: Int get() = rewards.stars
 
-    /** 큰 구구가 쓰고 있을 것 — 써 보는 중이면 고른 것, 아니면 저장된 것(없으면 맨머리 null) */
-    val previewWearing: Accessory? get() = if (tryingOn) selected else rewards.equipped
+    /** 큰 구구가 쓰고 있을 머리 장신구 — 머리 카드를 써 보는 중이면 고른 것, 아니면 저장된 것 */
+    val previewWearing: Accessory?
+        get() = if (tryingOn && selectedItem is WardrobeItem.Head) (selectedItem as WardrobeItem.Head).item else rewards.equipped
+
+    /** 큰 구구가 메고·걸치고 있을 가방·날개 — 가방·날개 카드를 써 보는 중이면 고른 것, 아니면 저장된 것 */
+    val previewBody: BodyAccessory?
+        get() = if (tryingOn && selectedItem is WardrobeItem.Body) (selectedItem as WardrobeItem.Body).item else rewards.equippedBody
 
     val action: Action
-        get() {
-            val item = selected ?: return Action.None
-            if (rewards.owns(item)) return if (rewards.equipped == item) Action.TakeOff else Action.Wear
-            val lack = Wardrobe.shortfall(item, rewards.stars)
-            return if (lack > 0) Action.NeedMore(lack) else Action.Buy(item.price)
+        get() = when (val sel = selectedItem) {
+            null -> Action.None
+            is WardrobeItem.Head -> {
+                if (rewards.owns(sel.item)) {
+                    if (rewards.equipped == sel.item) Action.TakeOff else Action.Wear
+                } else {
+                    val lack = Wardrobe.shortfall(sel.item, rewards.stars)
+                    if (lack > 0) Action.NeedMore(lack) else Action.Buy(sel.item.price)
+                }
+            }
+            is WardrobeItem.Body -> {
+                if (rewards.owns(sel.item)) {
+                    if (rewards.equippedBody == sel.item) Action.TakeOff else Action.Wear
+                } else {
+                    val lack = Wardrobe.shortfall(sel.item, rewards.stars)
+                    if (lack > 0) Action.NeedMore(lack) else Action.Buy(sel.item.price)
+                }
+            }
         }
 
     val actionTitle: String
@@ -90,8 +109,20 @@ class WardrobeModel(
 
     fun owns(item: Accessory): Boolean = rewards.owns(item)
     fun isEquipped(item: Accessory): Boolean = rewards.equipped == item
+    fun owns(item: WardrobeItem): Boolean = when (item) {
+        is WardrobeItem.Head -> rewards.owns(item.item)
+        is WardrobeItem.Body -> rewards.owns(item.item)
+    }
+    fun isEquipped(item: WardrobeItem): Boolean = when (item) {
+        is WardrobeItem.Head -> rewards.equipped == item.item
+        is WardrobeItem.Body -> rewards.equippedBody == item.item
+    }
     /** 별이 모자라 아직 못 사는 것(값을 빨갛게) */
     fun cannotAfford(item: Accessory): Boolean = !owns(item) && Wardrobe.shortfall(item, rewards.stars) > 0
+    fun cannotAfford(item: WardrobeItem): Boolean = when (item) {
+        is WardrobeItem.Head -> !rewards.owns(item.item) && Wardrobe.shortfall(item.item, rewards.stars) > 0
+        is WardrobeItem.Body -> !rewards.owns(item.item) && Wardrobe.shortfall(item.item, rewards.stars) > 0
+    }
 
     /** 큰 구구 통통 배율 */
     val previewScale: Double get() = 1 + 0.12 * sin(pop * PI)
@@ -101,8 +132,10 @@ class WardrobeModel(
     // MARK: 조작
 
     /** 카드 누름: 써 보기(별은 아직 안 씀) */
-    fun select(item: Accessory) {
-        selected = item
+    fun select(item: Accessory) = select(WardrobeItem.Head(item))
+    fun select(item: BodyAccessory) = select(WardrobeItem.Body(item))
+    fun select(item: WardrobeItem) {
+        selectedItem = item
         tryingOn = true
         pop = 1.0
         Sound.tap()
@@ -116,11 +149,13 @@ class WardrobeModel(
         when (action) {
             Action.None -> return
             is Action.Buy -> {
-                val item = checkNotNull(selected) { "사기 버튼인데 고른 장신구가 없음" }
+                val sel = checkNotNull(selectedItem) { "사기 버튼인데 고른 장신구가 없음" }
                 try {
-                    rewards.buy(item)   // 사면 바로 씀
+                    when (sel) {
+                        is WardrobeItem.Head -> rewards.buy(sel.item)
+                        is WardrobeItem.Body -> rewards.buy(sel.item)
+                    }
                 } catch (e: WardrobeError) {
-                    // action 이 가진 것·별 부족을 이미 걸렀으므로 여기 오면 화면 규칙 버그 — 삼키지 않고 멈춘다
                     throw IllegalStateException("화면이 막았어야 하는 사기: ${e.message}", e)
                 }
                 Sound.correct()
@@ -128,14 +163,21 @@ class WardrobeModel(
                 pop = 1.0
             }
             Action.Wear -> {
-                val item = checkNotNull(selected) { "쓰기 버튼인데 고른 장신구가 없음" }
-                rewards.equip(item)
+                val sel = checkNotNull(selectedItem) { "쓰기 버튼인데 고른 장신구가 없음" }
+                when (sel) {
+                    is WardrobeItem.Head -> rewards.equip(sel.item)
+                    is WardrobeItem.Body -> rewards.equipBody(sel.item)
+                }
                 Sound.correct()
                 Haptics.impactLight()
                 pop = 1.0
             }
             Action.TakeOff -> {
-                rewards.equip(null)
+                when (selectedItem) {
+                    is WardrobeItem.Head -> rewards.equip(null)
+                    is WardrobeItem.Body -> rewards.equipBody(null)
+                    null -> return
+                }
                 Sound.tap()
                 Haptics.impactLight()
             }
