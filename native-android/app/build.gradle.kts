@@ -41,8 +41,8 @@ android {
         applicationId = "site.smap.gugudan"
         minSdk = 28          // 처음엔 SceneView(Filament) 요구. 2.9.0 에서 SceneView 제거 — 낮출지는 별도 검토 (기기 커버리지 ~97%)
         targetSdk = 36
-        versionCode = 32     // vc32: 2.11.0 — 구구 빙고·몬스터 도감 24종·꾸미기 2슬롯(머리+가방·날개) 34종
-        versionName = "2.11.0"
+        versionCode = 33     // vc33: 2.11.1 — Play "오래된 SDK" 경고 대응(androidx.fragment 1.1.0 → 1.8.9). vc32: 2.11.0 빙고·도감 24종·꾸미기 34종
+        versionName = "2.11.1"
 
         buildConfigField("String", "SUPABASE_HOST", "\"${supabaseProp("SUPABASE_HOST")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseProp("SUPABASE_ANON_KEY")}\"")
@@ -138,6 +138,9 @@ dependencies {
     implementation("com.android.billingclient:billing-ktx:8.0.0")
     // 앱 평가 요청 — Play In-App Review (ReviewPolicy 가 시점을 정한다, iOS requestReview 대응)
     implementation("com.google.android.play:review:2.0.2")
+    // Play Console "오래된 SDK" 경고 대응 — play-services-base/basement(결제·Firebase 가 끌어옴)가
+    // androidx.fragment 1.1.0 을 전이 의존성으로 가져온다. 앱 코드는 쓰지 않지만 최신판으로 올려 덮어쓴다
+    implementation("androidx.fragment:fragment:1.8.9")
     // 원격 푸시(FCM) + 이용 통계(Analytics, 2026-11-30 도입) — 광고 ID·SSAID·광고 개인화는 매니페스트에서 끄고
     // AD_ID 권한도 지운다 (아동 대상 앱·Play 가족 정책). 이벤트는 services/AppAnalytics.kt 에서만 보낸다
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
