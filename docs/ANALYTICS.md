@@ -7,9 +7,9 @@
 | 항목 | 값 |
 |------|----|
 | Firebase 프로젝트 | `gugu-adventure` (beyondrealsmap 계정) |
-| GA 계정 / 속성 | smap (278874376) / **gugu-adventure (566243865)** |
+| GA 계정 / 속성 | 구구 어드벤처 (418534864, 2026-12-04 smap 계정에서 옮김 — 속성 번호·데이터 그대로) / **gugu-adventure (566243865)** |
 | 스트림 | Android `16442828739` · iOS `16442830826` |
-| 보고서 | https://analytics.google.com/analytics/web/#/a278874376p566243865/reports/intelligenthome |
+| 보고서 | https://analytics.google.com/analytics/web/#/a418534864p566243865/reports/intelligenthome |
 
 ## 아동 보호 설정 (변경 시 방침·스토어 신고도 같이 고칠 것)
 
@@ -35,12 +35,12 @@
 
 | 이벤트 | 파라미터 | 언제 |
 |--------|----------|------|
-| `screen_view` | `screen_name`·`screen_class`: onboarding, home, map, treasure, island, table_study, session, wardrobe, game_stairs, game_monster | 맨 위 화면이 바뀔 때 (iOS RootView · Android RootScreen) |
+| `screen_view` | `screen_name`·`screen_class`: onboarding, home, map, treasure, island, table_study, session, wardrobe, game_stairs, game_monster, game_bingo | 맨 위 화면이 바뀔 때 (iOS RootView · Android RootScreen) |
 | `learn_start` | `mode`, `table`(0=섞어서), `review`(0/1) | 학습 세션 한 판 시작 ("한 판 더" 포함) |
 | `learn_end` | `mode`, `table`, `correct`, `total`, `duration_sec`, `partial`(0/1) | 학습 세션 끝 또는 중도 이탈(푼 문제가 있을 때만) |
-| `game_start` | `game`(stairs/monster), `table`, `trial`(0/1) | 게임 한 판 시작·다시 하기 |
+| `game_start` | `game`(stairs/monster/bingo), `table`, `trial`(0/1) | 게임 한 판 시작·다시 하기 |
 | `game_end` | `game`, `score`, `trial`, `trial_done`, `partial` | 결과 창이 뜰 때, 또는 결과 전에 나갈 때 (한 판에 한 번 — 엔진 `logRoundEnd` 가 막는다) |
-| `paywall_request` | `paywall_source`: `locked_<mode>`, `trial_stairs`, `trial_monster`, `push` | 아이가 보호자를 부름 / 결제 알림을 누름 (보호자 확인 전, 보호자 흐름이 비어 있을 때만 — 연타·중복 알림은 세지 않음) |
+| `paywall_request` | `paywall_source`: `locked_<mode>`, `trial_stairs`, `trial_monster`, `trial_bingo`, `push` | 아이가 보호자를 부름 / 결제 알림을 누름 (보호자 확인 전, 보호자 흐름이 비어 있을 때만 — 연타·중복 알림은 세지 않음) |
 | `paywall_view` | — | 결제 화면이 뜸 (보호자 확인을 거친 요청 + 보호자 설정 → 평생 이용권에서 연 것) |
 | `purchase_result` | `result`: ok, cancelled, pending, error | 구매 창이 끝남 |
 | `in_app_purchase` | (Firebase 표준: 상품·금액·통화) | iOS: 검증된 StoreKit 2 거래를 `Analytics.logTransaction` · Android: Play 결제 자동 수집 — 실제 테스트 구매로 DebugView 확인 전 |
