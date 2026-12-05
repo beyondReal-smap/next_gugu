@@ -266,27 +266,22 @@ struct HomeView: View {
 
     // MARK: - 게임 문
 
-    /// 앞 두 장(구구 계단·구구 몬스터)은 나란히(안 들어가면 세로), 3번째 문(구구 빙고)은 아래 전체 폭으로 균형 배치.
-    /// 낱말이 한 장 폭에 안 들어가 세로로 쌓이면 3줄, 나란히면 2줄(HomeFill 이 줄 수를 쓴다)
+    /// 문 4장(구구 계단·구구 몬스터 / 구구 빙고·구구 기차)을 2×2 격자로(대표님 결정 2026-12-05, 2.12.0).
+    /// 낱말이 한 장 폭에 안 들어가 세로로 쌓이면 4줄, 나란히면 2줄(HomeFill 이 줄 수를 쓴다) —
+    /// 2번째 문이 1번째 문 아래로 내려갔는지로 판단한다
     private func doors(_ yard: HomeYard, artGrowth: CGFloat) -> some View {
-        let pair = Array(yard.doors.prefix(2))
-        let extra = Array(yard.doors.dropFirst(2))
-        return VStack(spacing: 14) {
-            TileGrid(maxColumns: 2, spacing: 14) {
-                ForEach(pair, id: \.game) { door in
-                    GameDoor(door: door, paused: covered, artGrowth: artGrowth) { router.open(door.game) }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .onGeometryChange(for: Bool.self) { $0.frame(in: .named(Self.doorsSpace)).minY > 1 } action: { below in
-                            if door.game == pair.last?.game { doorRows = (below ? 2 : 1) + extra.count }
-                        }
-                }
-            }
-            .coordinateSpace(.named(Self.doorsSpace))
-            ForEach(extra, id: \.game) { door in
+        let second = yard.doors.dropFirst().first?.game
+        let count = yard.doors.count
+        return TileGrid(maxColumns: 2, spacing: 14) {
+            ForEach(yard.doors, id: \.game) { door in
                 GameDoor(door: door, paused: covered, artGrowth: artGrowth) { router.open(door.game) }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .onGeometryChange(for: Bool.self) { $0.frame(in: .named(Self.doorsSpace)).minY > 1 } action: { below in
+                        if door.game == second { doorRows = below ? count : (count + 1) / 2 }
+                    }
             }
         }
+        .coordinateSpace(.named(Self.doorsSpace))
     }
 
     private static let doorsSpace = "doors"

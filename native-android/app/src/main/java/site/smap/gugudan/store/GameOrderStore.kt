@@ -23,16 +23,19 @@ data class GameOrderChoice(
     val stairs: ProblemOrder,
     val monster: ProblemOrder,
     val bingo: ProblemOrder = ProblemOrder.SEQUENTIAL,
+    /** 2.12.0 추가 — 빠진 옛 저장본은 순서대로 */
+    val train: ProblemOrder = ProblemOrder.SEQUENTIAL,
 ) {
     fun order(game: PlayGame): ProblemOrder = when (game) {
         PlayGame.STAIRS -> stairs
         PlayGame.MONSTER -> monster
         PlayGame.BINGO -> bingo
+        PlayGame.TRAIN -> train
     }
 
     companion object {
         /** 저장본이 없을 때 — 모두 순서대로 */
-        val DEFAULT = GameOrderChoice(ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL)
+        val DEFAULT = GameOrderChoice(ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL, ProblemOrder.SEQUENTIAL)
     }
 }
 
@@ -67,6 +70,7 @@ class GameOrderStore(
             PlayGame.STAIRS -> saved.copy(stairs = order)
             PlayGame.MONSTER -> saved.copy(monster = order)
             PlayGame.BINGO -> saved.copy(bingo = order)
+            PlayGame.TRAIN -> saved.copy(train = order)
         }
         storage.write(key, json.encodeToString(GameOrderChoice.serializer(), saved))
     }
@@ -91,6 +95,7 @@ class GameOrderStore(
             PlayGame.STAIRS to "debug.gugu.stairs_order",
             PlayGame.MONSTER to "debug.gugu.monster_order",
             PlayGame.BINGO to "debug.gugu.bingo_order",
+            PlayGame.TRAIN to "debug.gugu.train_order",
         )
 
         /**

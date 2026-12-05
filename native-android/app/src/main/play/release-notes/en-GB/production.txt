@@ -1,4 +1,3 @@
-• New game: Gugu Bingo! Find the answers on a 3×3 bingo board and complete a line.
-• The Monster Book has grown from 8 to 24 monsters. Meet new friends in the Sea & Sky and Legend chapters.
-• Gugu Dress-up adds 18 new head accessories plus 10 bags, capes and wings. Dress up Gugu's head and back at the same time.
-• Improved app stability.
+• New game: Gugu Train! Tap the track that leads to the station with the right answer.
+• Every correct answer picks up a monster passenger and adds a car. The longer the train, the faster it goes!
+• The home screen now shows all four games in a tidy 2×2 grid.

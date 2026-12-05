@@ -76,6 +76,9 @@
     <plurals name="best_steps">
         <item quantity="other">Kỷ lục %d bậc</item>
     </plurals>
+    <plurals name="best_train_cars">
+        <item quantity="other">Kỷ lục %d toa</item>
+    </plurals>
     <string name="bingo_board_cleared">Hoàn thành cả bảng! Bảng mới nào!</string>
     <string name="bingo_card_desc">Đóng dấu đáp án đúng! Hoàn thành các hàng bingo thật nhanh.</string>
     <string name="bingo_cell_a11y">Ô bingo %d</string>
@@ -596,6 +599,21 @@
     <string name="today_s_times_tables">Bảng nhân hôm nay</string>
     <string name="too_many_requests_please_try_again_in_a">Có quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.</string>
     <string name="total_coins">Tổng xu %d</string>
+    <string name="train_card_desc">Đưa tàu đến ga có đáp án đúng để đón hành khách quái vật. Càng nhiều toa, tàu càng chạy nhanh!</string>
+    <plurals name="train_cars">
+        <item quantity="other">%d toa</item>
+    </plurals>
+    <string name="train_cars_label">Toa tàu</string>
+    <string name="train_faster">Tàu chạy nhanh hơn rồi!</string>
+    <string name="train_hint">Chạm vào đường ray đến ga đúng!</string>
+    <string name="train_lane_a11y">Đi đến ga %d</string>
+    <string name="train_tap_hint">Chạm vào ga có số đúng!</string>
+    <string name="train_title">Gugu Tàu hỏa</string>
+    <string name="train_title_table">Gugu Tàu hỏa · Bảng %d</string>
+    <string name="train_top_speed">Tàu chạy hết tốc lực!</string>
+    <plurals name="train_trial_cars">
+        <item quantity="other">"Bé đã nối %d toa tàu! "</item>
+    </plurals>
     <string name="trial">Chơi thử %1$d/%2$d</string>
     <string name="true_label">Đúng</string>
     <string name="true_or_false">Đúng hay sai</string>

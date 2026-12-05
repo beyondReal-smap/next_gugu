@@ -149,7 +149,7 @@ class GameLearningTests {
     @Test fun logAcceptsOnlyGameModes() {
         assertFailsWith<IllegalArgumentException> { RoundLearningLog(GameMode.PRACTICE, table = 7) }
         assertFailsWith<IllegalArgumentException> { RoundLearningLog(GameMode.ADVENTURE, table = null) }
-        assertEquals(setOf(GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO), GameMode.entries.filter { it.isGame }.toSet())
+        assertEquals(setOf(GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO, GameMode.TRAIN), GameMode.entries.filter { it.isGame }.toSet())
     }
 
     // MARK: 구구 계단
@@ -410,12 +410,12 @@ class GameLearningTests {
         )
         assertFalse(Modes.options(null).any { it.id.isGame })
         assertFalse(Modes.options(7).any { it.id.isGame })
-        for (mode in listOf(GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO)) {
+        for (mode in listOf(GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO, GameMode.TRAIN)) {
             assertEquals(mode, Modes.def(mode).id)
             assertFalse(Modes.def(mode).scored, "최고 기록은 게임 보상 저장소가 따로 맡는다")
             assertFalse(PremiumConfig.isPremiumMode(mode), "잠금은 N문제 체험이 맡는다 — 모드 잠금 아님")
         }
-        assertEquals(setOf(GameMode.ADVENTURE, GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO), GameMode.entries.toSet() - ids.toSet())
+        assertEquals(setOf(GameMode.ADVENTURE, GameMode.STAIRS, GameMode.MONSTER, GameMode.BINGO, GameMode.TRAIN), GameMode.entries.toSet() - ids.toSet())
 
         val s = Commit.defaultState.copy(
             modesPlayed = listOf(

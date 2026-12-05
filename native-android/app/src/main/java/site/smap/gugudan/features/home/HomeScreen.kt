@@ -209,14 +209,12 @@ fun HomeScreen() {
                     val h0 = headerP.sumOf { it.height }
                     val h1 = sceneP.sumOf { it.height }
                     val h2 = missionsP.sumOf { it.height }
-                    val pairPlates = plateHeights.take(2)
-                    val extraPlates = plateHeights.drop(2)
+                    // 2.12.0 — 문 4개를 두 장씩 줄 지어(2×2) 놓는다. 줄 높이는 그 줄에서 가장 긴 이름판에 맞춘다
+                    val rowPlates = plateHeights.chunked(2)
                     val doorsBaseH = if (stackDoors) {
                         plateHeights.sumOf { baseArtPx + it } + doorGapPx * (plateHeights.size - 1).coerceAtLeast(0)
                     } else {
-                        val row1H = baseArtPx + (pairPlates.maxOrNull() ?: 50.dp.roundToPx())
-                        val extraH = extraPlates.sumOf { baseArtPx + it + doorGapPx }
-                        row1H + extraH
+                        rowPlates.sumOf { baseArtPx + it.max() } + doorGapPx * (rowPlates.size - 1).coerceAtLeast(0)
                     }
 
                     val fill = HomeFill.compute(
@@ -228,7 +226,7 @@ fun HomeScreen() {
                         doorsBaseHeightPx = doorsBaseH,
                         baseArtPx = baseArtPx,
                         maxArtPx = maxArtPx,
-                        doorRows = if (stackDoors) yard.doors.size.coerceAtLeast(1) else 1 + extraPlates.size,
+                        doorRows = if (stackDoors) yard.doors.size.coerceAtLeast(1) else rowPlates.size.coerceAtLeast(1),
                         baseGapPx = baseGapPx,
                         baseBottomPaddingPx = baseBottomPadPx,
                         maxGapPx = maxGapPx,
@@ -716,7 +714,7 @@ private fun YardHouse(modifier: Modifier = Modifier) {
 
 // MARK: 게임 문
 
-/** 두 장 나란히(같은 높이). 큰 글꼴이거나 이름판·칩의 가장 긴 낱말이 안 들어가면 한 장씩 세로로 */
+/** 두 장씩 나란히 줄 지어(2×2, 줄마다 같은 높이). 큰 글꼴이거나 이름판·칩의 가장 긴 낱말이 안 들어가면 한 장씩 세로로 */
 @Composable
 private fun YardDoors(
     doors: List<HomeYard.Door>,
@@ -742,39 +740,31 @@ private fun YardDoors(
             }
         }
     } else {
-        val pair = doors.take(2)
-        val extra = doors.drop(2)
         Column(
             Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                pair.forEach { door ->
-                    GameDoor(
-                        door = door,
-                        paused = paused,
-                        onClick = { onOpen(door.game) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        artHeight = artHeight,
-                    )
+            doors.chunked(2).forEach { row ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    row.forEach { door ->
+                        GameDoor(
+                            door = door,
+                            paused = paused,
+                            onClick = { onOpen(door.game) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
+                            artHeight = artHeight,
+                        )
+                    }
+                    // 홀수 개일 때 마지막 줄 문도 다른 줄과 같은 폭으로
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
-            }
-            extra.forEach { door ->
-                GameDoor(
-                    door = door,
-                    paused = paused,
-                    onClick = { onOpen(door.game) },
-                    modifier = Modifier.fillMaxWidth(),
-                    fillHeight = false,
-                    artHeight = artHeight,
-                )
             }
         }
     }

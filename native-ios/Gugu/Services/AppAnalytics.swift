@@ -10,7 +10,7 @@ import FirebaseAnalytics
 /// 화면 이름 — screen_view 의 screen_name
 enum AnalyticsScreen: String {
     case onboarding, home, map, treasure, island, tableStudy = "table_study", session, wardrobe
-    case gameStairs = "game_stairs", gameMonster = "game_monster", gameBingo = "game_bingo"
+    case gameStairs = "game_stairs", gameMonster = "game_monster", gameBingo = "game_bingo", gameTrain = "game_train"
 }
 
 /// 페이월로 가는 요청이 어디서 나왔는지 — 보호자 확인 전 단계 (paywall_request)

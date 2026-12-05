@@ -82,6 +82,7 @@ private val BLANK_FILL = Color(0xFFFFF3C4)
 private val STUDY_TINT = Color(0xFFE3F3FF)
 private val STAIRS_TINT = Color(0xFFD6EEFF)
 private val MONSTER_TINT = Color(0xFFD4F5E1)
+private val TRAIN_TINT = Color(0xFFDDF3FF)
 private val DISABLED_TINT = Color(0xFFE6E9F2)
 private val GRAYSCALE = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
 
@@ -576,6 +577,7 @@ fun GameTile(
         !enabled -> DISABLED_TINT
         game == Minigame.STAIRS -> STAIRS_TINT
         game == Minigame.MONSTER -> MONSTER_TINT
+        game == Minigame.TRAIN -> TRAIN_TINT
         else -> Color(0xFFFFE1F0)
     }
     val a11yLabel = if (enabled) "$name, $note" else stringResource(R.string.game_tile_up_to_nine_label, name)

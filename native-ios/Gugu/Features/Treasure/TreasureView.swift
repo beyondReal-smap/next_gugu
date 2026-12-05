@@ -434,6 +434,8 @@ struct TreasureView: View {
                    value: value(rewards.best(.monster)) { String(localized: "\($0)마리", comment: "보물 탭 최고 기록 — 구구 몬스터에서 물리친 몬스터 수") }),
             Record(id: "bingo", name: Minigame.bingo.title,
                    value: value(rewards.best(.bingo)) { String(localized: "\($0)줄", comment: "보물 탭 최고 기록 — 구구 빙고에서 완성한 빙고 줄 수") }),
+            Record(id: "train", name: Minigame.train.title,
+                   value: value(rewards.best(.train)) { String(localized: "기차 \($0)칸", comment: "보물 탭 최고 기록 — 구구 기차에서 늘린 기차 칸 수. 계단의 \"%lld칸\"과 다른 원문") }),
             Record(id: "challenge", name: Modes.def(.challenge).name, value: value(challenge) { String(localized: "\($0)점") }),
             Record(id: "survival", name: Modes.def(.survival).name, value: value(survival) { String(localized: "\($0)점") }),
         ]

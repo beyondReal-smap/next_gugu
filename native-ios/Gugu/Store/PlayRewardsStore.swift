@@ -80,6 +80,7 @@ final class PlayRewardsStore {
             case .stairs: rewards.stairsBest = score
             case .monster: rewards.monsterBest = score
             case .bingo: rewards.bingoBest = score
+            case .train: rewards.trainBest = score
             }
         }
         rewards.stars += earned  // 넘치면 트랩 — 음수로 돌지 않게

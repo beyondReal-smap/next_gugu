@@ -89,6 +89,12 @@ enum Modes {
             detail: String(localized: "정답 칸에 도장을 쾅! 가로·세로·대각선 빙고를 완성해요."),
             kind: .timed, total: 0, timeLimitMs: 60_000, lives: nil,
             supportsTable: true, scored: false, xpBonus: 0),
+        .train: ModeDef(
+            id: .train, name: String(localized: "구구 기차", comment: "게임 이름"),
+            tagline: String(localized: "정답 역으로 가는 선로를 눌러요!"),
+            detail: String(localized: "정답 숫자 역으로 기차를 보내 몬스터 승객을 태워요. 칸이 늘수록 기차가 빨라져요!"),
+            kind: .timed, total: 0, timeLimitMs: 60_000, lives: nil,
+            supportsTable: true, scored: false, xpBonus: 0),
     ]
 
     /// 학습 탭에 노출하는 모드 (MODE_LIST). adventure 는 옛 3D 어드벤처 기록(2.9.0 제거, 저장 호환용), stairs·monster 는 게임 전용이라 제외.

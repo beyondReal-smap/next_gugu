@@ -14,6 +14,8 @@ enum class PlayGame {
     MONSTER,
     /** 구구 빙고 — 완성한 빙고 줄 */
     BINGO,
+    /** 구구 기차 — 늘린 기차 칸(맞힌 수) */
+    TRAIN,
 }
 
 /**
@@ -44,6 +46,8 @@ data class PlayRewards(
     val monsterBest: Int = 0,
     /** 구구 빙고 최고 기록(완성한 빙고 줄) */
     val bingoBest: Int = 0,
+    /** 구구 기차 최고 기록(기차 칸) */
+    val trainBest: Int = 0,
     /** 어드벤처 별 조각을 별로 옮겼는지 — 처음 한 번만 옮긴다 */
     val adventureMigrated: Boolean = false,
     /** 오늘의 미션 진행도(가장 최근에 쓴 날 하나) — 2.9.0 전 저장본은 null */
@@ -52,7 +56,7 @@ data class PlayRewards(
     val chestDays: List<String> = emptyList(),
 ) {
     init {
-        require(stars >= 0 && dexTotal >= 0 && stairsBest >= 0 && monsterBest >= 0 && bingoBest >= 0) { "음수 값이 있는 보상 저장본" }
+        require(stars >= 0 && dexTotal >= 0 && stairsBest >= 0 && monsterBest >= 0 && bingoBest >= 0 && trainBest >= 0) { "음수 값이 있는 보상 저장본" }
         chestDays.forEach(DailyMissionPlan::parseDay)
         require(chestDays.size <= DailyMissionPlan.CHEST_DAYS_CAP && chestDays.zipWithNext().all { (a, b) -> a < b }) {
             "보물상자 연 날이 오름차순·중복 없음·최근 ${DailyMissionPlan.CHEST_DAYS_CAP}개가 아님: $chestDays"  // i18n:skip — 단언 메시지(다음 줄로 넘긴 require)
@@ -81,6 +85,7 @@ data class PlayRewards(
         PlayGame.STAIRS -> stairsBest
         PlayGame.MONSTER -> monsterBest
         PlayGame.BINGO -> bingoBest
+        PlayGame.TRAIN -> trainBest
     }
 
     companion object {

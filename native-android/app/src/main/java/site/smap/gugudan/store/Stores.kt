@@ -9,6 +9,7 @@ import site.smap.gugudan.BuildConfig
 import site.smap.gugudan.R
 import site.smap.gugudan.core.*
 import site.smap.gugudan.core.games.BingoSession
+import site.smap.gugudan.core.games.TrainSession
 import site.smap.gugudan.core.games.MonsterSession
 import site.smap.gugudan.core.games.StairsSession
 import site.smap.gugudan.core.guardian.GuardianDestination
@@ -121,9 +122,9 @@ sealed interface IslandPick {
     data object Mixed : IslandPick
 }
 
-/** 게임(구구 계단·구구 몬스터·구구 빙고) — 선언 순서가 홈·단 시트·'섞어서' 시트의 표시 순서다 */
+/** 게임(구구 계단·구구 몬스터·구구 빙고·구구 기차) — 선언 순서가 홈·단 시트·'섞어서' 시트의 표시 순서다 */
 enum class Minigame {
-    STAIRS, MONSTER, BINGO;
+    STAIRS, MONSTER, BINGO, TRAIN;
 
     /**
      * 단 시트에서 고른 단으로 시작할 수 있는지 (null = 섞어서는 모두 가능).
@@ -135,6 +136,7 @@ enum class Minigame {
             STAIRS -> table in StairsSession.FIRST_TABLES
             MONSTER -> table in MonsterSession.TABLES
             BINGO -> table in BingoSession.TABLES
+            TRAIN -> table in TrainSession.TABLES
         }
     }
 }

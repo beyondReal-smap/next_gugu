@@ -47,8 +47,8 @@ final class HomeYardTests: XCTestCase {
         XCTAssertEqual(y.week.count, 7)
         XCTAssertFalse(y.week.contains(where: \.stamped))
         XCTAssertEqual(y.week.firstIndex(where: \.isToday), 1, "월요일 다음 칸이 오늘(화)")
-        XCTAssertEqual(y.doors.map(\.game), [.stairs, .monster, .bingo])
-        XCTAssertEqual(y.doors.map(\.chip), [nil, nil, nil], "기록 0 이면 최고 기록 칩을 숨긴다")
+        XCTAssertEqual(y.doors.map(\.game), [.stairs, .monster, .bingo, .train])
+        XCTAssertEqual(y.doors.map(\.chip), [nil, nil, nil, nil], "기록 0 이면 최고 기록 칩을 숨긴다")
     }
 
     /// 연속 칩은 어제·오늘 이어진 기록만 — 하루를 건너뛰면 0(불 꺼진 그림)
@@ -160,14 +160,16 @@ final class HomeYardTests: XCTestCase {
     func testDoorChipsDifferOnlyByPass() {
         var r = PlayRewards()
         r.stairsBest = 42
-        XCTAssertEqual(yard(GameState(), r, premium: true).doors.map(\.chip), [.best(42), nil, nil])
+        XCTAssertEqual(yard(GameState(), r, premium: true).doors.map(\.chip), [.best(42), nil, nil, nil])
         XCTAssertEqual(yard(GameState(), r, premium: false).doors.map(\.chip),
                        [.trial(questions: PremiumConfig.minigameTrialQuestions),
+                        .trial(questions: PremiumConfig.minigameTrialQuestions),
                         .trial(questions: PremiumConfig.minigameTrialQuestions),
                         .trial(questions: PremiumConfig.minigameTrialQuestions)])
         r.monsterBest = 18
         r.bingoBest = 7
-        XCTAssertEqual(yard(GameState(), r, premium: true).doors.map(\.chip), [.best(42), .best(18), .best(7)])
+        r.trainBest = 23
+        XCTAssertEqual(yard(GameState(), r, premium: true).doors.map(\.chip), [.best(42), .best(18), .best(7), .best(23)])
     }
 }
 

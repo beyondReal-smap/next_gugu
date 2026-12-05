@@ -27,8 +27,8 @@ class GameEntryTests {
     // MARK: 라우터
 
     @Test fun gamesAreStairsThenMonster() {
-        assertEquals(listOf(Minigame.STAIRS, Minigame.MONSTER, Minigame.BINGO), Minigame.entries)
-        assertEquals(listOf("구구 계단", "구구 몬스터", "구구 빙고"), Minigame.entries.map { strings.get(Minigames.nameRes(it)) })
+        assertEquals(listOf(Minigame.STAIRS, Minigame.MONSTER, Minigame.BINGO, Minigame.TRAIN), Minigame.entries)
+        assertEquals(listOf("구구 계단", "구구 몬스터", "구구 빙고", "구구 기차"), Minigame.entries.map { strings.get(Minigames.nameRes(it)) })
     }
 
     /** 홈은 단을 정하지 않고(Default), 단 시트는 고른 단을 넘긴다. 같은 게임을 다시 열어도 새 판(새 id) */

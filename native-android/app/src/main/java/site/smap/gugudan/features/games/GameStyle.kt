@@ -17,6 +17,7 @@ object Minigames {
         Minigame.STAIRS -> R.string.stairs_title
         Minigame.MONSTER -> R.string.monster_title
         Minigame.BINGO -> R.string.bingo_title
+        Minigame.TRAIN -> R.string.train_title
     }
 
     /** 카드 한 줄 소개 */
@@ -25,13 +26,15 @@ object Minigames {
         Minigame.STAIRS -> R.string.stairs_card_desc
         Minigame.MONSTER -> R.string.monster_card_desc
         Minigame.BINGO -> R.string.bingo_card_desc
+        Minigame.TRAIN -> R.string.train_card_desc
     }
 
-    /** 카드 썸네일 — 게임 그림. 계단은 점프하는 구구, 몬스터는 초록 몬스터, 빙고는 빙고 아이콘 */
+    /** 카드 썸네일 — 게임 그림. 계단은 점프하는 구구, 몬스터는 초록 몬스터, 빙고는 빙고 아이콘, 기차는 기차 아이콘 */
     @DrawableRes
     fun thumbnail(game: Minigame): Int = when (game) {
         Minigame.STAIRS -> GameArt.GuguPose.JUMP.res
         Minigame.MONSTER -> MonsterArt.res(MonsterKind.GREEN)
         Minigame.BINGO -> R.drawable.game_icon_bingo
+        Minigame.TRAIN -> R.drawable.game_icon_train
     }
 }

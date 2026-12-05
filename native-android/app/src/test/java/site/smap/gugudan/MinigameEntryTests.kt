@@ -33,7 +33,7 @@ class MinigameEntryTests {
 
     /** 홈 "게임" 묶음·단 시트 타일이 같은 순서(선언 순)를 쓴다 — 구구 계단 먼저 */
     @Test fun minigameOrderIsStairsFirst() {
-        assertEquals(listOf(Minigame.STAIRS, Minigame.MONSTER, Minigame.BINGO), Minigame.entries)
-        assertEquals(listOf(2, 1), Minigame.entries.chunked(2).map { it.size }, "단 시트는 한 줄에 최대 두 개")
+        assertEquals(listOf(Minigame.STAIRS, Minigame.MONSTER, Minigame.BINGO, Minigame.TRAIN), Minigame.entries)
+        assertEquals(listOf(2, 2), Minigame.entries.chunked(2).map { it.size }, "단 시트는 한 줄에 최대 두 개")
     }
 }

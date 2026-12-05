@@ -69,7 +69,7 @@ class LegacySaveTests {
     @Test fun gameModeSerialNamesAreStable() {
         val names = GameMode.entries.map { json.encodeToString(GameMode.serializer(), it).trim('"') }
         assertEquals(
-            listOf("practice", "timeAttack", "challenge", "survival", "missing", "truefalse", "adventure", "stairs", "monster", "bingo"),
+            listOf("practice", "timeAttack", "challenge", "survival", "missing", "truefalse", "adventure", "stairs", "monster", "bingo", "train"),
             names,
         )
     }

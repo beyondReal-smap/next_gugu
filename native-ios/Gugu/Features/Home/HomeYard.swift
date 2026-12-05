@@ -86,6 +86,7 @@ extension Minigame {
         case .stairs: self = .stairs
         case .monster: self = .monster
         case .bingo: self = .bingo
+        case .train: self = .train
         }
     }
 
@@ -94,6 +95,7 @@ extension Minigame {
         case .stairs: return .stairs
         case .monster: return .monster
         case .bingo: return .bingo
+        case .train: return .train
         }
     }
 }

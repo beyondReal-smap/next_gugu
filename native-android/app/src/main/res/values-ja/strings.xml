@@ -76,6 +76,9 @@
     <plurals name="best_steps">
         <item quantity="other">さいこう %dだん</item>
     </plurals>
+    <plurals name="best_train_cars">
+        <item quantity="other">ベスト %dりょう</item>
+    </plurals>
     <string name="bingo_board_cleared">パーフェクト！つぎのボードへ！</string>
     <string name="bingo_card_desc">こたえにスタンプ！たて・よこ・ななめビンゴをそろえよう。</string>
     <string name="bingo_cell_a11y">ビンゴのマス %d</string>
@@ -596,6 +599,21 @@
     <string name="today_s_times_tables">きょうの 九九</string>
     <string name="too_many_requests_please_try_again_in_a">リクエストが多すぎます。しばらくしてからもう一度お試しください。</string>
     <string name="total_coins">あつめた コイン %d</string>
+    <string name="train_card_desc">こたえのえきへきしゃをはしらせて、モンスターのおきゃくさんをのせよう。りょうがふえるほどはやくなるよ！</string>
+    <plurals name="train_cars">
+        <item quantity="other">%dりょう</item>
+    </plurals>
+    <string name="train_cars_label">つないだりょう</string>
+    <string name="train_faster">きしゃがはやくなったよ！</string>
+    <string name="train_hint">こたえのえきへいくせんろをおしてね！</string>
+    <string name="train_lane_a11y">%dのえきへ</string>
+    <string name="train_tap_hint">こたえのすうじのえきをおしてね！</string>
+    <string name="train_title">九九きしゃ</string>
+    <string name="train_title_table">九九きしゃ・%dのだん</string>
+    <string name="train_top_speed">さいこうそくどではしるよ！</string>
+    <plurals name="train_trial_cars">
+        <item quantity="other">"きしゃを%dりょうつないだよ！ "</item>
+    </plurals>
     <string name="trial">おためし %1$d/%2$d</string>
     <string name="true_label">あってる</string>
     <string name="true_or_false">○×クイズ</string>

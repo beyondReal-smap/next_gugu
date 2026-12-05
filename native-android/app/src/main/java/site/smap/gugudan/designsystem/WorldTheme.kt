@@ -96,6 +96,9 @@ data class WorldColors(
     /** 구구 빙고 문 바탕 그라데이션 */
     val bingo1: Color,
     val bingo2: Color,
+    /** 구구 기차 문 바탕 그라데이션 */
+    val train1: Color,
+    val train2: Color,
     /** sun·lav·흰 숫자 원 등 밝은 고정 색 위 고정 남색 글자 */
     val ink: Color,
     val isDark: Boolean,
@@ -108,6 +111,8 @@ data class WorldColors(
     val monsterDoor: Brush get() = Brush.verticalGradient(listOf(monster1, monster2))
     /** 구구 빙고 문 바탕 그라데이션 (위 → 아래) */
     val bingoDoor: Brush get() = Brush.verticalGradient(listOf(bingo1, bingo2))
+    /** 구구 기차 문 바탕 그라데이션 (위 → 아래) */
+    val trainDoor: Brush get() = Brush.verticalGradient(listOf(train1, train2))
 }
 
 val DayWorldColors = WorldColors(
@@ -137,6 +142,8 @@ val DayWorldColors = WorldColors(
     monster2 = Color(0xFFE9FBF0),
     bingo1 = Color(0xFFFFD9EB),
     bingo2 = Color(0xFFFFF0F7),
+    train1 = Color(0xFFFFE9B8),
+    train2 = Color(0xFFFFF7E3),
     ink = Color(0xFF2B2D5E),
     isDark = false,
 )
@@ -169,6 +176,8 @@ val NightWorldColors = WorldColors(
     monster2 = Color(0xFF318469),
     bingo1 = Color(0xFF5B357A),
     bingo2 = Color(0xFF764799),
+    train1 = Color(0xFF6A4A22),
+    train2 = Color(0xFF86602E),
     ink = Color(0xFF2B2D5E),
     isDark = true,
 )
@@ -542,7 +551,7 @@ object WorldArt {
     val ALL_NAMES: List<String> = listOf(
         "tab_home", "tab_map", "tab_treasure",
         "icon_key", "icon_book", "icon_trophy",
-        "house_gugu", "portal_stairs", "portal_forest", "portal_bingo",
+        "house_gugu", "portal_stairs", "portal_forest", "portal_bingo", "portal_train",
         "isle_1", "isle_2", "isle_3", "isle_4", "isle_5", "isle_6",
     )
 
@@ -558,6 +567,7 @@ object WorldArt {
         "portal_stairs" -> R.drawable.world_portal_stairs
         "portal_forest" -> R.drawable.world_portal_forest
         "portal_bingo" -> R.drawable.world_portal_bingo
+        "portal_train" -> R.drawable.world_portal_train
         "isle_1" -> R.drawable.world_isle_1
         "isle_2" -> R.drawable.world_isle_2
         "isle_3" -> R.drawable.world_isle_3

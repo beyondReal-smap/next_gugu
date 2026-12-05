@@ -67,6 +67,10 @@ object Modes {
             GameMode.BINGO, R.string.bingo_title, R.string.bingo_hint,
             R.string.bingo_card_desc,
             ModeKind.TIMED, 0, 60_000, null, supportsTable = true, scored = false, xpBonus = 0),
+        GameMode.TRAIN to ModeDef(
+            GameMode.TRAIN, R.string.train_title, R.string.train_hint,
+            R.string.train_card_desc,
+            ModeKind.TIMED, 0, 60_000, null, supportsTable = true, scored = false, xpBonus = 0),
     )
 
     /**

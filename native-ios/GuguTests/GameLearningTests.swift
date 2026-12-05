@@ -339,12 +339,12 @@ final class GameLearningTests: XCTestCase {
         XCTAssertEqual(ids, [.practice, .timeAttack, .challenge, .survival, .missing, .truefalse])
         XCTAssertFalse(Modes.options(table: nil).contains { $0.id.isGame })
         XCTAssertFalse(Modes.options(table: 7).contains { $0.id.isGame })
-        for mode in [GameMode.stairs, .monster, .bingo] {
+        for mode in [GameMode.stairs, .monster, .bingo, .train] {
             XCTAssertEqual(Modes.def(mode).id, mode)
             XCTAssertFalse(Modes.def(mode).scored, "최고 기록은 게임 보상 저장소가 따로 맡는다")
             XCTAssertFalse(PremiumConfig.isPremiumMode(mode), "잠금은 3문제 체험이 맡는다 — 모드 잠금 아님")
         }
-        XCTAssertEqual(Set(GameMode.allCases).subtracting(ids), [.adventure, .stairs, .monster, .bingo])
+        XCTAssertEqual(Set(GameMode.allCases).subtracting(ids), [.adventure, .stairs, .monster, .bingo, .train])
 
         var s = Commit.defaultState
         s.modesPlayed = [.practice, .timeAttack, .challenge, .survival, .missing, .stairs, .monster, .adventure]

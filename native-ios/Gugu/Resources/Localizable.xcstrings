@@ -866,6 +866,46 @@
         }
       }
     },
+    "%lld 역으로 가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Go to station %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टेशन %lld पर जाओ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ke stasiun %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldのえきへ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 역으로 가기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đi đến ga %lld"
+          }
+        }
+      }
+    },
     "%lld 콤보" : {
       "localizations" : {
         "en" : {
@@ -5935,6 +5975,87 @@
         }
       }
     },
+    "구구 기차" : {
+      "comment" : "게임 이름",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gugu Train"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गुगु ट्रेन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kereta Gugu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "九九きしゃ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구구 기차"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gugu Tàu hỏa"
+          }
+        }
+      }
+    },
+    "구구 기차 · %lld단" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gugu Train · ×%lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गुगु ट्रेन · %lld का पहाड़ा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kereta Gugu · ×%lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "九九きしゃ・%lldのだん"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구구 기차 · %lld단"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gugu Tàu hỏa · Bảng %lld"
+          }
+        }
+      }
+    },
     "구구 꾸미기" : {
       "localizations" : {
         "en" : {
@@ -7022,6 +7143,215 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mũ hiệp sĩ"
+          }
+        }
+      }
+    },
+    "기차 %lld칸" : {
+      "comment" : "보물 탭 최고 기록 — 구구 기차에서 늘린 기차 칸 수. 계단의 \"%lld칸\"과 다른 원문",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld car"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cars"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld डिब्बा"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld डिब्बे"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld gerbong"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldりょう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기차 %lld칸"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld toa"
+          }
+        }
+      }
+    },
+    "기차 %lld칸을 이었어요! " : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "You linked %lld train car! "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "You linked %lld train cars! "
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "तुमने %lld डिब्बा जोड़ा! "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "तुमने %lld डिब्बे जोड़े! "
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu menyambung %lld gerbong! "
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "きしゃを%lldりょうつないだよ！ "
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기차 %lld칸을 이었어요! "
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bé đã nối %lld toa tàu! "
+          }
+        }
+      }
+    },
+    "기차 칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Train Cars"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ट्रेन के डिब्बे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gerbong"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "つないだりょう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기차 칸"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toa tàu"
+          }
+        }
+      }
+    },
+    "기차가 빨라졌어요!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The train sped up!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ट्रेन तेज़ हो गई!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keretanya makin cepat!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "きしゃがはやくなったよ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기차가 빨라졌어요!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tàu chạy nhanh hơn rồi!"
           }
         }
       }
@@ -19653,6 +19983,86 @@
         }
       }
     },
+    "정답 숫자 역으로 기차를 보내 몬스터 승객을 태워요. 칸이 늘수록 기차가 빨라져요!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send the train to the station with the right answer and pick up monster passengers. The more cars, the faster it goes!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ट्रेन को सही उत्तर वाले स्टेशन पर भेजो और मॉन्स्टर यात्रियों को बिठाओ। जितने ज़्यादा डिब्बे, उतनी तेज़ ट्रेन!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim kereta ke stasiun dengan jawaban yang benar dan jemput penumpang monster. Makin banyak gerbong, makin cepat keretanya!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "こたえのえきへきしゃをはしらせて、モンスターのおきゃくさんをのせよう。りょうがふえるほどはやくなるよ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답 숫자 역으로 기차를 보내 몬스터 승객을 태워요. 칸이 늘수록 기차가 빨라져요!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Đưa tàu đến ga có đáp án đúng để đón hành khách quái vật. Càng nhiều toa, tàu càng chạy nhanh!"
+          }
+        }
+      }
+    },
+    "정답 숫자 역을 눌러요!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tap the station with the right number!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सही संख्या वाले स्टेशन पर टैप करो!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketuk stasiun dengan angka yang benar!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "こたえのすうじのえきをおしてね！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답 숫자 역을 눌러요!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chạm vào ga có số đúng!"
+          }
+        }
+      }
+    },
     "정답 숫자 칸에 도장을 찍어 가로·세로·대각선 빙고를 완성해요!" : {
       "localizations" : {
         "en" : {
@@ -19729,6 +20139,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chạm vào số đúng để đóng dấu!"
+          }
+        }
+      }
+    },
+    "정답 역으로 가는 선로를 눌러요!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tap the track to the right station!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सही स्टेशन वाली पटरी पर टैप करो!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketuk rel menuju stasiun yang benar!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "こたえのえきへいくせんろをおしてね！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답 역으로 가는 선로를 눌러요!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chạm vào đường ray đến ga đúng!"
           }
         }
       }
@@ -21433,6 +21883,111 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "최고 기차 %lld칸" : {
+      "comment" : "홈 게임 문 낭독 — 구구 기차 최고 기록(기차 칸 수). 계단의 \"최고 %lld칸\"과 다른 원문",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Best: %lld car"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Best: %lld cars"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "सर्वश्रेष्ठ: %lld डिब्बा"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "सर्वश्रेष्ठ: %lld डिब्बे"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terbaik %lld gerbong"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ベスト %lldりょう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 기차 %lld칸"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kỷ lục %lld toa"
+          }
+        }
+      }
+    },
+    "최고 속도로 달려요!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Full speed ahead!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पूरी रफ़्तार से!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melaju dengan kecepatan penuh!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "さいこうそくどではしるよ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 속도로 달려요!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tàu chạy hết tốc lực!"
           }
         }
       }

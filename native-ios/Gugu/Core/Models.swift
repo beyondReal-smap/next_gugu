@@ -6,11 +6,11 @@ import Foundation
 /// GameState 디코딩이 실패해 진행도가 통째로 격리·초기화된다. adventure 는 3D 어드벤처를 없앤 뒤에도 남겨 둔다.
 /// stairs·monster 는 구구 계단·구구 몬스터 판의 학습 기록(2.9.0) — 학습 탭 모드 목록(Modes.list)에는 넣지 않는다.
 enum GameMode: String, Codable, CaseIterable, Hashable {
-    case practice, timeAttack, challenge, survival, missing, truefalse, adventure, stairs, monster, bingo
+    case practice, timeAttack, challenge, survival, missing, truefalse, adventure, stairs, monster, bingo, train
 
     /// 게임(구구 계단·구구 몬스터·구구 빙고) 판 — 학습 기록(XP·오늘 목표·틀린 문제)에는 들어가지만 단 마스터리 별은 주지 않는다.
     /// 마스터리 별은 문제 수 하한 없이 정확도·속도로 매겨져서, 몇 마리짜리 체험 판만으로도 별 3개가 나오기 때문
-    var isGame: Bool { self == .stairs || self == .monster || self == .bingo }
+    var isGame: Bool { self == .stairs || self == .monster || self == .bingo || self == .train }
 }
 
 /// 화면 테마 — system 은 기기 설정(라이트/다크)을 따른다

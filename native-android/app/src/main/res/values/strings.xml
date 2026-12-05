@@ -103,6 +103,11 @@
         <item quantity="one">Best: %d step</item>
         <item quantity="other">Best: %d steps</item>
     </plurals>
+    <!-- 홈 게임 문 낭독 — 구구 기차 최고 기록(기차 칸 수). 계단의 "최고 %lld칸"과 다른 원문 -->
+    <plurals name="best_train_cars">
+        <item quantity="one">Best: %d car</item>
+        <item quantity="other">Best: %d cars</item>
+    </plurals>
     <string name="bingo_board_cleared">Board Clear! New board!</string>
     <string name="bingo_card_desc">Stamp the right answer! Complete lines for bingo bonuses.</string>
     <string name="bingo_cell_a11y">Bingo tile %d</string>
@@ -809,6 +814,25 @@
     <string name="today_s_times_tables">Today\'s times tables</string>
     <string name="too_many_requests_please_try_again_in_a">Too many requests. Please try again in a moment.</string>
     <string name="total_coins">Total coins %d</string>
+    <string name="train_card_desc">Send the train to the station with the right answer and pick up monster passengers. The more cars, the faster it goes!</string>
+    <!-- 보물 탭 최고 기록 — 구구 기차에서 늘린 기차 칸 수. 계단의 "%lld칸"과 다른 원문 -->
+    <plurals name="train_cars">
+        <item quantity="one">%d car</item>
+        <item quantity="other">%d cars</item>
+    </plurals>
+    <string name="train_cars_label">Train Cars</string>
+    <string name="train_faster">The train sped up!</string>
+    <string name="train_hint">Tap the track to the right station!</string>
+    <string name="train_lane_a11y">Go to station %d</string>
+    <string name="train_tap_hint">Tap the station with the right number!</string>
+    <!-- 게임 이름 -->
+    <string name="train_title">Gugu Train</string>
+    <string name="train_title_table">Gugu Train · ×%d</string>
+    <string name="train_top_speed">Full speed ahead!</string>
+    <plurals name="train_trial_cars">
+        <item quantity="one">"You linked %d train car! "</item>
+        <item quantity="other">"You linked %d train cars! "</item>
+    </plurals>
     <string name="trial">Trial %1$d/%2$d</string>
     <!-- OX 퀴즈 버튼 — 식이 맞다 -->
     <string name="true_label">True</string>

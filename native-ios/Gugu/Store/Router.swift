@@ -21,19 +21,20 @@ enum MapSheet: Hashable {
     case table(Int)
 }
 
-/// 게임(구구 계단·구구 몬스터·구구 빙고) — 홈·단 시트 어디서나 이 순서로 보여 준다
+/// 게임(구구 계단·구구 몬스터·구구 빙고·구구 기차) — 홈·단 시트 어디서나 이 순서로 보여 준다
 enum Minigame: String, CaseIterable, Identifiable {
-    case stairs, monster, bingo
+    case stairs, monster, bingo, train
     var id: String { rawValue }
 
     /// 단 시트에서 고른 단으로 시작할 수 있는지 (nil = 섞어서는 모두 가능).
-    /// 구구 계단·구구 빙고는 2~19단 어디서나 시작한다. 구구 몬스터는 카드가 1~9 라 2~9단만 만들 수 있다(대표님 결정)
+    /// 구구 계단·구구 빙고·구구 기차는 2~19단 어디서나 시작한다. 구구 몬스터는 카드가 1~9 라 2~9단만 만들 수 있다(대표님 결정)
     func supports(table: Int?) -> Bool {
         guard let table else { return true }
         switch self {
         case .stairs: return StairsSession.firstTables.contains(table)
         case .monster: return MonsterSession.tables.contains(table)
         case .bingo: return BingoSession.tables.contains(table)
+        case .train: return TrainSession.tables.contains(table)
         }
     }
 }

@@ -16,6 +16,7 @@ enum ActionReject: Equatable {
     case over       // 판이 끝난 뒤
     case revealing  // 오답 뒤 정답을 보여 주는 중
     case invalid    // 없는 칸·카드
+    case moving     // D 기차가 다음 갈림길로 가는 중·엉뚱한 역을 다녀오는 중(TrainSession 이 판단)
 }
 
 struct RoundClock {

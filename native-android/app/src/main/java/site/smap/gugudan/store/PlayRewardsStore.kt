@@ -185,6 +185,7 @@ class PlayRewardsStore(
                 PlayGame.STAIRS -> next.copy(stairsBest = score)
                 PlayGame.MONSTER -> next.copy(monsterBest = score)
                 PlayGame.BINGO -> next.copy(bingoBest = score)
+                PlayGame.TRAIN -> next.copy(trainBest = score)
             }
         }
         rewards = next

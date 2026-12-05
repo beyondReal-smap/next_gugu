@@ -7,8 +7,8 @@ final class GameEntryTests: XCTestCase {
     // MARK: - 라우터
 
     func testGamesAreStairsThenMonster() {
-        XCTAssertEqual(Minigame.allCases, [.stairs, .monster, .bingo])
-        XCTAssertEqual(Minigame.allCases.map(\.title), ["구구 계단", "구구 몬스터", "구구 빙고"])
+        XCTAssertEqual(Minigame.allCases, [.stairs, .monster, .bingo, .train])
+        XCTAssertEqual(Minigame.allCases.map(\.title), ["구구 계단", "구구 몬스터", "구구 빙고", "구구 기차"])
     }
 
     /// 홈은 단을 정하지 않고(.standard), 단 시트는 고른 단을 넘긴다. 같은 게임을 다시 열어도 새 판(새 id)

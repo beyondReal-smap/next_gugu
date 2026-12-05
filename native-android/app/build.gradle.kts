@@ -41,8 +41,8 @@ android {
         applicationId = "site.smap.gugudan"
         minSdk = 28          // 처음엔 SceneView(Filament) 요구. 2.9.0 에서 SceneView 제거 — 낮출지는 별도 검토 (기기 커버리지 ~97%)
         targetSdk = 36
-        versionCode = 33     // vc33: 2.11.1 — Play "오래된 SDK" 경고 대응(androidx.fragment 1.1.0 → 1.8.9). vc32: 2.11.0 빙고·도감 24종·꾸미기 34종
-        versionName = "2.11.1"
+        versionCode = 34     // vc34: 2.12.0 구구 기차(4번째 게임)·홈 게임 문 2×2. vc33: 2.11.1 — Play "오래된 SDK" 경고 대응(androidx.fragment 1.1.0 → 1.8.9). vc32: 2.11.0 빙고·도감 24종·꾸미기 34종
+        versionName = "2.12.0"
 
         buildConfigField("String", "SUPABASE_HOST", "\"${supabaseProp("SUPABASE_HOST")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseProp("SUPABASE_ANON_KEY")}\"")

@@ -76,6 +76,9 @@
     <plurals name="best_steps">
         <item quantity="other">최고 %d칸</item>
     </plurals>
+    <plurals name="best_train_cars">
+        <item quantity="other">최고 기차 %d칸</item>
+    </plurals>
     <string name="bingo_board_cleared">퍼펙트 빙고! 새 판 출발!</string>
     <string name="bingo_card_desc">정답 칸에 도장을 쾅! 가로·세로·대각선 빙고를 완성해요.</string>
     <string name="bingo_cell_a11y">빙고 칸 %d</string>
@@ -596,6 +599,21 @@
     <string name="today_s_times_tables">오늘의 구구단</string>
     <string name="too_many_requests_please_try_again_in_a">요청이 많아요. 잠시 뒤 다시 시도해 주세요.</string>
     <string name="total_coins">모은 코인 %d</string>
+    <string name="train_card_desc">정답 숫자 역으로 기차를 보내 몬스터 승객을 태워요. 칸이 늘수록 기차가 빨라져요!</string>
+    <plurals name="train_cars">
+        <item quantity="other">기차 %d칸</item>
+    </plurals>
+    <string name="train_cars_label">기차 칸</string>
+    <string name="train_faster">기차가 빨라졌어요!</string>
+    <string name="train_hint">정답 역으로 가는 선로를 눌러요!</string>
+    <string name="train_lane_a11y">%d 역으로 가기</string>
+    <string name="train_tap_hint">정답 숫자 역을 눌러요!</string>
+    <string name="train_title">구구 기차</string>
+    <string name="train_title_table">구구 기차 · %d단</string>
+    <string name="train_top_speed">최고 속도로 달려요!</string>
+    <plurals name="train_trial_cars">
+        <item quantity="other">"기차 %d칸을 이었어요! "</item>
+    </plurals>
     <string name="trial">체험 %1$d/%2$d</string>
     <string name="true_label">맞아요</string>
     <string name="true_or_false">OX 퀴즈</string>

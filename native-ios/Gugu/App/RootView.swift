@@ -23,9 +23,9 @@ struct RootView: View {
     private static func debugGameFromEnvironment() -> String? {
         guard let name = ProcessInfo.processInfo.environment["GUGU_GAME"] else { return nil }
         let parts = name.split(separator: ":").map(String.init)
-        let valid = ["stairs", "monster", "bingo", "wardrobe"].contains(parts[0])
+        let valid = ["stairs", "monster", "bingo", "train", "wardrobe"].contains(parts[0])
             && (parts.count == 1 || (parts.count == 2 && parts[0] != "wardrobe" && Int(parts[1]) != nil))
-        precondition(valid, "GUGU_GAME 은 stairs·monster·bingo·wardrobe·<game>:N 만 지원: \(name)")
+        precondition(valid, "GUGU_GAME 은 stairs·monster·bingo·train·wardrobe·<game>:N 만 지원: \(name)")
         return name
     }
 
@@ -121,6 +121,7 @@ struct RootView: View {
             case .stairs: return .gameStairs
             case .monster: return .gameMonster
             case .bingo: return .gameBingo
+            case .train: return .gameTrain
             }
         }
         if router.wardrobeOpen { return .wardrobe }
@@ -192,6 +193,7 @@ struct RootView: View {
             switch name.split(separator: ":")[0] {
             case "monster": MonsterView(start: Self.debugStart(name)) { debugGame = nil }
             case "bingo": BingoView(start: Self.debugStart(name)) { debugGame = nil }
+            case "train": TrainView(start: Self.debugStart(name)) { debugGame = nil }
             case "wardrobe": WardrobeView { debugGame = nil }
             default: StairsView(start: Self.debugStart(name)) { debugGame = nil }
             }
@@ -261,6 +263,7 @@ extension RootView {
         case .stairs: StairsView(start: launch.start, onExit: exit)
         case .monster: MonsterView(start: launch.start, onExit: exit)
         case .bingo: BingoView(start: launch.start, onExit: exit)
+        case .train: TrainView(start: launch.start, onExit: exit)
         }
     }
 }

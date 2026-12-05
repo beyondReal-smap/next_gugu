@@ -22,6 +22,8 @@ enum class ActionReject {
     REVEALING,
     /** 없는 칸·카드 */
     INVALID,
+    /** D 기차가 다음 갈림길로 가는 중·엉뚱한 역을 다녀오는 중(TrainSession 이 판단) */
+    MOVING,
 }
 
 class RoundClock(val limitSec: Double = DURATION_SEC) {

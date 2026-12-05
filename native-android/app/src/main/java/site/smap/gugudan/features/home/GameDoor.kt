@@ -89,6 +89,7 @@ fun GameDoor(
         Minigame.STAIRS -> world.stairsDoor
         Minigame.MONSTER -> world.monsterDoor
         Minigame.BINGO -> world.bingoDoor
+        Minigame.TRAIN -> world.trainDoor
     }
 
     PressableCard(
@@ -140,6 +141,7 @@ private fun chipSpoken(game: Minigame, chip: HomeYard.DoorChip): String = when (
         Minigame.STAIRS -> pluralStringResource(R.plurals.best_steps, chip.count, chip.count)
         Minigame.MONSTER -> pluralStringResource(R.plurals.best_monsters, chip.count, chip.count)
         Minigame.BINGO -> pluralStringResource(R.plurals.best_lines, chip.count, chip.count)
+        Minigame.TRAIN -> pluralStringResource(R.plurals.best_train_cars, chip.count, chip.count)
     }
 }
 
@@ -224,6 +226,28 @@ private fun DoorArt(game: Minigame, paused: Boolean, artHeight: Dp) {
                         .align(Alignment.TopEnd)
                         .wrapContentSize(Alignment.TopEnd, unbounded = true)
                         .offset(x = (-16).dp, y = 26.dp + grow * 0.3f),
+                )
+            }
+            Minigame.TRAIN -> {
+                Image(
+                    painter = WorldArt.image("portal_train"),
+                    contentDescription = null,
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .wrapContentSize(Alignment.Center, unbounded = true)
+                        .width(150.dp + grow * 0.5f)
+                        .offset(x = (-6).dp, y = 4.dp),
+                )
+                BreathingArt(
+                    res = MonsterArt.res(MonsterKind.PURPLE),
+                    width = 58.dp + grow * 0.2f,
+                    phase = Motion.CARD_BREATH_PHASE_STEP * 3,
+                    paused = paused,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .wrapContentSize(Alignment.TopEnd, unbounded = true)
+                        .offset(x = (-8).dp, y = 18.dp + grow * 0.3f),
                 )
             }
         }

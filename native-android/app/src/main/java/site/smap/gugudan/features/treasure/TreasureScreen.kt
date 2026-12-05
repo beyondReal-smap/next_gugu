@@ -802,6 +802,7 @@ private fun RecordsCard(rewards: PlayRewardsStore, bestScores: Map<GameMode, Int
     val stairsBest = rewards.best(PlayGame.STAIRS)
     val monsterBest = rewards.best(PlayGame.MONSTER)
     val bingoBest = rewards.best(PlayGame.BINGO)
+    val trainBest = rewards.best(PlayGame.TRAIN)
     val challengeBest = bestScores[GameMode.CHALLENGE] ?: 0
     val survivalBest = bestScores[GameMode.SURVIVAL] ?: 0
 
@@ -820,6 +821,11 @@ private fun RecordsCard(rewards: PlayRewardsStore, bestScores: Map<GameMode, Int
             id = "bingo",
             name = stringResource(Minigames.nameRes(Minigame.BINGO)),
             value = if (bingoBest > 0) pluralStringResource(R.plurals.bingo_lines, bingoBest, bingoBest) else "—",
+        ),
+        BestRecordItem(
+            id = "train",
+            name = stringResource(Minigames.nameRes(Minigame.TRAIN)),
+            value = if (trainBest > 0) pluralStringResource(R.plurals.train_cars, trainBest, trainBest) else "—",
         ),
         BestRecordItem(
             id = "challenge",

@@ -9,6 +9,7 @@ enum PlayGame: Equatable {
     case stairs   // 구구 계단 — 오른 계단
     case monster  // 구구 몬스터 — 물리친 몬스터
     case bingo    // 구구 빙고 — 완성한 빙고 줄
+    case train    // 구구 기차 — 늘린 기차 칸(맞힌 수)
 }
 
 struct PlayRewards: Codable, Equatable {
@@ -33,6 +34,8 @@ struct PlayRewards: Codable, Equatable {
     var monsterBest: Int = 0
     /// 구구 빙고 최고 기록(완성한 빙고 줄)
     var bingoBest: Int = 0
+    /// 구구 기차 최고 기록(기차 칸)
+    var trainBest: Int = 0
     /// 어드벤처 별 조각을 별로 옮겼는지 — 처음 한 번만 옮긴다
     var adventureMigrated: Bool = false
     /// 오늘의 미션 기록 — 마지막으로 게임 결과·보물상자가 있던 날 것(오늘이 아니면 진행도 0 으로 본다). nil = 아직 없음(구버전 저장본)
@@ -63,6 +66,7 @@ struct PlayRewards: Codable, Equatable {
         case .stairs: return stairsBest
         case .monster: return monsterBest
         case .bingo: return bingoBest
+        case .train: return trainBest
         }
     }
 }
@@ -84,6 +88,7 @@ extension PlayRewards {
         stairsBest = try c.decodeIfPresent(Int.self, forKey: .stairsBest) ?? stairsBest
         monsterBest = try c.decodeIfPresent(Int.self, forKey: .monsterBest) ?? monsterBest
         bingoBest = try c.decodeIfPresent(Int.self, forKey: .bingoBest) ?? bingoBest
+        trainBest = try c.decodeIfPresent(Int.self, forKey: .trainBest) ?? trainBest
         adventureMigrated = try c.decodeIfPresent(Bool.self, forKey: .adventureMigrated) ?? adventureMigrated
         missionLog = try c.decodeIfPresent(DailyMissionLog.self, forKey: .missionLog)
         chestDays = try c.decodeIfPresent([String].self, forKey: .chestDays) ?? chestDays
@@ -91,7 +96,7 @@ extension PlayRewards {
         let allAccessories = Accessory.allCases.reduce(0) { $0 | $1.bit }
         let allBody = BodyAccessory.allCases.reduce(0) { $0 | $1.bit }
         let allKinds = MonsterKind.allCases.reduce(0) { $0 | $1.bit }
-        guard stars >= 0, dexTotal >= 0, stairsBest >= 0, monsterBest >= 0, bingoBest >= 0 else {
+        guard stars >= 0, dexTotal >= 0, stairsBest >= 0, monsterBest >= 0, bingoBest >= 0, trainBest >= 0 else {
             throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "음수 값이 있는 보상 저장본"))  // i18n:skip — 개발용 디코딩 오류
         }
         guard ownedMask & ~allAccessories == 0, ownedBodyMask & ~allBody == 0, dexSeenMask & ~allKinds == 0 else {

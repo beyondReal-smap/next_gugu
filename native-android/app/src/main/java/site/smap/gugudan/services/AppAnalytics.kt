@@ -20,7 +20,7 @@ import site.smap.gugudan.store.PurchaseResult
 enum class AnalyticsScreen(val value: String) {
     ONBOARDING("onboarding"), HOME("home"), MAP("map"), TREASURE("treasure"), ISLAND("island"),
     TABLE_STUDY("table_study"), SESSION("session"), WARDROBE("wardrobe"),
-    GAME_STAIRS("game_stairs"), GAME_MONSTER("game_monster"), GAME_BINGO("game_bingo"),
+    GAME_STAIRS("game_stairs"), GAME_MONSTER("game_monster"), GAME_BINGO("game_bingo"), GAME_TRAIN("game_train"),
 }
 
 /** 페이월로 가는 요청이 어디서 나왔는지 — 보호자 확인 전 단계 (paywall_request) */

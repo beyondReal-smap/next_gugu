@@ -76,6 +76,9 @@
     <plurals name="best_steps">
         <item quantity="other">Rekor %d anak tangga</item>
     </plurals>
+    <plurals name="best_train_cars">
+        <item quantity="other">Terbaik %d gerbong</item>
+    </plurals>
     <string name="bingo_board_cleared">Papan Penuh! Lanjut papan baru!</string>
     <string name="bingo_card_desc">Cap jawaban yang benar! Selesaikan garis bingo untuk bonus.</string>
     <string name="bingo_cell_a11y">Kotak bingo %d</string>
@@ -596,6 +599,21 @@
     <string name="today_s_times_tables">Perkalian Hari Ini</string>
     <string name="too_many_requests_please_try_again_in_a">Terlalu banyak permintaan. Coba lagi sebentar lagi.</string>
     <string name="total_coins">Total koin %d</string>
+    <string name="train_card_desc">Kirim kereta ke stasiun dengan jawaban yang benar dan jemput penumpang monster. Makin banyak gerbong, makin cepat keretanya!</string>
+    <plurals name="train_cars">
+        <item quantity="other">%d gerbong</item>
+    </plurals>
+    <string name="train_cars_label">Gerbong</string>
+    <string name="train_faster">Keretanya makin cepat!</string>
+    <string name="train_hint">Ketuk rel menuju stasiun yang benar!</string>
+    <string name="train_lane_a11y">Ke stasiun %d</string>
+    <string name="train_tap_hint">Ketuk stasiun dengan angka yang benar!</string>
+    <string name="train_title">Kereta Gugu</string>
+    <string name="train_title_table">Kereta Gugu · ×%d</string>
+    <string name="train_top_speed">Melaju dengan kecepatan penuh!</string>
+    <plurals name="train_trial_cars">
+        <item quantity="other">"Kamu menyambung %d gerbong! "</item>
+    </plurals>
     <string name="trial">Uji coba %1$d/%2$d</string>
     <string name="true_label">Benar</string>
     <string name="true_or_false">Benar atau Salah</string>

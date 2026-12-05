@@ -59,10 +59,11 @@ struct GameDoor: View {
         case .stairs: return World.stairsDoor
         case .monster: return World.monsterDoor
         case .bingo: return World.bingoDoor
+        case .train: return World.trainDoor
         }
     }
 
-    /// 칩 낭독 — 최고 기록은 단위까지 말한다(구구 계단 칸, 구구 몬스터 마리, 구구 빙고 줄)
+    /// 칩 낭독 — 최고 기록은 단위까지 말한다(구구 계단 칸, 구구 몬스터 마리, 구구 빙고 줄, 구구 기차 기차 칸)
     private func chipSpoken(_ chip: HomeYard.DoorChip) -> String {
         switch chip {
         case .trial(let questions): return String(localized: "\(questions)문제 체험")
@@ -71,6 +72,7 @@ struct GameDoor: View {
             case .stairs: return String(localized: "최고 \(n)칸", comment: "홈 게임 문 낭독 — 구구 계단 최고 기록")
             case .monster: return String(localized: "최고 \(n)마리", comment: "홈 게임 문 낭독 — 구구 몬스터 최고 기록")
             case .bingo: return String(localized: "최고 \(n)줄", comment: "홈 게임 문 낭독 — 구구 빙고 최고 기록")
+            case .train: return String(localized: "최고 기차 \(n)칸", comment: "홈 게임 문 낭독 — 구구 기차 최고 기록(기차 칸 수). 계단의 \"최고 %lld칸\"과 다른 원문")
             }
         }
     }
@@ -126,6 +128,20 @@ struct GameDoor: View {
                     .frame(width: 66)
                     .cardBreathing(phase: Motion.cardBreathPhaseStep * 2, paused: paused)
                     .offset(x: -16, y: 26)
+                    .accessibilityHidden(true)
+            }
+        case .train:
+            ZStack(alignment: .center) {
+                WorldArt.portalTrain.image
+                    .frame(width: 150)
+                    .offset(x: -6, y: 8)
+                Color.clear
+            }
+            .overlay(alignment: .topTrailing) {
+                GameArt.image(GameArt.monsterFile(.purple)).resizable().scaledToFit()
+                    .frame(width: 58)
+                    .cardBreathing(phase: Motion.cardBreathPhaseStep * 3, paused: paused)
+                    .offset(x: -8, y: 18)
                     .accessibilityHidden(true)
             }
         }

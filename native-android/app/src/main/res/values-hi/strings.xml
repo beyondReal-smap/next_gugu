@@ -82,6 +82,10 @@
         <item quantity="one">सर्वश्रेष्ठ %d सीढ़ी</item>
         <item quantity="other">सर्वश्रेष्ठ %d सीढ़ियाँ</item>
     </plurals>
+    <plurals name="best_train_cars">
+        <item quantity="one">सर्वश्रेष्ठ: %d डिब्बा</item>
+        <item quantity="other">सर्वश्रेष्ठ: %d डिब्बे</item>
+    </plurals>
     <string name="bingo_board_cleared">पूरा बोर्ड साफ़! नया बोर्ड!</string>
     <string name="bingo_card_desc">सही जवाब पर स्टैंप लगाएं और बिंगो लाइन पूरी करें!</string>
     <string name="bingo_cell_a11y">बिंगो टाइल %d</string>
@@ -635,6 +639,23 @@
     <string name="today_s_times_tables">आज के पहाड़े</string>
     <string name="too_many_requests_please_try_again_in_a">बहुत सारे अनुरोध हैं। कृपया थोड़ी देर बाद फिर कोशिश करें।</string>
     <string name="total_coins">कुल सिक्के %d</string>
+    <string name="train_card_desc">ट्रेन को सही उत्तर वाले स्टेशन पर भेजो और मॉन्स्टर यात्रियों को बिठाओ। जितने ज़्यादा डिब्बे, उतनी तेज़ ट्रेन!</string>
+    <plurals name="train_cars">
+        <item quantity="one">%d डिब्बा</item>
+        <item quantity="other">%d डिब्बे</item>
+    </plurals>
+    <string name="train_cars_label">ट्रेन के डिब्बे</string>
+    <string name="train_faster">ट्रेन तेज़ हो गई!</string>
+    <string name="train_hint">सही स्टेशन वाली पटरी पर टैप करो!</string>
+    <string name="train_lane_a11y">स्टेशन %d पर जाओ</string>
+    <string name="train_tap_hint">सही संख्या वाले स्टेशन पर टैप करो!</string>
+    <string name="train_title">गुगु ट्रेन</string>
+    <string name="train_title_table">गुगु ट्रेन · %d का पहाड़ा</string>
+    <string name="train_top_speed">पूरी रफ़्तार से!</string>
+    <plurals name="train_trial_cars">
+        <item quantity="one">"तुमने %d डिब्बा जोड़ा! "</item>
+        <item quantity="other">"तुमने %d डिब्बे जोड़े! "</item>
+    </plurals>
     <string name="trial">आज़माइश %1$d/%2$d</string>
     <string name="true_label">सही</string>
     <string name="true_or_false">सही या गलत</string>
